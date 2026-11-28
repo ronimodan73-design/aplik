@@ -125,7 +125,7 @@ def blocks(L):
     if L.get('core'):
         C = L['core']
         qh = question(0, dict(lv=1, t=C['t'], a='', must=False, parts=C['parts'], lines=C.get('lines'), fig=C.get('fig')))
-        if not C.get('fig'): qh = re.sub(r'class="parts( tall)?" style="--c:\d+"', 'class="parts" style="--c:4"', qh)
+        if not C.get('fig'): qh = re.sub(r'class="parts( tall)?" style="--c:\d+"', 'class="parts" style="--c:%d"' % C.get('cols', 4), qh)
         qh = re.sub(r'<div class="qh">.*?</div>', f'<div class="qh"><span class="n">לב השיעור</span><span class="lv">ספר משבצת ז׳ · עמ׳ {C["page"]} · תרגיל {C["ex"]}</span></div>', qh, count=1, flags=re.S)
         out += [('q', qh)]
     out += [('q', question(i + 1, q)) for i, q in enumerate(L['cls'])]
