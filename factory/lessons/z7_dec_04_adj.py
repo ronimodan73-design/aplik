@@ -38,3 +38,10 @@ L = dict(
   dict(h='כרטיס יציאה', steps=['הצמודה ל־$64°$?', 'האם $100°$ ו־$90°$ יכולות להיות צמודות? נמקו.']),
   dict(h='שיעורי בית', steps=['ספר עמ׳ $278$ תרגיל $19$ (א, ב)', 'ספר עמ׳ $276$ תרגיל $11$', 'דף העבודה: חלק "בבית"']),
  ])
+
+# רשימות ספר מורחבות לכיתה, לבית ולשיעור כפול, ונימוק לדוגמה
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from book_lists import X as _BX
+_e = _BX[('dec', 4)]
+L.update(in_class=_e['cls'], at_home=_e['home'], double=_e['double'], reason=_e['reason'])

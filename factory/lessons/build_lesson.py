@@ -123,7 +123,7 @@ def build(mod, out):
 <div class="top"><img src="{LOGO}"><div><h1>{L["title"]}</h1><div class="s">{L["unit"]} · 📖 משבצת ז׳ עמ׳ <span class="m">{L["pages"]}</span> · {L["week"]}</div></div></div>
 {idea}<div class="card"><h2>🎯 מטרות השיעור</h2><ul>{li(L["goals"])}</ul></div>
 <div class="card"><h2>📚 מושגים</h2><div class="cpt">{''.join(f'<div><b>{a}</b> – {m(b)}</div>' for a,b in L["concepts"])}</div></div>
-<div class="card"><h2>🏫 בכיתה · 🏠 בבית</h2><table class="tbl"><tr><th>בכיתה</th><td>{m(L["in_class"])}</td></tr><tr><th>בבית</th><td>{m(L["at_home"])}</td></tr></table></div>
+<div class="card"><h2>🏫 בכיתה · 🏠 בבית</h2><table class="tbl"><tr><th>בכיתה</th><td>{m(L["in_class"])}</td></tr><tr><th>בבית</th><td>{m(L["at_home"])}</td></tr>{('<tr><th>שיעור כפול</th><td>' + m(L["double"]) + '</td></tr>') if L.get("double") else ''}{('<tr><th>איך מנמקים</th><td>' + m(L["reason"]) + '</td></tr>') if L.get("reason") else ''}</table></div>
 {book}<div class="card"><h2>📘 מערך שיעור (45 דקות)</h2><table class="tbl">{plan}</table>
 <div class="err"><b>⚠️ טעות נפוצה:</b> {m(L["error"])}</div></div>
 <div class="card"><h2>🎞️ מצגת</h2><button class="go" onclick="openDeck()">▶ פתיחת המצגת על הלוח</button></div>

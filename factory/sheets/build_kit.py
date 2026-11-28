@@ -51,13 +51,13 @@ table.meta th{font-weight:700}
 table.meta td{height:8mm}
 .rule{border:.5mm solid #111;padding:2mm 3.5mm;margin:0 0 1.5mm;font-weight:600}
 .rule b{font-weight:800}
-.kid{font-size:10.5pt}.kid td,.kid th{padding:.6mm 2mm}.kid th{white-space:nowrap}
+.kid{font-size:9.6pt;line-height:1.3}.kid td,.kid th{padding:.35mm 1.6mm}.kid th{white-space:nowrap}
 .book{margin:1mm 0 1.5mm}.book table.meta{margin:1mm 0 0}.book b{font-weight:800}
 .lvkey{font-size:9.5pt;font-weight:400;margin-top:1mm}
 .lvkey span{border:.3mm solid #111;border-radius:1.5mm;padding:0 1.5mm;margin-left:1.5mm;white-space:nowrap}
 h2{font-size:14pt;font-weight:800;text-decoration:underline;text-underline-offset:1.4mm;margin:2.5mm 0 1mm}
 h2 small{font-weight:600;font-size:10.5pt;text-decoration:none;display:inline-block;margin-right:3mm}
-.q{break-inside:avoid;padding:1.6mm 0 .6mm;border-top:.25mm solid #bbb}
+.q{break-inside:avoid;padding:1.1mm 0 .4mm;border-top:.25mm solid #bbb}
 .qh{display:flex;align-items:baseline;gap:2mm;flex-wrap:wrap}
 .qh .n{font-weight:800;text-decoration:underline}
 .qh .lv{font-size:9.5pt;font-weight:700;border:.3mm solid #111;border-radius:1.5mm;padding:0 1.5mm;white-space:nowrap}
@@ -69,7 +69,7 @@ h2 small{font-weight:600;font-size:10.5pt;text-decoration:none;display:inline-bl
 .parts.tall div{min-height:17mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - .3mm),#888 calc(8mm - .3mm),#888 8mm);background-position:0 1mm}
 .wl{min-height:calc(var(--n,1)*8mm);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - .3mm),#888 calc(8mm - .3mm),#888 8mm)}.wl div{display:none}
 
-.cols .a{font-size:10pt;line-height:1.3;padding:.3mm 0;border-bottom:.2mm dotted #999;break-inside:avoid}
+.cols .a{font-size:9.2pt;line-height:1.25;padding:.2mm 0;border-bottom:.2mm dotted #999;break-inside:avoid}
 .cols .a b{margin-left:1.5mm}
 .cols{columns:2;column-gap:8mm}
 .cols h3{font-size:12pt;margin:1mm 0 1mm;text-decoration:underline}
@@ -106,12 +106,15 @@ def blocks(L):
     """list of (kind, html). kind: head | h2 | q | ans"""
     head = (f'<h1>שיעור {L["n"]}: {L["title"]}</h1>'
             f'<div class="sub">משימות לכיתה ולבית · ספר משבצת ז׳, עמ׳ {m("$"+L["pages"]+"$")} · {L["week"]}</div>'
-            f'<table class="meta"><tr><th style="width:34%">שם התלמיד/ה</th><th style="width:20%">תאריך הגשה</th><th style="width:20%">כמה זמן לקח לי</th><th>הערות</th></tr><tr><td></td><td></td><td></td><td></td></tr></table>'
+            + (f'<table class="meta"><tr><th style="width:12%">שם</th><td style="width:30%"></td><th style="width:12%">תאריך הגשה</th><td style="width:12%"></td><th style="width:14%">כמה זמן לקח לי</th><td></td></tr></table>' if L.get('kid') else
+               f'<table class="meta"><tr><th style="width:34%">שם התלמיד/ה</th><th style="width:20%">תאריך הגשה</th><th style="width:20%">כמה זמן לקח לי</th><th>הערות</th></tr><tr><td></td><td></td><td></td><td></td></tr></table>')
             + ((f'<table class="meta kid"><tr><th style="width:13%">נושא</th><td>{m(L["kid"]["topic"])}</td><th style="width:10%">עמודים</th><td style="width:16%">{m("$"+L["pages"]+"$")}</td></tr>'
                f'<tr><th>מטרה</th><td colspan="3">{m(L["kid"]["goal"])}</td></tr>'
                f'<tr><th>רעיון מתמטי</th><td colspan="3">{m(L["rule"])}</td></tr>'
                f'<tr><th>בכיתה</th><td colspan="3">{m(L["kid"]["cls"])}</td></tr>'
-               f'<tr><th>בבית</th><td colspan="3">{m(L["kid"]["home"])}</td></tr></table><div class="lvkey">רמות: ') if L.get('kid') else
+               f'<tr><th>בבית</th><td colspan="3">{m(L["kid"]["home"])}</td></tr>'
+               + (f'<tr><th>איך מנמקים</th><td colspan="3">{m(L["kid"]["reason"])}</td></tr>' if L["kid"].get("reason") else '')
+               + (f'<tr><th>שיעור כפול</th><td colspan="3">{m(L["kid"]["double"])}</td></tr>' if L["kid"].get("double") else '') + '</table><div class="lvkey">רמות: ') if L.get('kid') else
                f'<div class="rule"><b>זוכרים:</b> {m(L["rule"])}<div class="lvkey">רמות: ') + ''.join(f'<span>{s} {n}</span>' for s, n in LV.values()) +
             ' · <b>חובה</b> = משימות כמו במודל. עושים אותן קודם.</div>' + ('' if L.get('kid') else '</div>'))
     bk = L.get('book', {})
@@ -209,7 +212,7 @@ def paginate(L):
         cur.append((k, h)); used += hh
     pages.append(cur)
     last = sum(hs[bl.index(b)] for b in pages[-1])
-    merge = last + ah + 12 * MM <= avail
+    merge = last + ah + 6 * MM <= avail
     global FREE; FREE = avail - last - ah
     return pages, merge
 

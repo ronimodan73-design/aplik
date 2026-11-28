@@ -54,3 +54,10 @@ lesson(
   ('בבית', 'אותו מבנה במספרים אחרים, כדי שתלמיד שהבין בכיתה יצליח לבד.'),
  ],
 )
+
+# רשימות ספר מורחבות, שיעור כפול ונימוק לדוגמה (book_lists.py)
+from book_lists import X as _BX
+for _L in LESSONS:
+    _e = _BX.get(('jan', _L['n']))
+    if _e and _L.get('kid'):
+        _L['kid'].update(cls=_e['cls'], home=_e['home'], double=_e['double'], reason=_e['reason'])

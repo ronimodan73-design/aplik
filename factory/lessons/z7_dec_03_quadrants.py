@@ -83,3 +83,10 @@ L = dict(
   dict(lv=4, t='הנקודה $(m, 5)$ לא נמצאת באף רביע. מהו $m$? נמקו.', a='$m=0$, ולכן הנקודה על ציר $y$.', lines=2),
   dict(lv=4, t='נתונות הנקודות $A(2, 3)$, $B(−2, 3)$, $C(−2, −3)$, $D(2, −3)$. באיזה רביע כל נקודה? מה משותף לכל הנקודות ומה שונה ביניהן?', a='I, II, III, IV. משותף: המספרים $2$ ו־$3$ (אותו מרחק מהצירים). שונה: הסימנים.', lines=2),
  ])
+
+# רשימות ספר מורחבות לכיתה, לבית ולשיעור כפול, ונימוק לדוגמה
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from book_lists import X as _BX
+_e = _BX[('dec', 3)]
+L.update(in_class=_e['cls'], at_home=_e['home'], double=_e['double'], reason=_e['reason'])

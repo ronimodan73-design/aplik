@@ -47,3 +47,10 @@ L = dict(
   dict(h='כרטיס יציאה', steps=['סמנו $(−2,4)$ ו־$(4,−2)$.', 'למה אלה שתי נקודות שונות?']),
   dict(h='שיעורי בית', steps=['ספר עמ׳ $103$ תרגיל $5$ (א)', 'ספר עמ׳ $104$ תרגיל $9$ (ב)', 'דף העבודה: חלק "בבית"']),
  ])
+
+# רשימות ספר מורחבות לכיתה, לבית ולשיעור כפול, ונימוק לדוגמה
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+from book_lists import X as _BX
+_e = _BX[('dec', 2)]
+L.update(in_class=_e['cls'], at_home=_e['home'], double=_e['double'], reason=_e['reason'])
