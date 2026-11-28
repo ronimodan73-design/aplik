@@ -59,5 +59,5 @@ function show(k){bs.forEach(function(b){b.classList.toggle('on',b.dataset.m===k)
 document.querySelectorAll('.mon').forEach(function(s){s.classList.toggle('on',s.id==='m'+k)});try{history.replaceState(null,'','#'+k)}catch(e){}}
 bs.forEach(function(b){b.onclick=function(){show(b.dataset.m)}});
 var h=location.hash.slice(1),mm=new Date().getMonth()+1;
-show(['11','12','01'].indexOf(h)>=0?h:(mm===1?'01':(mm===11?'11':'12')));})();
+show(['11','12','01'].indexOf(h)>=0?h:(mm===1||mm===2?'01':'12'));})();
 </script></body></html>
