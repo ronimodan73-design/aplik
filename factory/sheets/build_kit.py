@@ -11,7 +11,7 @@ FONT = '/usr/share/fonts/truetype/google-fonts/ofl/opensans/OpenSans[wdth,wght].
 LOGO = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(HERE, 'logo_s.png'), 'rb').read()).decode()
 LV = {1: ('★', 'ידע'), 2: ('★★', 'יישום'), 3: ('★★★', 'הבנה ונימוק'), 4: ('★★★★', 'חשיבה')}
 LINES = {1: 1, 2: 2, 3: 3, 4: 3}
-HEB = 'אבגדהוזחטי'
+HEB = list('אבגדהוזחטי') + ['יא', 'יב', 'יג', 'יד', 'טו', 'טז']
 
 def font_face(embed=True):
     if embed:
