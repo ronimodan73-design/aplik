@@ -85,6 +85,18 @@ def wpage(L, title, qs, pn, total):
 
 def build(mod, out):
     L = importlib.import_module(mod).L
+    if L.get('book') and L.get('slides'):
+        B = L['book']
+        src = f'ספר משבצת ז׳ · עמ׳ {B["page"]} · תרגיל {B["ex"]}'
+        sq = dict(h='⭐ השאלה הכי חשובה היום', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
+                  steps=[B['q'], 'חשבו לבד דקה אחת: מה הרעיון שיעזור לנו כאן?'])
+        ss = dict(h='⭐ פותרים יחד, צעד אחר צעד', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
+                  steps=[(f'<b>{m(a)}</b> ← {m(b)}' if b else m(a)) for a, b in B['solve']] if B.get('solve') else [],
+                  why='')
+        ss2 = dict(h='⭐ מה למדנו מהשאלה?', steps=[L.get('idea', ''), 'עכשיו תורכם: ממשיכים בספר ובדף העבודה.'])
+        rest = [x for x in L['slides'] if not str(x.get('h', '')).startswith('מהספר')]
+        k = min(3, len(rest))
+        L['slides'] = rest[:k] + [sq, ss, ss2] + rest[k:]
     li = lambda xs: ''.join(f'<li>{m(x)}</li>' for x in xs)
     plan = ''.join(f'<tr><th>{t}</th><td>{m(d)}</td></tr>' for t, d in L['plan'])
     slides = ''
