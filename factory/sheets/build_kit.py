@@ -51,7 +51,7 @@ table.meta th{font-weight:700}
 table.meta td{height:8mm}
 .rule{border:.5mm solid #111;padding:2mm 3.5mm;margin:0 0 1.5mm;font-weight:600}
 .rule b{font-weight:800}
-.kid td,.kid th{padding:1mm 2mm}.kid th{white-space:nowrap}
+.kid{font-size:10.5pt}.kid td,.kid th{padding:.6mm 2mm}.kid th{white-space:nowrap}
 .book{margin:1mm 0 1.5mm}.book table.meta{margin:1mm 0 0}.book b{font-weight:800}
 .lvkey{font-size:9.5pt;font-weight:400;margin-top:1mm}
 .lvkey span{border:.3mm solid #111;border-radius:1.5mm;padding:0 1.5mm;margin-left:1.5mm;white-space:nowrap}
@@ -69,14 +69,14 @@ h2 small{font-weight:600;font-size:10.5pt;text-decoration:none;display:inline-bl
 .parts.tall div{min-height:17mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - .3mm),#888 calc(8mm - .3mm),#888 8mm);background-position:0 1mm}
 .wl{min-height:calc(var(--n,1)*8mm);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - .3mm),#888 calc(8mm - .3mm),#888 8mm)}.wl div{display:none}
 
-.ans .a{display:flex;gap:2mm;font-size:10.5pt;line-height:1.4;padding:.6mm 0;border-bottom:.2mm dotted #999}
-.ans .a b{flex:none;min-width:18mm}
+.cols .a{font-size:10pt;line-height:1.3;padding:.3mm 0;border-bottom:.2mm dotted #999;break-inside:avoid}
+.cols .a b{margin-left:1.5mm}
 .cols{columns:2;column-gap:8mm}
 .cols h3{font-size:12pt;margin:1mm 0 1mm;text-decoration:underline}
-.box{border:.6mm solid #111;padding:3mm 4mm;margin-top:4mm;break-inside:avoid}
+.box{border:.6mm solid #111;padding:2mm 4mm;margin-top:2mm;break-inside:avoid}
 .box h3{margin:0 0 2mm;font-size:12.5pt}
 .anssep{border-top:.8mm solid #111;margin-top:2mm;padding-top:1mm}
-.draft{flex:1;display:flex;flex-direction:column;margin-top:3mm;border:.3mm solid #111;padding:1.5mm 3mm}.draft .wl{flex:1}
+.draft{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column;margin-top:3mm;border:.3mm solid #111;padding:1.5mm 3mm}.draft .wl{flex:1}
 .pg .body>.draft:only-child{flex:1}
 .ft{font-size:9pt;font-weight:600;display:flex;justify-content:space-between;padding-top:1.5mm;border-top:.3mm solid #999;margin-top:2mm}
 .bar{position:sticky;top:0;z-index:5;background:#111;color:#fff;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:Arial}
@@ -107,10 +107,13 @@ def blocks(L):
     head = (f'<h1>שיעור {L["n"]}: {L["title"]}</h1>'
             f'<div class="sub">משימות לכיתה ולבית · ספר משבצת ז׳, עמ׳ {m("$"+L["pages"]+"$")} · {L["week"]}</div>'
             f'<table class="meta"><tr><th style="width:34%">שם התלמיד/ה</th><th style="width:20%">תאריך הגשה</th><th style="width:20%">כמה זמן לקח לי</th><th>הערות</th></tr><tr><td></td><td></td><td></td><td></td></tr></table>'
-            + (f'<table class="meta kid"><tr><th style="width:17%">נושא</th><td>{m(L["kid"]["topic"])}</td></tr><tr><th>היום נדע</th><td>{m(L["kid"]["goal"])}</td></tr>'
-               f'<tr><th>בכיתה</th><td>{m(L["kid"]["cls"])}</td></tr><tr><th>בבית</th><td>{m(L["kid"]["home"])}</td></tr></table>' if L.get('kid') else '') +
-            f'<div class="rule"><b>{"הרעיון המתמטי" if L.get("kid") else "זוכרים"}:</b> {m(L["rule"])}<div class="lvkey">רמות: ' + ''.join(f'<span>{s} {n}</span>' for s, n in LV.values()) +
-            ' · <b>חובה</b> = משימות כמו במודל. עושים אותן קודם.</div></div>')
+            + ((f'<table class="meta kid"><tr><th style="width:13%">נושא</th><td>{m(L["kid"]["topic"])}</td><th style="width:10%">עמודים</th><td style="width:16%">{m("$"+L["pages"]+"$")}</td></tr>'
+               f'<tr><th>מטרה</th><td colspan="3">{m(L["kid"]["goal"])}</td></tr>'
+               f'<tr><th>רעיון מתמטי</th><td colspan="3">{m(L["rule"])}</td></tr>'
+               f'<tr><th>בכיתה</th><td colspan="3">{m(L["kid"]["cls"])}</td></tr>'
+               f'<tr><th>בבית</th><td colspan="3">{m(L["kid"]["home"])}</td></tr></table><div class="lvkey">רמות: ') if L.get('kid') else
+               f'<div class="rule"><b>זוכרים:</b> {m(L["rule"])}<div class="lvkey">רמות: ') + ''.join(f'<span>{s} {n}</span>' for s, n in LV.values()) +
+            ' · <b>חובה</b> = משימות כמו במודל. עושים אותן קודם.</div>' + ('' if L.get('kid') else '</div>'))
     bk = L.get('book', {})
     def book(part, label):
         rows = bk.get(part)
@@ -119,6 +122,12 @@ def blocks(L):
         return [('book', f'<div class="book"><b>{label}</b><table class="meta"><tr><th style="width:16%">עמוד</th><th style="width:16%">תרגיל</th><th>סעיפים</th></tr>{tr}</table></div>')]
     out = [('head', head), ('h2', '<h2>בכיתה <small>קודם התרגילים מהספר (בראש הדף), ואחריהם 10 משימות</small></h2>' if bk.get('cls') else '<h2>בכיתה <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
     out += book('cls', 'לב השיעור – פותרים בכיתה מתוך ספר משבצת ז׳:')
+    if L.get('core'):
+        C = L['core']
+        qh = question(0, dict(lv=1, t=C['t'], a='', must=False, parts=C['parts'], lines=C.get('lines')))
+        qh = re.sub(r'class="parts( tall)?" style="--c:\d+"', 'class="parts" style="--c:4"', qh)
+        qh = re.sub(r'<div class="qh">.*?</div>', f'<div class="qh"><span class="n">לב השיעור</span><span class="lv">ספר משבצת ז׳ · עמ׳ {C["page"]} · תרגיל {C["ex"]}</span></div>', qh, count=1, flags=re.S)
+        out += [('q', qh)]
     out += [('q', question(i + 1, q)) for i, q in enumerate(L['cls'])]
     out += [('h2', '<h2>בבית <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
     out += book('home', 'מהספר לבית:')
@@ -127,7 +136,8 @@ def blocks(L):
 
 def answers(L):
     def akey(lst, nm):
-        return f'<h3>{nm}</h3>' + ''.join(f'<div class="a"><b>משימה {i+1}&nbsp;&nbsp;</b><span>{m(q["a"] if "$" in q["a"] else "$" + q["a"] + "$")}</span></div>' for i, q in enumerate(lst))
+        pre = (f'<div class="a"><b>לב השיעור&nbsp;&nbsp;</b><span>{m(L["core"]["a"] if "$" in L["core"]["a"] else "$" + L["core"]["a"] + "$")}</span></div>' if nm == 'בכיתה' and L.get('core') else '')
+        return f'<h3>{nm}</h3>' + pre + ''.join(f'<div class="a"><b>משימה {i+1}&nbsp;&nbsp;</b><span>{m(q["a"] if ("$" in q["a"] or re.search("[א-ת]", q["a"])) else "$" + q["a"] + "$")}</span></div>' for i, q in enumerate(lst))
     return (f'<h1>תשובות לבדיקה עצמית</h1><div class="sub">פותרים קודם לבד, ורק אחר כך בודקים. במשימות "רשמו" יש עוד תשובות נכונות.</div>'
             f'<div class="cols">{akey(L["cls"], "בכיתה")}{akey(L["home"], "בבית")}</div>'
             f'<div class="box"><h3>רגע לפני הגשה</h3>כמה למדתי והתאמנתי (1–10): ____ &nbsp;&nbsp; כמה אני מרגיש/ה שהבנתי (1–10): ____<br>חשוב לי לומר למורה: ________________________________________________</div>')
@@ -200,6 +210,7 @@ def paginate(L):
     pages.append(cur)
     last = sum(hs[bl.index(b)] for b in pages[-1])
     merge = last + ah + 12 * MM <= avail
+    global FREE; FREE = avail - last - ah
     return pages, merge
 
 def build(mod, n, out):
@@ -225,7 +236,7 @@ def build(mod, n, out):
                 h = h.replace('<div class="q">', '<div class="q" style="--g:1">', 1)
             items.append(h)
         if merge and i == len(pages) - 1:
-            items.append('<div class="anssep">' + answers(L) + '</div><div class="draft"><b>טיוטה</b><div class="wl"></div></div>')
+            items.append('<div class="anssep">' + answers(L) + '</div>' + ('<div class="draft"><b>טיוטה</b><div class="wl"></div></div>' if FREE > 45 * 96 / 25.4 else ''))
         html += page_html(L, items, i + 1, tot)
     if not merge:
         html += page_html(L, [answers(L) + '<div class="draft"><b>טיוטה</b><div class="wl"></div></div>'], tot, tot, ' · תשובות')

@@ -107,8 +107,8 @@ def build(mod, out):
     if L.get('book'):
         B = L['book']
         sol = ''.join(f'<tr><td>{m(a)}</td><td>{m(b)}</td></tr>' for a, b in B['solve'])
-        book = (f'<div class="card"><h2>📖 לב השיעור מהספר · עמ׳ <span class="m">{B["page"]}</span> תרגיל <span class="m">{B["ex"]}</span></h2>'
-                f'<div>{m(B["intro"])}</div><table class="tbl" style="margin-top:6px"><tr><th>התרגיל</th><th>פתרון ומה בודקים</th></tr>{sol}</table>'
+        book = (f'<div class="card"><h2>📖 לב השיעור מהספר · עמ׳ <span class="m">{B["page"]}</span> תרגיל <span class="m">{B["ex"]}</span></h2>' +
+                (f'<div style="font-size:17px;margin:4px 0"><b>השאלה בספר:</b> {m(B["q"])}</div>' if B.get('q') else '') + f'<div>{m(B["intro"])}</div><table class="tbl" style="margin-top:6px"><tr><th>התרגיל</th><th>פתרון ומה בודקים</th></tr>{sol}</table>'
                 f'<div class="err" style="background:#eef6ee;border-color:#0f8a5f"><b>למה דווקא התרגיל הזה:</b> {m(B["why"])}</div></div>')
     if L.get('sheet_url'):
         wscard = (f'<div class="card"><h2>📝 דף עבודה</h2><div>משימות לכיתה ולבית בסגנון כנות: התרגיל מהספר, <span class="m">10</span> משימות בכיתה, <span class="m">10</span> בבית ותשובות לבדיקה עצמית. שחור־לבן, עד <span class="m">4</span> עמודים.</div>'
@@ -121,7 +121,7 @@ def build(mod, out):
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{L["title"]} – כיתה ז׳</title><style>{CSS}</style></head><body>
 <div class="wrap">
 <div class="top"><img src="{LOGO}"><div><h1>{L["title"]}</h1><div class="s">{L["unit"]} · 📖 משבצת ז׳ עמ׳ <span class="m">{L["pages"]}</span> · {L["week"]}</div></div></div>
-{idea}<div class="card"><h2>🎯 מטרות – היום נדע</h2><ul>{li(L["goals"])}</ul></div>
+{idea}<div class="card"><h2>🎯 מטרות השיעור</h2><ul>{li(L["goals"])}</ul></div>
 <div class="card"><h2>📚 מושגים</h2><div class="cpt">{''.join(f'<div><b>{a}</b> – {m(b)}</div>' for a,b in L["concepts"])}</div></div>
 <div class="card"><h2>🏫 בכיתה · 🏠 בבית</h2><table class="tbl"><tr><th>בכיתה</th><td>{m(L["in_class"])}</td></tr><tr><th>בבית</th><td>{m(L["at_home"])}</td></tr></table></div>
 {book}<div class="card"><h2>📘 מערך שיעור (45 דקות)</h2><table class="tbl">{plan}</table>
