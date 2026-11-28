@@ -91,3 +91,5 @@ _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 from book_lists import X as _BX
 _e = _BX[('dec', 3)]
 L.update(in_class=_e['cls'], at_home=_e['home'], double=_e['double'], reason=_e['reason'])
+
+L['hook'] = dict(e='🗺️', q='אפשר לדעת איפה נקודה בלי לשרטט בכלל?', t='$(−6, −7)$: למעלה או למטה? ימינה או שמאלה? הסימנים מגלים הכול.')

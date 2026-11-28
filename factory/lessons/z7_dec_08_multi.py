@@ -41,3 +41,5 @@ _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 from book_lists import X as _BX
 _e = _BX[('dec', 8)]
 L.update(in_class=_e['cls'], at_home=_e['home'], double=_e['double'], reason=_e['reason'])
+
+L['hook'] = dict(e='🎲', q='$(−1)·(−1)·(−1)·…$ מאה פעמים. פלוס או מינוס?', t='לא צריך לחשב! סופרים רק דבר אחד.')

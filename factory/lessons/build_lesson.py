@@ -37,7 +37,24 @@ body{font-family:'Heebo','Rubik',Arial,sans-serif;direction:rtl;color:#16202c;ba
 .go{display:block;width:100%;font:700 18px 'Rubik';padding:12px;border:0;border-radius:12px;color:#fff;background:#1f6fd1;margin-top:8px;cursor:pointer}
 .go.g{background:#0f8a5f}
 /* deck */
-#deck{position:fixed;inset:0;background:#0f1b2d;display:none;z-index:9;color:#fff}
+#deck{position:fixed;inset:0;background:#0f1b2d;display:none;z-index:9;color:#fff;overflow:hidden}
+#deck:before,#deck:after{content:'';position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;animation:blob 14s ease-in-out infinite alternate}
+#deck:before{background:#3a86ff;top:-25vw;right:-15vw}#deck:after{background:#ff006e;bottom:-30vw;left:-20vw;animation-delay:-7s}
+@keyframes blob{to{transform:translate(-12vw,8vw) scale(1.25)}}
+#prog{height:26px;position:relative;flex:none}#prog:before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#ffffff18}#prog i{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,#ffd166,#ff006e);transition:width .5s;display:block}
+#prog b{position:absolute;top:0;font-size:22px;transition:left .5s;transform:translateX(-50%) scaleX(-1)}
+.sl .step.v{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{0%{opacity:0;transform:translateX(-40px) scale(.85)}100%{opacity:1;transform:none}}
+.sl .step.k{border-inline-start:6px solid var(--ac,#ffd166)}
+.sl .step.k:nth-of-type(4n+1){--ac:#ffd166}.sl .step.k:nth-of-type(4n+2){--ac:#4cc9f0}.sl .step.k:nth-of-type(4n+3){--ac:#80ed99}.sl .step.k:nth-of-type(4n+4){--ac:#ff8fab}
+.sl .ans.v{background:#ffd16633;box-shadow:0 0 0 3px #ffd166,0 0 40px #ffd16699;animation:pop .55s cubic-bezier(.2,1.6,.4,1) both,glow 1.6s 0.6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 3px #ffd166,0 0 70px #ffd166cc}}
+.hook{font-size:4.2em;line-height:1;animation:bob 2.4s ease-in-out infinite;align-self:center}
+@keyframes bob{50%{transform:translateY(-18px) rotate(-6deg)}}
+.tmr{align-self:center;cursor:pointer}.tmr circle{transition:stroke-dashoffset 1s linear}
+.cf{position:fixed;top:50%;left:50%;font-size:34px;pointer-events:none;z-index:20;animation:fly 1.4s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
 #deck.on{display:flex;flex-direction:column}
 .sl{display:none;flex:1;padding:4vh 6vw;flex-direction:column;justify-content:center;align-items:flex-start;gap:2.5vh;font-size:clamp(20px,3.4vw,40px);line-height:1.45}
 .sl.on{display:flex;animation:in .45s ease}
@@ -89,7 +106,7 @@ def build(mod, out):
         B = L['book']
         src = f'ספר משבצת ז׳ · עמ׳ {B["page"]} · תרגיל {B["ex"]}'
         sq = dict(h='⭐ השאלה הכי חשובה היום', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
-                  steps=[B['q'], 'חשבו לבד דקה אחת: מה הרעיון שיעזור לנו כאן?'])
+                  steps=[B['q'], 'חשבו לבד דקה אחת: מה הרעיון שיעזור לנו כאן? (לחצו על השעון)'], timer=60)
         ss = dict(h='⭐ פותרים יחד, צעד אחר צעד', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
                   steps=[(f'<b>{m(a)}</b> ← {m(b)}' if b else m(a)) for a, b in B['solve']] if B.get('solve') else [],
                   why='')
@@ -97,11 +114,16 @@ def build(mod, out):
         rest = [x for x in L['slides'] if not str(x.get('h', '')).startswith('מהספר')]
         k = min(3, len(rest))
         L['slides'] = rest[:k] + [sq, ss, ss2] + rest[k:]
+    if L.get('hook') and L.get('slides'):
+        H = L['hook']
+        L['slides'].insert(1, dict(h=H['q'], hook=H['e'], steps=[H['t'], '🔍 היום נגלה!']))
     li = lambda xs: ''.join(f'<li>{m(x)}</li>' for x in xs)
     plan = ''.join(f'<tr><th>{t}</th><td>{m(d)}</td></tr>' for t, d in L['plan'])
     slides = ''
     for s in L['slides']:
-        steps = ''.join(f'<div class="step k">{m(x)}</div>' for x in s.get('steps', []))
+        steps = ''.join(f'<div class="step k{" ans" if ("התשובה" in str(x) or "<b>לא</b>" in str(x) or "<b>רביע" in str(x)) and i_ == len(s.get("steps", []))-1 else ""}">{m(x)}</div>' for i_, x in enumerate(s.get('steps', [])))
+        if s.get('hook'): steps = f'<div class="hook">{s["hook"]}</div>' + steps
+        if s.get('timer'): steps += '<svg class="tmr" width="130" height="130" viewBox="0 0 130 130" onclick="tmr(this)"><circle cx="65" cy="65" r="56" fill="none" stroke="#ffffff22" stroke-width="12"/><circle cx="65" cy="65" r="56" fill="none" stroke="#ffd166" stroke-width="12" stroke-dasharray="352" stroke-dashoffset="0" transform="rotate(-90 65 65)"/><text x="65" y="76" text-anchor="middle" fill="#fff" font-size="34" font-family="Rubik">60</text></svg>'
         why = f'<div class="step why">מה עשינו? {m(s["why"])}</div>' if s.get('why') else ''
         fig = s.get('svg', '')
         inner = f'<div class="row"><div>{steps}{why}</div>{fig}</div>' if fig else steps + why
@@ -148,12 +170,14 @@ def build(mod, out):
 {wscard}
 <div style="text-align:center;color:#4a5563;font-size:13px;margin:14px">ערכה: רוני מודן · שחקים</div>
 </div>
-<div id="deck">{slides}<div class="dbar"><button onclick="nx(-1)">→ הקודם</button><span id="pg"></span><button onclick="nx(1)">הבא ←</button><button onclick="closeDeck()">✕</button></div></div>
+<div id="deck"><div id="prog"><i></i><b>🚀</b></div>{slides}<div class="dbar"><button onclick="nx(-1)">→ הקודם</button><span id="pg"></span><button onclick="nx(1)">הבא ←</button><button onclick="closeDeck()">✕</button></div></div>
 <div class="ws">{ws}</div>
 <script>
 let S=[...document.querySelectorAll('.sl')],c=0;
-function show(){{S.forEach((s,i)=>s.classList.toggle('on',i==c));document.getElementById('pg').textContent=(c+1)+' / '+S.length}}
-function nx(d){{const st=[...S[c].querySelectorAll('.step:not(.v)')];if(d>0&&st.length){{st[0].classList.add('v');return}}
+function show(){{S.forEach((s,i)=>s.classList.toggle('on',i==c));document.getElementById('pg').textContent=(c+1)+' / '+S.length;const w=(100*(c+1)/S.length)+'%';document.querySelector('#prog i').style.width=w;document.querySelector('#prog b').style.left=w}}
+function boom(){{const E=['🎉','⭐','✨','💥','🏆'];for(let i=0;i<28;i++){{const d=document.createElement('div');d.className='cf';d.textContent=E[i%5];d.style.setProperty('--x',(Math.random()*90-45)+'vw');d.style.setProperty('--y',(Math.random()*80-40)+'vh');d.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}}}}
+function tmr(el){{if(el.dataset.go)return;el.dataset.go=1;let t=60;const c2=el.querySelectorAll('circle')[1],tx=el.querySelector('text');const iv=setInterval(()=>{{t--;tx.textContent=t;c2.style.strokeDashoffset=352*(1-t/60);if(t<=0){{clearInterval(iv);tx.textContent='⏰';boom()}}}},1000)}}
+function nx(d){{const st=[...S[c].querySelectorAll('.step:not(.v)')];if(d>0&&st.length){{st[0].classList.add('v');if(st[0].classList.contains('ans'))boom();return}}
  c=Math.max(0,Math.min(S.length-1,c+d));show()}}
 function openDeck(){{document.getElementById('deck').classList.add('on');c=0;show();try{{document.documentElement.requestFullscreen()}}catch(e){{}}}}
 function closeDeck(){{document.getElementById('deck').classList.remove('on');try{{document.exitFullscreen()}}catch(e){{}}}}
