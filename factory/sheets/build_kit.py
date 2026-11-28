@@ -51,6 +51,7 @@ table.meta th{font-weight:700}
 table.meta td{height:8mm}
 .rule{border:.5mm solid #111;padding:2mm 3.5mm;margin:0 0 1.5mm;font-weight:600}
 .rule b{font-weight:800}
+.kid td,.kid th{padding:1mm 2mm}.kid th{white-space:nowrap}
 .book{margin:1mm 0 1.5mm}.book table.meta{margin:1mm 0 0}.book b{font-weight:800}
 .lvkey{font-size:9.5pt;font-weight:400;margin-top:1mm}
 .lvkey span{border:.3mm solid #111;border-radius:1.5mm;padding:0 1.5mm;margin-left:1.5mm;white-space:nowrap}
@@ -106,15 +107,17 @@ def blocks(L):
     head = (f'<h1>שיעור {L["n"]}: {L["title"]}</h1>'
             f'<div class="sub">משימות לכיתה ולבית · ספר משבצת ז׳, עמ׳ {m("$"+L["pages"]+"$")} · {L["week"]}</div>'
             f'<table class="meta"><tr><th style="width:34%">שם התלמיד/ה</th><th style="width:20%">תאריך הגשה</th><th style="width:20%">כמה זמן לקח לי</th><th>הערות</th></tr><tr><td></td><td></td><td></td><td></td></tr></table>'
-            f'<div class="rule"><b>זוכרים:</b> {m(L["rule"])}<div class="lvkey">רמות: ' + ''.join(f'<span>{s} {n}</span>' for s, n in LV.values()) +
+            + (f'<table class="meta kid"><tr><th style="width:17%">נושא</th><td>{m(L["kid"]["topic"])}</td></tr><tr><th>היום נדע</th><td>{m(L["kid"]["goal"])}</td></tr>'
+               f'<tr><th>בכיתה</th><td>{m(L["kid"]["cls"])}</td></tr><tr><th>בבית</th><td>{m(L["kid"]["home"])}</td></tr></table>' if L.get('kid') else '') +
+            f'<div class="rule"><b>{"הרעיון המתמטי" if L.get("kid") else "זוכרים"}:</b> {m(L["rule"])}<div class="lvkey">רמות: ' + ''.join(f'<span>{s} {n}</span>' for s, n in LV.values()) +
             ' · <b>חובה</b> = משימות כמו במודל. עושים אותן קודם.</div></div>')
     bk = L.get('book', {})
     def book(part, label):
         rows = bk.get(part)
-        if not rows: return []
+        if not rows or L.get('kid'): return []
         tr = ''.join(f'<tr><td>{m("$"+str(p)+"$")}</td><td>{m("$"+str(e)+"$")}</td><td>{m(s)}</td></tr>' for p, e, s in rows)
         return [('book', f'<div class="book"><b>{label}</b><table class="meta"><tr><th style="width:16%">עמוד</th><th style="width:16%">תרגיל</th><th>סעיפים</th></tr>{tr}</table></div>')]
-    out = [('head', head), ('h2', '<h2>בכיתה <small>מתחילים בתרגיל מהספר, ואחריו 10 משימות</small></h2>' if bk.get('cls') else '<h2>בכיתה <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
+    out = [('head', head), ('h2', '<h2>בכיתה <small>קודם התרגילים מהספר (בראש הדף), ואחריהם 10 משימות</small></h2>' if bk.get('cls') else '<h2>בכיתה <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
     out += book('cls', 'לב השיעור – פותרים בכיתה מתוך ספר משבצת ז׳:')
     out += [('q', question(i + 1, q)) for i, q in enumerate(L['cls'])]
     out += [('h2', '<h2>בבית <small>10 משימות · מתחילים במשימות החובה</small></h2>')]

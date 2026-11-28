@@ -15,6 +15,7 @@ STARS = {1: '★ ידע', 2: '★★ יישום', 3: '★★★ הבנה וני�
 def m(t):
     def rep(mm):
         s = re.sub(r'(?<![A-Za-z])([a-zA-Z])(?![A-Za-z(])', r'<i>\1</i>', mm.group(1))
+        s = re.sub(r'\^\{([^}]*)\}|\^(<i>\w</i>|\w+)', lambda g: '<sup>' + (g.group(1) or g.group(2)) + '</sup>', s)
         return f'<span class="m">{s}</span>'
     return re.sub(r'\$(.+?)\$', rep, t)
 
@@ -94,24 +95,39 @@ def build(mod, out):
         inner = f'<div class="row"><div>{steps}{why}</div>{fig}</div>' if fig else steps + why
         slides += f'<div class="sl"><h2>{m(s["h"])}</h2>{m(s.get("p",""))}{inner}</div>'
     total = 3
+    if L.get('sheet_url'): L.setdefault('cls', []); L.setdefault('home', [])
     ak = lambda qs, pre: ''.join(f'<div><b>{pre}{i+1}.</b> {m(q["a"])}</div>' for i, q in enumerate(qs))
     ws = (wpage(L, 'בכיתה', L['cls'], 1, total) + wpage(L, 'בבית', L['home'], 2, total) +
           f'<div class="page"><div class="hd"><img src="{LOGO}"><div><div class="u">{L["unit"]}</div><h1>תשובות לבדיקה עצמית</h1></div></div>'
           f'<div class="sec">בכיתה</div><div class="ak">{ak(L["cls"],"")}</div><div class="sec">בבית</div><div class="ak">{ak(L["home"],"")}</div>'
           f'<div class="ft"><span>שחקים · מתמטיקה ז׳</span><span>ערכה: רוני מודן · עמוד 3 מתוך 3</span></div></div>')
+    if L.get('sheet_url'): ws = ''
+    idea = f'<div class="card" style="border:2px solid #d9770b"><h2>💡 הרעיון המתמטי של השיעור</h2><div style="font-size:17px;line-height:1.6">{m(L["idea"])}</div></div>' if L.get('idea') else ''
+    book = ''
+    if L.get('book'):
+        B = L['book']
+        sol = ''.join(f'<tr><td>{m(a)}</td><td>{m(b)}</td></tr>' for a, b in B['solve'])
+        book = (f'<div class="card"><h2>📖 לב השיעור מהספר · עמ׳ <span class="m">{B["page"]}</span> תרגיל <span class="m">{B["ex"]}</span></h2>'
+                f'<div>{m(B["intro"])}</div><table class="tbl" style="margin-top:6px"><tr><th>התרגיל</th><th>פתרון ומה בודקים</th></tr>{sol}</table>'
+                f'<div class="err" style="background:#eef6ee;border-color:#0f8a5f"><b>למה דווקא התרגיל הזה:</b> {m(B["why"])}</div></div>')
+    if L.get('sheet_url'):
+        wscard = (f'<div class="card"><h2>📝 דף עבודה</h2><div>משימות לכיתה ולבית בסגנון כנות: התרגיל מהספר, <span class="m">10</span> משימות בכיתה, <span class="m">10</span> בבית ותשובות לבדיקה עצמית. שחור־לבן, עד <span class="m">4</span> עמודים.</div>'
+                  f'<a class="go g" style="text-align:center;text-decoration:none" href="{L["sheet_url"]}" target="_blank" rel="noopener">🖨️ פתיחה והדפסה של דף העבודה</a></div>')
+    else:
+        wscard = ('<div class="card"><h2>📝 דף עבודה</h2><div>דף אחד לשיעור הזה: <span class="m">10</span> משימות בכיתה, <span class="m">10</span> בבית, ודף תשובות לבדיקה עצמית. מודפס בשחור־לבן.</div>'
+                  '<button class="go g" onclick="window.print()">🖨️ הדפסת דף העבודה</button>'
+                  '<button class="go" style="background:#4a5563" onclick="document.body.classList.toggle(\'p\')">👁️ הצגת דף העבודה במסך</button></div>')
     html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{L["title"]} – כיתה ז׳</title><style>{CSS}</style></head><body>
 <div class="wrap">
 <div class="top"><img src="{LOGO}"><div><h1>{L["title"]}</h1><div class="s">{L["unit"]} · 📖 משבצת ז׳ עמ׳ <span class="m">{L["pages"]}</span> · {L["week"]}</div></div></div>
-<div class="card"><h2>🎯 מטרות – היום נדע</h2><ul>{li(L["goals"])}</ul></div>
+{idea}<div class="card"><h2>🎯 מטרות – היום נדע</h2><ul>{li(L["goals"])}</ul></div>
 <div class="card"><h2>📚 מושגים</h2><div class="cpt">{''.join(f'<div><b>{a}</b> – {m(b)}</div>' for a,b in L["concepts"])}</div></div>
 <div class="card"><h2>🏫 בכיתה · 🏠 בבית</h2><table class="tbl"><tr><th>בכיתה</th><td>{m(L["in_class"])}</td></tr><tr><th>בבית</th><td>{m(L["at_home"])}</td></tr></table></div>
-<div class="card"><h2>📘 מערך שיעור (45 דקות)</h2><table class="tbl">{plan}</table>
+{book}<div class="card"><h2>📘 מערך שיעור (45 דקות)</h2><table class="tbl">{plan}</table>
 <div class="err"><b>⚠️ טעות נפוצה:</b> {m(L["error"])}</div></div>
 <div class="card"><h2>🎞️ מצגת</h2><button class="go" onclick="openDeck()">▶ פתיחת המצגת על הלוח</button></div>
-<div class="card"><h2>📝 דף עבודה</h2><div>דף אחד לשיעור הזה: <span class="m">10</span> משימות בכיתה, <span class="m">10</span> בבית, ודף תשובות לבדיקה עצמית. מודפס בשחור־לבן.</div>
-<button class="go g" onclick="window.print()">🖨️ הדפסת דף העבודה</button>
-<button class="go" style="background:#4a5563" onclick="document.body.classList.toggle('p')">👁️ הצגת דף העבודה במסך</button></div>
+{wscard}
 <div style="text-align:center;color:#4a5563;font-size:13px;margin:14px">ערכה: רוני מודן · שחקים</div>
 </div>
 <div id="deck">{slides}<div class="dbar"><button onclick="nx(-1)">→ הקודם</button><span id="pg"></span><button onclick="nx(1)">הבא ←</button><button onclick="closeDeck()">✕</button></div></div>
