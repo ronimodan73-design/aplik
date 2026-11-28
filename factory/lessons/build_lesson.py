@@ -37,6 +37,7 @@ body{font-family:'Heebo','Rubik',Arial,sans-serif;direction:rtl;color:#16202c;ba
 .go{display:block;width:100%;font:700 18px 'Rubik';padding:12px;border:0;border-radius:12px;color:#fff;background:#1f6fd1;margin-top:8px;cursor:pointer}
 .go.g{background:#0f8a5f}
 /* deck */
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}.quick a,.quick button{flex:1 1 30%;min-width:150px;font:700 20px 'Rubik',sans-serif;padding:16px 10px;border:0;border-radius:14px;color:#fff;text-align:center;text-decoration:none;cursor:pointer}.q1{background:#d9480f}.q2{background:#0f8a5f}.q3{background:#1f4e8c}
 #deck{position:fixed;inset:0;background:#0f1b2d;display:none;z-index:9;color:#fff;overflow:hidden}
 #deck:before,#deck:after{content:'';position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;animation:blob 14s ease-in-out infinite alternate}
 #deck:before{background:#3a86ff;top:-25vw;right:-15vw}#deck:after{background:#ff006e;bottom:-30vw;left:-20vw;animation-delay:-7s}
@@ -114,6 +115,13 @@ def build(mod, out):
         rest = [x for x in L['slides'] if not str(x.get('h', '')).startswith('מהספר')]
         k = min(3, len(rest))
         L['slides'] = rest[:k] + [sq, ss, ss2] + rest[k:]
+    if L.get('slides'):
+        hs = [str(x.get('h', '')) for x in L['slides']]
+        if not any('מה עושים היום בכיתה' in h for h in hs) and L.get('in_class'):
+            ix = next((i for i, h in enumerate(hs) if 'כרטיס יציאה' in h), len(hs))
+            L['slides'].insert(ix, dict(h='מה עושים היום בכיתה?', steps=[L['in_class'], 'דף העבודה: חלק "בכיתה", מתחילים בחובה']))
+        if not any('שיעורי בית' in str(x.get('h', '')) for x in L['slides']) and L.get('at_home'):
+            L['slides'].append(dict(h='שיעורי בית', steps=[L['at_home']]))
     if L.get('hook') and L.get('slides'):
         H = L['hook']
         L['slides'].insert(1, dict(h=H['q'], hook=H['e'], steps=[H['t'], '🔍 היום נגלה!']))
@@ -161,10 +169,11 @@ def build(mod, out):
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{L["title"]} – כיתה ז׳</title><style>{CSS}</style></head><body>
 <div class="wrap">
 <div class="top"><img src="{LOGO}"><div><h1>{L["title"]}</h1><div class="s">{L["unit"]} · 📖 משבצת ז׳ עמ׳ <span class="m">{L["pages"]}</span> · {L["week"]}</div></div></div>
+<div class="quick"><button class="q1" onclick="openDeck()">▶ מצגת ללוח</button>{('<a class="q2" href="' + L["sheet_url"] + '" target="_blank" rel="noopener">🖨️ דף עבודה</a>') if L.get("sheet_url") else ''}<a class="q3" href="#plan">📘 מערך השיעור</a></div>
 {idea}<div class="card"><h2>🎯 מטרות השיעור</h2><ul>{li(L["goals"])}</ul></div>
 <div class="card"><h2>📚 מושגים</h2><div class="cpt">{''.join(f'<div><b>{a}</b> – {m(b)}</div>' for a,b in L["concepts"])}</div></div>
 <div class="card"><h2>🏫 בכיתה · 🏠 בבית</h2><table class="tbl"><tr><th>בכיתה</th><td>{m(L["in_class"])}</td></tr><tr><th>בבית</th><td>{m(L["at_home"])}</td></tr>{('<tr><th>שיעור כפול</th><td>' + m(L["double"]) + '</td></tr>') if L.get("double") else ''}{('<tr><th>איך מנמקים</th><td>' + m(L["reason"]) + '</td></tr>') if L.get("reason") else ''}</table></div>
-{book}<div class="card"><h2>📘 מערך שיעור (45 דקות)</h2><table class="tbl">{plan}</table>
+{book}<div class="card" id="plan"><h2>📘 מערך שיעור (45 דקות)</h2><table class="tbl">{plan}</table>
 <div class="err"><b>⚠️ טעות נפוצה:</b> {m(L["error"])}</div></div>
 {noslide}<div class="card"><h2>🎞️ מצגת</h2><button class="go" onclick="openDeck()">▶ פתיחת המצגת על הלוח</button></div>
 {wscard}
