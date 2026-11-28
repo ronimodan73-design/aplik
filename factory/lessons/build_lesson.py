@@ -94,6 +94,12 @@ def build(mod, out):
         fig = s.get('svg', '')
         inner = f'<div class="row"><div>{steps}{why}</div>{fig}</div>' if fig else steps + why
         slides += f'<div class="sl"><h2>{m(s["h"])}</h2>{m(s.get("p",""))}{inner}</div>'
+    noslide = ''
+    for i, s_ in enumerate(L['slides'][1:], 1):
+        st = ' '.join(m(x) for x in s_.get('steps', []))
+        wy = f' <i>מה עשינו? {m(s_["why"])}</i>' if s_.get('why') else ''
+        noslide += f'<tr><th>שקף <span class="m">{i+1}</span></th><td><b>{m(s_["h"])}</b><br>{st}{wy}</td></tr>'
+    noslide = f'<div class="card"><h2>🗣️ השאלות והדוגמאות מהמצגת · למי שמלמד/ת בלי מצגת</h2><div>אותו רצף כמו במצגת: אפשר לכתוב על הלוח ולשאול את הכיתה.</div><table class="tbl" style="margin-top:6px">{noslide}</table></div>'
     total = 3
     if L.get('sheet_url'): L.setdefault('cls', []); L.setdefault('home', [])
     ak = lambda qs, pre: ''.join(f'<div><b>{pre}{i+1}.</b> {m(q["a"])}</div>' for i, q in enumerate(qs))
@@ -126,7 +132,7 @@ def build(mod, out):
 <div class="card"><h2>🏫 בכיתה · 🏠 בבית</h2><table class="tbl"><tr><th>בכיתה</th><td>{m(L["in_class"])}</td></tr><tr><th>בבית</th><td>{m(L["at_home"])}</td></tr>{('<tr><th>שיעור כפול</th><td>' + m(L["double"]) + '</td></tr>') if L.get("double") else ''}{('<tr><th>איך מנמקים</th><td>' + m(L["reason"]) + '</td></tr>') if L.get("reason") else ''}</table></div>
 {book}<div class="card"><h2>📘 מערך שיעור (45 דקות)</h2><table class="tbl">{plan}</table>
 <div class="err"><b>⚠️ טעות נפוצה:</b> {m(L["error"])}</div></div>
-<div class="card"><h2>🎞️ מצגת</h2><button class="go" onclick="openDeck()">▶ פתיחת המצגת על הלוח</button></div>
+{noslide}<div class="card"><h2>🎞️ מצגת</h2><button class="go" onclick="openDeck()">▶ פתיחת המצגת על הלוח</button></div>
 {wscard}
 <div style="text-align:center;color:#4a5563;font-size:13px;margin:14px">ערכה: רוני מודן · שחקים</div>
 </div>
