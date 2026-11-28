@@ -222,3 +222,14 @@ def render(d, big=False):
          'equi': lambda: equi(d[1]), 'tri': lambda: tri(d[1], d[2]),
          'quad': lambda: quad(d[1], d[2])}[k]()
     return f.svg(72, 46, pad=4) if big else f.svg(62, 30, pad=3.5)
+
+
+def grid_pts(pts, n=5, u=4.6):
+    """grid with labeled points: pts = [(label, x, y), ...]"""
+    s = grid(n=n, u=u)
+    o = n * u + 6
+    add = ''
+    for lab, x, y in pts:
+        cx, cy = o + x * u, o - y * u
+        add += f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="0.9" fill="{INK}"/><text x="{cx+1.1:.2f}" y="{cy-1.1:.2f}" font-size="3.4" font-weight="700">{lab}</text>'
+    return s.replace('</svg>', add + '</svg>')

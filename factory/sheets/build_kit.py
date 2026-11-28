@@ -100,7 +100,7 @@ def question(i, qq):
         parts = parts.replace('<div class="parts"', '<div class="parts tall"', 1)
     wl = f'<div class="wl" style="--n:{n}"></div>' if n else ''
     return (f'<div class="q"><div class="qh"><span class="n">משימה {i}</span><span class="lv">{star} {name}</span>{must}</div>'
-            f'<div class="qt">{m(qq["t"])}</div>{parts}{wl}</div>')
+            + (f'<div style="display:flex;gap:4mm;align-items:flex-start"><div style="flex:1"><div class="qt">{m(qq["t"])}</div>{parts}{wl}</div>{qq["fig"]}</div></div>' if qq.get('fig') else f'<div class="qt">{m(qq["t"])}</div>{parts}{wl}</div>'))
 
 def blocks(L):
     """list of (kind, html). kind: head | h2 | q | ans"""
@@ -124,8 +124,8 @@ def blocks(L):
     out += book('cls', 'לב השיעור – פותרים בכיתה מתוך ספר משבצת ז׳:')
     if L.get('core'):
         C = L['core']
-        qh = question(0, dict(lv=1, t=C['t'], a='', must=False, parts=C['parts'], lines=C.get('lines')))
-        qh = re.sub(r'class="parts( tall)?" style="--c:\d+"', 'class="parts" style="--c:4"', qh)
+        qh = question(0, dict(lv=1, t=C['t'], a='', must=False, parts=C['parts'], lines=C.get('lines'), fig=C.get('fig')))
+        if not C.get('fig'): qh = re.sub(r'class="parts( tall)?" style="--c:\d+"', 'class="parts" style="--c:4"', qh)
         qh = re.sub(r'<div class="qh">.*?</div>', f'<div class="qh"><span class="n">לב השיעור</span><span class="lv">ספר משבצת ז׳ · עמ׳ {C["page"]} · תרגיל {C["ex"]}</span></div>', qh, count=1, flags=re.S)
         out += [('q', qh)]
     out += [('q', question(i + 1, q)) for i, q in enumerate(L['cls'])]
