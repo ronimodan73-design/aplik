@@ -105,7 +105,7 @@ def build(mod, out):
     L = importlib.import_module(mod).L
     if L.get('book') and L.get('slides'):
         B = L['book']
-        src = f'ספר משבצת ז׳ · עמ׳ {B["page"]} · תרגיל {B["ex"]}'
+        src = f'ספר משבצת ז׳ · עמ׳ {B["page"]} · {("תרגיל " if str(B["ex"])[:1].isdigit() else "") + str(B["ex"])}'
         sq = dict(h='⭐ השאלה הכי חשובה היום', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
                   steps=[B['q'], 'חשבו לבד דקה אחת: מה הרעיון שיעזור לנו כאן? (לחצו על השעון)'], timer=60)
         ss = dict(h='⭐ פותרים יחד, צעד אחר צעד', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
