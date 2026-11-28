@@ -107,10 +107,10 @@ def build(mod, out):
         B = L['book']
         src = f'ספר משבצת ז׳ · עמ׳ {B["page"]} · {("תרגיל " if str(B["ex"])[:1].isdigit() else "") + str(B["ex"])}'
         sq = dict(h='⭐ השאלה הכי חשובה היום', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
-                  steps=[B['q'], 'חשבו לבד דקה אחת: מה הרעיון שיעזור לנו כאן? (לחצו על השעון)'], timer=60)
+                  steps=[B['q'], 'חשבו לבד דקה אחת: מה הרעיון שיעזור לנו כאן? (לחצו על השעון)'], timer=60, svg=B.get('svg', ''))
         ss = dict(h='⭐ פותרים יחד, צעד אחר צעד', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
                   steps=[(f'<b>{m(a)}</b> ← {m(b)}' if b else m(a)) for a, b in B['solve']] if B.get('solve') else [],
-                  why='')
+                  why='', svg=B.get('svg', ''))
         ss2 = dict(h='⭐ מה למדנו מהשאלה?', steps=[L.get('idea', ''), 'עכשיו תורכם: ממשיכים בספר ובדף העבודה.'])
         rest = [x for x in L['slides'] if not str(x.get('h', '')).startswith('מהספר')]
         k = min(3, len(rest))
