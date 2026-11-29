@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-# שיעור: חישובים בסכום הזוויות במשולש · עמ׳ 305–312 · לב השיעור: עמ׳ 305 תרגיל 10
+# שיעור: חישובים בסכום הזוויות במשולש · עמ׳ 305–306 · לב השיעור: עמ׳ 305 תרגיל 10
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sheets'))
 from kit_content_z7decB import xtri, extri
 FIG = xtri(43, 38, w=80, h=46)
 FIG2 = extri(70, 130, w=80, h=40)
 L = dict(
- title='חישובים בסכום הזוויות במשולש', unit='זוויות', pages='305–312',
+ title='חישובים בסכום הזוויות במשולש', unit='זוויות', pages='305–306',
  week='דצמבר · שבוע 3 (<span class="m">21.12–24.12</span>)',
  idea='בשרטוט שיש בו משולש וישרים פועלים <b>שלושה כללים בשרשרת</b>: סכום הזוויות במשולש $180°$, זוויות צמודות $180°$, וזוויות קודקודיות שוות. מתחילים ממה שאפשר לחשב, וכל זווית חדשה פותחת את הבאה. לכל שלב כותבים נימוק.',
  goals=['לחשב זוויות בשרטוט שיש בו משולש וזוויות צמודות או קודקודיות.', 'לבנות שרשרת חישובים: מה אפשר לחשב קודם?', 'לנמק כל שלב במשפט: "כי..."'],
@@ -25,7 +25,7 @@ L = dict(
  sheet_url='https://ronimodan73-design.github.io/aplik/share/z7/dec/sheet_L14.html',
  in_class='<b>לב השיעור:</b> ספר עמ׳ <span class="m">305</span> תרגיל <span class="m">10</span>, ואחריו עמ׳ <span class="m">305</span> תרגילים <span class="m">9</span>, <span class="m">11</span>. אחר כך חלק "בכיתה" בדף העבודה.',
  at_home='ספר עמ׳ <span class="m">306</span> תרגיל <span class="m">15</span>, וחלק "בבית" בדף העבודה.',
- double='עמ׳ <span class="m">307</span> תרגילים <span class="m">19</span>–<span class="m">22</span>; עמ׳ <span class="m">308</span> תרגילים <span class="m">23</span>, <span class="m">24</span>.',
+ double='עמ׳ <span class="m">305</span> תרגילים <span class="m">12</span>, <span class="m">13</span>, <span class="m">14</span>; עמ׳ <span class="m">306</span> תרגיל <span class="m">18</span>. (תרגיל <span class="m">11</span> נפתר בכיתה ותרגיל <span class="m">15</span> בבית.)',
  reason='"$α=99°$ כי סכום הזוויות במשולש $180°$. $β=99°$ כי $β$ ו־$α$ זוויות קודקודיות."',
  slides=[
   dict(h='חישובים בסכום הזוויות במשולש', p='זוויות · כיתה ז׳', steps=['למה צריך את זה? כדי לחשב זוויות במבנה אמיתי, כמו גשר או קרני אור, שבו יש כמה כללים יחד.']),

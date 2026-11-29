@@ -54,5 +54,10 @@ _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 from book_lists import X as _BX
 _e = _BX[('dec', 2)]
 L.update(in_class=_e['cls'], at_home=_e['home'], double=_e['double'], reason=_e['reason'])
+# שיעורי הבית ותרגילי הכיתה זהים בדף העבודה, במערך ובשקפים (book_lists)
+L['plan'] = [(t, _e['home'] if 'שיעורי בית' in t else d) for t, d in L['plan']]
+for _sl in L['slides']:
+    if 'שיעורי בית' in _sl['h']: _sl['steps'] = [_e['home']]
+    if 'מה עושים היום בכיתה' in _sl['h']: _sl['steps'] = [_e['cls']]
 
 L['hook'] = dict(e='🛰️', q='איך GPS יודע בדיוק איפה אתם?', t='שני מספרים בלבד מספיקים כדי למצוא כל מקום, גם כשהם מתחת לאפס!')

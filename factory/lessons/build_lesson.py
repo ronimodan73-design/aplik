@@ -155,7 +155,7 @@ def build(mod, out):
     if L.get('book'):
         B = L['book']
         sol = ''.join(f'<tr><td>{m(a)}</td><td>{m(b)}</td></tr>' for a, b in B['solve'])
-        book = (f'<div class="card"><h2>📖 לב השיעור מהספר · עמ׳ <span class="m">{B["page"]}</span> תרגיל <span class="m">{B["ex"]}</span></h2>' +
+        book = (f'<div class="card"><h2>📖 לב השיעור מהספר · עמ׳ <span class="m">{B["page"]}</span> ' + (f'תרגיל <span class="m">{B["ex"]}</span>' if str(B["ex"])[:1].isdigit() else str(B["ex"])) + '</h2>' +
                 (f'<div style="font-size:17px;margin:4px 0"><b>השאלה בספר:</b> {m(B["q"])}</div>' if B.get('q') else '') + f'<div>{m(B["intro"])}</div><table class="tbl" style="margin-top:6px"><tr><th>התרגיל</th><th>פתרון ומה בודקים</th></tr>{sol}</table>'
                 f'<div class="err" style="background:#eef6ee;border-color:#0f8a5f"><b>למה דווקא התרגיל הזה:</b> {m(B["why"])}</div></div>')
     if L.get('sheet_url'):

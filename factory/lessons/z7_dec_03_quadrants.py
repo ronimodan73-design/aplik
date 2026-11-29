@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# שיעור: ארבעת הרביעים וסימני השיעורים · משבצת ז׳ עמ׳ 106–110
+# שיעור: ארבעת הרביעים וסימני השיעורים · משבצת ז׳ עמ׳ 106–109
 Q = '''<svg viewBox="0 0 220 220" width="420" xmlns="http://www.w3.org/2000/svg" font-family="Rubik" direction="ltr">
 <rect class="q2" x="10" y="10" width="100" height="100"/><rect class="q1" x="110" y="10" width="100" height="100"/>
 <rect class="q3" x="10" y="110" width="100" height="100"/><rect class="q4" x="110" y="110" width="100" height="100"/>
@@ -14,7 +14,7 @@ Q = '''<svg viewBox="0 0 220 220" width="420" xmlns="http://www.w3.org/2000/svg"
 <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9480f"/></marker></defs></svg>'''
 
 L = dict(
- title='ארבעת הרביעים וסימני השיעורים', unit='מערכת הצירים', pages='106–110', week='שבוע 1 בדצמבר (<span class="m">30.11–3.12</span>)',
+ title='ארבעת הרביעים וסימני השיעורים', unit='מערכת הצירים', pages='106–109', week='שבוע 1 בדצמבר (<span class="m">30.11–3.12</span>)',
  idea='הצירים מחלקים את המישור לארבעה רביעים, ובכל רביע יש <b>זוג סימנים קבוע</b>: ברביע I: $x&gt;0$ ו־$y&gt;0$. ברביע II: $x&lt;0$ ו־$y&gt;0$. ברביע III: $x&lt;0$ ו־$y&lt;0$. ברביע IV: $x&gt;0$ ו־$y&lt;0$. לכן מספיק להסתכל על הסימנים של $x$ ושל $y$ כדי לדעת איפה הנקודה, בלי לשרטט. נקודה שאחד השיעורים שלה $0$ יושבת על ציר.',
  book=dict(page='107', ex='18', q='לפניכם רשימה של נקודות: $(3,5)$ , $(10,−10)$ , $(−6,−7)$ , $(−5,3)$ , $(−2,−3)$ , $(−3,−2)$ , $(2,7)$ , $(−4,10)$ , $(10,−4)$. באיזה רביע נמצא מספר הנקודות הגדול ביותר? נסו לענות בלי לסמן את הנקודות במערכת הצירים.',
    intro='עובדים רק עם סימנים: ליד כל נקודה כותבים את זוג הסימנים שלה, ואז סופרים.',
@@ -91,5 +91,10 @@ _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 from book_lists import X as _BX
 _e = _BX[('dec', 3)]
 L.update(in_class=_e['cls'], at_home=_e['home'], double=_e['double'], reason=_e['reason'])
+# שיעורי הבית ותרגילי הכיתה זהים בדף העבודה, במערך ובשקפים (book_lists)
+L['plan'] = [(t, _e['home'] if 'שיעורי בית' in t else d) for t, d in L['plan']]
+for _sl in L['slides']:
+    if 'שיעורי בית' in _sl['h']: _sl['steps'] = [_e['home']]
+    if 'מה עושים היום בכיתה' in _sl['h']: _sl['steps'] = [_e['cls']]
 
 L['hook'] = dict(e='🗺️', q='אפשר לדעת איפה נקודה בלי לשרטט בכלל?', t='$(−6, −7)$: למעלה או למטה? ימינה או שמאלה? הסימנים מגלים הכול.')
