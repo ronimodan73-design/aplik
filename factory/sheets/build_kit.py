@@ -210,7 +210,7 @@ def paginate(L):
     hs = asyncio.run(measure([h for _, h in bl] + [answers(L)]))
     ah = hs.pop()
     MM = 96 / 25.4
-    avail = (297 - 8 - 6) * MM - 16 * MM - 9 * MM - 2.5 * MM   # page minus padding, running header, footer, and a 2.5mm safety margin (block margins are not measured)
+    avail = (297 - 8 - 6) * MM - 16 * MM - 9 * MM - (2.5 + L.get('pad', 0)) * MM   # page minus padding, running header, footer, and a 2.5mm safety margin (block margins are not measured)
     pages, cur, used = [], [], 0
     for (k, h), hh in zip(bl, hs):
         need = hh
