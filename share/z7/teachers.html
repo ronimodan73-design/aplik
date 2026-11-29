@@ -56,8 +56,7 @@ function send(o){var fd=new URLSearchParams();fd.append('entry.1931552248',g('z7
 function line(){var m=document.getElementById('meline');m.innerHTML=g('z7who')?('שלום <b>'+g('z7who')+'</b>'+(g('z7cls')?' · '+g('z7cls'):'')+' · <a id="chg">החלפה</a>'):'';var c=document.getElementById('chg');if(c)c.onclick=ask}
 document.querySelectorAll('.ls').forEach(function(c){var k=c.dataset.k,b=c.querySelector('.done');if(g('z7d_'+k))on(c);else off(c);
  b.onclick=function(){var u=b.classList.contains('ok');if(u&&!confirm('לבטל את הסימון "בוצע"?'))return;if(!g('z7who')){pending={k:k,c:c,u:u};ask();return}send({k:k,c:c,u:u})}});
-document.querySelectorAll('.board .cp').forEach(function(b){b.onclick=function(){var x=[].map.call(b.parentNode.querySelectorAll('.bl'),function(e){return e.innerText}).join('
-');
+document.querySelectorAll('.board .cp').forEach(function(b){b.onclick=function(){var x=[].map.call(b.parentNode.querySelectorAll('.bl'),function(e){return e.innerText}).join('\n');
  function ok(){b.textContent='✓ הועתק';setTimeout(function(){b.textContent='העתקה'},1500)}
  if(navigator.clipboard)navigator.clipboard.writeText(x).then(ok,function(){prompt('העתיקו:',x)});else prompt('העתיקו:',x)}});
 var tb=document.querySelectorAll('.tabs button');function tab(i){tb.forEach(function(x,j){x.classList.toggle('on',i==j)});document.querySelectorAll('.mon').forEach(function(x,j){x.classList.toggle('on',i==j)})}
