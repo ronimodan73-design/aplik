@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#07090d;--card:#141a26;--tx:#f5f1e8;--mut:#b9c3d6;--gold:#ffd166;--ok:#2ec4b6;--bad:#ff6b6b;--warn:#f4a261}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100%}
+body{display:flex;flex-direction:column;align-items:center;padding:12px 12px 20px}
+h1{font-size:clamp(18px,4.5vw,28px);margin:6px 0 10px;text-align:center}
+#wrap{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+#wrap.full{position:fixed;inset:0;max-width:none;border-radius:0;aspect-ratio:auto;z-index:50}
+video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800}
+#start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:center/cover no-repeat;cursor:pointer}
+#start button{width:min(22vw,110px);height:min(22vw,110px);border-radius:50%;border:0;background:var(--gold);font-size:min(9vw,46px);box-shadow:0 8px 40px rgba(0,0,0,.6);cursor:pointer}
+#stage{position:relative;width:100%;max-width:1100px}
+#q{display:none;background:var(--card);border-radius:16px;margin-top:10px;padding:clamp(10px,3vw,34px);overflow:auto;flex-direction:column;justify-content:center;gap:clamp(8px,2vw,18px)}
+#q.on{display:flex}
+@media (min-width:760px) and (min-height:520px){#q{position:absolute;inset:0;margin:0;background:rgba(7,9,13,.93)}}
+#stage.asking #wrap{opacity:.45}
+#qh{color:var(--gold);font-weight:800;font-size:clamp(14px,2.6vw,24px);text-align:center}
+#qt{font-weight:800;font-size:clamp(17px,3.6vw,38px);text-align:center;line-height:1.3}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.6vw,16px)}
+.op{display:flex;align-items:center;gap:10px;border:3px solid;border-radius:16px;padding:clamp(8px,1.6vw,16px);font-size:clamp(16px,3.2vw,32px);font-weight:800;background:rgba(255,255,255,.05);color:var(--tx);cursor:pointer;text-align:right;min-height:48px;font-family:inherit}
+.op b{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#0b0c10}
+.op.bad{border-color:var(--bad)!important;background:rgba(255,107,107,.18);animation:sh .4s}
+.op.bad b{background:var(--bad)!important}
+.op.ok{border-color:var(--ok)!important;background:rgba(46,196,182,.22)}
+.op.ok b{background:var(--ok)!important}
+.op:disabled{cursor:default}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#fb{display:none;border-radius:14px;padding:clamp(8px,1.6vw,16px);font-size:clamp(15px,2.8vw,28px);line-height:1.4;font-weight:600}
+#fb.bad{display:block;background:rgba(244,162,97,.16);border-right:6px solid var(--warn)}
+#fb.ok{display:block;background:rgba(46,196,182,.16);border-right:6px solid var(--ok)}
+#fb .hl{color:var(--gold)}
+#go{display:none;align-self:center;border:0;border-radius:40px;background:var(--ok);color:#0b0c10;font-weight:800;font-size:clamp(16px,3vw,28px);padding:10px 34px;cursor:pointer;font-family:inherit}
+#bar{display:flex;align-items:center;gap:10px;width:100%;max-width:1100px;margin-top:10px}
+#bar button{border:0;border-radius:12px;background:var(--card);color:var(--tx);font-size:20px;min-width:48px;height:44px;cursor:pointer}
+#prog{position:relative;flex:1;height:10px;background:#2b3245;border-radius:6px}
+#fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold);border-radius:6px}
+[dir=rtl] #fill{inset:0 0 0 auto}
+.mk{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:#2b3245;border:3px solid var(--gold);transform:translateX(50%);font-size:11px;line-height:14px;text-align:center}
+.mk.done{background:var(--ok);border-color:var(--ok)}
+#end{position:absolute;inset:0;display:none;background:rgba(7,9,13,.94);flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px}
+#end.on{display:flex}
+#end .big{font-size:clamp(26px,6vw,60px);font-weight:800;color:var(--gold)}
+#end button{border:0;border-radius:40px;background:var(--gold);color:#0b0c10;font-weight:800;font-size:22px;padding:10px 30px;cursor:pointer;font-family:inherit}
+footer{margin-top:14px;font-size:14px;color:var(--mut)}
+</style></head><body>
+<h1>__TITLE__</h1>
+<div id="stage"><div id="wrap">
+  <video id="v" playsinline webkit-playsinline preload="auto"></video>
+  <div id="start"><button aria-label="הפעלה">▶</button></div>
+  <div id="end"><div class="big" id="score"></div><div id="msg"></div><button id="again">↻ לצפות שוב</button></div>
+</div>
+<div id="q" role="dialog" aria-live="polite">
+    <div id="qh">❓ עצרו! מה התשובה?</div>
+    <div id="qt"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button id="go">ממשיכים ▶</button>
+  </div>
+</div>
+<div id="bar"><button id="pp" aria-label="הפעלה או עצירה">▶</button><div id="prog"><div id="fill"></div></div>
+<button id="fs" aria-label="מסך מלא">⛶</button></div>
+<footer>ערכה: רוני מודן · שחקים</footer>
+<script id="vid" type="text/plain">__VIDEO_B64__</script>
+<script>
+const Q=__QUESTIONS__, POSTER="__POSTER__", COLORS=["#4cc9f0","#f4a261","#b388ff","#2ec4b6"], LET=["א","ב","ג","ד"];
+const $=id=>document.getElementById(id), v=$('v');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const heb=s=>esc(s).replace(/\[\[/g,'<span class="m">').replace(/\]\]/g,'</span>').replace(/\{\{/g,'<span class="hl">').replace(/\}\}/g,'</span>');
+// טעינת הסרטון מתוך הקובץ עצמו (עובד בלי אינטרנט, גם באייפון)
+(function(){const b=atob($('vid').textContent.trim()), n=b.length, u=new Uint8Array(n);
+ for(let i=0;i<n;i++)u[i]=b.charCodeAt(i);
+ v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));})();
+if(POSTER){v.poster=POSTER;$('start').style.backgroundImage=`url(${POSTER})`;}
+let cur=-1, firstTry=0, tries=0;
+const state=Q.map(()=>({done:false}));
+function nextQ(){return Q.findIndex((q,i)=>!state[i].done);}
+function markers(){const p=$('prog');p.querySelectorAll('.mk').forEach(e=>e.remove());
+ if(!v.duration)return;Q.forEach((q,i)=>{const m=document.createElement('div');m.className='mk'+(state[i].done?' done':'');
+ m.style.right=(q.t/v.duration*100)+'%';p.appendChild(m);});}
+v.addEventListener('loadedmetadata',markers);
+function play(){$('start').style.display='none';v.play();$('pp').textContent='❚❚';}
+function pause(){v.pause();$('pp').textContent='▶';}
+$('start').onclick=play;
+$('pp').onclick=()=>{if($('q').classList.contains('on'))return;v.paused?play():pause();};
+$('fs').onclick=()=>{const w=$('wrap');
+ if(document.fullscreenElement){document.exitFullscreen();return;}
+ if(w.requestFullscreen){w.requestFullscreen().catch(()=>w.classList.toggle('full'));}else w.classList.toggle('full');};
+v.addEventListener('timeupdate',()=>{
+ $('fill').style.width=(v.currentTime/(v.duration||1)*100)+'%';
+ const k=nextQ(); if(k<0||cur>=0)return;
+ if(v.currentTime>=Q[k].t){ if(v.currentTime>Q[k].t+0.6)v.currentTime=Q[k].t; ask(k);} });
+$('prog').onclick=e=>{const r=$('prog').getBoundingClientRect();let x=(r.right-e.clientX)/r.width;
+ let t=x*v.duration;const k=nextQ();if(k>=0&&t>Q[k].t)t=Q[k].t;v.currentTime=t;};
+function ask(k){pause();cur=k;tries=0;const q=Q[k];
+ $('qt').innerHTML=heb(q.question);$('fb').className='';$('fb').innerHTML='';$('go').style.display='none';
+ $('opts').innerHTML='';q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='op';
+  b.style.borderColor=COLORS[i];b.innerHTML=`<b style="background:${COLORS[i]}">${LET[i]}</b><span>${heb(o)}</span>`;
+  b.onclick=()=>answer(i,b);$('opts').appendChild(b);});
+ $('q').classList.add('on');$('stage').classList.add('asking');$('q').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function answer(i,b){const q=Q[cur];tries++;
+ if(i===q.answer){if(tries===1)firstTry++;b.classList.add('ok');
+  $('opts').querySelectorAll('.op').forEach(x=>x.disabled=true);
+  $('fb').className='ok';$('fb').innerHTML='✓ נכון! '+heb(q.why||'');$('go').style.display='block';}
+ else{b.classList.add('bad');b.disabled=true;
+  const h=(q.hints&&q.hints[i])||'כמעט! תסתכלו שוב על מה שראינו רגע לפני.';
+  $('fb').className='bad';$('fb').innerHTML='🤔 '+heb(h)+' <br>נסו שוב 💪';}}
+$('go').onclick=()=>{state[cur].done=true;cur=-1;$('q').classList.remove('on');$('stage').classList.remove('asking');markers();play();};
+v.addEventListener('ended',()=>{$('pp').textContent='▶';
+ $('score').textContent=Q.length?`${firstTry} מתוך ${Q.length} בניסיון ראשון`:'כל הכבוד!';
+ $('msg').innerHTML=firstTry===Q.length?'🌟 מושלם! הבנתם את הרעיון.':'כל טעות היא עוד צעד להבנה 💪';
+ $('end').classList.add('on');});
+$('again').onclick=()=>{state.forEach(s=>s.done=false);firstTry=0;cur=-1;$('end').classList.remove('on');markers();v.currentTime=0;play();};
+</script></body></html>
