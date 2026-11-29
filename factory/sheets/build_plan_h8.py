@@ -5,6 +5,8 @@ import os, html
 from build_kit import LOGO, m as _m
 import re
 import kit_content_h8dec as _K
+from board_z7 import board as _board, CSS as _BCSS, JS as _BJS
+_BJS = _BJS.replace("var x=b.dataset.w=='home'?txt(bd.querySelector('.ph'),false)", "var x=b.dataset.w=='home'?('נושא השיעור: '+bd.dataset.topic+'\\n\\n'+[].map.call(bd.querySelectorAll('.bp'),function(p){return txt(p,true)}).join('\\n\\n'))")
 KID = {f'dec/L{l["n"]:02d}': l for l in _K.LESSONS}
 def _clean(t):
     t = re.sub(r'\s*(לב השיעור:|ממשיכים:)\s*', ' ', t)
@@ -63,9 +65,13 @@ for r in P:
     btn = (f'<div class="bt"><a class="b d" href="{S}{k}.html#deck" target="_blank">▶ מצגת</a>'
            f'<a class="b s" href="{S}{k.replace("/L", "/sheet_L")}.html" target="_blank">📄 דף עבודה</a>'
            f'<a class="b p" href="{S}{k}.html" target="_blank">📘 מערך</a></div>') if ready else '<div class="soon">בבנייה</div>'
+    bd = _board(os.path.join(Z, k.replace('/L', '/sheet_L') + '.html')) if ready else ''
+    if bd:
+        bd = bd.replace('<div class="board">', f'<div class="board" data-topic="{html.escape(t)}">', 1).replace('📋 העתקה למשוב (שיעורי בית)', '📋 העתקה למשוב (נושא, בכיתה ובבית)')
+        bd = re.sub(r'(<b>ספר:</b> )לב השיעור: (?:ספר )?', r'\1', bd).replace(' מודל (חובה)', ' · מודל (חובה)').replace('. ואחר כך', '.')
     out.append(f'<div class="ls" style="--c:{COL[area]}"><div class="hd"><span class="dt">{day} {d}</span>'
                f'<span class="hr">{"שיעור כפול" if hrs == 2 else "שעה אחת"}</span><span class="ar">{area}</span></div>'
-               f'<div class="tt">{html.escape(t)}</div><div class="pg">📖 משבצת ח׳ חלק {html.escape(pg)}</div>{info(k) if ready else ''}{btn}</div>')
+               f'<div class="tt">{html.escape(t)}</div><div class="pg">📖 משבצת ח׳ חלק {html.escape(pg)}</div>{info(k) if ready else ''}{bd}{btn}</div>')
 CSS = """.in{font-size:14px;line-height:1.55;margin:6px 0 8px;display:grid;gap:5px}.in>div{background:#f6f8fb;border-radius:9px;padding:6px 9px}.in .id{background:#fff8e6}.in a{color:#1971c2}.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial}
 *{box-sizing:border-box}body{margin:0;font-family:'Rubik','Heebo',Arial,sans-serif;background:#f3f5f8;color:#16202c;direction:rtl}
 .top{background:#fff;padding:14px;border-bottom:4px solid #1971c2;display:flex;justify-content:space-between;align-items:center}.top h1{font-size:20px;margin:0}.top .s{font-size:13px;color:#4a5563}.top img{height:42px}
@@ -76,8 +82,8 @@ CSS = """.in{font-size:14px;line-height:1.55;margin:6px 0 8px;display:grid;gap:5
 .bt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.b{text-align:center;padding:10px 4px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;color:#16202c;background:#eef3fb;border:1px solid #c9d0d8}.b.d{background:#16202c;color:#fff;border:0}
 .soon{margin-top:6px;font-size:13px;color:#9aa5b1}.ev{border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700;background:#fff4e5}.ev.x{background:#fdecea;color:#c0392b}
 .key{font-size:13px;margin:6px 2px}.key span{font-weight:700}.ft{text-align:center;font-size:12px;color:#4a5563;margin:18px 0}"""
-page = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ח׳ א2 · תוכנית דצמבר–ינואר</title><style>{CSS}</style></head><body>
+page = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ח׳ א2 · תוכנית דצמבר–ינואר</title><style>{CSS}{_BCSS}</style></head><body>
 <div class="top"><div><h1>מתמטיקה ח׳ א2 · דצמבר–ינואר</h1><div class="s">5 שעות בשבוע: שלישי (כפול) · רביעי (כפול) · חמישי (שעה)</div></div><img src="{LOGO}" alt="שחקים"></div>
 <div class="wrap"><div class="key"><span style="color:{COL[A]}">■ אלגברה</span> · <span style="color:{COL[G]}">■ גאומטריה</span> · <span style="color:{COL[U]}">■ נתונים</span> · כל שיעור לפי ספר משבצת ח׳, בהוראה מתקנת</div>
-{"".join(out)}<div class="ft">ערכה: רוני מודן · שחקים</div></div></body></html>'''
+{"".join(out)}<div class="ft">ערכה: רוני מודן · שחקים</div></div><script>{_BJS}</script></body></html>'''
 open(os.path.join(Z, 'plan.html'), 'w', encoding='utf-8').write(page); print('ok', sum(1 for r in P if r[0] not in ('h', 'e', 'x')))
