@@ -2,7 +2,7 @@
 """גרף פונקציה להדפסה (רביע ראשון, שחור־לבן): צירים עם שנתות לפי קפיצה, כותרות צירים בעברית, קווים ונקודות."""
 INK = '#111'
 
-def fgraph(xmax=6, ymax=30, ystep=5, xstep=1, lines=(), pts=(), xl='x', yl='y', u=7.0, h=46.0, empty=False, guides=(), color=False):
+def fgraph(xmax=6, ymax=30, ystep=5, xstep=1, lines=(), pts=(), xl='x', yl='y', u=7.0, h=46.0, empty=False, guides=(), color=False, stairs=None):
     nx, ny = xmax // xstep, ymax // ystep
     ux, uy = u, h / ny
     L, B = 12.0, 9.0
@@ -27,6 +27,12 @@ def fgraph(xmax=6, ymax=30, ystep=5, xstep=1, lines=(), pts=(), xl='x', yl='y', 
             x1 = min(xmax, (ymax - b) / m) if m else xmax
             s.append(f'<line x1="{X(0):.2f}" y1="{Y(b):.2f}" x2="{X(x1):.2f}" y2="{Y(m*x1+b):.2f}" stroke="{INK}" stroke-width="0.6"/>')
         cx_, cy_ = ('#1971c2', '#e8590c') if color else (INK, INK)
+        if stairs:  # מדרגות לפונקציה y=m·x: צעד אחד ימינה, ואז למעלה
+            m_, n_ = stairs
+            for i in range(n_):
+                x0, y0 = i * xstep, m_ * i * xstep
+                s.append(f'<line x1="{X(x0):.2f}" y1="{Y(y0):.2f}" x2="{X(x0+xstep):.2f}" y2="{Y(y0):.2f}" stroke="{cx_}" stroke-width="0.7"/>')
+                s.append(f'<line x1="{X(x0+xstep):.2f}" y1="{Y(y0):.2f}" x2="{X(x0+xstep):.2f}" y2="{Y(y0+m_*xstep):.2f}" stroke="{cy_}" stroke-width="0.9"/>')
         for gx, gy in guides:
             s.append(f'<line x1="{X(gx):.2f}" y1="{Y(0):.2f}" x2="{X(gx):.2f}" y2="{Y(gy):.2f}" stroke="{cx_}" stroke-width="0.55" stroke-dasharray="1.4 1"/>')
             s.append(f'<line x1="{X(gx):.2f}" y1="{Y(gy):.2f}" x2="{X(0):.2f}" y2="{Y(gy):.2f}" stroke="{cy_}" stroke-width="0.55" stroke-dasharray="1.4 1"/>')
