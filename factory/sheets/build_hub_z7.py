@@ -11,6 +11,20 @@ DRIVE = 'https://drive.google.com/drive/folders/11Ohamvd0aCKbKE2WwXWpZ2YRN-Ab6fW
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd2f_fGJkRKiPO89PLpTfmiZcGuRrHmtATpbtaUVdNKsm_qrQ/formResponse'
 TEAM = ['לירון קורץ', 'רוני מודן', 'הילי דאובר', 'אבי צוברה', 'ג׳וליה בר', 'דניאלה לוין']
 
+# לב השיעור: התרגיל המרכזי מהספר, שסביבו בנוי כל השיעור
+import glob, importlib
+LES = os.path.join(HERE, '..', 'lessons'); sys.path.insert(0, LES)
+CORE = {}
+for f in glob.glob(os.path.join(LES, 'z7_dec_[0-9]*.py')) + glob.glob(os.path.join(LES, 'z7_jan_[0-9]*.py')) + glob.glob(os.path.join(LES, 'z7_extra_*.py')):
+    mod = os.path.basename(f)[:-3]
+    if 'congruent' in mod and 'extra' in mod: continue
+    L = importlib.import_module(mod).L; bk = L.get('book') or {}
+    if not bk.get('page'): continue
+    if 'extra' in mod: key = 'jan/x_' + mod.split('_')[-1]
+    else:
+        mo, n = re.search(r'z7_(dec|jan)_(\d\d)_', mod).groups(); key = f'{mo}/L{n}'
+    ex = str(bk.get('ex', ''))
+    CORE[key] = f"עמ׳ {bk['page']}" + (f" · תרגיל {ex}" if re.match(r'^\d', ex) else (f" · {ex}" if ex else ''))
 cl = open(os.path.join(Z, 'checklist.html'), encoding='utf-8').read()
 tok = re.finditer(r'<tr class="(wh|hol|exam)[^"]*"><td colspan="5">(.*?)</td></tr>|<tr data-k="((?:dec|jan)/L\d\d|jan/x_\w+)">.*?<td class="t"><a [^>]*>(.*?)</a>.*?<td class="p">(.*?)</td>', cl)
 strip = lambda x: re.sub('<[^>]+>', '', x or '').strip()
@@ -30,7 +44,8 @@ def card(k, t, pg):
         n = int(k.split('L')[1]); L = f'{S}{k}.html'; sh = f'{S}{k[:3]}/sheet_L{n:02d}.html'
     md = M.get(k)
     mlink = (f'<a class="ml" href="{MB}{md[0][0]}" target="_blank" rel="noopener">💻 משימת מודל לבית: {html.escape(md[0][1])}</a>' if md else '')
-    return (f'<div class="ls" data-k="{k}"><div class="hd"><span class="n">{n}</span><a class="tt" href="{L}" target="_blank" rel="noopener">{html.escape(t)}</a></div>'
+    core = CORE.get(k, '')
+    return (f'<div class="ls" data-k="{k}"><div class="hd"><span class="n">{n}</span><div><a class="tt" href="{L}" target="_blank" rel="noopener">{html.escape(t)}</a>' + (f'<div class="core">📖 שאלת הליבה מהספר: {html.escape(core)}</div>' if core else '') + '</div></div>'
             f'<div class="bt"><a class="b d" href="{L}#deck" target="_blank" rel="noopener">▶<br>מצגת</a>'
             f'<a class="b c" href="{sh}#class" target="_blank" rel="noopener">✏️<br>בכיתה</a>'
             f'<a class="b h" href="{sh}#home" target="_blank" rel="noopener">🏠<br>בבית</a>'
@@ -63,7 +78,7 @@ CSS = """
 .ls{background:#fff;border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 4px #0001;border-right:6px solid #0f8a5f}
 .ls.okk{border-right-color:#9aa5b1;opacity:.85}
 .hd{display:flex;gap:10px;align-items:flex-start}.n{flex:none;width:34px;height:34px;border-radius:50%;background:#16202c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.tt{font-weight:700;font-size:17px;line-height:1.3;color:#16202c;text-decoration:none;align-self:center}.ml{display:block;font-size:13px;color:#1f6fd1;margin-top:6px}
+.tt{font-weight:700;font-size:17px;line-height:1.3;color:#16202c;text-decoration:none;align-self:center}.core{font-size:13px;color:#4a5563;margin-top:2px}.ml{display:block;font-size:13px;color:#1f6fd1;margin-top:6px}
 .bt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 2px}
 .b{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;border-radius:12px;font-weight:700;font-size:15px;line-height:1.25;text-decoration:none;color:#16202c;background:#eef3fb;border:1px solid #c9d0d8;padding:4px}
 .b.d{background:#16202c;color:#fff;border:0}.b.dis{color:#9aa5b1;background:#f3f5f8;font-weight:400}
@@ -106,7 +121,7 @@ page = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <div class="top"><div><h1>צוות מתמטיקה ז׳</h1><div class="s">דצמבר–ינואר · כל מה שצריך לשיעור, בלחיצה אחת</div></div><img src="{LOGO}" alt="שחקים"></div>
 <div class="wrap">
 <div id="meline"></div>
-<div class="help">לכל שיעור: <b>▶ מצגת</b> · <b>✏️ בכיתה</b> · <b>🏠 בבית</b> · ובסוף השיעור לוחצים <b>ביצעתי</b>.<br>לחיצה על שם השיעור פותחת את מערך השיעור.</div>
+<div class="help">📖 <b>כל שיעור בנוי סביב שאלת ליבה אחת מספר משבצת:</b> המצגת פותרת אותה, והמשימות בכיתה ובבית מתרגלות את אותו רעיון.<br>לכל שיעור: <b>▶ מצגת</b> · <b>✏️ בכיתה</b> · <b>🏠 בבית</b> · ובסוף השיעור לוחצים <b>ביצעתי</b>.<br>לחיצה על שם השיעור פותחת את מערך השיעור.</div>
 <div class="tabs"><button class="on">דצמבר</button><button>ינואר</button></div>
 <div class="mon on">{"".join(body["dec"])}</div>
 <div class="mon">{"".join(body["jan"])}</div>
