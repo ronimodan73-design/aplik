@@ -50,7 +50,8 @@ def board(path):
     return ('<div class="board"><div class="bh">📋 לכתוב על הלוח</div>'
             f'<div class="bl"><b>בכיתה:</b> {c}' + (f' <b>חובה:</b> {j(mc)}' if mc else '') + '</div>'
             f'<div class="bl"><b>בבית:</b> {h}' + (f' <b>חובה:</b> {j(mh)}' if mh else '') + '</div>'
-            '<button class="cp" type="button">העתקה</button></div>')
+            '<div class="cps"><button class="cp" type="button" data-w="all">📋 העתקה ללוח</button>'
+            '<button class="cp cm" type="button" data-w="home">📋 העתקה למשוב (שיעורי בית)</button></div></div>')
 
 LTR = lambda x: re.sub(r'(\d[\d.]*–\d[\d.]*)', r'<span dir="ltr" style="unicode-bidi:isolate">\1</span>', html.escape(x))
 def card(k, t, pg):
@@ -105,7 +106,7 @@ CSS = """
 #who .bx{background:#fff;border-radius:16px;padding:16px;width:min(92vw,380px)}#who h3{margin:0 0 6px}
 #tl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.t{font:700 15px 'Rubik',sans-serif;padding:12px 6px;border-radius:10px;border:1px solid #c9d0d8;background:#fff}
 #cls{width:100%;font-size:16px;padding:10px;border:1px solid #c9d0d8;border-radius:10px;margin:4px 0 8px}
-.help{background:#fff;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6;margin:6px 0}.more{display:grid;gap:8px;margin:16px 0}.more a{display:block;text-align:center;background:#fff;border:2px solid #1f6fd1;color:#1f6fd1;border-radius:12px;padding:12px;font-weight:700;text-decoration:none}.b.c{background:#e8f5ee;border-color:#0f8a5f}.b.h{background:#fff4e5;border-color:#d9770b}.board{background:#f7f9fc;border:1px dashed #9aa5b1;border-radius:12px;padding:8px 10px;margin:8px 0 2px;font-size:14px;line-height:1.55}.bh{font-weight:700;color:#1f4e8c;margin-bottom:2px}.bl .m{direction:ltr;unicode-bidi:isolate}.cp{margin-top:6px;font:700 14px 'Rubik',sans-serif;border:1px solid #1f6fd1;color:#1f6fd1;background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer}.ft{text-align:center;font-size:12px;color:#4a5563;margin:18px 0}
+.help{background:#fff;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6;margin:6px 0}.more{display:grid;gap:8px;margin:16px 0}.more a{display:block;text-align:center;background:#fff;border:2px solid #1f6fd1;color:#1f6fd1;border-radius:12px;padding:12px;font-weight:700;text-decoration:none}.b.c{background:#e8f5ee;border-color:#0f8a5f}.b.h{background:#fff4e5;border-color:#d9770b}.board{background:#f7f9fc;border:1px dashed #9aa5b1;border-radius:12px;padding:8px 10px;margin:8px 0 2px;font-size:14px;line-height:1.55}.bh{font-weight:700;color:#1f4e8c;margin-bottom:2px}.bl .m{direction:ltr;unicode-bidi:isolate}.cps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.cp{min-height:50px;font:700 15px 'Rubik',sans-serif;border:2px solid #1f6fd1;color:#1f6fd1;background:#fff;border-radius:12px;padding:6px 8px;cursor:pointer;touch-action:manipulation}.cp.cm{border-color:#7b2cbf;color:#7b2cbf}.cp.okc{background:#0f8a5f;border-color:#0f8a5f;color:#fff}.ft{text-align:center;font-size:12px;color:#4a5563;margin:18px 0}
 
 """
 
@@ -124,9 +125,12 @@ function send(o){var fd=new URLSearchParams();fd.append('entry.1931552248',g('z7
 function line(){var m=document.getElementById('meline');m.innerHTML=g('z7who')?('שלום <b>'+g('z7who')+'</b>'+(g('z7cls')?' · '+g('z7cls'):'')+' · <a id="chg">החלפה</a>'):'';var c=document.getElementById('chg');if(c)c.onclick=ask}
 document.querySelectorAll('.ls').forEach(function(c){var k=c.dataset.k,b=c.querySelector('.done');if(g('z7d_'+k))on(c);else off(c);
  b.onclick=function(){var u=b.classList.contains('ok');if(u&&!confirm('לבטל את הסימון "בוצע"?'))return;if(!g('z7who')){pending={k:k,c:c,u:u};ask();return}send({k:k,c:c,u:u})}});
-document.querySelectorAll('.board .cp').forEach(function(b){b.onclick=function(){var x=[].map.call(b.parentNode.querySelectorAll('.bl'),function(e){return e.innerText}).join('\\n');
- function ok(){b.textContent='✓ הועתק';setTimeout(function(){b.textContent='העתקה'},1500)}
- if(navigator.clipboard)navigator.clipboard.writeText(x).then(ok,function(){prompt('העתיקו:',x)});else prompt('העתיקו:',x)}});
+function cpy(x,b,lab){var ok=function(){b.textContent='✓ הועתק! אפשר להדביק';b.classList.add('okc');setTimeout(function(){b.textContent=lab;b.classList.remove('okc')},1800)};
+ var ta=document.createElement('textarea');ta.value=x;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);
+ ta.focus();ta.select();ta.setSelectionRange(0,x.length);var done=false;try{done=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);
+ if(done){ok();return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(ok,function(){prompt('העתיקו את הטקסט:',x)})}else prompt('העתיקו את הטקסט:',x)}
+document.querySelectorAll('.board .cp').forEach(function(b){var lab=b.textContent;b.onclick=function(){var ls=b.closest('.board').querySelectorAll('.bl');
+ var x=b.dataset.w=='home'?ls[1].innerText.replace(/^בבית:\\s*/,''):[].map.call(ls,function(e){return e.innerText}).join('\\n');cpy(x,b,lab)}});
 var tb=document.querySelectorAll('.tabs button');function tab(i){tb.forEach(function(x,j){x.classList.toggle('on',i==j)});document.querySelectorAll('.mon').forEach(function(x,j){x.classList.toggle('on',i==j)})}
 tb.forEach(function(x,i){x.onclick=function(){tab(i)}});
 var d=new Date();tab((d.getMonth()==0||(d.getMonth()==11&&false))?1:0);
