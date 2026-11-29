@@ -36,22 +36,7 @@ for m in tok:
     else:
         items.append((m.group(1), None, strip(m.group(2)), None))
 
-def board(path):
-    """שורה מוכנה ללוח: מה עושים בכיתה ומה בבית, עם מספרי משימות החובה (מתוך דף העבודה עצמו)."""
-    try: t = open(path, encoding='utf-8').read()
-    except OSError: return ''
-    row = lambda nm: (re.search(r'<tr><th>' + nm + r'</th><td colspan="3">(.*?)</td></tr>', t, re.S) or [None, ''])[1]
-    cut = t.find('id="home"')
-    must = lambda part: [n for n, mu in re.findall(r'<span class="n">משימה (\d+)</span><span class="lv">[^<]*</span>(<span class="must">)?', part) if mu]
-    mc, mh = must(t[:cut]), must(t[cut:])
-    c, h = row('בכיתה'), row('בבית')
-    if not (c or h): return ''
-    j = lambda xs: ', '.join(xs)
-    return ('<div class="board"><div class="bh">📋 לכתוב על הלוח</div>'
-            f'<div class="bl"><b>בכיתה:</b> {c}' + (f' <b>חובה:</b> {j(mc)}' if mc else '') + '</div>'
-            f'<div class="bl"><b>בבית:</b> {h}' + (f' <b>חובה:</b> {j(mh)}' if mh else '') + '</div>'
-            '<div class="cps"><button class="cp" type="button" data-w="all">📋 העתקה ללוח</button>'
-            '<button class="cp cm" type="button" data-w="home">📋 העתקה למשוב (שיעורי בית)</button></div></div>')
+from board_z7 import board, CSS as BCSS, JS as BJS
 
 LTR = lambda x: re.sub(r'(\d[\d.]*–\d[\d.]*)', r'<span dir="ltr" style="unicode-bidi:isolate">\1</span>', html.escape(x))
 def card(k, t, pg):
@@ -106,7 +91,7 @@ CSS = """
 #who .bx{background:#fff;border-radius:16px;padding:16px;width:min(92vw,380px)}#who h3{margin:0 0 6px}
 #tl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.t{font:700 15px 'Rubik',sans-serif;padding:12px 6px;border-radius:10px;border:1px solid #c9d0d8;background:#fff}
 #cls{width:100%;font-size:16px;padding:10px;border:1px solid #c9d0d8;border-radius:10px;margin:4px 0 8px}
-.help{background:#fff;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6;margin:6px 0}.more{display:grid;gap:8px;margin:16px 0}.more a{display:block;text-align:center;background:#fff;border:2px solid #1f6fd1;color:#1f6fd1;border-radius:12px;padding:12px;font-weight:700;text-decoration:none}.b.c{background:#e8f5ee;border-color:#0f8a5f}.b.h{background:#fff4e5;border-color:#d9770b}.board{background:#f7f9fc;border:1px dashed #9aa5b1;border-radius:12px;padding:8px 10px;margin:8px 0 2px;font-size:14px;line-height:1.55}.bh{font-weight:700;color:#1f4e8c;margin-bottom:2px}.bl .m{direction:ltr;unicode-bidi:isolate}.cps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.cp{min-height:50px;font:700 15px 'Rubik',sans-serif;border:2px solid #1f6fd1;color:#1f6fd1;background:#fff;border-radius:12px;padding:6px 8px;cursor:pointer;touch-action:manipulation}.cp.cm{border-color:#7b2cbf;color:#7b2cbf}.cp.okc{background:#0f8a5f;border-color:#0f8a5f;color:#fff}.ft{text-align:center;font-size:12px;color:#4a5563;margin:18px 0}
+.help{background:#fff;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6;margin:6px 0}.more{display:grid;gap:8px;margin:16px 0}.more a{display:block;text-align:center;background:#fff;border:2px solid #1f6fd1;color:#1f6fd1;border-radius:12px;padding:12px;font-weight:700;text-decoration:none}.b.c{background:#e8f5ee;border-color:#0f8a5f}.b.h{background:#fff4e5;border-color:#d9770b}.ft{text-align:center;font-size:12px;color:#4a5563;margin:18px 0}
 
 """
 
@@ -125,12 +110,6 @@ function send(o){var fd=new URLSearchParams();fd.append('entry.1931552248',g('z7
 function line(){var m=document.getElementById('meline');m.innerHTML=g('z7who')?('שלום <b>'+g('z7who')+'</b>'+(g('z7cls')?' · '+g('z7cls'):'')+' · <a id="chg">החלפה</a>'):'';var c=document.getElementById('chg');if(c)c.onclick=ask}
 document.querySelectorAll('.ls').forEach(function(c){var k=c.dataset.k,b=c.querySelector('.done');if(g('z7d_'+k))on(c);else off(c);
  b.onclick=function(){var u=b.classList.contains('ok');if(u&&!confirm('לבטל את הסימון "בוצע"?'))return;if(!g('z7who')){pending={k:k,c:c,u:u};ask();return}send({k:k,c:c,u:u})}});
-function cpy(x,b,lab){var ok=function(){b.textContent='✓ הועתק! אפשר להדביק';b.classList.add('okc');setTimeout(function(){b.textContent=lab;b.classList.remove('okc')},1800)};
- var ta=document.createElement('textarea');ta.value=x;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);
- ta.focus();ta.select();ta.setSelectionRange(0,x.length);var done=false;try{done=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);
- if(done){ok();return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(ok,function(){prompt('העתיקו את הטקסט:',x)})}else prompt('העתיקו את הטקסט:',x)}
-document.querySelectorAll('.board .cp').forEach(function(b){var lab=b.textContent;b.onclick=function(){var ls=b.closest('.board').querySelectorAll('.bl');
- var x=b.dataset.w=='home'?ls[1].innerText.replace(/^בבית:\\s*/,''):[].map.call(ls,function(e){return e.innerText}).join('\\n');cpy(x,b,lab)}});
 var tb=document.querySelectorAll('.tabs button');function tab(i){tb.forEach(function(x,j){x.classList.toggle('on',i==j)});document.querySelectorAll('.mon').forEach(function(x,j){x.classList.toggle('on',i==j)})}
 tb.forEach(function(x,i){x.onclick=function(){tab(i)}});
 var d=new Date();tab((d.getMonth()==0||(d.getMonth()==11&&false))?1:0);
@@ -140,7 +119,7 @@ line();})();
 """ % (FORM, '[' + ','.join(f"'{t}'" for t in TEAM) + ']')
 
 page = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>צוות מתמטיקה ז׳ · דצמבר–ינואר</title><style>{CSS}</style></head><body>
+<title>צוות מתמטיקה ז׳ · דצמבר–ינואר</title><style>{CSS}{BCSS}</style></head><body>
 <div class="top"><div><h1>צוות מתמטיקה ז׳</h1><div class="s">דצמבר–ינואר · כל מה שצריך לשיעור, בלחיצה אחת</div></div><img src="{LOGO}" alt="שחקים"></div>
 <div class="wrap">
 <div id="meline"></div>
@@ -152,6 +131,6 @@ page = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 </div>
 <div id="who"><div class="bx"><h3>מי את/ה? 👋</h3><div style="font-size:14px;color:#4a5563">בוחרים פעם אחת, והטלפון יזכור.</div>
 <div id="tl"></div><input id="cls" placeholder="כיתה (למשל ז2)"><button class="t" style="width:100%;background:#0f8a5f;color:#fff;border:0" id="whook">שמירה</button></div></div>
-<script>{JS}</script></body></html>'''
+<script>{JS}</script><script>{BJS}</script></body></html>'''
 open(os.path.join(Z, 'teachers.html'), 'w', encoding='utf-8').write(page)
 print('ok', sum(1 for i in items if i[0] == 'L'))
