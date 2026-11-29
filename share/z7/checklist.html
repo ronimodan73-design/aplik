@@ -12,7 +12,7 @@ tr.wh td{background:#eef3fb;font-weight:700;color:#1f4e8c}
 tr.hol td{background:#fff7e0;font-weight:700}tr.exam td{background:#fde8e6;font-weight:800;color:#b3261e}tr.note td{background:#f6f6f6;font-size:13px}
 td.n{width:34px;text-align:center;font-weight:700}td.p{width:84px;color:#4a5563;font-size:13px}td.t a{color:#16202c;text-decoration:none;font-weight:600}
 td.d{width:118px}td.dt{width:70px;font-size:12px;color:#0f8a5f}
-.done{font:700 14px 'Rubik',sans-serif;border:2px solid #0f8a5f;color:#0f8a5f;background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.done{font:700 15px 'Rubik',sans-serif;border:2px solid #0f8a5f;color:#0f8a5f;background:#fff;border-radius:999px;padding:9px 12px;min-height:44px;cursor:pointer;white-space:nowrap;touch-action:manipulation}.done small{font-weight:400;font-size:11px}
 .done.ok{background:#0f8a5f;color:#fff}.box{display:none;width:16px;height:16px;border:1.5px solid #000;border-radius:3px}
 .top{display:flex;gap:8px;margin:8px 0}.top button{flex:1;font:700 16px 'Rubik';border:0;border-radius:10px;padding:10px;cursor:pointer;background:#1f4e8c;color:#fff}
 #meline{font-size:14px;color:#4a5563}#meline a{color:#1f6fd1;cursor:pointer}
@@ -46,13 +46,13 @@ var pick=null,pending=null,w=document.getElementById('who'),tl=document.getEleme
 T.forEach(function(n){var b=document.createElement('button');b.className='tn';b.textContent=n;b.onclick=function(){pick=n;[].forEach.call(tl.children,function(x){x.style.outline=''});b.style.outline='3px solid #0f8a5f'};tl.appendChild(b)});
 document.getElementById('whook').onclick=function(){if(!pick&&!g('z7who'))return;if(pick)s('z7who',pick);s('z7cls',document.getElementById('cls').value.trim());w.classList.remove('on');line();if(pending){var p=pending;pending=null;send(p)}};
 function ask(){pick=null;document.getElementById('cls').value=g('z7cls')||'';w.classList.add('on')}
-function mark(tr,d){var b=tr.querySelector('.done');b.classList.add('ok');b.textContent='✓ בוצע';}
-function send(o){var fd=new URLSearchParams();fd.append('entry.1931552248',g('z7who'));fd.append('entry.1605628541',g('z7cls')||'');fd.append('entry.1957524474',o.k);
- fetch(F,{method:'POST',mode:'no-cors',body:fd}).then(function(){var d=new Date().toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});s('z7d_'+o.k,d);mark(o.tr,d)}).catch(function(){alert('אין חיבור לאינטרנט. נסו שוב בעוד רגע.')})}
+function mark(tr,d){var b=tr.querySelector('.done');b.classList.add('ok');b.innerHTML='✓ בוצע <small>(ביטול)</small>';}function unmark(tr){var b=tr.querySelector('.done');b.classList.remove('ok');b.textContent='✓ ביצעתי';}function r(k){try{localStorage.removeItem(k)}catch(e){}}
+function send(o){var fd=new URLSearchParams();fd.append('entry.1931552248',g('z7who'));fd.append('entry.1605628541',g('z7cls')||'');fd.append('entry.1957524474',o.u?o.k+'#בוטל':o.k);
+ fetch(F,{method:'POST',mode:'no-cors',body:fd}).then(function(){if(o.u){r('z7d_'+o.k);unmark(o.tr);return}s('z7d_'+o.k,'1');mark(o.tr)}).catch(function(){alert('אין חיבור לאינטרנט. נסו שוב בעוד רגע.')})}
 function line(){var m=document.getElementById('meline');m.innerHTML=g('z7who')?('מדווח/ת: <b>'+g('z7who')+'</b>'+(g('z7cls')?' · '+g('z7cls'):'')+' · <a id="chg">החלפה</a>'):'';var c=document.getElementById('chg');if(c)c.onclick=ask}
 document.querySelectorAll('tr[data-k]').forEach(function(tr){var k=tr.dataset.k,td=tr.querySelector('.d');
  var b=document.createElement('button');b.className='done';b.type='button';b.textContent='✓ ביצעתי';td.appendChild(b);var x=document.createElement('span');x.className='box';td.appendChild(x);
  var v=g('z7d_'+k);if(v)mark(tr,v==='1'?'':v);
- b.onclick=function(){if(b.classList.contains('ok'))return;if(!g('z7who')){pending={k:k,tr:tr};ask();return}send({k:k,tr:tr})}});
+ b.onclick=function(){var u=b.classList.contains('ok');if(u&&!confirm('לבטל את הסימון "בוצע" לשיעור הזה?'))return;if(!g('z7who')){pending={k:k,tr:tr,u:u};ask();return}send({k:k,tr:tr,u:u})}});
 line();})();
 </script></body></html>

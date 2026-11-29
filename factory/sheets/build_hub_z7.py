@@ -1,0 +1,124 @@
+# -*- coding: utf-8 -*-
+"""דף בית למורות ז׳ (נוח בנייד): כפתורים גדולים + כל שיעור עם מצגת / מערך / דף לתלמיד / מודל / ביצעתי.
+הרצה: python3 build_hub_z7.py   (קורא את share/z7/checklist.html ואת מפת המודל, כותב share/z7/teachers.html)"""
+import os, re, sys, html
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from build_kit import LOGO
+from moodle_hw_z7 import M, B as MB  # מפת "מודל לבית" לכל שיעור
+Z = os.path.join(HERE, '..', '..', 'share', 'z7')
+S = 'https://ronimodan73-design.github.io/aplik/share/z7/'
+DRIVE = 'https://drive.google.com/drive/folders/11Ohamvd0aCKbKE2WwXWpZ2YRN-Ab6fW-'
+FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd2f_fGJkRKiPO89PLpTfmiZcGuRrHmtATpbtaUVdNKsm_qrQ/formResponse'
+TEAM = ['לירון קורץ', 'רוני מודן', 'הילי דאובר', 'אבי צוברה', 'ג׳וליה בר', 'דניאלה לוין']
+
+cl = open(os.path.join(Z, 'checklist.html'), encoding='utf-8').read()
+tok = re.finditer(r'<tr class="(wh|hol|exam)[^"]*"><td colspan="5">(.*?)</td></tr>|<tr data-k="((?:dec|jan)/L\d\d)">.*?<td class="t"><a [^>]*>(.*?)</a>.*?<td class="p">(.*?)</td>', cl)
+strip = lambda x: re.sub('<[^>]+>', '', x or '').strip()
+items, mon, seen_jan = [], 'dec', False
+for m in tok:
+    if m.group(3):
+        k = m.group(3); mon = k[:3]
+        items.append(('L', k, strip(m.group(4)), strip(m.group(5))))
+    else:
+        items.append((m.group(1), None, strip(m.group(2)), None))
+
+LTR = lambda x: re.sub(r'(\d[\d.]*–\d[\d.]*)', r'<span dir="ltr" style="unicode-bidi:isolate">\1</span>', html.escape(x))
+def card(k, t, pg):
+    n = int(k.split('L')[1]); L = f'{S}{k}.html'; sh = f'{S}{k[:3]}/sheet_L{n:02d}.html'
+    md = M.get(k)
+    mbtn = (f'<a class="b m" href="{MB}{md[0][0]}" target="_blank" rel="noopener" title="{html.escape(md[0][1])}">💻 מודל</a>' if md
+            else '<span class="b m dis">💻 אין במודל</span>')
+    mname = (' · '.join(html.escape(x[1]) for x in md)) if md else ''
+    return (f'<div class="ls" data-k="{k}"><div class="hd"><span class="n">{n}</span><div><div class="tt">{html.escape(t)}</div>'
+            f'<div class="pp">📖 עמ׳ <span dir="ltr">{pg}</span>' + (f' · 💻 {mname}' if mname else '') + '</div></div></div>'
+            f'<div class="bt"><a class="b d" href="{L}#deck" target="_blank" rel="noopener">▶ מצגת</a>'
+            f'<a class="b p" href="{L}#plan" target="_blank" rel="noopener">📘 מערך שיעור</a>'
+            f'<a class="b s" href="{sh}" target="_blank" rel="noopener">🖨️ דף לתלמיד</a>{mbtn}</div>'
+            f'<button class="done" type="button"></button></div>')
+
+body = {'dec': [], 'jan': []}; cur = 'dec'
+for kind, k, t, pg in items:
+    if kind == 'L': cur = k[:3]; body[cur].append(card(k, t, pg)); continue
+    if kind == 'wh':
+        # שבוע 1 של ינואר מתחיל אחרי דצמבר
+        if cur == 'dec' and body['dec'] and t.startswith('שבוע 1'): cur = 'jan'
+        body[cur].append(f'<h3 class="wk">{LTR(t)}</h3>')
+    elif kind == 'hol': body[cur].append(f'<div class="ev hol">{LTR(t)}</div>')
+    elif kind == 'exam': body[cur].append(f'<div class="ev ex"><a href="{S}exam.html" target="_blank" rel="noopener">{html.escape(t)} · לכל חומרי המבחן ←</a></div>')
+
+CSS = """
+*{box-sizing:border-box}body{margin:0;font-family:'Rubik','Heebo',Arial,sans-serif;background:#f3f5f8;color:#16202c;direction:rtl}
+.top{background:#fff;padding:14px 14px 10px;border-bottom:4px solid #0f8a5f;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:21px;margin:0}.top .s{font-size:13px;color:#4a5563}.top img{height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.big a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;border-radius:16px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;text-align:center;padding:10px;box-shadow:0 2px 6px #0002}
+.big a span{font-size:28px}.big .a1{background:#1f6fd1}.big .a2{background:#0f8a5f}.big .a3{background:#c0392b}.big .a4{background:#4a5563}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:#f3f5f8;padding:8px 0;z-index:5}
+.tabs button{flex:1;font:700 17px 'Rubik',sans-serif;padding:12px;border-radius:12px;border:2px solid #1f6fd1;background:#fff;color:#1f6fd1}
+.tabs button.on{background:#1f6fd1;color:#fff}
+.mon{display:none}.mon.on{display:block}
+.wk{font-size:16px;margin:14px 2px 6px;color:#1f4e8c}
+.ev{border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700}.hol{background:#fff4e5}.ex{background:#fdecea}.ex a{color:#c0392b}
+.ls{background:#fff;border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 4px #0001;border-right:6px solid #0f8a5f}
+.ls.okk{border-right-color:#9aa5b1;opacity:.85}
+.hd{display:flex;gap:10px;align-items:flex-start}.n{flex:none;width:34px;height:34px;border-radius:50%;background:#16202c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.tt{font-weight:700;font-size:16px;line-height:1.3}.pp{font-size:12.5px;color:#4a5563;margin-top:3px}
+.bt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 8px}
+.b{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;color:#16202c;background:#eef3fb;border:1px solid #c9d0d8;padding:4px}
+.b.d{background:#16202c;color:#fff;border:0}.b.dis{color:#9aa5b1;background:#f3f5f8;font-weight:400}
+.done{width:100%;min-height:48px;font:700 16px 'Rubik',sans-serif;border:2px solid #0f8a5f;color:#0f8a5f;background:#fff;border-radius:12px;cursor:pointer;touch-action:manipulation}
+.done.ok{background:#0f8a5f;color:#fff}.done small{font-weight:400;font-size:12px}
+#meline{font-size:14px;color:#4a5563;margin:4px 2px}#meline a{color:#1f6fd1;cursor:pointer;text-decoration:underline}
+#who{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center}#who.on{display:flex}
+#who .bx{background:#fff;border-radius:16px;padding:16px;width:min(92vw,380px)}#who h3{margin:0 0 6px}
+#tl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.t{font:700 15px 'Rubik',sans-serif;padding:12px 6px;border-radius:10px;border:1px solid #c9d0d8;background:#fff}
+#cls{width:100%;font-size:16px;padding:10px;border:1px solid #c9d0d8;border-radius:10px;margin:4px 0 8px}
+.ft{text-align:center;font-size:12px;color:#4a5563;margin:18px 0}
+@media(max-width:520px){.bt{grid-template-columns:1fr 1fr}.big a{min-height:78px;font-size:16px}}
+"""
+
+JS = """
+(function(){
+var F='%s';var T=%s;
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}function r(k){try{localStorage.removeItem(k)}catch(e){}}
+var pick=null,pending=null,w=document.getElementById('who'),tl=document.getElementById('tl');
+T.forEach(function(n){var b=document.createElement('button');b.className='t';b.textContent=n;b.onclick=function(){pick=n;[].forEach.call(tl.children,function(x){x.style.outline=''});b.style.outline='3px solid #0f8a5f'};tl.appendChild(b)});
+document.getElementById('whook').onclick=function(){if(!pick&&!g('z7who'))return;if(pick)s('z7who',pick);s('z7cls',document.getElementById('cls').value.trim());w.classList.remove('on');line();if(pending){var p=pending;pending=null;send(p)}};
+function ask(){pick=null;document.getElementById('cls').value=g('z7cls')||'';w.classList.add('on')}
+function on(c){var b=c.querySelector('.done');b.classList.add('ok');b.innerHTML='✓ בוצע <small>(לביטול לוחצים שוב)</small>';c.classList.add('okk')}
+function off(c){var b=c.querySelector('.done');b.classList.remove('ok');b.textContent='✓ ביצעתי את השיעור';c.classList.remove('okk')}
+function send(o){var fd=new URLSearchParams();fd.append('entry.1931552248',g('z7who'));fd.append('entry.1605628541',g('z7cls')||'');fd.append('entry.1957524474',o.u?o.k+'#בוטל':o.k);
+ fetch(F,{method:'POST',mode:'no-cors',body:fd}).then(function(){if(o.u){r('z7d_'+o.k);off(o.c)}else{s('z7d_'+o.k,'1');on(o.c)}}).catch(function(){alert('אין חיבור לאינטרנט. נסו שוב בעוד רגע.')})}
+function line(){var m=document.getElementById('meline');m.innerHTML=g('z7who')?('שלום <b>'+g('z7who')+'</b>'+(g('z7cls')?' · '+g('z7cls'):'')+' · <a id="chg">החלפה</a>'):'';var c=document.getElementById('chg');if(c)c.onclick=ask}
+document.querySelectorAll('.ls').forEach(function(c){var k=c.dataset.k,b=c.querySelector('.done');if(g('z7d_'+k))on(c);else off(c);
+ b.onclick=function(){var u=b.classList.contains('ok');if(u&&!confirm('לבטל את הסימון "בוצע" לשיעור הזה?'))return;if(!g('z7who')){pending={k:k,c:c,u:u};ask();return}send({k:k,c:c,u:u})}});
+var tb=document.querySelectorAll('.tabs button');function tab(i){tb.forEach(function(x,j){x.classList.toggle('on',i==j)});document.querySelectorAll('.mon').forEach(function(x,j){x.classList.toggle('on',i==j)})}
+tb.forEach(function(x,i){x.onclick=function(){tab(i)}});
+var d=new Date();tab((d.getMonth()==0||(d.getMonth()==11&&false))?1:0);
+// קפיצה לשיעור הראשון שעוד לא סומן
+var first=[].find.call(document.querySelectorAll('.mon.on .ls'),function(c){return !c.classList.contains('okk')});
+line();})();
+""" % (FORM, '[' + ','.join(f"'{t}'" for t in TEAM) + ']')
+
+page = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>צוות מתמטיקה ז׳ · דצמבר–ינואר</title><style>{CSS}</style></head><body>
+<div class="top"><div><h1>צוות מתמטיקה ז׳</h1><div class="s">דצמבר–ינואר · כל מה שצריך לשיעור, בלחיצה אחת</div></div><img src="{LOGO}" alt="שחקים"></div>
+<div class="wrap">
+<div id="meline"></div>
+<div class="big">
+<a class="a1" href="{S}plan.html" target="_blank" rel="noopener"><span>📅</span>התוכנית המלאה</a>
+<a class="a2" href="{S}checklist.html" target="_blank" rel="noopener"><span>✅</span>רשימת שיעורים להדפסה</a>
+<a class="a3" href="{S}exam.html" target="_blank" rel="noopener"><span>📝</span>מבחן מחצית 17.1</a>
+<a class="a4" href="{DRIVE}" target="_blank" rel="noopener"><span>📁</span>כל הקבצים בדרייב</a>
+</div>
+<div class="tabs"><button class="on">דצמבר</button><button>ינואר</button></div>
+<div class="mon on">{"".join(body["dec"])}</div>
+<div class="mon">{"".join(body["jan"])}</div>
+<div class="ft">לכל שיעור: ▶ מצגת ללוח · 📘 מערך למורה · 🖨️ דף לתלמיד · 💻 משימה במודל (בקורס שלך: אותו שם בדיוק)<br>ערכה: רוני מודן · שחקים</div>
+</div>
+<div id="who"><div class="bx"><h3>מי את/ה? 👋</h3><div style="font-size:14px;color:#4a5563">בוחרים פעם אחת, והטלפון יזכור.</div>
+<div id="tl"></div><input id="cls" placeholder="כיתה (למשל ז2)"><button class="t" style="width:100%;background:#0f8a5f;color:#fff;border:0" id="whook">שמירה</button></div></div>
+<script>{JS}</script></body></html>'''
+open(os.path.join(Z, 'teachers.html'), 'w', encoding='utf-8').write(page)
+print('ok', sum(1 for i in items if i[0] == 'L'))

@@ -102,6 +102,7 @@ function tmr(el){if(el.dataset.go)return;el.dataset.go=1;let t=60;const c2=el.qu
 function nx(d){const st=[...S[c].querySelectorAll('.step:not(.v)')];if(d>0&&st.length){st[0].classList.add('v');if(st[0].classList.contains('ans'))boom();return}
  c=Math.max(0,Math.min(S.length-1,c+d));show()}
 function openDeck(){document.getElementById('deck').classList.add('on');c=0;show();try{document.documentElement.requestFullscreen()}catch(e){}}
+window.addEventListener('load',function(){if(location.hash=='#deck')openDeck()});
 function closeDeck(){document.getElementById('deck').classList.remove('on');try{document.exitFullscreen()}catch(e){}}
 document.addEventListener('keydown',e=>{if(!document.getElementById('deck').classList.contains('on'))return;
  if(e.key=='ArrowLeft'||e.key==' ')nx(1);if(e.key=='ArrowRight')nx(-1);if(e.key=='Escape')closeDeck()});
