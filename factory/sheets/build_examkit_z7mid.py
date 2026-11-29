@@ -54,6 +54,49 @@ DOMAINS = [
   ('שטח משולש ישר־זווית הוא חצי מלבן: כופלים את הניצבים ומחלקים ב־$2$.', 'ניצבים $6$ ו־$4$: $6·4:2=12$', '7ה', [('jan', 5)], '358–365'),
  ]),
 ]
+# ---------- רמות חשיבה: מתוך טבלת הרמות במחוון (build_exam_z7mid.LEVELS) ----------
+from build_exam_z7mid import LEVELS as _EXAM_LEVELS
+LV = ['★', '★★', '★★★', '★★★★']
+LVN = {'★': 'ידע', '★★': 'יישום', '★★★': 'הבנה ונימוק', '★★★★': 'חשיבה', '📖': 'אוריינות'}
+
+# סולם שאלות לכל תחום (לפי סדר DOMAINS): ★, ★★, ★★★, ★★★★, 📖 · (שאלה, תשובה, בדיקה אופציונלית: (ביטוי פייתון, תוצאה))
+# מקוריות: לא מועתקות מהמבחן או מדפי החזרה. אוריינות: שאלה קצרה מהחיים (עד 3 משפטים).
+LADDER = [
+ [('חשבו: $(−8)·(+3)=$', '$−24$', ('(-8)*(+3)', -24)),
+  ('חשבו: $−7+12−9+2=$', '$−2$', ('-7+12-9+2', -2)),
+  ('בלי לחשב: האם $(−3)·(−2)·(−5)$ חיובי או שלילי? נמקו.', 'שלילי: שלושה גורמים שליליים, מספר אי־זוגי. $−30$', ('(-3)*(-2)*(-5)', -30)),
+  ('על הציר $a&lt;0&lt;b$, ו־$a$ רחוק יותר מ־$0$ מאשר $b$. מה הסימן של $a+b$? תנו דוגמה.', '$a+b&lt;0$ , למשל $−6+2=−4$', ('-6+2', -4)),
+  ('בלילה הטמפרטורה בצפת הייתה $−3°$. עד הבוקר היא עלתה ב־$8°$. מה הטמפרטורה בבוקר?', '$−3+8=5°$', ('-3+8', 5))],
+ [('חשבו: $' + sup('(−3)', '3') + '=$', '$−27$', ('(-3)**3', -27)),
+  ('חשבו: $−15+3·' + sup('(−2)', '2') + '=$', '$−15+12=−3$', ('-15+3*(-2)**2', -3)),
+  ('למה $' + sup('(−4)', '2') + '$ ו־$−' + sup('4', '2') + '$ לא שווים? חשבו את שניהם.', '$16$ ו־$−16$: בלי סוגריים המינוס לא שייך לבסיס', ('(-4)**2 + (-(4**2))', 0)),
+  ('מצאו את המספר החסר: $' + sup('(−2)', '3') + '·□+6=−10$', '$−8·□=−16$ , כלומר $□=2$', ('(-2)**3*2+6', -10)),
+  ('לדנה היה חוב של $12$ ₪ בחשבון. היא הפקידה $3$ פעמים $5$ ₪. מה מצב החשבון שלה עכשיו?', '$−12+3·5=3$ , זכות של $3$ ₪', ('-12+3*5', 3))],
+ [('סמנו את הנקודה $(−3,5)$: לאן זזים מ־$(0,0)$?', '$3$ שמאלה ו־$5$ למעלה', None),
+  ('מה אורך הקטע מ־$(−6,−2)$ עד $(−6,4)$?', '$4−(−2)=6$', ('4-(-2)', 6)),
+  ('למה $(−2,3)$ ו־$(3,−2)$ אינן אותה נקודה? באיזה רביע כל אחת?', 'קודם $x$ ואחר כך $y$. רביע $II$ ורביע $IV$', None),
+  ('קטע מקביל לציר $x$, אורכו $10$, ואחד הקצוות שלו $(−3,2)$. מצאו שתי אפשרויות לקצה השני.', '$(7,2)$ או $(−13,2)$', ('(-3+10, -3-10)', (7, -13))),
+  ('במפה של השכונה בית הספר בנקודה $(−2,3)$ והספרייה בנקודה $(5,3)$. כל משבצת היא $100$ מטר. מה המרחק ביניהם?', '$5−(−2)=7$ משבצות, $700$ מטר', ('(5-(-2))*100', 700))],
+ [('זווית אחת היא $35°$. מה גודל הזווית הצמודה לה?', '$180°−35°=145°$', ('180-35', 145)),
+  ('במשולש שווה שוקיים כל זווית בסיס היא $50°$. מה זווית הראש?', '$180°−2·50°=80°$', ('180-2*50', 80)),
+  ('האם ייתכן משולש שהזוויות שלו $90°$, $60°$ ו־$40°$? נמקו.', 'לא: $90°+60°+40°=190°$, יותר מ־$180°$', ('90+60+40', 190)),
+  ('במרובע שתי זוויות שוות זו לזו, ושתי האחרות $80°$ כל אחת. מה גודל הזוויות השוות? האם ייתכן מרובע שכל הזוויות שלו חדות? נמקו.', '$(360°−160°):2=100°$. לא: ארבע זוויות חדות ביחד פחות מ־$360°$', ('(360-2*80)/2', 100)),
+  ('גינה בצורת מלבן, באורך $8$ מטר וברוחב $3$ מטר. כמה מטרים של גדר צריך מסביב לגינה?', '$8+3+8+3=22$ מטר', ('8+3+8+3', 22))],
+]
+# אוריינות במבחן: במודל של המנהלת אין שאלת סיפור, ובמבחן אין סעיף מהחיים. None = "לתרגול בכיתה ובחזרה"
+LIT_IN_EXAM = [None, None, None, None]
+
+def part_levels():
+    lv = {}
+    for name, ref, _ in _EXAM_LEVELS:
+        st = name.split()[-1]
+        for k in expand(ref): assert k not in lv, k; lv[k] = st
+    return lv
+
+def row_levels(ref, plv):
+    got = {plv[k] for k in expand(ref)}
+    return [s for s in LV if s in got]
+
 NOT_IN = 'צורות חופפות · המשתנה וממילים לביטוי אלגברי · הזזה, שיקוף וסיבוב (רשות)'
 
 # חלקי המבחן (לבדיקה: כל סעיף מופיע בטבלה)
@@ -78,6 +121,14 @@ def check():
             e = expand(r[2]); assert e, r; cov |= e
     need = {(q, c) for q, cs in EXAM_PARTS.items() for c in cs}
     assert cov == need, (need - cov, cov - need)
+    plv = part_levels(); assert set(plv) == need, (need - set(plv), set(plv) - need)
+    assert len(LADDER) == len(DOMAINS) == len(LIT_IN_EXAM)
+    for (dname, rows), lad in zip(DOMAINS, LADDER):
+        assert len(lad) == 5, dname
+        for q, a, ver in lad:
+            assert '×' not in q + a and a, q
+            if ver: assert eval(ver[0]) == ver[1], (q, ver)
+        assert all(row_levels(r[2], plv) for r in rows), dname
     plan = open(os.path.join(Z7, 'plan.html'), encoding='utf-8').read()
     used = {l for _, rows in DOMAINS for r in rows for l in r[3] if l != NOV}
     for mon, n in used:  # כל קישור קיים ב־plan.html, ועמודי השיעור מופיעים בטווח של השורה
@@ -99,18 +150,31 @@ def lesson_links(ls):
     return '<br>'.join(out)
 
 DCOL = [('#7b3fb0','#f1e8fa'), ('#d9770b','#fdf0e1'), ('#1f6fd1','#e6f0fc'), ('#c0392b','#fbe9e7')]
+def ladder(lad, top, lit):
+    out = ''
+    for st, (q, a, _) in zip(LV + ['📖'], lad):
+        if st == '📖': tag = '← במבחן' if lit else 'לתרגול בכיתה ובחזרה'; cls = ' lit'
+        else: tag = '← זו הרמה במבחן' if st == top else ''; cls = ' on' if st == top else ''
+        out += (f'<div class="lc{cls}"><div class="lh"><span class="st">{st}</span> {LVN[st]}</div>'
+                f'<div class="lq">{M(q)} <bdi class="la" dir="rtl">({M(a)})</bdi></div>'
+                + (f'<div class="tg">{tag}</div>' if tag else '') + '</div>')
+    return f'<tr class="lad"><td colspan="6"><div class="lt">סולם שאלות · מהקל לקשה</div><div class="ladder">{out}</div></td></tr>'
+
 def table():
-    body = ''
-    for i, (dname, rows) in enumerate(DOMAINS, 1):
+    body = ''; plv = part_levels()
+    for i, ((dname, rows), lad, lit) in enumerate(zip(DOMAINS, LADDER, LIT_IN_EXAM), 1):
         c = DCOL[(i-1) % len(DCOL)]
-        body += f'<tbody class="dg" style="--dc:{c[0]};--dt:{c[1]}"><tr class="dh"><th colspan="5">{i}. {M(dname)}</th></tr>'
+        top = max((s for r in rows for s in row_levels(r[2], plv)), key=len)
+        body += f'<tbody class="dg" style="--dc:{c[0]};--dt:{c[1]}"><tr class="dh"><th colspan="6">{i}. {M(dname)}</th></tr>' + ladder(lad, top, lit)
         for know, ex, q, ls, pg in rows:
+            lvs = ''.join(f'<span class="lv" title="{LVN[s]}">{s}</span>' for s in row_levels(q, plv))
             body += (f'<tr><td data-l="מה צריך לדעת">{M(know)}</td><td data-l="דוגמה קטנה" class="ex">{M(ex)}</td>'
-                     f'<td data-l="שאלה במבחן" class="qn">{q}</td><td data-l="שיעור" class="lsn">{lesson_links(ls)}</td>'
+                     f'<td data-l="שאלה במבחן" class="qn">{q}</td><td data-l="רמה במבחן" class="lvc">{lvs}</td><td data-l="שיעור" class="lsn">{lesson_links(ls)}</td>'
                      f'<td data-l="עמודים בספר" class="pgs"><span class="m" dir="ltr">{pg}</span></td></tr>')
         body += '</tbody>'
-    return ('<table class="kt"><thead><tr><th style="width:31%">מה צריך לדעת</th><th style="width:27%">דוגמה קטנה</th>'
-            '<th style="width:10%">שאלה במבחן</th><th style="width:19%">שיעור</th><th style="width:13%">עמודים בספר</th></tr></thead>'
+    return ('<div class="leg">רמות: ★ ידע · ★★ יישום · ★★★ הבנה ונימוק · ★★★★ חשיבה · 📖 אוריינות</div>'
+            '<table class="kt"><thead><tr><th style="width:29%">מה צריך לדעת</th><th style="width:24%">דוגמה קטנה</th>'
+            '<th style="width:9%">שאלה במבחן</th><th style="width:9%">רמה במבחן</th><th style="width:17%">שיעור</th><th style="width:12%">עמודים בספר</th></tr></thead>'
             f'{body}</table>')
 
 # ---------- המכתב להורים (טקסט אחד לשני הקבצים) ----------
@@ -139,6 +203,16 @@ def letter_body():
             '<p class="sig">בברכה,<br><b>צוות מתמטיקה ז׳</b><br>' + ', '.join(TEAM) + '</p>')
 
 CSS = r"""
+.kt td.lvc .lv{display:block;white-space:nowrap;color:#b7791f;font-weight:800;letter-spacing:1px}
+.leg{font-size:.88rem;font-weight:700;margin:0 0 6px;color:var(--mut)}
+.kt tr.lad td{background:#fff;padding:6px}.kt tr.lad td::before{content:none!important}
+.lt{font-size:.8rem;font-weight:800;color:var(--dc);margin-bottom:4px}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.lc{border:1px solid var(--line);border-radius:10px;padding:6px 7px;background:var(--dt);font-size:.84rem;line-height:1.4}
+.lc.on{border:3px solid var(--dc)}.lc.lit{background:#fff;border-style:dashed}
+.lh{font-weight:800;color:var(--dc)}.lh .st{letter-spacing:1px}
+.la{display:block;color:var(--mut);font-weight:700;unicode-bidi:isolate}.tg{margin-top:3px;font-weight:800;font-size:.8rem;color:var(--dc)}
+.lc.lit .tg{color:var(--mut);font-weight:700}
 .kt tbody.dg tr.dh th{background:var(--dt)!important;color:var(--dc)!important;border-right:8px solid var(--dc)!important;font-weight:900}
 .kt tbody.dg td:first-child{border-right:6px solid var(--dc)}
 .when{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:12px}.when div{flex:1;min-width:130px;border-radius:12px;padding:10px;text-align:center;font-weight:700;background:#fff;border:2px solid #dfe4ef}
@@ -182,6 +256,7 @@ footer{text-align:center;font-weight:700;padding:20px 0 30px}
  .kt tr.dh{border:0;padding:0;background:none}.kt tr.dh th{border-radius:10px}
  .kt td{border:0;padding:3px 8px}.kt td::before{content:attr(data-l) ": ";font-weight:800;color:var(--mut)}
  .kt td.qn,.kt td.pgs{white-space:normal}
+ .ladder{grid-template-columns:1fr}.kt td.lvc .lv{display:inline;margin-left:8px}
 }
 @media print{
  @page{size:A4;margin:9mm 10mm}
@@ -191,10 +266,16 @@ footer{text-align:center;font-weight:700;padding:20px 0 30px}
  header .lg{padding:0}header .lg img{height:30px}header h1{font-size:15pt;margin:0}header p{font-size:9.5pt}
  .moe{background:none;border:1px solid #000;border-radius:0;padding:4px 8px;margin-top:6px;font-size:9.5pt}
  .card{border:0;padding:0;margin-top:6px}.card h2{font-size:12pt;margin:0 0 4px}
- table.kt{font-size:10.4pt;line-height:1.38}.kt th,.kt td{border:1px solid #000;padding:4px 6px}
+ table.kt{font-size:9.9pt;line-height:1.3}.kt th,.kt td{border:1px solid #000;padding:3px 5px}
+ .kt tr.dh{break-after:avoid;page-break-after:avoid}.kt tr.lad{break-inside:avoid}
+ .when{margin-top:6px;gap:6px}.when div{padding:4px;font-size:9.5pt;border-radius:6px}.when .ex{font-size:10.5pt}
  .kt thead th{background:none;color:#000}.kt tr.dh th{background:none;color:#000;border-right:1px solid #000;font-size:10pt;padding:3px 6px}
  .kt tr{break-inside:avoid}.kt a,.kt .nov{color:#000;font-weight:400}
  .notin{border:1px solid #000;border-radius:0;padding:4px 8px;font-size:9.5pt;break-inside:avoid}.notin b{color:#000}
+ .leg{color:#000;font-size:9pt;margin:0 0 3px}.kt td.lvc .lv{color:#000}
+ .kt tr.lad td{padding:3px 4px}.lt{color:#000;font-size:8.5pt;margin-bottom:2px}.ladder{gap:3px}
+ .lc{background:#fff!important;border:1px solid #000;border-radius:0;padding:2px 4px;font-size:8.4pt;line-height:1.25}
+ .lc.on{border:2.5px solid #000}.lc.lit{border:1px dashed #000}.lh,.la,.tg,.lc.lit .tg{color:#000}
  footer{padding:6px 0 0;font-size:9pt;border-top:1px solid #000;margin-top:8px}
 }
 """
