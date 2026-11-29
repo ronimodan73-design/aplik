@@ -60,7 +60,9 @@ def info(k):
 out = []
 for r in P:
     if r[0] == 'h': out.append(f'<h3>{r[1]}</h3>'); continue
-    if r[0] in ('e', 'x'): out.append(f'<div class="ev {r[0]}">{html.escape(r[1])}</div>'); continue
+    if r[0] in ('e', 'x'):
+        lk = f' <a class="b" style="display:block;margin-top:6px" href="{S}dec/exam_letter.html" target="_blank">✉️ מכתב לתלמידים ולהורים: איפה לחזור</a>' if r[0] == 'x' and os.path.exists(os.path.join(Z, 'dec', 'exam_letter.html')) else ''
+        out.append(f'<div class="ev {r[0]}">{html.escape(r[1])}{lk}</div>'); continue
     d, day, hrs, area, t, pg, k = r
     ready = k and os.path.exists(os.path.join(Z, k + '.html'))
     btn = (f'<div class="bt"><a class="b d" href="{S}{k}.html#deck" target="_blank">▶ מצגת</a>'
