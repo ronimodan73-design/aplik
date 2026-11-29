@@ -190,7 +190,7 @@ from fgraph_print import fgraph4
 def G4(**k):
     k.setdefault('u', 3.4); return fgraph4(**k)
 lesson(
- n=4, month='דצמבר', week='שבוע 3 · 15.12–17.12',
+ n=4, month='דצמבר', week='שבוע 2 · 15.12–17.12',
  title='הפונקציה הקווית y = mx + b', pages='100–105',
  kid=dict(topic='הפונקציה הקווית $y=m·x+b$ (פרק 2)',
           goal='למצוא בכלל את השיפוע $m$ ואת $b$, ולדעת איפה הגרף חותך את ציר $y$.',
