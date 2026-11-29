@@ -41,3 +41,44 @@ def fgraph(xmax=6, ymax=30, ystep=5, xstep=1, lines=(), pts=(), xl='x', yl='y', 
             s.append(f'<circle cx="{X(x):.2f}" cy="{Y(y):.2f}" r="0.9" fill="{INK}"/>')
     s.append('</svg>')
     return ''.join(s)
+
+def fgraph4(xr=(-5, 5), yr=(-10, 10), ystep=2, lines=(), pts=(), labels=(), u=4.0, uy=None, color=False, empty=False, bpts=()):
+    """מערכת צירים בכל ארבעת הרביעים: קווים y=m·x+b, נקודות, ונקודות חיתוך עם ציר y (bpts) מודגשות."""
+    x0, x1 = xr; y0, y1 = yr
+    uy = uy or u
+    nx, ny = x1 - x0, (y1 - y0) // ystep
+    pad = 6.0
+    W = nx * u + 2 * pad + 4; H = ny * uy + 2 * pad
+    X = lambda x: pad + (x - x0) * u
+    Y = lambda y: pad + (y1 - y) / ystep * uy
+    LC = ['#1971c2', '#e8590c', '#2b8a3e'] if color else [INK, INK, INK]
+    DS = ['', ' stroke-dasharray="2 1.2"', ' stroke-dasharray="0.8 0.9"']
+    s = [f'<svg class="dg" direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {H:.1f}" width="{W:.1f}mm" height="{H:.1f}mm" font-family="Arial" fill="{INK}">']
+    for i in range(nx + 1):
+        s.append(f'<line x1="{X(x0+i):.2f}" y1="{Y(y1):.2f}" x2="{X(x0+i):.2f}" y2="{Y(y0):.2f}" stroke="#b0b0b0" stroke-width="0.14"/>')
+    for j in range(ny + 1):
+        s.append(f'<line x1="{X(x0):.2f}" y1="{Y(y0+j*ystep):.2f}" x2="{X(x1):.2f}" y2="{Y(y0+j*ystep):.2f}" stroke="#b0b0b0" stroke-width="0.14"/>')
+    s.append(f'<line x1="{X(x0)-1:.2f}" y1="{Y(0):.2f}" x2="{X(x1)+3:.2f}" y2="{Y(0):.2f}" stroke="{INK}" stroke-width="0.45"/>')
+    s.append(f'<line x1="{X(0):.2f}" y1="{Y(y0)+1:.2f}" x2="{X(0):.2f}" y2="{Y(y1)-3:.2f}" stroke="{INK}" stroke-width="0.45"/>')
+    s.append(f'<path d="M{X(x1)+3:.2f} {Y(0):.2f} l-2 -1.1 v2.2z M{X(0):.2f} {Y(y1)-3:.2f} l-1.1 2 h2.2z" fill="{INK}"/>')
+    s.append(f'<text x="{X(x1)+3.4:.2f}" y="{Y(0)+3.4:.2f}" font-size="3.2" font-style="italic" font-family="Times New Roman">x</text>')
+    s.append(f'<text x="{X(0)+1.4:.2f}" y="{Y(y1)-2.2:.2f}" font-size="3.2" font-style="italic" font-family="Times New Roman">y</text>')
+    for i in range(x0, x1 + 1):
+        if i: s.append(f'<text x="{X(i):.2f}" y="{Y(0)+2.9:.2f}" font-size="2.1" text-anchor="middle">{str(i).replace("-", "−")}</text>')
+    for j in range(ny + 1):
+        v = y0 + j * ystep
+        if v: s.append(f'<text x="{X(0)-0.8:.2f}" y="{Y(v)+0.8:.2f}" font-size="2.1" text-anchor="end">{str(v).replace("-", "−")}</text>')
+    s.append(f'<text x="{X(0)-0.8:.2f}" y="{Y(0)+2.9:.2f}" font-size="2.1" text-anchor="end">0</text>')
+    if not empty:
+        for k, (m, b) in enumerate(lines):
+            xs = [x for x in (x0, x1)]
+            # חיתוך הקו בגבולות התרשים
+            a_ = max(x0, (y0 - b) / m if m > 0 else (y1 - b) / m) if m else x0
+            b_ = min(x1, (y1 - b) / m if m > 0 else (y0 - b) / m) if m else x1
+            s.append(f'<line x1="{X(a_):.2f}" y1="{Y(m*a_+b):.2f}" x2="{X(b_):.2f}" y2="{Y(m*b_+b):.2f}" stroke="{LC[k%3]}" stroke-width="0.6"{DS[k%3]}/>')
+            if k < len(labels):
+                lx = b_ - 0.6 - 1.4 * k; s.append(f'<text x="{X(lx):.2f}" y="{Y(m*lx+b)-1.6:.2f}" font-size="2.6" font-weight="700" text-anchor="end" fill="{LC[k%3]}">{labels[k]}</text>')
+        for x, y in pts: s.append(f'<circle cx="{X(x):.2f}" cy="{Y(y):.2f}" r="0.8" fill="{INK}"/>')
+        for k, by in enumerate(bpts): s.append(f'<circle cx="{X(0):.2f}" cy="{Y(by):.2f}" r="1.1" fill="#fff" stroke="{LC[k%3]}" stroke-width="0.6"/>')
+    s.append('</svg>')
+    return ''.join(s)
