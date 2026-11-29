@@ -123,7 +123,7 @@ def blocks(L):
         if not rows or L.get('kid'): return []
         tr = ''.join(f'<tr><td>{m("$"+str(p)+"$")}</td><td>{m("$"+str(e)+"$")}</td><td>{m(s)}</td></tr>' for p, e, s in rows)
         return [('book', f'<div class="book"><b>{label}</b><table class="meta"><tr><th style="width:16%">עמוד</th><th style="width:16%">תרגיל</th><th>סעיפים</th></tr>{tr}</table></div>')]
-    out = [('head', head), ('h2', '<h2>בכיתה <small>קודם התרגילים מהספר (בראש הדף), ואחריהם 10 משימות</small></h2>' if bk.get('cls') else '<h2>בכיתה <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
+    out = [('head', head), ('h2', '<h2 id="class">בכיתה <small>קודם התרגילים מהספר (בראש הדף), ואחריהם 10 משימות</small></h2>' if bk.get('cls') else '<h2 id="class">בכיתה <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
     out += book('cls', 'לב השיעור – פותרים בכיתה מתוך ספר משבצת ז׳:')
     if L.get('core'):
         C = L['core']
@@ -138,7 +138,7 @@ def blocks(L):
     if L.get('lit'):  # משימת אוריינות קצרה מהחיים (נוספת על 10 המשימות, לא חובה)
         lq = question(0, dict(lv=1, t=L['lit']['t'], a='', must=False, parts=[], lines=L['lit'].get('lines', 2), fig=L['lit'].get('fig')))
         out += [('q', re.sub(r'<div class="qh">.*?</div>', '<div class="qh"><span class="n">משימת אוריינות</span><span class="lv">📖 קוראים, מתרגמים לתרגיל ופותרים</span></div>', lq, count=1, flags=re.S))]
-    out += [('h2', '<h2>בבית <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
+    out += [('h2', '<h2 id="home">בבית <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
     out += book('home', 'מהספר לבית:')
     out += [('q', question(i + 1, q)) for i, q in enumerate(L['home'])]
     return out
