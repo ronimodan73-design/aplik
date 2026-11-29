@@ -44,7 +44,7 @@ L = dict(
 L['hook'] = dict(e='🍊', q='$1$ ק״ג תפוזים עולה $5$ ₪. איך יודעים מה המחיר של כל כמות, בלי לחשב כל פעם?', t='גרף אחד עונה על כל השאלות האלה.')
 # טקסטים לכיתה, לבית ולשיעור כפול (אחידים בדף העבודה, במערך ובשקפים)
 L['in_class'] = '<b>לב השיעור:</b> ספר עמ׳ <span class="m">82</span> תרגיל <span class="m">4</span>. ממשיכים: עמ׳ <span class="m">85</span> תרגיל <span class="m">8</span> (א, ב, ג). ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
-L['at_home'] = 'ספר עמ׳ <span class="m">85</span> תרגיל <span class="m">8</span> (ה, ט), ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה.'
+L['at_home'] = 'ספר עמ׳ <span class="m">85</span> תרגיל <span class="m">8</span> (ה, ט), ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="https://moodlemoe.lms.education.gov.il/mod/quiz/view.php?id=2083858">קריאת גרף</a>" · רשות: "<a href="https://moodlemoe.lms.education.gov.il/mod/quiz/view.php?id=2083851">האם פונקציה? ייצוג בטבלה</a>".'
 L['double'] = 'עמ׳ <span class="m">85</span> תרגיל <span class="m">8</span> (ד, ו, ז, ח); עמ׳ <span class="m">83</span> תרגיל <span class="m">5</span>.'
 L['reason'] = '"$y=5·x$, כי כל ק״ג עולה $5$ ₪, ולכן מכפילים את מספר הק״ג ב־$5$."'
 L['plan'] = [(t, L['at_home'] if 'שיעורי בית' in t else d) for t, d in L['plan']]

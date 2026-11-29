@@ -43,7 +43,7 @@ L = dict(
  ])
 L['hook'] = dict(e='🚗', q='מכונית נוסעת שעה אחרי שעה. איך רואים בגרף כמה מהר היא נוסעת?', t='התשובה מסתתרת ב"מדרגה" אחת קטנה.')
 L['in_class'] = '<b>לב השיעור:</b> ספר עמ׳ <span class="m">88</span> המשימה "שיפוע". ממשיכים: עמ׳ <span class="m">89</span> המשימה "שיפועים שונים" (א, ב, ה). ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
-L['at_home'] = 'ספר עמ׳ <span class="m">94</span> תרגילים <span class="m">1</span>, <span class="m">2</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה.'
+L['at_home'] = 'ספר עמ׳ <span class="m">94</span> תרגילים <span class="m">1</span>, <span class="m">2</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="https://moodlemoe.lms.education.gov.il/mod/quiz/view.php?id=2083893">זיהוי מדרגה מתוך גרף</a>" · רשות: "<a href="https://moodlemoe.lms.education.gov.il/mod/quiz/view.php?id=2083818">זיהוי פונקציה עולה או יורדת</a>".'
 L['double'] = 'עמ׳ <span class="m">91</span> המשימה "שיפוע שלילי" (א); עמ׳ <span class="m">95</span> תרגיל <span class="m">4</span>.'
 L['reason'] = '"$y=50·x$, כי בכל שעה המכונית עוברת $50$ ק״מ: גובה המדרגה הוא $50$."'
 L['plan'] = [(t, L['at_home'] if 'שיעורי בית' in t else d) for t, d in L['plan']]
