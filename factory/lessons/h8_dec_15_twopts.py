@@ -42,7 +42,7 @@ L = dict(
 L['hook'] = dict(e='🚕', q='$2$ ק״מ במונית עלו $16$ ₪, ו־$5$ ק״מ עלו $28$ ₪. כמה עולה ק״מ, וכמה הפתיחה?', t='היום נמצא משוואה משתי נקודות.')
 L['in_class'] = '<b>לב השיעור:</b> ספר א׳ עמ׳ <span class="m">124</span> המשימה "מוצאים משוואה". ממשיכים: עמ׳ <span class="m">125</span> תרגילים <span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>. ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
 L['double'] = 'עמ׳ <span class="m">125</span> תרגילים <span class="m">5</span>, <span class="m">6</span>.'
-L['at_home'] = f'ספר א׳ עמ׳ <span class="m">125</span> תרגיל <span class="m">4</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="{MB}2083954">מציאת משוואת ישר לפי נקודה ושיפוע</a>".'
+L['at_home'] = f'ספר א׳ עמ׳ <span class="m">125</span> תרגיל <span class="m">4</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="{MB}2083964">מציאת משוואת ישר העובר דרך שתי נקודות</a>".'
 L['reason'] = '"$b=12$, כי הנקודה $(1,9)$ על הישר: $9=−3·1+b$, ולכן $b=12$. בדיקה: $−3·2+12=6$."'
 L["plan"] = [(t, L["at_home"] if "שיעורי בית" in t else d) for t, d in L["plan"]]
 for _s in L["slides"]:

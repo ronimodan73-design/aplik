@@ -40,7 +40,7 @@ L = dict(
  ])
 L['hook'] = dict(e='📰', q='"השכר הממוצע בחברה $12600$ ₪", אבל רוב העובדים מרוויחים $6000$. איך זה ייתכן?', t='היום: בוחרים את המדד הנכון.')
 L['in_class'] = '<b>לב השיעור:</b> ספר ב׳ עמ׳ <span class="m">518</span> תרגיל <span class="m">4</span>. ממשיכים: עמ׳ <span class="m">502</span> תרגיל <span class="m">5</span>; עמ׳ <span class="m">518</span> תרגיל <span class="m">2</span>. ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
-L['at_home'] = 'ספר ב׳ עמ׳ <span class="m">505</span> תרגיל <span class="m">10</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה.'
+L['at_home'] = f'ספר ב׳ עמ׳ <span class="m">505</span> תרגיל <span class="m">10</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="{MB}2084065">סיכום שלושת המדדים</a>".'
 L['reason'] = '"החציון $14$, כי בסדרה של $6$ נתונים שני האמצעיים הם $13$ ו־$15$, ו־$(13+15):2=14$."'
 L["plan"] = [(t, L["at_home"] if "שיעורי בית" in t else d) for t, d in L["plan"]]
 for _s in L["slides"]:

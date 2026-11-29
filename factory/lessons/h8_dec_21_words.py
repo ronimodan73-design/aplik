@@ -42,7 +42,7 @@ L = dict(
 L['hook'] = dict(e='🍽️', q='משפחה שילמה $300$ ₪, השאירה טיפ וקיבלה עודף. איך מגלים מה עלתה ארוחת ילדים?', t='היום: מסיפור למשוואה.')
 L['in_class'] = '<b>לב השיעור:</b> ספר א׳ עמ׳ <span class="m">270</span> "ארוחה במסעדה". ממשיכים: עמ׳ <span class="m">274</span> תרגילים <span class="m">1</span>, <span class="m">2</span>. ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
 L['double'] = 'עמ׳ <span class="m">274</span> תרגילים <span class="m">3</span>, <span class="m">5</span>.'
-L['at_home'] = 'ספר א׳ עמ׳ <span class="m">274</span> תרגיל <span class="m">4</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה.'
+L['at_home'] = f'ספר א׳ עמ׳ <span class="m">274</span> תרגיל <span class="m">4</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="{MB}2083837">מעבר מייצוג מילולי לכתיב אלגברי</a>".'
 L['reason'] = '"ארוחה רגילה $55$ ₪, כי $2x+3(x−15)=230$ נותן $x=55$, ובבדיקה $110+120=230$."'
 L["plan"] = [(t, L["at_home"] if "שיעורי בית" in t else d) for t, d in L["plan"]]
 for _s in L["slides"]:

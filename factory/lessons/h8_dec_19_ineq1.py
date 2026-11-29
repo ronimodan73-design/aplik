@@ -42,7 +42,7 @@ L = dict(
 L['hook'] = dict(e='🍿', q='יש לך $50$ ₪. כרטיס עולה $32$ ₪ ופופקורן $6$ ₪. כמה פופקורן אפשר לקנות?', t='היום: פותרים אי־שוויון.')
 L['in_class'] = '<b>לב השיעור:</b> ספר א׳ עמ׳ <span class="m">146</span> תרגיל <span class="m">2</span>. ממשיכים: עמ׳ <span class="m">150</span> תרגיל <span class="m">6</span>; עמ׳ <span class="m">152</span> תרגילים <span class="m">15</span>, <span class="m">16</span>. ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
 L['double'] = 'עמ׳ <span class="m">152</span> תרגילים <span class="m">24</span>, <span class="m">25</span>, <span class="m">26</span>.'
-L['at_home'] = 'ספר א׳ עמ׳ <span class="m">152</span> תרגילים <span class="m">17</span>, <span class="m">20</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה.'
+L['at_home'] = f'ספר א׳ עמ׳ <span class="m">152</span> תרגילים <span class="m">17</span>, <span class="m">20</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="{MB}2084032">פתרון אי־שוויון אלגברי 1</a>".'
 L['reason'] = '"$x<−4$, כי חילקנו את שני האגפים ב־$−2$, מספר שלילי, ולכן הסימן התהפך. בדיקה: $x=−5$ ⟵ $10>8$."'
 L["plan"] = [(t, L["at_home"] if "שיעורי בית" in t else d) for t, d in L["plan"]]
 for _s in L["slides"]:

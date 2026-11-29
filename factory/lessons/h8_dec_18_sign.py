@@ -43,7 +43,7 @@ L = dict(
 L['hook'] = dict(e='🌡️', q='בחורף הטמפרטורה בלילה מתחת לאפס, וביום מעל. איך נדע מהגרף מתי בדיוק היא עוברת את האפס?', t='היום: נקודת האפס וחיוביות.')
 L['in_class'] = '<b>לב השיעור:</b> ספר א׳ עמ׳ <span class="m">134</span> תרגיל <span class="m">21</span>. ממשיכים: עמ׳ <span class="m">133</span> תרגילים <span class="m">1</span>, <span class="m">3</span>, <span class="m">4</span>; עמ׳ <span class="m">134</span> תרגיל <span class="m">19</span>. ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
 L['double'] = 'עמ׳ <span class="m">134</span> תרגילים <span class="m">22</span>, <span class="m">20</span>.'
-L['at_home'] = 'ספר א׳ עמ׳ <span class="m">133</span> תרגילים <span class="m">2</span>, <span class="m">5</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה.'
+L['at_home'] = f'ספר א׳ עמ׳ <span class="m">133</span> תרגילים <span class="m">2</span>, <span class="m">5</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="{MB}2083870">חיוביות ושליליות לפי גרף</a>".'
 L['reason'] = '"הפונקציה חיובית עבור $x<2$, כי הישר יורד ונקודת האפס $(2,0)$: משמאל לה הגרף מעל ציר $x$."'
 L["plan"] = [(t, L["at_home"] if "שיעורי בית" in t else d) for t, d in L["plan"]]
 for _s in L["slides"]:

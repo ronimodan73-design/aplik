@@ -43,7 +43,7 @@ L = dict(
 L['hook'] = dict(e='📱', q='חברה א׳: $30$ ₪ קבוע. חברה ב׳: $5$ ₪ לכל GB. מתי ב׳ זולה יותר?', t='היום: אי־שוויון בעזרת גרפים.')
 L['in_class'] = '<b>לב השיעור:</b> ספר א׳ עמ׳ <span class="m">146</span> תרגיל <span class="m">1</span>. ממשיכים: עמ׳ <span class="m">149</span> תרגילים <span class="m">1</span>, <span class="m">2</span>; עמ׳ <span class="m">150</span> תרגיל <span class="m">3</span>. ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
 L['double'] = 'עמ׳ <span class="m">150</span> תרגילים <span class="m">4</span>, <span class="m">5</span>.'
-L['at_home'] = 'ספר א׳ עמ׳ <span class="m">152</span> תרגילים <span class="m">19</span>, <span class="m">23</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה.'
+L['at_home'] = f'ספר א׳ עמ׳ <span class="m">152</span> תרגילים <span class="m">19</span>, <span class="m">23</span>, ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="{MB}2084031">פתרון גרפי לאי שוויון</a>".'
 L['reason'] = '"$f(x)>g(x)$ עבור $x<−2$, כי משמאל לנקודת המפגש $(−2,6)$ הגרף של $f$ מעל הקו $y=6$."'
 L["plan"] = [(t, L["at_home"] if "שיעורי בית" in t else d) for t, d in L["plan"]]
 for _s in L["slides"]:

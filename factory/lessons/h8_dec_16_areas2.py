@@ -43,7 +43,7 @@ L = dict(
 L['hook'] = dict(e='🛤️', q='שני שבילים יוצאים מעמוד ב־$(0,6)$ אל הכביש ב־$(−4,0)$ וב־$(4,0)$. מה שטח החלקה?', t='היום: משולש בין שני ישרים לציר $x$.')
 L['in_class'] = '<b>לב השיעור:</b> ספר א׳ עמ׳ <span class="m">161</span> תרגיל <span class="m">9</span>. ממשיכים: עמ׳ <span class="m">161</span> תרגיל <span class="m">7</span> (א, ג). ואחר כך משימות <span class="m">1</span> עד <span class="m">10</span> בדף העבודה.'
 L['double'] = 'עמ׳ <span class="m">161</span> תרגיל <span class="m">8</span> (ב, ה, ו).'
-L['at_home'] = 'ספר א׳ עמ׳ <span class="m">162</span> תרגיל <span class="m">10</span> (א–ד), ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה.'
+L['at_home'] = f'ספר א׳ עמ׳ <span class="m">162</span> תרגיל <span class="m">10</span> (א–ד), ומשימות <span class="m">11</span> עד <span class="m">20</span> בדף העבודה. 💻 משימת מודל (חובה): "<a href="{MB}2083915">נקודות חיתוך וחישובי שטחים</a>".'
 L['reason'] = '"השטח $6$, כי הבסיס על ציר $x$ מ־$(−4,0)$ עד $(2,0)$ הוא $6$, הגובה עד $B(0,−2)$ הוא $2$, ו־$6·2:2=6$."'
 L["plan"] = [(t, L["at_home"] if "שיעורי בית" in t else d) for t, d in L["plan"]]
 for _s in L["slides"]:
