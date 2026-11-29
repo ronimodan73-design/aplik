@@ -63,7 +63,7 @@ body{font-family:'Heebo','Rubik',Arial,sans-serif;direction:rtl;color:#16202c;ba
 .sl h2{font-family:'Rubik';font-size:1.45em;margin:0;color:#ffd166}
 .sl .k{background:#ffffff14;border-radius:14px;padding:.4em .8em}
 .sl .step{opacity:0;transition:opacity .5s}.sl .step.v{opacity:1}
-.sl svg{max-height:62vh;flex:none;width:auto;background:#fff;border-radius:12px}
+.sl svg{max-height:62vh;flex:none;width:auto;background:#fff;border-radius:12px}.sl svg.dg{height:56vh;padding:1vh}
 .sl .row{display:flex;gap:4vw;align-items:center;width:100%}.sl .row>div{flex:1}
 .sl .why{font-size:.75em;color:#bcd3f5}
 .dbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font:600 16px 'Rubik'}
@@ -96,16 +96,16 @@ def qhtml(i, q):
 
 def wpage(L, title, qs, pn, total):
     body = ''.join(qhtml(i + 1, q) for i, q in enumerate(qs))
-    return (f'<div class="page"><div class="hd"><img src="{LOGO}"><div><div class="u">{L["unit"]} · כיתה ז׳</div>'
+    return (f'<div class="page"><div class="hd"><img src="{LOGO}"><div><div class="u">{L["unit"]} · כיתה {L.get("grade","ז׳")}</div>'
             f'<h1>{L["title"]}</h1></div></div><div class="nm">שם התלמיד/ה: <u>&nbsp;</u></div>'
-            f'<div class="sec">{title}</div>{body}<div class="ft"><span>שחקים · מתמטיקה ז׳</span>'
+            f'<div class="sec">{title}</div>{body}<div class="ft"><span>שחקים · מתמטיקה {L.get("grade","ז׳")}</span>'
             f'<span>ערכה: רוני מודן · עמוד {pn} מתוך {total}</span></div></div>')
 
 def build(mod, out):
     L = importlib.import_module(mod).L
     if L.get('book') and L.get('slides'):
         B = L['book']
-        src = f'ספר משבצת ז׳ · עמ׳ {B["page"]} · {("תרגיל " if str(B["ex"])[:1].isdigit() else "") + str(B["ex"])}'
+        src = f'ספר משבצת {L.get("grade","ז׳")} · עמ׳ {B["page"]} · {("תרגיל " if str(B["ex"])[:1].isdigit() else "") + str(B["ex"])}'
         sq = dict(h='⭐ השאלה הכי חשובה היום', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
                   steps=[B['q'], 'חשבו לבד דקה אחת: מה הרעיון שיעזור לנו כאן? (לחצו על השעון)'], timer=60, svg=B.get('svg', ''))
         ss = dict(h='⭐ פותרים יחד, צעד אחר צעד', p=f'<div style="font-size:.8em;color:#d9480f;font-weight:700">{src}</div>',
@@ -148,7 +148,7 @@ def build(mod, out):
     ws = (wpage(L, 'בכיתה', L['cls'], 1, total) + wpage(L, 'בבית', L['home'], 2, total) +
           f'<div class="page"><div class="hd"><img src="{LOGO}"><div><div class="u">{L["unit"]}</div><h1>תשובות לבדיקה עצמית</h1></div></div>'
           f'<div class="sec">בכיתה</div><div class="ak">{ak(L["cls"],"")}</div><div class="sec">בבית</div><div class="ak">{ak(L["home"],"")}</div>'
-          f'<div class="ft"><span>שחקים · מתמטיקה ז׳</span><span>ערכה: רוני מודן · עמוד 3 מתוך 3</span></div></div>')
+          f'<div class="ft"><span>שחקים · מתמטיקה {L.get("grade","ז׳")}</span><span>ערכה: רוני מודן · עמוד 3 מתוך 3</span></div></div>')
     if L.get('sheet_url'): ws = ''
     idea = f'<div class="card" style="border:2px solid #d9770b"><h2>💡 הרעיון המתמטי של השיעור</h2><div style="font-size:17px;line-height:1.6">{m(L["idea"])}</div></div>' if L.get('idea') else ''
     book = ''
@@ -166,9 +166,9 @@ def build(mod, out):
                   '<button class="go g" onclick="window.print()">🖨️ הדפסת דף העבודה</button>'
                   '<button class="go" style="background:#4a5563" onclick="document.body.classList.toggle(\'p\')">👁️ הצגת דף העבודה במסך</button></div>')
     html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{L["title"]} – כיתה ז׳</title><style>{CSS}</style></head><body>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{L["title"]} – כיתה {L.get("grade","ז׳")}</title><style>{CSS}</style></head><body>
 <div class="wrap">
-<div class="top"><img src="{LOGO}"><div><h1>{L["title"]}</h1><div class="s">{L["unit"]} · 📖 משבצת ז׳ עמ׳ <span class="m">{L["pages"]}</span> · {L["week"]}</div></div></div>
+<div class="top"><img src="{LOGO}"><div><h1>{L["title"]}</h1><div class="s">{L["unit"]} · 📖 משבצת {L.get("grade","ז׳")} עמ׳ <span class="m">{L["pages"]}</span> · {L["week"]}</div></div></div>
 <div class="quick"><button class="q1" onclick="openDeck()">▶ מצגת ללוח</button>{('<a class="q2" href="' + L["sheet_url"] + '" target="_blank" rel="noopener">🖨️ דף עבודה</a>') if L.get("sheet_url") else ''}<a class="q3" href="#plan">📘 מערך השיעור</a></div>
 {idea}<div class="card"><h2>🎯 מטרות השיעור</h2><ul>{li(L["goals"])}</ul></div>
 <div class="card"><h2>📚 מושגים</h2><div class="cpt">{''.join(f'<div><b>{a}</b> – {m(b)}</div>' for a,b in L["concepts"])}</div></div>

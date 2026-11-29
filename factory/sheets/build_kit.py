@@ -105,7 +105,7 @@ def question(i, qq):
 def blocks(L):
     """list of (kind, html). kind: head | h2 | q | ans"""
     head = (f'<h1>{L.get("tag") or "שיעור " + str(L["n"])}: {L["title"]}</h1>'
-            f'<div class="sub">משימות לכיתה ולבית · ספר משבצת ז׳, עמ׳ {m("$"+L["pages"]+"$")} · {L["week"]}</div>'
+            f'<div class="sub">משימות לכיתה ולבית · ספר משבצת {L.get("grade","ז׳")}, עמ׳ {m("$"+L["pages"]+"$")} · {L["week"]}</div>'
             + (f'<table class="meta"><tr><th style="width:12%">שם</th><td style="width:30%"></td><th style="width:12%">תאריך הגשה</th><td style="width:12%"></td><th style="width:14%">כמה זמן לקח לי</th><td></td></tr></table>' if L.get('kid') else
                f'<table class="meta"><tr><th style="width:34%">שם התלמיד/ה</th><th style="width:20%">תאריך הגשה</th><th style="width:20%">כמה זמן לקח לי</th><th>הערות</th></tr><tr><td></td><td></td><td></td><td></td></tr></table>')
             + ((f'<table class="meta kid"><tr><th style="width:13%">נושא</th><td>{m(L["kid"]["topic"])}</td><th style="width:10%">עמודים</th><td style="width:16%">{m("$"+L["pages"]+"$")}</td></tr>'
@@ -124,7 +124,7 @@ def blocks(L):
         tr = ''.join(f'<tr><td>{m("$"+str(p)+"$")}</td><td>{m("$"+str(e)+"$")}</td><td>{m(s)}</td></tr>' for p, e, s in rows)
         return [('book', f'<div class="book"><b>{label}</b><table class="meta"><tr><th style="width:16%">עמוד</th><th style="width:16%">תרגיל</th><th>סעיפים</th></tr>{tr}</table></div>')]
     out = [('head', head), ('h2', f'<h2 id="class">בכיתה <small>קודם התרגילים מהספר (בראש הדף), ואחריהם משימות 1–{len(L["cls"])}</small></h2>' if bk.get('cls') else f'<h2 id="class">בכיתה <small>משימות 1–{len(L["cls"])} · מתחילים במשימות החובה</small></h2>')]
-    out += book('cls', 'לב השיעור – פותרים בכיתה מתוך ספר משבצת ז׳:')
+    out += book('cls', f'לב השיעור – פותרים בכיתה מתוך ספר משבצת {L.get("grade","ז׳")}:')
     if L.get('core'):
         C = L['core']
         qh = question(0, dict(lv=1, t=C['t'], a='', must=False, parts=C['parts'], lines=C.get('lines'), fig=C.get('fig')))
@@ -132,7 +132,7 @@ def blocks(L):
         for lt in C.get('letters', []):  # book letters (e.g. א, ה, ז) instead of א, ב, ג
             qh = re.sub(r'<b>[א-ת]{1,2}\.</b>(?=<span)', f'<b>{lt}{"" if lt.endswith(")") else "#"}</b>', qh, count=1)  # "(א)" בלי נקודה
         qh = qh.replace('#</b>', '.</b>')
-        qh = re.sub(r'<div class="qh">.*?</div>', f'<div class="qh"><span class="n">לב השיעור</span><span class="lv">ספר משבצת ז׳ · עמ׳ {C["page"]} · {("תרגיל " if str(C["ex"])[:1].isdigit() else "") + str(C["ex"])}</span></div>', qh, count=1, flags=re.S)
+        qh = re.sub(r'<div class="qh">.*?</div>', f'<div class="qh"><span class="n">לב השיעור</span><span class="lv">ספר משבצת {L.get("grade","ז׳")} · עמ׳ {C["page"]} · {("תרגיל " if str(C["ex"])[:1].isdigit() else "") + str(C["ex"])}</span></div>', qh, count=1, flags=re.S)
         out += [('q', qh)]
     out += [('q', question(i + 1, q)) for i, q in enumerate(L['cls'])]
     if L.get('lit'):  # משימת אוריינות קצרה מהחיים (נוספת על 10 המשימות, לא חובה)
@@ -178,7 +178,7 @@ FIT = """<script>(function(){function f(){var z=Math.min(1,(innerWidth-8)/(210*9
 addEventListener('load',f);addEventListener('resize',f);addEventListener('beforeprint',function(){document.querySelectorAll('.pg').forEach(function(e){e.style.zoom=1})});addEventListener('afterprint',f)})();</script>"""
 
 def rh(L, label):
-    return f'<div class="rh"><span>מתמטיקה ז׳ · {L["month"]} · {L.get("tag") or "שיעור " + str(L["n"])}{label}</span><img src="{LOGO}" alt="שחקים"></div>'
+    return f'<div class="rh"><span>מתמטיקה {L.get("grade","ז׳")} · {L["month"]} · {L.get("tag") or "שיעור " + str(L["n"])}{label}</span><img src="{LOGO}" alt="שחקים"></div>'
 
 def ft(pn, tot):
     return f'<div class="ft"><span>ערכה: רוני מודן · שחקים</span><span>עמוד {pn} מתוך {tot}</span></div>'
@@ -253,7 +253,7 @@ def build(mod, n, out):
         html += page_html(L, items, i + 1, tot)
     if not merge:
         html += page_html(L, [answers(L) + '<div class="draft"><b>טיוטה</b><div class="wl"></div></div>'], tot, tot, ' · תשובות')
-    name = f'משימות לכיתה ולבית · {L.get("tag") or "שיעור " + str(n)}: {L["title"]} · ז׳'
+    name = f'משימות לכיתה ולבית · {L.get("tag") or "שיעור " + str(n)}: {L["title"]} · ' + L.get('grade','ז׳')
     bar = (f'<div class="bar"><b>{name}</b><button onclick="print()">🖨️ הדפסה</button>'
            f'<a href="L{n}.pdf" download>⬇️ קובץ PDF</a></div>')
     sp = os.path.join(out, f'L{n}.html'); tp = os.path.join(out, f'L{n}_teacher.html')
