@@ -12,7 +12,7 @@ MONTH = {
  'dec': dict(name='דצמבר', glob='z7_dec_[0-9]*.py', base='dec',
    notes=['🕎 חופשת חנוכה: <span class="m">6.12–12.12</span>, אין לימודים.',
           'בכל שבוע: 3 שיעורי מספרים ו־2 שיעורי גאומטריה. לב השיעור נפתר בכיתה, ואחריו התרגילים מהספר ודף העבודה.']),
- 'jan': dict(name='ינואר', glob='z7_jan_[0-9]*.py', base='jan',
+ 'jan': dict(name='ינואר', glob='z7_jan_[0-9]*.py', base='jan', feb=(16, 17, 18),
    notes=['📝 מבחן מחצית א׳: יום ראשון <span class="m">17.1</span> (70 דקות). שני השיעורים שלפניו מוקדשים לחזרה.',
           '📌 <span class="m">21.1</span> חלוקת תעודות: אין שיעור גאומטריה בשבוע 3.',
           'בכל שבוע: 3 שיעורי מספרים ואלגברה ו־2 שיעורי גאומטריה. לב השיעור נפתר בכיתה, ואחריו התרגילים מהספר ודף העבודה.']),
@@ -49,12 +49,12 @@ def plan_cards(base):
     sec = {'dec': 'm12', 'jan': 'm01'}[base]
     t = t[t.find(f'id="{sec}"'):]; t = t[:t.find('</section>')]
     out = {}
-    for card in re.findall(r'<div class="ls"[^>]*>(.*?)<a class="full" href="[^"]*/' + base + r'/L(\d\d)\.html"', t):
+    for card in re.findall(r'<div class="ls"[^>]*>((?:(?!<div class="ls").)*?)<a class="full" href="[^"]*/' + base + r'/(L\d\d|extra_\w+)\.html"', t, re.S):
         h, n = card
         pg = re.search(r'class="pg">📖 עמ׳ <span[^>]*>([^<]+)</span>', h)
         g = re.search(r'<div class="goal">🎯 (.*?)</div>', h)
         tt = re.search(r'<div class="tt">(.*?)</div>', h)
-        out[int(n)] = dict(pages=pg.group(1) if pg else None, title=tt.group(1) if tt else None,
+        out[int(n[1:]) if n.startswith('L') else n] = dict(pages=pg.group(1) if pg else None, title=tt.group(1) if tt else None,
                            goal=re.sub(r' dir="ltr"', '', g.group(1)) if g else '',
                            rc='class="rc"' in h)
     return out
@@ -69,11 +69,19 @@ def build(key, out):
     M = MONTH[key]
     rows = {}
     PC = plan_cards(M['base'])
-    for f in sorted(glob.glob(os.path.join(HERE, M['glob']))):
+    files = sorted(glob.glob(os.path.join(HERE, M['glob'])))
+    if key == 'jan':  # טרנספורמציות: חובה בשבוע 4, אחרי המבחן
+        files += [os.path.join(HERE, f'z7_extra_{x}.py') for x in ('05_translation', '17_reflect', '18_rotate')]
+    for f in files:
         mod = os.path.basename(f)[:-3]
         L = importlib.import_module(mod).L
-        n = int(re.search(r'_(\d\d)_', mod).group(1))
+        if 'extra' in mod:
+            n = 'extra_' + mod.split('_')[-1]
+        else:
+            n = int(re.search(r'_(\d\d)_', mod).group(1))
         wk, dates = week_of(L)
+        if key == 'jan' and n in M.get('feb', ()):
+            wk, dates = 9, 'שבוע ראשון של פברואר'
         b = L.get('book') or {}
         ex = b.get('ex', '')
         exs = ('תרגיל ' + ex) if re.match(r'^\d', ex) else ex
@@ -85,7 +93,7 @@ def build(key, out):
             err=wrap_math(m(first_sentence(plain(L.get('error', '')))))))
     body = ''
     for (wk, dates), rs in sorted(rows.items()):
-        body += f'<tr class="wk"><td colspan="5">שבוע {wk} · <span class="m">{dates}</span></td></tr>'
+        body += (f'<tr class="wk"><td colspan="5">עוברים לשבוע הראשון של פברואר</td></tr>' if wk == 9 else f'<tr class="wk"><td colspan="5">שבוע {wk} · <span class="m">{dates}</span></td></tr>')
         for r in rs:
             extra = (f'<div class="g">🎯 {r["goal"]}</div>' if r['goal'] else '') + ('<div class="g">🔄 פותחים ב־5 דקות תזכורת</div>' if r['rc'] else '')
             body += (f'<tr><td class="c">☐</td><td><b>{r["title"]}</b> <span class="u">· {r["unit"]}</span>{extra}</td>'

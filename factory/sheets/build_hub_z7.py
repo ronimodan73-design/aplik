@@ -12,7 +12,7 @@ FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd2f_fGJkRKiPO89PLpTfmiZcGuRrHm
 TEAM = ['לירון קורץ', 'רוני מודן', 'הילי דאובר', 'אבי צוברה', 'ג׳וליה בר', 'דניאלה לוין']
 
 cl = open(os.path.join(Z, 'checklist.html'), encoding='utf-8').read()
-tok = re.finditer(r'<tr class="(wh|hol|exam)[^"]*"><td colspan="5">(.*?)</td></tr>|<tr data-k="((?:dec|jan)/L\d\d)">.*?<td class="t"><a [^>]*>(.*?)</a>.*?<td class="p">(.*?)</td>', cl)
+tok = re.finditer(r'<tr class="(wh|hol|exam)[^"]*"><td colspan="5">(.*?)</td></tr>|<tr data-k="((?:dec|jan)/L\d\d|jan/x_\w+)">.*?<td class="t"><a [^>]*>(.*?)</a>.*?<td class="p">(.*?)</td>', cl)
 strip = lambda x: re.sub('<[^>]+>', '', x or '').strip()
 items, mon, seen_jan = [], 'dec', False
 for m in tok:
@@ -24,7 +24,10 @@ for m in tok:
 
 LTR = lambda x: re.sub(r'(\d[\d.]*–\d[\d.]*)', r'<span dir="ltr" style="unicode-bidi:isolate">\1</span>', html.escape(x))
 def card(k, t, pg):
-    n = int(k.split('L')[1]); L = f'{S}{k}.html'; sh = f'{S}{k[:3]}/sheet_L{n:02d}.html'
+    if '/x_' in k:
+        x = k.split('x_')[1]; n = '↻'; L = f'{S}jan/extra_{x}.html'; sh = f'{S}jan/extra_sheet_{x}.html'
+    else:
+        n = int(k.split('L')[1]); L = f'{S}{k}.html'; sh = f'{S}{k[:3]}/sheet_L{n:02d}.html'
     md = M.get(k)
     mbtn = (f'<a class="b m" href="{MB}{md[0][0]}" target="_blank" rel="noopener" title="{html.escape(md[0][1])}">💻 מודל</a>' if md
             else '<span class="b m dis">💻 אין במודל</span>')

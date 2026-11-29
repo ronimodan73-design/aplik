@@ -9,11 +9,11 @@ import copy
 import kit_content_z7janA as _A
 import kit_content_z7janB as _B
 
-TAG = 'השלמה (רשות)'
+TAG = 'טרנספורמציות'
 FIX = {5: (_A, '328–332'), 17: (_B, '333–341'), 18: (_B, '342–347')}
 
 LESSONS = []
 for _n, (_mod, _pages) in FIX.items():
     _L = copy.deepcopy([x for x in _mod.LESSONS if x['n'] == _n][0])
-    _L.update(tag=TAG, week=TAG, pages=_pages, month='ינואר')
+    _L.update(tag=TAG, week='שבוע 4 · 25.1–28.1', pages=_pages, month='ינואר')
     LESSONS.append(_L)
