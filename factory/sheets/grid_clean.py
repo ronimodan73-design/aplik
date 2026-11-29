@@ -2,7 +2,7 @@
 """מערכת צירים קריאה להדפסה: מספרים קטנים על הצירים, 0 אחד בראשית, ותוויות נקודות עם הילה לבנה מחוץ לצירים."""
 INK = '#111'
 
-def cgrid(n=6, u=5.0, pts=(), poly=None, label_fs=3.6):
+def cgrid(n=6, u=5.0, pts=(), poly=None, label_fs=3.6, tick_fs=1.9):
     W = 2 * n * u + 14; o = n * u + 6
     s = [f'<svg class="dg" direction="ltr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {W:.1f}" width="{W:.1f}mm" height="{W:.1f}mm" font-family="Arial" fill="{INK}">']
     for i in range(-n, n + 1):
@@ -18,9 +18,9 @@ def cgrid(n=6, u=5.0, pts=(), poly=None, label_fs=3.6):
     for i in range(-n, n + 1):
         if i == 0: continue
         t = str(i).replace('-', '−')
-        s.append(f'<text x="{o+i*u:.2f}" y="{o+2.9:.2f}" font-size="1.9" text-anchor="middle">{t}</text>')
-        s.append(f'<text x="{o-0.9:.2f}" y="{o-i*u+0.7:.2f}" font-size="1.9" text-anchor="end">{t}</text>')
-    s.append(f'<text x="{o-0.8:.2f}" y="{o+2.9:.2f}" font-size="1.9" text-anchor="end">0</text>')
+        s.append(f'<text x="{o+i*u:.2f}" y="{o+2.9:.2f}" font-size="{tick_fs}" text-anchor="middle">{t}</text>')
+        s.append(f'<text x="{o-0.9:.2f}" y="{o-i*u+0.7:.2f}" font-size="{tick_fs}" text-anchor="end">{t}</text>')
+    s.append(f'<text x="{o-0.8:.2f}" y="{o+2.9:.2f}" font-size="{tick_fs}" text-anchor="end">0</text>')
     if poly:
         P = [(o + x * u, o - y * u) for x, y in poly]
         s.append('<polygon points="' + ' '.join(f'{p:.2f},{q:.2f}' for p, q in P) + f'" fill="none" stroke="{INK}" stroke-width="0.6"/>')

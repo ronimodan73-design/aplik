@@ -33,14 +33,14 @@ body{font-family:'Heebo','Rubik',Arial,sans-serif;direction:rtl;color:#16202c;ba
 .quick{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}.quick a,.quick button{flex:1 1 30%;min-width:150px;font:700 20px 'Rubik',sans-serif;padding:16px 10px;border:0;border-radius:14px;color:#fff;text-align:center;text-decoration:none;cursor:pointer}.q1{background:#d9480f}.q2{background:#0f8a5f}.q3{background:#1f4e8c}
 #deck{position:fixed;inset:0;background:#0f1b2d;display:none;z-index:9;color:#fff;overflow:hidden}
 #deck:before,#deck:after{content:'';position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;animation:blob 14s ease-in-out infinite alternate}
-#deck:before{background:#3a86ff;top:-25vw;right:-15vw}#deck:after{background:#ff006e;bottom:-30vw;left:-20vw;animation-delay:-7s}
+#deck:before{background:#3a86ff;top:-25vw;right:-15vw}#deck:after{background:#f77f00;bottom:-30vw;left:-20vw;animation-delay:-7s}
 @keyframes blob{to{transform:translate(-12vw,8vw) scale(1.25)}}
-#prog{height:26px;position:relative;flex:none}#prog:before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#ffffff18}#prog i{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,#ffd166,#ff006e);transition:width .5s;display:block}
+#prog{height:26px;position:relative;flex:none}#prog:before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#ffffff18}#prog i{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,#ffd166,#f77f00);transition:width .5s;display:block}
 #prog b{position:absolute;top:0;font-size:22px;transition:left .5s;transform:translateX(-50%) scaleX(-1)}
 .sl .step.v{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pop{0%{opacity:0;transform:translateX(-40px) scale(.85)}100%{opacity:1;transform:none}}
 .sl .step.k{border-inline-start:6px solid var(--ac,#ffd166)}
-.sl .step.k:nth-of-type(4n+1){--ac:#ffd166}.sl .step.k:nth-of-type(4n+2){--ac:#4cc9f0}.sl .step.k:nth-of-type(4n+3){--ac:#80ed99}.sl .step.k:nth-of-type(4n+4){--ac:#ff8fab}
+.sl .step.k:nth-of-type(4n+1){--ac:#ffd166}.sl .step.k:nth-of-type(4n+2){--ac:#4cc9f0}.sl .step.k:nth-of-type(4n+3){--ac:#80ed99}.sl .step.k:nth-of-type(4n+4){--ac:#9b5de5}
 .sl .ans.v{background:#ffd16633;box-shadow:0 0 0 3px #ffd166,0 0 40px #ffd16699;animation:pop .55s cubic-bezier(.2,1.6,.4,1) both,glow 1.6s 0.6s ease-in-out infinite alternate}
 @keyframes glow{to{box-shadow:0 0 0 3px #ffd166,0 0 70px #ffd166cc}}
 .hook{font-size:4.2em;line-height:1;animation:bob 2.4s ease-in-out infinite;align-self:center}

@@ -135,6 +135,9 @@ def blocks(L):
         qh = re.sub(r'<div class="qh">.*?</div>', f'<div class="qh"><span class="n">לב השיעור</span><span class="lv">ספר משבצת ז׳ · עמ׳ {C["page"]} · {("תרגיל " if str(C["ex"])[:1].isdigit() else "") + str(C["ex"])}</span></div>', qh, count=1, flags=re.S)
         out += [('q', qh)]
     out += [('q', question(i + 1, q)) for i, q in enumerate(L['cls'])]
+    if L.get('lit'):  # משימת אוריינות קצרה מהחיים (נוספת על 10 המשימות, לא חובה)
+        lq = question(0, dict(lv=1, t=L['lit']['t'], a='', must=False, parts=[], lines=L['lit'].get('lines', 2), fig=L['lit'].get('fig')))
+        out += [('q', re.sub(r'<div class="qh">.*?</div>', '<div class="qh"><span class="n">משימת אוריינות</span><span class="lv">📖 קוראים, מתרגמים לתרגיל ופותרים</span></div>', lq, count=1, flags=re.S))]
     out += [('h2', '<h2>בבית <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
     out += book('home', 'מהספר לבית:')
     out += [('q', question(i + 1, q)) for i, q in enumerate(L['home'])]
@@ -143,7 +146,8 @@ def blocks(L):
 def answers(L):
     def akey(lst, nm):
         pre = (f'<div class="a"><b>לב השיעור&nbsp;&nbsp;</b><span>{m(L["core"]["a"] if "$" in L["core"]["a"] else "$" + L["core"]["a"] + "$")}</span></div>' if nm == 'בכיתה' and L.get('core') else '')
-        return f'<h3>{nm}</h3>' + pre + ''.join(f'<div class="a"><b>משימה {i+1}&nbsp;&nbsp;</b><span>{m(q["a"] if ("$" in q["a"] or re.search("[א-ת]", q["a"])) else "$" + q["a"] + "$")}</span></div>' for i, q in enumerate(lst))
+        lit = (f'<div class="a"><b>משימת אוריינות&nbsp;&nbsp;</b><span>{m(L["lit"]["a"])}</span></div>' if nm == 'בכיתה' and L.get('lit') else '')
+        return f'<h3>{nm}</h3>' + pre + lit + ''.join(f'<div class="a"><b>משימה {i+1}&nbsp;&nbsp;</b><span>{m(q["a"] if ("$" in q["a"] or re.search("[א-ת]", q["a"])) else "$" + q["a"] + "$")}</span></div>' for i, q in enumerate(lst))
     return (f'<h1>תשובות לבדיקה עצמית</h1><div class="sub">פותרים קודם לבד, ורק אחר כך בודקים. במשימות "רשמו" יש עוד תשובות נכונות.</div>'
             f'<div class="cols">{akey(L["cls"], "בכיתה")}{akey(L["home"], "בבית")}</div>'
             f'<div class="box"><h3>רגע לפני הגשה</h3>כמה למדתי והתאמנתי (1–10): ____ &nbsp;&nbsp; כמה אני מרגיש/ה שהבנתי (1–10): ____<br>חשוב לי לומר למורה: ________________________________________________</div>')
@@ -155,6 +159,8 @@ def teacher(L):
             star, name = LV[q['lv']]
             ans = q["a"] if "$" in q["a"] else "$" + q["a"] + "$"
             rows += f'<tr><td>{part} {i+1}</td><td>{star} {name}</td><td>{"חובה" if q["must"] else "רשות"}</td><td>{m(ans)}</td></tr>'
+        if part == 'בכיתה' and L.get('lit'):
+            rows += f'<tr><td>בכיתה · אוריינות</td><td>📖 אוריינות</td><td>רשות</td><td>{m(L["lit"]["a"])}</td></tr>'
     why = ''.join(f'<li><b>{a}:</b> {m(b)}</li>' for a, b in L['why'])
     ex = ''.join(f'<li>{LV[k+1][0]} {LV[k+1][1]}: {m(e)}</li>' for k, e in enumerate(L['examples']))
     return (f'<h1>נספח למורה · {L.get("tag") or "שיעור " + str(L["n"])}: {L["title"]}</h1>'
