@@ -123,7 +123,7 @@ def blocks(L):
         if not rows or L.get('kid'): return []
         tr = ''.join(f'<tr><td>{m("$"+str(p)+"$")}</td><td>{m("$"+str(e)+"$")}</td><td>{m(s)}</td></tr>' for p, e, s in rows)
         return [('book', f'<div class="book"><b>{label}</b><table class="meta"><tr><th style="width:16%">עמוד</th><th style="width:16%">תרגיל</th><th>סעיפים</th></tr>{tr}</table></div>')]
-    out = [('head', head), ('h2', '<h2 id="class">בכיתה <small>קודם התרגילים מהספר (בראש הדף), ואחריהם 10 משימות</small></h2>' if bk.get('cls') else '<h2 id="class">בכיתה <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
+    out = [('head', head), ('h2', f'<h2 id="class">בכיתה <small>קודם התרגילים מהספר (בראש הדף), ואחריהם משימות 1–{len(L["cls"])}</small></h2>' if bk.get('cls') else f'<h2 id="class">בכיתה <small>משימות 1–{len(L["cls"])} · מתחילים במשימות החובה</small></h2>')]
     out += book('cls', 'לב השיעור – פותרים בכיתה מתוך ספר משבצת ז׳:')
     if L.get('core'):
         C = L['core']
@@ -138,27 +138,28 @@ def blocks(L):
     if L.get('lit'):  # משימת אוריינות קצרה מהחיים (נוספת על 10 המשימות, לא חובה)
         lq = question(0, dict(lv=1, t=L['lit']['t'], a='', must=False, parts=[], lines=L['lit'].get('lines', 2), fig=L['lit'].get('fig')))
         out += [('q', re.sub(r'<div class="qh">.*?</div>', '<div class="qh"><span class="n">משימת אוריינות</span><span class="lv">📖 קוראים, מתרגמים לתרגיל ופותרים</span></div>', lq, count=1, flags=re.S))]
-    out += [('h2', '<h2 id="home">בבית <small>10 משימות · מתחילים במשימות החובה</small></h2>')]
+    H0 = len(L['cls'])
+    out += [('h2', f'<h2 id="home">בבית <small>משימות {H0+1}–{H0+len(L["home"])} · מתחילים במשימות החובה</small></h2>')]
     out += book('home', 'מהספר לבית:')
-    out += [('q', question(i + 1, q)) for i, q in enumerate(L['home'])]
+    out += [('q', question(H0 + i + 1, q)) for i, q in enumerate(L['home'])]
     return out
 
 def answers(L):
-    def akey(lst, nm):
+    def akey(lst, nm, off=0):
         pre = (f'<div class="a"><b>לב השיעור&nbsp;&nbsp;</b><span>{m(L["core"]["a"] if "$" in L["core"]["a"] else "$" + L["core"]["a"] + "$")}</span></div>' if nm == 'בכיתה' and L.get('core') else '')
         lit = (f'<div class="a"><b>משימת אוריינות&nbsp;&nbsp;</b><span>{m(L["lit"]["a"])}</span></div>' if nm == 'בכיתה' and L.get('lit') else '')
-        return f'<h3>{nm}</h3>' + pre + lit + ''.join(f'<div class="a"><b>משימה {i+1}&nbsp;&nbsp;</b><span>{m(q["a"] if ("$" in q["a"] or re.search("[א-ת]", q["a"])) else "$" + q["a"] + "$")}</span></div>' for i, q in enumerate(lst))
+        return f'<h3>{nm}</h3>' + pre + lit + ''.join(f'<div class="a"><b>משימה {off+i+1}&nbsp;&nbsp;</b><span>{m(q["a"] if ("$" in q["a"] or re.search("[א-ת]", q["a"])) else "$" + q["a"] + "$")}</span></div>' for i, q in enumerate(lst))
     return (f'<h1>תשובות לבדיקה עצמית</h1><div class="sub">פותרים קודם לבד, ורק אחר כך בודקים. במשימות "רשמו" יש עוד תשובות נכונות.</div>'
-            f'<div class="cols">{akey(L["cls"], "בכיתה")}{akey(L["home"], "בבית")}</div>'
+            f'<div class="cols">{akey(L["cls"], "בכיתה")}{akey(L["home"], "בבית", len(L["cls"]))}</div>'
             f'<div class="box"><h3>רגע לפני הגשה</h3>כמה למדתי והתאמנתי (1–10): ____ &nbsp;&nbsp; כמה אני מרגיש/ה שהבנתי (1–10): ____<br>חשוב לי לומר למורה: ________________________________________________</div>')
 
 def teacher(L):
     rows = ''
-    for part, lst in (('בכיתה', L['cls']), ('בבית', L['home'])):
+    for part, lst, off in (('בכיתה', L['cls'], 0), ('בבית', L['home'], len(L['cls']))):
         for i, q in enumerate(lst):
             star, name = LV[q['lv']]
             ans = q["a"] if "$" in q["a"] else "$" + q["a"] + "$"
-            rows += f'<tr><td>{part} {i+1}</td><td>{star} {name}</td><td>{"חובה" if q["must"] else "רשות"}</td><td>{m(ans)}</td></tr>'
+            rows += f'<tr><td>{part} {off+i+1}</td><td>{star} {name}</td><td>{"חובה" if q["must"] else "רשות"}</td><td>{m(ans)}</td></tr>'
         if part == 'בכיתה' and L.get('lit'):
             rows += f'<tr><td>בכיתה · אוריינות</td><td>📖 אוריינות</td><td>רשות</td><td>{m(L["lit"]["a"])}</td></tr>'
     why = ''.join(f'<li><b>{a}:</b> {m(b)}</li>' for a, b in L['why'])

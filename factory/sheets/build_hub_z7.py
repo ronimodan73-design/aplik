@@ -36,6 +36,22 @@ for m in tok:
     else:
         items.append((m.group(1), None, strip(m.group(2)), None))
 
+def board(path):
+    """שורה מוכנה ללוח: מה עושים בכיתה ומה בבית, עם מספרי משימות החובה (מתוך דף העבודה עצמו)."""
+    try: t = open(path, encoding='utf-8').read()
+    except OSError: return ''
+    row = lambda nm: (re.search(r'<tr><th>' + nm + r'</th><td colspan="3">(.*?)</td></tr>', t, re.S) or [None, ''])[1]
+    cut = t.find('id="home"')
+    must = lambda part: [n for n, mu in re.findall(r'<span class="n">משימה (\d+)</span><span class="lv">[^<]*</span>(<span class="must">)?', part) if mu]
+    mc, mh = must(t[:cut]), must(t[cut:])
+    c, h = row('בכיתה'), row('בבית')
+    if not (c or h): return ''
+    j = lambda xs: ', '.join(xs)
+    return ('<div class="board"><div class="bh">📋 לכתוב על הלוח</div>'
+            f'<div class="bl"><b>בכיתה:</b> {c}' + (f' <b>חובה:</b> {j(mc)}' if mc else '') + '</div>'
+            f'<div class="bl"><b>בבית:</b> {h}' + (f' <b>חובה:</b> {j(mh)}' if mh else '') + '</div>'
+            '<button class="cp" type="button">העתקה</button></div>')
+
 LTR = lambda x: re.sub(r'(\d[\d.]*–\d[\d.]*)', r'<span dir="ltr" style="unicode-bidi:isolate">\1</span>', html.escape(x))
 def card(k, t, pg):
     if '/x_' in k:
@@ -49,7 +65,7 @@ def card(k, t, pg):
             f'<div class="bt"><a class="b d" href="{L}#deck" target="_blank" rel="noopener">▶<br>מצגת</a>'
             f'<a class="b c" href="{sh}#class" target="_blank" rel="noopener">✏️<br>בכיתה</a>'
             f'<a class="b h" href="{sh}#home" target="_blank" rel="noopener">🏠<br>בבית</a>'
-            f'<button class="done" type="button"></button></div>{mlink}</div>')
+            f'<button class="done" type="button"></button></div>{board(os.path.join(Z, sh[len(S):]))}{mlink}</div>')
 
 body = {'dec': [], 'jan': []}; cur = 'dec'
 for kind, k, t, pg in items:
@@ -89,7 +105,7 @@ CSS = """
 #who .bx{background:#fff;border-radius:16px;padding:16px;width:min(92vw,380px)}#who h3{margin:0 0 6px}
 #tl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.t{font:700 15px 'Rubik',sans-serif;padding:12px 6px;border-radius:10px;border:1px solid #c9d0d8;background:#fff}
 #cls{width:100%;font-size:16px;padding:10px;border:1px solid #c9d0d8;border-radius:10px;margin:4px 0 8px}
-.help{background:#fff;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6;margin:6px 0}.more{display:grid;gap:8px;margin:16px 0}.more a{display:block;text-align:center;background:#fff;border:2px solid #1f6fd1;color:#1f6fd1;border-radius:12px;padding:12px;font-weight:700;text-decoration:none}.b.c{background:#e8f5ee;border-color:#0f8a5f}.b.h{background:#fff4e5;border-color:#d9770b}.ft{text-align:center;font-size:12px;color:#4a5563;margin:18px 0}
+.help{background:#fff;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6;margin:6px 0}.more{display:grid;gap:8px;margin:16px 0}.more a{display:block;text-align:center;background:#fff;border:2px solid #1f6fd1;color:#1f6fd1;border-radius:12px;padding:12px;font-weight:700;text-decoration:none}.b.c{background:#e8f5ee;border-color:#0f8a5f}.b.h{background:#fff4e5;border-color:#d9770b}.board{background:#f7f9fc;border:1px dashed #9aa5b1;border-radius:12px;padding:8px 10px;margin:8px 0 2px;font-size:14px;line-height:1.55}.bh{font-weight:700;color:#1f4e8c;margin-bottom:2px}.bl .m{direction:ltr;unicode-bidi:isolate}.cp{margin-top:6px;font:700 14px 'Rubik',sans-serif;border:1px solid #1f6fd1;color:#1f6fd1;background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer}.ft{text-align:center;font-size:12px;color:#4a5563;margin:18px 0}
 
 """
 
@@ -108,6 +124,9 @@ function send(o){var fd=new URLSearchParams();fd.append('entry.1931552248',g('z7
 function line(){var m=document.getElementById('meline');m.innerHTML=g('z7who')?('שלום <b>'+g('z7who')+'</b>'+(g('z7cls')?' · '+g('z7cls'):'')+' · <a id="chg">החלפה</a>'):'';var c=document.getElementById('chg');if(c)c.onclick=ask}
 document.querySelectorAll('.ls').forEach(function(c){var k=c.dataset.k,b=c.querySelector('.done');if(g('z7d_'+k))on(c);else off(c);
  b.onclick=function(){var u=b.classList.contains('ok');if(u&&!confirm('לבטל את הסימון "בוצע"?'))return;if(!g('z7who')){pending={k:k,c:c,u:u};ask();return}send({k:k,c:c,u:u})}});
+document.querySelectorAll('.board .cp').forEach(function(b){b.onclick=function(){var x=[].map.call(b.parentNode.querySelectorAll('.bl'),function(e){return e.innerText}).join('\n');
+ function ok(){b.textContent='✓ הועתק';setTimeout(function(){b.textContent='העתקה'},1500)}
+ if(navigator.clipboard)navigator.clipboard.writeText(x).then(ok,function(){prompt('העתיקו:',x)});else prompt('העתיקו:',x)}});
 var tb=document.querySelectorAll('.tabs button');function tab(i){tb.forEach(function(x,j){x.classList.toggle('on',i==j)});document.querySelectorAll('.mon').forEach(function(x,j){x.classList.toggle('on',i==j)})}
 tb.forEach(function(x,i){x.onclick=function(){tab(i)}});
 var d=new Date();tab((d.getMonth()==0||(d.getMonth()==11&&false))?1:0);
@@ -121,7 +140,7 @@ page = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <div class="top"><div><h1>צוות מתמטיקה ז׳</h1><div class="s">דצמבר–ינואר · כל מה שצריך לשיעור, בלחיצה אחת</div></div><img src="{LOGO}" alt="שחקים"></div>
 <div class="wrap">
 <div id="meline"></div>
-<div class="help">📖 <b>כל שיעור בנוי סביב שאלת ליבה אחת מספר משבצת:</b> המצגת פותרת אותה, והמשימות בכיתה ובבית מתרגלות את אותו רעיון.<br>לכל שיעור: <b>▶ מצגת</b> · <b>✏️ בכיתה</b> · <b>🏠 בבית</b> · ובסוף השיעור לוחצים <b>ביצעתי</b>.<br>לחיצה על שם השיעור פותחת את מערך השיעור.</div>
+<div class="help">📖 <b>כל שיעור בנוי סביב שאלת ליבה אחת מספר משבצת:</b> המצגת פותרת אותה, והמשימות בכיתה ובבית מתרגלות את אותו רעיון.<br>לכל שיעור: <b>▶ מצגת</b> · <b>✏️ בכיתה</b> · <b>🏠 בבית</b> · ובסוף השיעור לוחצים <b>ביצעתי</b>.<br>בכל דף: <b>בכיתה משימות 1–10, בבית משימות 11–20.</b> מתחת לכל שיעור יש שורה מוכנה להעתקה ללוח.<br>לחיצה על שם השיעור פותחת את מערך השיעור.</div>
 <div class="tabs"><button class="on">דצמבר</button><button>ינואר</button></div>
 <div class="mon on">{"".join(body["dec"])}</div>
 <div class="mon">{"".join(body["jan"])}</div>
