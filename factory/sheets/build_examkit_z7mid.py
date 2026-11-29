@@ -292,8 +292,10 @@ def exam_page():
             f'<header><div class="lg"><img src="{LOGO}" alt="שחקים"></div><div><h1>📝 מבחן מחצית א׳ · <span class="m" dir="ltr">17.1</span> · כל מה שצריך</h1>'
             '<p style="font-weight:700">מתמטיקה כיתה ז׳ · יום ראשון <span class="m" dir="ltr">17.1.2027</span> · <span class="m" dir="ltr">70</span> דקות · בלי מחשבון</p></div></header>'
             '<nav class="big">'
-            '<a class="e" href="jan/exam_midterm.html" target="_blank" rel="noopener"><span>📝</span>המבחן</a>'
-            '<a class="r" href="jan/exam_midterm_rubric.html" target="_blank" rel="noopener"><span>✅</span>מחוון</a>'
+            '<a class="e" href="jan/exam_midterm.html" target="_blank" rel="noopener"><span>📝</span>מבחן טור א׳</a>'
+            '<a class="r" href="jan/exam_midterm_rubric.html" target="_blank" rel="noopener"><span>✅</span>מחוון טור א׳</a>'
+            '<a class="e" href="jan/exam_midterm_b.html" target="_blank" rel="noopener"><span>📝</span>מבחן טור ב׳</a>'
+            '<a class="r" href="jan/exam_midterm_rubric_b.html" target="_blank" rel="noopener"><span>✅</span>מחוון טור ב׳</a>'
             '<a class="s" href="jan/sheet_L09.html" target="_blank" rel="noopener"><span>🔁</span>דף חזרה 1</a>'
             '<a class="s" href="jan/sheet_L10.html" target="_blank" rel="noopener"><span>🔁</span>דף חזרה 2</a>'
             '<a class="l" href="#letter"><span>✉️</span>מכתב להורים</a></nav>'
@@ -334,7 +336,8 @@ async def pdfs(out):
     from playwright.async_api import async_playwright
     J = os.path.join(Z7, 'jan')
     jobs = [(os.path.join(Z7, 'exam.html'), 'טבלת ידע למבחן.pdf'), (os.path.join(J, 'parents_letter.html'), 'מכתב להורים.pdf'),
-            (os.path.join(J, 'exam_midterm.html'), 'מבחן.pdf'), (os.path.join(J, 'exam_midterm_rubric.html'), 'מחוון.pdf'),
+            (os.path.join(J, 'exam_midterm.html'), 'מבחן טור א.pdf'), (os.path.join(J, 'exam_midterm_rubric.html'), 'מחוון טור א.pdf'),
+            (os.path.join(J, 'exam_midterm_b.html'), 'מבחן טור ב.pdf'), (os.path.join(J, 'exam_midterm_rubric_b.html'), 'מחוון טור ב.pdf'),
             (os.path.join(J, 'sheet_L09.html'), 'דף חזרה 1.pdf'), (os.path.join(J, 'sheet_L10.html'), 'דף חזרה 2.pdf')]
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
