@@ -2,7 +2,13 @@
 """תוכנית ח׳ א2 דצמבר–ינואר: דף אחד לנייד. כל שיעור: תאריך, שעות, נושא, עמודים בספר, וקישור כשהשיעור מוכן.
 הרצה: python3 build_plan_h8.py  → share/h8/plan.html"""
 import os, html
-from build_kit import LOGO
+from build_kit import LOGO, m as _m
+import re
+import kit_content_h8dec as _K
+KID = {f'dec/L{l["n"]:02d}': l for l in _K.LESSONS}
+def _clean(t):
+    t = re.sub(r'\s*(לב השיעור:|ממשיכים:)\s*', ' ', t)
+    return _m(t.replace('; ', ' · ').strip())
 Z = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'share', 'h8')
 S = 'https://ronimodan73-design.github.io/aplik/share/h8/'
 # (תאריך, יום, שעות, תחום, נושא, ספר ועמודים, מפתח שיעור אם מוכן)
@@ -15,7 +21,7 @@ P = [
  ('e', 'חופשת חנוכה 6–12.12 · אין לימודים'),
  ('h', 'דצמבר · שבוע 2'),
  ('15.12', 'שלישי', 2, A, 'הפונקציה הקווית y = mx + b', 'א׳ 100–105', 'dec/L04'),
- ('16.12', 'רביעי', 2, A, 'ייצוג תופעות: מחיר קבוע ועוד מחיר ליחידה · נקודת מפגש', 'א׳ 137–145', None),
+ ('16.12', 'רביעי', 2, A, 'ייצוג תופעות: מחיר קבוע ועוד מחיר ליחידה · נקודת מפגש', 'א׳ 137–143', 'dec/L05'),
  ('17.12', 'חמישי', 1, U, 'שכיחות יחסית באחוזים · דיאגרמה', 'ב׳ 495–498', None),
  ('h', 'דצמבר · שבוע 3'),
  ('e', '22.12 שלישי · טיול שנתי'),
@@ -42,6 +48,12 @@ P = [
  ('28.1', 'חמישי', 1, U, 'מדדי מרכז: מה מתאים יותר?', 'ב׳ 511–514', None),
 ]
 COL = {A: '#1971c2', G: '#2b8a3e', U: '#e8590c'}
+def info(k):
+    l = KID.get(k)
+    if not l: return ''
+    return (f'<div class="in"><div class="id"><b>💡 הרעיון המתמטי:</b> {_m(l["rule"])}</div>'
+            f'<div class="ic"><b>🏫 בכיתה:</b> {_clean(l["kid"]["cls"])}</div>'
+            f'<div class="ih"><b>🏠 בבית:</b> {_clean(l["kid"]["home"])}</div></div>')
 out = []
 for r in P:
     if r[0] == 'h': out.append(f'<h3>{r[1]}</h3>'); continue
@@ -53,8 +65,9 @@ for r in P:
            f'<a class="b p" href="{S}{k}.html" target="_blank">📘 מערך</a></div>') if ready else '<div class="soon">בבנייה</div>'
     out.append(f'<div class="ls" style="--c:{COL[area]}"><div class="hd"><span class="dt">{day} {d}</span>'
                f'<span class="hr">{"שיעור כפול" if hrs == 2 else "שעה אחת"}</span><span class="ar">{area}</span></div>'
-               f'<div class="tt">{html.escape(t)}</div><div class="pg">📖 משבצת ח׳ חלק {html.escape(pg)}</div>{btn}</div>')
-CSS = """*{box-sizing:border-box}body{margin:0;font-family:'Rubik','Heebo',Arial,sans-serif;background:#f3f5f8;color:#16202c;direction:rtl}
+               f'<div class="tt">{html.escape(t)}</div><div class="pg">📖 משבצת ח׳ חלק {html.escape(pg)}</div>{info(k) if ready else ''}{btn}</div>')
+CSS = """.in{font-size:14px;line-height:1.55;margin:6px 0 8px;display:grid;gap:5px}.in>div{background:#f6f8fb;border-radius:9px;padding:6px 9px}.in .id{background:#fff8e6}.in a{color:#1971c2}.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial}
+*{box-sizing:border-box}body{margin:0;font-family:'Rubik','Heebo',Arial,sans-serif;background:#f3f5f8;color:#16202c;direction:rtl}
 .top{background:#fff;padding:14px;border-bottom:4px solid #1971c2;display:flex;justify-content:space-between;align-items:center}.top h1{font-size:20px;margin:0}.top .s{font-size:13px;color:#4a5563}.top img{height:42px}
 .wrap{max-width:760px;margin:0 auto;padding:12px}h3{font-size:16px;color:#1f4e8c;margin:16px 2px 6px}
 .ls{background:#fff;border-radius:14px;padding:11px 12px;margin:8px 0;border-right:7px solid var(--c);box-shadow:0 1px 4px #0001}
