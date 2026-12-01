@@ -13,9 +13,9 @@ let CFG = null;
 const T = {
   pass: 7, ann: 16, take: 24, lift: 29, menorah: 44, shamash: 48,
   st: 54, stLen: 18, eighth: 180, kids: 184, kidGap: 1.0,
-  converge: 219, ignite8: 221.8, land: 229, touch: 240, final: 243, end: 268
+  converge: 219, ignite8: 221.8, land: 229, touch: 240, final: 243, end: 274
 };
-const COMPL = 39;                      // מוקד תלונות הנוסעים
+const COMPL = 57.2;                      // מוקד תלונות הנוסעים
 const EL0 = 178, EL = 12;              // נחיתת חירום: נכנסת בזמן-סיפור 178 לאורך 12 שניות
 const NEWS = 40 + COMPL;                       // פתיח המהדורה + כותרות (20) + מונטאז' (10) + לוח המראות (10)
 const DURATION = T.end + 16 + NEWS + EL;    // כולל סצנת העלייה למטוס והמהדורה
@@ -847,10 +847,10 @@ function eighthOverlay(c, t, pose) {
 }
 function finalOverlay(c, t) {
   if (CFG.finale && CFG.finale.length) {
-    const L = CFG.finale, st = 245.4, step = 3.45;
+    const L = CFG.finale, st = 245.4, step = 3.0;
     L.forEach((ln, i) => {
       const t0 = st + i * step, last = i === L.length - 1, gps = ln.startsWith('⟳');
-      const t1 = last ? 266 : t0 + step + 0.3;
+      const t1 = last ? T.end - 2 : t0 + step + 0.3;
       if (gps) {   // "מחשב מסלול מחדש" כמו בניווט
         const a = win(t, t0, t1, 0.4, 0.4); if (a <= 0) return;
         c.save(); c.globalAlpha = a; c.translate(W / 2 + 330, 960); c.rotate(t * 5);
@@ -1343,24 +1343,31 @@ function bubbleWrap(c, text, maxW) {
   for (const w of words) { const t2 = cur ? cur + ' ' + w : w; if (c.measureText(t2).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t2; }
   lines.push(cur); return lines;
 }
-function chatBubble(c, text, time, incoming, y, a, ticks, faded) {
+const SENDER_COLORS = ['#d63384', '#1f9d55', '#e8590c', '#7048e8', '#1c7ed6', '#c2255c'];
+function chatBubble(c, text, time, incoming, y, a, ticks, faded, sender, sc) {
   const PX = 560, PW = 800;                      // אזור הצ'אט בתוך הטלפון
   const lines = bubbleWrap(c, text, 520);
   c.font = '400 40px Rubik';
-  const tw = Math.max(...lines.map(l => c.measureText(l).width)) + 150, bh = lines.length * 52 + 40;
+  const nm = incoming ? (sender || (CFG.stories || {}).sender || '') : '';
+  const tw = Math.max(...lines.map(l => c.measureText(l).width), nm ? 260 : 0) + 150, top = nm ? 38 : 0, bh = lines.length * 52 + 40 + top;
   const x = incoming ? PX + PW - 30 - tw : PX + 30;   // RTL: נכנס מימין, יוצא משמאל
   c.save(); c.globalAlpha = a;
   c.shadowColor = 'rgba(0,0,0,0.12)'; c.shadowBlur = 4; c.shadowOffsetY = 2;
   c.fillStyle = incoming ? '#ffffff' : '#d9fdd3';
   c.beginPath(); c.roundRect(x, y, tw, bh, 16); c.fill(); c.shadowColor = 'transparent';
-  lines.forEach((ln, i) => txt(c, ln, x + tw - 22, y + 38 + i * 52, { size: 40, w: 400, color: faded ? '#8696a0' : '#111b21', align: 'right' }));
+  if (nm) txt(c, nm, x + tw - 22, y + 30, { size: 30, w: 700, color: sender ? SENDER_COLORS[(sc || 0) % 6] : '#d63384', align: 'right' });
+  lines.forEach((ln, i) => txt(c, ln, x + tw - 22, y + 38 + top + i * 52, { size: 40, w: 400, color: faded ? '#8696a0' : '#111b21', align: 'right' }));
   txt(c, time, x + 22 + (ticks ? 46 : 0), y + bh - 16, { size: 22, color: '#667781', align: 'left' });
-  if (ticks) txt(c, '✓✓', x + 20, y + bh - 16, { size: 24, w: 700, color: '#53bdeb', align: 'left' });
+  if (ticks) {   // וי כפול כחול כמו בוואטסאפ
+    c.strokeStyle = '#53bdeb'; c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round';
+    const bx = x + 22, by = y + bh - 22;
+    for (const o of [0, 9]) { c.beginPath(); c.moveTo(bx + o, by); c.lineTo(bx + o + 6, by + 6); c.lineTo(bx + o + 18, by - 7); c.stroke(); }
+  }
   c.restore();
   return bh;
 }
 function storyStarts(L) { const st = []; let b = 2.4; for (const q of L) { st.push(b); b += q.dur || 3.8; } st.push(b); return st; }
-function msgs_typing(L, u, step) { const SS = storyStarts(L); for (let k = 0; k < L.length; k++) { const b = SS[k], t = b + (L[k].first === 'teacher' ? 1.2 : 0.7); if (u > t - 0.7 && u < t) return true; } return false; }
+function msgs_typing(L, u, step) { const SS = storyStarts(L); for (let k = 0; k < L.length; k++) { const b = SS[k], t = b + (L[k].first === 'teacher' ? 1.2 : 0.7); if (u > t - 0.7 && u < t) return true; if (L[k].kids) for (let j = 1; j < L[k].kids.length; j++) { const tj = t + j * 0.75; if (u > tj - 0.5 && u < tj) return true; } } return false; }
 function sceneStories(c, u) {
   const S2 = CFG.stories || {}; const L = S2.items || [];
   // רקע מטושטש
@@ -1383,25 +1390,27 @@ function sceneStories(c, u) {
   // כותרת צ'אט
   c.fillStyle = '#075e54'; c.fillRect(PX, PY, PW, 130);
   c.fillStyle = '#ffcf8a'; c.beginPath(); c.arc(PX + PW - 90, PY + 75, 38, 0, 6.29); c.fill();
-  txt(c, '🧒', PX + PW - 90, PY + 77, { size: 44 });
+  txt(c, S2.avatar || '🧒', PX + PW - 90, PY + 77, { size: 44 });
   txt(c, S2.contact || '', PX + PW - 150, PY + 60, { size: 40, w: 500, color: '#fff', align: 'right' });
   const step = 3.8, SS = storyStarts(L); let i = 0; while (i < L.length - 1 && u >= SS[i + 1]) i++; const d = u - SS[i], stepI = L[i].dur || 3.8;
   const typing = !!msgs_typing(L, u, step);
-  txt(c, typing ? 'מקליד/ה...' : 'מחובר/ת', PX + PW - 150, PY + 102, { size: 26, color: '#d6f5ee', align: 'right' });
+  txt(c, 'מחובר/ת', PX + PW - 150, PY + 102, { size: 26, color: '#d6f5ee', align: 'right' });
   c.fillStyle = '#e9f0f2'; c.fillRect(PX, PY + PH2 - 100, PW, 100);
   c.fillStyle = '#fff'; c.beginPath(); c.roundRect(PX + 30, PY + PH2 - 78, PW - 140, 60, 30); c.fill();
   txt(c, 'הודעה', PX + PW - 140, PY + PH2 - 48, { size: 30, color: '#8696a0', align: 'right' });
   // כל ההודעות עם זמני הופעה
   const msgs = [];
   L.forEach((q, k) => { const b = SS[k];
-    if (q.first === 'teacher') { msgs.push({ out: true, text: q.teacher, t: b + 0.4, time: q.time }); msgs.push({ out: false, text: q.kid, t: b + 1.2, time: q.time }); }
+    if (q.first === 'teacher') { msgs.push({ out: true, text: q.teacher, t: b + 0.4, time: q.time, ticks: true }); msgs.push({ out: false, text: q.kid, t: b + 1.2, time: q.time }); }
+    else if (q.kids) q.kids.forEach((tx, j) => msgs.push({ out: false, text: tx, t: b + 0.7 + j * (q.gap || 0.75), time: q.time, sender: q.senders ? q.senders[j] : null, sc: j }));
     else msgs.push({ out: false, text: q.kid, t: b + 0.7, time: q.time });
+    if (q.reply_pre) msgs.push({ out: true, text: q.reply_pre, t: b + 0.7 + q.kids.length * (q.gap || 0.75) + 1.4, time: q.time, ticks: true });
     if (q.kid2) msgs.push({ out: false, text: q.kid2, t: b + 2.1, time: q.time, del: b + 3.2 });
-    if (q.reply) msgs.push({ out: true, text: q.reply, t: b + (q.kid2 ? 3.7 : 2.7), time: q.time, ticks: true });
+    if (q.reply) msgs.push({ out: true, text: q.reply, t: b + (q.kids ? 0.7 + q.kids.length * (q.gap || 0.75) + (q.reply_pre ? 3.6 : 1.4) : q.kid2 ? 3.7 : 2.7), time: q.time, ticks: true });
   });
   const vis = msgs.filter(m => u >= m.t);
   // גובה כל בועה
-  const hOf = m => bubbleWrap(c, m.text, 520).length * 52 + 40 + 14;
+  const hOf = m => bubbleWrap(c, m.text, 520).length * 52 + 40 + 14 + (!m.out && (CFG.stories || {}).sender ? 38 : 0);
   const nextIn = msgs.find(m => !m.out && m.t > u && m.t - u < 0.7);
   let y = PY + PH2 - 120 - (nextIn ? 84 : 0); const placed = [];
   for (let k = vis.length - 1; k >= 0; k--) { const hh = hOf(vis[k]); y -= hh; placed.unshift([vis[k], y]); if (y < PY + 140) break; }
@@ -1410,7 +1419,7 @@ function sceneStories(c, u) {
   c.save(); c.beginPath(); c.rect(PX, PY + 130, PW, PH2 - 230); c.clip();
   for (const [m, yy] of placed) { const a2 = m === newest ? clamp((u - m.t) / 0.2) : 1;
     const deleted = m.del && u >= m.del;
-    chatBubble(c, deleted ? '🚫 ההודעה הזו נמחקה' : m.text, m.time, !m.out, yy + slide, a2, m.ticks, deleted); }
+    chatBubble(c, deleted ? '🚫 ההודעה הזו נמחקה' : m.text, m.time, !m.out, yy + slide, a2, m.ticks, deleted, m.sender, m.sc); }
   c.restore();
   if (nextIn) { const ty = PY + PH2 - 190; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(PX + PW - 170, ty, 140, 64, 18); c.fill();
     for (let j = 0; j < 3; j++) { c.fillStyle = `rgba(120,130,140,${0.4 + 0.6 * Math.max(0, Math.sin(u * 9 - j))})`; c.beginPath(); c.arc(PX + PW - 135 + j * 34, ty + 32, 9, 0, 6.29); c.fill(); } }
@@ -1418,7 +1427,7 @@ function sceneStories(c, u) {
     const q = L[i];
     c.restore();
     // מכונת האמת – מעל הטלפון בצד שמאל
-    const kt = q.first === 'teacher' ? 1.5 : 1.1; const ma = clamp((d - kt) / 0.3) * (1 - clamp((d - (q.kid2 ? 2.0 : stepI - 0.2)) / 0.2));
+    const kt = q.kids ? 0.7 + q.kids.length * (q.gap || 0.75) : q.first === 'teacher' ? 1.5 : 1.1; const ma = clamp((d - kt) / 0.3) * (1 - clamp((d - (q.kid2 ? 2.0 : q.kids ? kt + 1.4 : stepI - 0.2)) / 0.2));
     if (ma > 0) {
       c.save(); c.globalAlpha = ma;
       const cx = 260, cy = 520, R = 170;
@@ -1441,8 +1450,8 @@ function sceneStories(c, u) {
   } else {
     c.restore();
     const v = u - SS[L.length]; const E = S2.end || [];
-    c.fillStyle = `rgba(5,8,20,${clamp(v / 0.5) * 0.85})`; c.fillRect(0, 0, W, H);
-    E.forEach((ln, k) => reveal(c, ln, W / 2, 420 + k * 110, { size: k === 2 ? 50 : 70, f: 'serif', w: k === 2 ? 400 : 700, color: k === 1 ? '#ffd27a' : '#fff' }, v, 0.3 + k * 1.1, 6));
+    c.fillStyle = `rgba(5,8,20,${clamp(v / 0.5) * 0.97})`; c.fillRect(0, 0, W, H);
+    E.forEach((ln, k) => { const last = k === E.length - 1; reveal(c, ln, W / 2, 360 + k * 115 + (last ? 30 : 0), { size: last ? 74 : 60, f: 'serif', w: 700, color: last ? '#ffd27a' : k === 0 ? '#cfe0ff' : '#fff', glow: last ? 'rgba(255,160,60,0.7)' : undefined, blur: 28 }, v, 0.3 + k * 1.15, 6); });
   }
 }
 // ---------- נחיתת חירום ----------

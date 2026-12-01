@@ -3,7 +3,7 @@
 import numpy as np, wave, os
 
 SR = 44100
-END = 284.0
+END = 290.0
 N = int((END + 5) * SR)
 rng = np.random.default_rng(3)
 music = np.zeros((N, 2)); sfx = np.zeros((N, 2))
