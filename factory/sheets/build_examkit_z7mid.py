@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ערכת מבחן מחצית א׳ · ז׳ · 17.1.2027 לצוות:
+"""ערכת בוחן מחצית א׳ · ז׳ · 17.1.2027 לצוות:
 share/z7/exam.html (כפתורים, טבלת "מה צריך לדעת", מכתב להורים) + share/z7/jan/parents_letter.html
 הרצה: python3 build_examkit_z7mid.py [pdf_out_dir]   (עם תיקייה: מפיק גם את כל קובצי ה־PDF)"""
 import os, sys, re, asyncio
@@ -182,12 +182,12 @@ def table():
             f'{body}</table>')
 
 # ---------- המכתב להורים (טקסט אחד לשני הקבצים) ----------
-SUBJECT = 'הנדון: מבחן מחצית א׳ במתמטיקה – כיתות ז׳ – 17.1.2027'
+SUBJECT = 'הנדון: בוחן מחצית א׳ במתמטיקה – כיתות ז׳ – 17.1.2027'
 TEAM = ['לירון קורץ', 'רוני מודן', 'הילי דאובר', 'אבי צוברה', 'ג׳וליה בר', 'דניאלה לוין']
 def letter_body():
     return (f'<p class="subj">{SUBJECT}</p>'
             '<p>הורים יקרים, שלום רב,</p>'
-            '<p>ביום ראשון, <span class="m" dir="ltr">17.1.2027</span>, ייערך בכיתות ז׳ מבחן מחצית א׳ במתמטיקה. '
+            '<p>ביום ראשון, <span class="m" dir="ltr">17.1.2027</span>, ייערך בכיתות ז׳ בוחן מחצית א׳ במתמטיקה. '
             'משך המבחן <span class="m" dir="ltr">70</span> דקות.</p>'
             '<p class="h">נושאי המבחן:</p><ul>'
             '<li>פעולות במספרים מכוונים: ארבע הפעולות, כתיבה מקוצרת, ערך מוחלט ומספר נגדי.</li>'
@@ -288,13 +288,13 @@ footer{text-align:center;font-weight:700;padding:20px 0 30px}
 
 def exam_page():
     return ('<!doctype html>\n<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>מבחן מחצית א׳ · 17.1 · כל מה שצריך · כיתה ז׳</title><style>{CSS}</style></head><body><div class="wrap">'
-            f'<header><div class="lg"><img src="{LOGO}" alt="שחקים"></div><div><h1>📝 מבחן מחצית א׳ · <span class="m" dir="ltr">17.1</span> · כל מה שצריך</h1>'
+            f'<title>בוחן מחצית א׳ · 17.1 · כל מה שצריך · כיתה ז׳</title><style>{CSS}</style></head><body><div class="wrap">'
+            f'<header><div class="lg"><img src="{LOGO}" alt="שחקים"></div><div><h1>📝 בוחן מחצית א׳ · <span class="m" dir="ltr">17.1</span> · כל מה שצריך</h1>'
             '<p style="font-weight:700">מתמטיקה כיתה ז׳ · יום ראשון <span class="m" dir="ltr">17.1.2027</span> · <span class="m" dir="ltr">70</span> דקות · בלי מחשבון</p></div></header>'
             '<nav class="big">'
-            '<a class="e" href="jan/exam_midterm.html" target="_blank" rel="noopener"><span>📝</span>מבחן טור א׳</a>'
+            '<a class="e" href="jan/exam_midterm.html" target="_blank" rel="noopener"><span>📝</span>בוחן טור א׳</a>'
             '<a class="r" href="jan/exam_midterm_rubric.html" target="_blank" rel="noopener"><span>✅</span>מחוון טור א׳</a>'
-            '<a class="e" href="jan/exam_midterm_b.html" target="_blank" rel="noopener"><span>📝</span>מבחן טור ב׳</a>'
+            '<a class="e" href="jan/exam_midterm_b.html" target="_blank" rel="noopener"><span>📝</span>בוחן טור ב׳</a>'
             '<a class="r" href="jan/exam_midterm_rubric_b.html" target="_blank" rel="noopener"><span>✅</span>מחוון טור ב׳</a>'
             '<a class="s" href="jan/sheet_L09.html" target="_blank" rel="noopener"><span>🔁</span>דף חזרה 1</a>'
             '<a class="s" href="jan/sheet_L10.html" target="_blank" rel="noopener"><span>🔁</span>דף חזרה 2</a>'
@@ -328,7 +328,7 @@ body{background:#e9edf1;color:#111;font-family:system-ui,-apple-system,"Segoe UI
 """
 def letter_page():
     return ('<!doctype html>\n<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>מכתב להורים · מבחן מחצית א׳ במתמטיקה · כיתות ז׳</title><style>{LCSS}</style></head><body>'
+            f'<title>מכתב להורים · בוחן מחצית א׳ במתמטיקה · כיתות ז׳</title><style>{LCSS}</style></head><body>'
             '<button type="button" class="pb" onclick="window.print()">🖨️ הדפסה</button>'
             f'<div class="pg"><div class="rh"><img src="{LOGO}" alt="שחקים"></div><div class="letter">{letter_body()}</div></div></body></html>')
 
@@ -336,8 +336,8 @@ async def pdfs(out):
     from playwright.async_api import async_playwright
     J = os.path.join(Z7, 'jan')
     jobs = [(os.path.join(Z7, 'exam.html'), 'טבלת ידע למבחן.pdf'), (os.path.join(J, 'parents_letter.html'), 'מכתב להורים.pdf'),
-            (os.path.join(J, 'exam_midterm.html'), 'מבחן טור א.pdf'), (os.path.join(J, 'exam_midterm_rubric.html'), 'מחוון טור א.pdf'),
-            (os.path.join(J, 'exam_midterm_b.html'), 'מבחן טור ב.pdf'), (os.path.join(J, 'exam_midterm_rubric_b.html'), 'מחוון טור ב.pdf'),
+            (os.path.join(J, 'exam_midterm.html'), 'בוחן טור א.pdf'), (os.path.join(J, 'exam_midterm_rubric.html'), 'מחוון טור א.pdf'),
+            (os.path.join(J, 'exam_midterm_b.html'), 'בוחן טור ב.pdf'), (os.path.join(J, 'exam_midterm_rubric_b.html'), 'מחוון טור ב.pdf'),
             (os.path.join(J, 'sheet_L09.html'), 'דף חזרה 1.pdf'), (os.path.join(J, 'sheet_L10.html'), 'דף חזרה 2.pdf')]
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
