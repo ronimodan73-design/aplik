@@ -278,6 +278,27 @@ ref = mix[int(80 * SR):int(190 * SR)]
 g = 10 ** ((-17.0 - 20 * np.log10(np.sqrt((ref ** 2).mean()) + 1e-12)) / 20)
 mix = np.tanh(mix * g * 1.1) / 1.1 * 0.95
 mix = mix[: int(END * SR)]
+# ===== פתיח "חדשות ח׳3" (20 שניות) לפני הכול =====
+NEWS = 20.0
+nn = int(NEWS * SR); news = np.zeros((nn + SR, 2))
+def nadd(t0, sig, pan=0.0, gain=1.0):
+    i = int(t0 * SR); sig = sig[: len(news) - i]
+    l = np.cos((pan + 1) * np.pi / 4); r = np.sin((pan + 1) * np.pi / 4)
+    news[i:i + len(sig), 0] += sig * l * gain * 1.414; news[i:i + len(sig), 1] += sig * r * gain * 1.414
+nb = 60 / 120
+for i in range(int(NEWS / nb)):                       # פעימה של מהדורה
+    t0 = i * nb
+    nadd(t0, timpani(38, 0.5 if i % 4 == 0 else 0.25), 0)
+    for j, m in enumerate([62, 69, 74]):
+        if i % 2 == 0: nadd(t0 + 0.02 * j, piano(m + (0 if (i // 8) % 2 == 0 else -2), 0.22, 1.2), (j - 1) * 0.4)
+for t0 in [1.15, 5.0, 9.7, 14.4]:                     # מכה + וווש בכל כותרת
+    nadd(t0, boom(0.9)); nadd(t0 - 0.5, swell(0.5, 800, 9000), gain=0.25)
+    nadd(t0, strings([50, 57, 62, 69], 2.2, 0.7, att=0.02, rel=1.4), 0)
+nadd(0, strings([38, 50, 57], NEWS, 0.25, att=1.5, rel=1.5))
+news = news[:nn]
+news = news / (np.abs(news).max() + 1e-9) * 0.8
+fade = int(0.8 * SR); news[-fade:] *= np.linspace(1, 0, fade)[:, None]
+mix = np.concatenate([news, mix])
 os.makedirs('out', exist_ok=True)
 with wave.open('out/soundtrack.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
