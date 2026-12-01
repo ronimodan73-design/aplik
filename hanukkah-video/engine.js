@@ -15,8 +15,10 @@ const T = {
   st: 54, stLen: 18, eighth: 180, kids: 184, kidGap: 1.0,
   converge: 219, ignite8: 221.8, land: 229, touch: 240, final: 243, end: 268
 };
-const NEWS = 20;                       // פתיח המהדורה + כותרות
-const DURATION = T.end + 16 + NEWS;    // כולל סצנת העלייה למטוס והמהדורה
+const COMPL = 39;                      // מוקד תלונות הנוסעים
+const EL0 = 178, EL = 12;              // נחיתת חירום: נכנסת בזמן-סיפור 178 לאורך 12 שניות
+const NEWS = 40 + COMPL;                       // פתיח המהדורה + כותרות (20) + מונטאז' (10) + לוח המראות (10)
+const DURATION = T.end + 16 + NEWS + EL;    // כולל סצנת העלייה למטוס והמהדורה
 
 // ---------- כלי עזר ----------
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -844,6 +846,20 @@ function eighthOverlay(c, t, pose) {
   reveal(c, E.line, W / 2, 1025, { size: 58, f: 'serif', color: '#fff2d6', glow: 'rgba(255,170,70,0.8)', blur: 26 }, t, 223.6, 228.8);
 }
 function finalOverlay(c, t) {
+  if (CFG.finale && CFG.finale.length) {
+    const L = CFG.finale, st = 245.4, step = 3.45;
+    L.forEach((ln, i) => {
+      const t0 = st + i * step, last = i === L.length - 1, gps = ln.startsWith('⟳');
+      const t1 = last ? 266 : t0 + step + 0.3;
+      if (gps) {   // "מחשב מסלול מחדש" כמו בניווט
+        const a = win(t, t0, t1, 0.4, 0.4); if (a <= 0) return;
+        c.save(); c.globalAlpha = a; c.translate(W / 2 + 330, 960); c.rotate(t * 5);
+        c.strokeStyle = '#7fb2ff'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, 24, 0.3, Math.PI * 1.7); c.stroke(); c.restore();
+        reveal(c, ln.slice(1).trim(), W / 2 - 30, 960, { size: 60, w: 500, color: '#bcd6ff', glow: 'rgba(0,0,0,0.8)', blur: 12 }, t, t0, t1);
+      } else reveal(c, ln, W / 2, 960, { size: last ? 66 : (ln.length > 34 ? 52 : 60), f: 'serif', w: last ? 700 : 400, color: last ? '#ffd27a' : '#fff2d6', glow: last ? 'rgba(255,160,60,0.8)' : 'rgba(0,0,0,0.8)', blur: last ? 30 : 14 }, t, t0, t1);
+    });
+    return;
+  }
   reveal(c, CFG.finalLine1, W / 2, 925, { size: 58, f: 'serif', color: '#fff2d6', glow: 'rgba(0,0,0,0.8)', blur: 16 }, t, 246, 256);
   reveal(c, CFG.finalLine2, W / 2, 1010, { size: 92, f: 'serif', w: 700, color: '#ffd27a', glow: 'rgba(255,160,60,0.8)', blur: 36, double: true }, t, 249.2, 256);
   reveal(c, CFG.signature, W / 2, 945, { size: 60, f: 'serif', color: '#fff2d6', glow: 'rgba(255,170,70,0.6)', blur: 22 }, t, 256.8, 266);
@@ -1113,7 +1129,7 @@ function newsLogo(c, cx, cy, sc, u, a = 1) {
     c.beginPath(); c.arc(0, 0, 230 + i * 28, 0, Math.PI * 1.6); c.stroke(); c.restore();
   }
   c.fillStyle = RED; c.beginPath(); c.roundRect(-300, -70, 600, 140, 18); c.fill();
-  txt(c, 'חדשות ח׳3', 0, 4, { size: 96, f: 'serif', w: 700, color: '#fff' });
+  txt(c, CFG.channelName || 'ערוץ ח׳3', 0, 4, { size: 96, f: 'serif', w: 700, color: '#fff' });
   c.restore();
 }
 function headline(c, u, d, label, text, img) {
@@ -1138,25 +1154,323 @@ function headline(c, u, d, label, text, img) {
   lines.forEach((ln, i) => reveal(c, ln, 1800, 500 + i * 86, { size: 66, f: 'serif', w: 700, color: '#fff', align: 'right', glow: 'rgba(0,0,0,0.6)', blur: 12 }, u, 0.25 + i * 0.15, d + 1));
   c.restore();
 }
+// ---------- אולפן החדשות ----------
+function studio(c, u, a) {
+  const H3 = CFG.newsHeadlines || [];
+  const idx = clamp(Math.floor((u - 5) / 4.7), 0, H3.length - 1), hu = (u - 5) - idx * 4.7;
+  const h = H3[idx] || {};
+  let img = null; if (h.photo) { const [k, j] = h.photo; img = (PH.station[k] || [])[j]; }
+  if (img && img.clip) img = img.frames[Math.min(img.frames.length - 1, Math.floor(Math.max(0, hu) * img.fps))];
+  c.save(); c.globalAlpha = a;
+  // מצלמה: דחיפה איטית + תזוזה צידית
+  const z = 1.0 + 0.05 * ((u - 4.6) / 15), dx = Math.sin(u * 0.25) * 30;
+  c.translate(W / 2 + dx, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+  // רקע אולפן
+  let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#030a1f'); g.addColorStop(0.6, '#0a1b45'); g.addColorStop(1, '#02050f');
+  c.fillStyle = g; c.fillRect(-200, -200, W + 400, H + 400);
+  // עמודי תאורה בצדדים
+  for (const [x, col] of [[150, '215,38,61'], [330, '90,150,255'], [W - 330, '90,150,255'], [W - 150, '215,38,61']]) {
+    const lg = c.createLinearGradient(x - 30, 0, x + 30, 0); lg.addColorStop(0, `rgba(${col},0)`); lg.addColorStop(0.5, `rgba(${col},0.55)`); lg.addColorStop(1, `rgba(${col},0)`);
+    c.fillStyle = lg; c.fillRect(x - 30, 60, 60, 700);
+    c.globalCompositeOperation = 'lighter'; sprite(c, glowSprite(...col.split(',').map(Number), 128), x, 400, 160, 0.25); c.globalCompositeOperation = 'source-over';
+  }
+  // קיר וידאו מעוקל
+  const wx = 380, wy = 90, ww = W - 760, wh = 560;
+  const wall = (cc) => { cc.beginPath(); cc.moveTo(wx, wy + 20); cc.quadraticCurveTo(W / 2, wy - 20, wx + ww, wy + 20); cc.lineTo(wx + ww, wy + wh); cc.quadraticCurveTo(W / 2, wy + wh + 30, wx, wy + wh); cc.closePath(); };
+  c.save(); wall(c); c.clip();
+  c.fillStyle = '#06122e'; c.fillRect(wx, wy - 30, ww, wh + 60);
+  if (img) { c.globalAlpha = a * 0.95; coverDraw(c, img, wx, wy - 20, ww, wh + 60, 1.04 + hu * 0.02); c.globalAlpha = a; }
+  const tint = c.createLinearGradient(0, wy, 0, wy + wh); tint.addColorStop(0, 'rgba(20,60,160,0.15)'); tint.addColorStop(1, 'rgba(5,15,50,0.55)');
+  c.fillStyle = tint; c.fillRect(wx, wy - 30, ww, wh + 60);
+  c.fillStyle = 'rgba(0,0,0,0.18)'; for (let y = wy - 30; y < wy + wh + 30; y += 4) c.fillRect(wx, y, ww, 1);   // קווי סריקה
+  // פלאש החלפת כותרת
+  const fl = Math.max(0, 1 - hu / 0.35); if (fl > 0) { c.fillStyle = `rgba(255,255,255,${0.6 * fl})`; c.fillRect(wx, wy - 30, ww, wh + 60); }
+  c.restore();
+  c.strokeStyle = 'rgba(120,180,255,0.7)'; c.lineWidth = 4; wall(c); c.stroke();
+  // רצפה מבריקה עם השתקפות
+  g = c.createLinearGradient(0, 700, 0, H); g.addColorStop(0, '#0b1636'); g.addColorStop(1, '#010309');
+  c.fillStyle = g; c.fillRect(-200, 700, W + 400, H);
+  if (img) { c.save(); c.beginPath(); c.rect(wx, 700, ww, 220); c.clip(); c.translate(0, 700 * 2 + 20); c.scale(1, -1); c.globalAlpha = a * 0.12; coverDraw(c, img, wx, wy, ww, wh, 1.04); c.restore(); }
+  const ff = c.createLinearGradient(0, 700, 0, 940); ff.addColorStop(0, 'rgba(1,3,9,0)'); ff.addColorStop(1, 'rgba(1,3,9,1)'); c.fillStyle = ff; c.fillRect(-200, 700, W + 400, 260);
+  // שולחן מגישים
+  c.save();
+  g = c.createLinearGradient(0, 740, 0, 900); g.addColorStop(0, '#22345f'); g.addColorStop(1, '#0a1430');
+  c.fillStyle = g; c.beginPath(); c.moveTo(560, 770); c.quadraticCurveTo(W / 2, 735, 1360, 770); c.lineTo(1320, 900); c.quadraticCurveTo(W / 2, 935, 600, 900); c.closePath(); c.fill();
+  c.strokeStyle = '#d7263d'; c.lineWidth = 5; c.beginPath(); c.moveTo(560, 770); c.quadraticCurveTo(W / 2, 735, 1360, 770); c.stroke();
+  c.globalCompositeOperation = 'lighter'; sprite(c, A.glowWhite, W / 2, 752, 300, 0.12); c.globalCompositeOperation = 'source-over';
+  txt(c, CFG.className, W / 2, 840, { size: 70, f: 'serif', w: 700, color: 'rgba(255,255,255,0.9)', glow: 'rgba(120,170,255,0.8)', blur: 24 });
+  c.restore();
+  c.restore();
+  // ---- גרפיקה על המסך (לא זזה עם המצלמה) ----
+  c.save(); c.globalAlpha = a;
+  // "שידור חי" + שעון
+  c.fillStyle = RED; c.beginPath(); c.roundRect(W - 330, 40, 120, 46, 6); c.fill();
+  txt(c, 'שידור חי', W - 270, 64, { size: 26, w: 700, color: '#fff' });
+  c.fillStyle = 'rgba(7,19,48,0.85)'; c.beginPath(); c.roundRect(W - 200, 40, 140, 46, 6); c.fill();
+  txt(c, '20:00', W - 130, 64, { size: 28, w: 500, color: '#fff' });
+  // באנר כותרת בתחתית, כמו במהדורה אמיתית
+  if (h.text) {
+    const k = eo(hu / 0.5), ba = win(hu, 0, 4.7, 0.25, 0.3);
+    c.globalAlpha = a * ba;
+    c.fillStyle = RED; c.beginPath(); c.roundRect(lerp(W, W - 360, k), 850, 300, 56, 4); c.fill();
+    txt(c, h.label, lerp(W + 150, W - 210, k), 879, { size: 32, w: 700, color: '#fff' });
+    c.fillStyle = 'rgba(255,255,255,0.97)'; c.beginPath(); c.roundRect(lerp(W, 60, k), 906, W - 120, 100, 4); c.fill();
+    c.fillStyle = RED; c.fillRect(lerp(W, 60, k), 906, 10, 100);
+    c.font = '700 50px "Frank Ruhl Libre"';
+    let t2 = h.text; while (c.measureText(t2).width > W - 220 && t2.length > 5) t2 = t2.slice(0, -1);
+    reveal(c, t2, W - 110, 958, { size: 50, f: 'serif', w: 700, color: '#0b1a3a', align: 'right' }, hu, 0.3, 5.2);
+  }
+  c.restore();
+}
+// ---------- "עד כה בטיסה ח3": מונטאז' מהיר בקצב ----------
+function sceneMontage(c, u) {
+  c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+  const M = CFG.montage || [], beat = 0.8, t0 = 1.6;
+  reveal(c, 'עד כה בטיסה ח3...', W / 2, H / 2, { size: 92, f: 'serif', w: 700, color: '#fff', glow: 'rgba(255,190,100,0.6)', blur: 30 }, u, 0.1, 1.7);
+  const i = Math.floor((u - t0) / beat);
+  if (u >= t0 && i < M.length) {
+    const d = (u - t0) - i * beat, [k, j] = M[i];
+    let it = (PH.station[k] || [])[j]; if (!it) return;
+    const im = it.clip ? it.frames[Math.min(it.frames.length - 1, Math.floor((d + 0.6) * it.fps))] : it;
+    const punch = 1.18 - 0.14 * eo(d / 0.25) + d * 0.04;           // זום שמכה בקצב
+    const sh = d < 0.12 ? (1 - d / 0.12) * 18 : 0;                  // רעידה קטנה
+    c.save(); c.translate(W / 2 + Math.sin(u * 90) * sh, H / 2 + Math.cos(u * 70) * sh); c.scale(punch, punch); c.translate(-W / 2, -H / 2);
+    coverDraw(c, im, 0, 0, W, H, 1); c.restore();
+    c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, 0, W, H);
+    if (d < 0.1) { c.fillStyle = `rgba(255,255,255,${0.75 * (1 - d / 0.1)})`; c.fillRect(0, 0, W, H); }
+  }
+  const tEnd = t0 + M.length * beat;
+  if (u > tEnd - 0.1) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); }
+  reveal(c, 'והטיסה רק התחילה.', W / 2, H / 2, { size: 92, f: 'serif', w: 700, color: '#ffd27a', glow: 'rgba(255,160,60,0.7)', blur: 30 }, u, tEnd, 10.2);
+  // פסי קולנוע
+  c.fillStyle = '#000'; c.fillRect(0, 0, W, 90); c.fillRect(0, H - 90, W, 90);
+}
+// ---------- לוח המראות "ממריאים לתשפ״ז: יעדים" ----------
+const FLAP = 'אבגדהוזחטיכלמנסעפצקרשת0123456789';
+function flapText(str, u, delay) {
+  let out = '';
+  for (let i = 0; i < str.length; i++) {
+    const settle = delay + i * 0.05 + 0.35;
+    if (u >= settle || str[i] === ' ') out += str[i];
+    else if (u < delay) out += ' ';
+    else out += FLAP[Math.floor(hash(i * 13 + Math.floor(u * 22)) * FLAP.length)];
+  }
+  return out;
+}
+function sceneBoardDep(c, u) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#05070d'); g.addColorStop(1, '#10131c'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const a = win(u, 0, 10, 0.4, 0.6);
+  c.save(); c.globalAlpha = a;
+  const bx = 160, by = 150, bw = W - 320;
+  c.fillStyle = '#0b0d12'; c.beginPath(); c.roundRect(bx - 30, by - 110, bw + 60, 820, 20); c.fill();
+  c.strokeStyle = '#2a2f3a'; c.lineWidth = 4; c.stroke();
+  txt(c, `המראות · ${CFG.year}`, bx + bw - 10, by - 50, { size: 54, w: 700, color: '#ffcc33', align: 'right' });
+  txt(c, 'DEPARTURES', bx + 10, by - 50, { size: 36, w: 500, color: '#ffcc33', align: 'left', ls: 6 });
+  const cols = [[bx + bw - 10, 'יעד'], [bx + 640, 'מתי'], [bx + 330, 'סטטוס']];
+  cols.forEach(([x, l]) => txt(c, l, x, by + 20, { size: 30, w: 400, color: '#8a90a0', align: 'right' }));
+  (CFG.departures || []).forEach((r, i) => {
+    const y = by + 100 + i * 96, dl = 0.3 + i * 0.45;
+    c.fillStyle = i % 2 ? '#14171f' : '#181c26'; c.fillRect(bx, y - 38, bw, 80);
+    const st = flapText(r[2], u, dl + 0.6);
+    txt(c, flapText(r[0], u, dl), bx + bw - 10, y, { size: 50, w: 700, color: '#ffe27a', align: 'right' });
+    txt(c, flapText(r[1], u, dl + 0.3), bx + 640, y, { size: 44, w: 500, color: '#ffe27a', align: 'right' });
+    const col = /נחת/.test(r[2]) ? '#5fe08a' : /מעוכב/.test(r[2]) ? '#ff6b6b' : '#ffe27a';
+    txt(c, st, bx + 330, y, { size: 44, w: 700, color: col, align: 'right' });
+  });
+  c.restore();
+  reveal(c, 'ממריאים לשנת ' + CFG.year + '.', W / 2, H - 90, { size: 56, f: 'serif', w: 700, color: '#fff', glow: 'rgba(0,0,0,0.8)', blur: 12 }, u, 6.5, 10.2);
+}
+// ---------- מוקד תלונות הנוסעים ----------
+function stamp(c, x, y, text, d) {
+  if (d < 0) return;
+  const k = d < 0.18 ? d / 0.18 : 1, sc = lerp(2.2, 1, eo(k)), a = Math.min(1, d / 0.1);
+  c.save(); c.globalAlpha = a * 0.92; c.translate(x, y); c.rotate(-0.06); c.scale(sc, sc);
+  c.font = '700 44px "Frank Ruhl Libre"'; c.direction = 'rtl';
+  const tw = c.measureText(text).width + 60;
+  c.strokeStyle = '#c8102e'; c.lineWidth = 6; c.beginPath(); c.roundRect(-tw / 2, -38, tw, 76, 10); c.stroke();
+  c.lineWidth = 2; c.beginPath(); c.roundRect(-tw / 2 + 8, -30, tw - 16, 60, 6); c.stroke();
+  txt(c, text, 0, 2, { size: 44, f: 'serif', w: 700, color: '#c8102e' });
+  c.restore();
+}
+function sceneComplaints(c, u) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#dfe8f5'); g.addColorStop(1, '#b9c8de'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(11,26,58,0.05)'; for (let x = 0; x < W; x += 40) for (let y = 0; y < H; y += 40) c.fillRect(x, y, 2, 2);
+  // כותרת מוקד
+  c.fillStyle = NAVY; c.fillRect(0, 0, W, 120);
+  txt(c, 'מוקד תלונות הנוסעים · טיסה ח3', W - 80, 60, { size: 50, w: 700, color: '#fff', align: 'right' });
+  txt(c, 'זמן המתנה משוער: רבעון', 80, 60, { size: 30, w: 400, color: '#cfe0ff', align: 'left' });
+  const L = CFG.complaints || [], step = 2.4;
+  const i = Math.min(L.length - 1, Math.floor(u / step)), d = u - i * step;
+  if (u < L.length * step) {
+    const q = L[i], k = eo(d / 0.35);
+    // ערימת פניות קודמות ברקע
+    for (let j = Math.max(0, i - 3); j < i; j++) {
+      const o = i - j; c.save(); c.globalAlpha = 0.5 / o; c.translate(W / 2 + o * 26, 560 - o * 22); c.rotate(0.02 * o);
+      c.fillStyle = '#fff'; c.fillRect(-640, -230, 1280, 460); c.restore();
+    }
+    c.save(); c.translate(lerp(W + 700, W / 2, k), 560);
+    c.shadowColor = 'rgba(0,0,0,0.25)'; c.shadowBlur = 40; c.shadowOffsetY = 14;
+    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(-640, -230, 1280, 460, 18); c.fill(); c.shadowColor = 'transparent';
+    c.fillStyle = '#eef3fb'; c.fillRect(-640, -230, 1280, 70);
+    txt(c, `פנייה מס׳ ${String(101 + i * 137)}`, 600, -195, { size: 30, w: 500, color: '#5a6b8a', align: 'right' });
+    txt(c, 'סטטוס: בטיפול', -600, -195, { size: 30, w: 500, color: '#5a6b8a', align: 'left' });
+    const lines = q.text.split('\n');
+    lines.forEach((ln, li) => txt(c, ln, 0, -60 + li * 80 - (lines.length - 1) * 30, { size: 64, f: 'serif', w: 700, color: NAVY }));
+    c.restore();
+    stamp(c, W / 2, 700, q.stamp, d - 1.05);
+  } else {
+    const v = u - L.length * step;
+    reveal(c, 'סה״כ פניות ברבעון: 1,247', W / 2, 420, { size: 70, f: 'serif', w: 700, color: NAVY }, v, 0.1, 6);
+    reveal(c, 'פניות שטופלו: 1,247', W / 2, 520, { size: 70, f: 'serif', w: 700, color: '#c8102e' }, v, 0.9, 6);
+    reveal(c, 'כי ככה עושים כשאכפת.', W / 2, 660, { size: 56, f: 'serif', w: 400, color: NAVY }, v, 1.9, 6);
+  }
+  // שלט שם שמתארך: כל פעם עוד תפקיד
+  const R = CFG.roles || [], la = win(u, 19.6, 24, 0.4, 0.4);
+  if (la > 0) {
+    const n = Math.min(R.length, 1 + Math.floor(Math.max(0, u - 20.2) / 0.7));
+    const sub = R.slice(0, n).join(' · ');
+    c.save(); c.globalAlpha = la;
+    c.fillStyle = RED; c.beginPath(); c.roundRect(W - 940, 860, 860, 70, 6); c.fill();
+    c.fillStyle = 'rgba(7,19,48,0.95)'; c.beginPath(); c.roundRect(W - 940, 930, 860, 56, 6); c.fill();
+    txt(c, 'רוני מודן', W - 110, 896, { size: 42, w: 700, color: '#fff', align: 'right' });
+    txt(c, sub, W - 110, 958, { size: 30, w: 400, color: '#cfe0ff', align: 'right' });
+    c.restore();
+  }
+}
+// ---------- "מספרי הסיפורים": צ'אט וואטסאפ אמיתי + מכונת אמת ----------
+function bubbleWrap(c, text, maxW) {
+  c.font = '400 40px Rubik'; const words = text.split(' '); const lines = []; let cur = '';
+  for (const w of words) { const t2 = cur ? cur + ' ' + w : w; if (c.measureText(t2).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t2; }
+  lines.push(cur); return lines;
+}
+function chatBubble(c, text, time, incoming, y, a, ticks, faded) {
+  const PX = 560, PW = 800;                      // אזור הצ'אט בתוך הטלפון
+  const lines = bubbleWrap(c, text, 520);
+  c.font = '400 40px Rubik';
+  const tw = Math.max(...lines.map(l => c.measureText(l).width)) + 150, bh = lines.length * 52 + 40;
+  const x = incoming ? PX + PW - 30 - tw : PX + 30;   // RTL: נכנס מימין, יוצא משמאל
+  c.save(); c.globalAlpha = a;
+  c.shadowColor = 'rgba(0,0,0,0.12)'; c.shadowBlur = 4; c.shadowOffsetY = 2;
+  c.fillStyle = incoming ? '#ffffff' : '#d9fdd3';
+  c.beginPath(); c.roundRect(x, y, tw, bh, 16); c.fill(); c.shadowColor = 'transparent';
+  lines.forEach((ln, i) => txt(c, ln, x + tw - 22, y + 38 + i * 52, { size: 40, w: 400, color: faded ? '#8696a0' : '#111b21', align: 'right' }));
+  txt(c, time, x + 22 + (ticks ? 46 : 0), y + bh - 16, { size: 22, color: '#667781', align: 'left' });
+  if (ticks) txt(c, '✓✓', x + 20, y + bh - 16, { size: 24, w: 700, color: '#53bdeb', align: 'left' });
+  c.restore();
+  return bh;
+}
+function storyStarts(L) { const st = []; let b = 2.4; for (const q of L) { st.push(b); b += q.dur || 3.8; } st.push(b); return st; }
+function msgs_typing(L, u, step) { const SS = storyStarts(L); for (let k = 0; k < L.length; k++) { const b = SS[k], t = b + (L[k].first === 'teacher' ? 1.2 : 0.7); if (u > t - 0.7 && u < t) return true; } return false; }
+function sceneStories(c, u) {
+  const S2 = CFG.stories || {}; const L = S2.items || [];
+  // רקע מטושטש
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0b1a3a'); g.addColorStop(1, '#2a0a1e'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // כותרת הפינה
+  if (u < 2.4) {
+    reveal(c, 'ערוץ ח׳3 מציג:', W / 2, 380, { size: 44, w: 400, color: '#cfe0ff', ls: 4 }, u, 0, 2.4);
+    reveal(c, S2.title || '', W / 2, 500, { size: 120, f: 'serif', w: 700, color: '#fff', glow: 'rgba(215,38,61,0.7)', blur: 30 }, u, 0.2, 2.4);
+    reveal(c, S2.subtitle || '', W / 2, 620, { size: 50, w: 500, color: '#ffcc33' }, u, 0.7, 2.4);
+    return;
+  }
+  // טלפון
+  const PX = 540, PY = 40, PW = 840, PH2 = 1000;
+  c.save(); c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 60;
+  c.fillStyle = '#111'; c.beginPath(); c.roundRect(PX - 20, PY - 20, PW + 40, PH2 + 40, 60); c.fill(); c.restore();
+  c.save(); c.beginPath(); c.roundRect(PX, PY, PW, PH2, 44); c.clip();
+  c.fillStyle = '#efeae2'; c.fillRect(PX, PY, PW, PH2);
+  // דוגמת רקע עדינה
+  c.fillStyle = 'rgba(0,0,0,0.035)'; for (let yy = PY; yy < PY + PH2; yy += 46) for (let xx = PX + ((yy / 46) % 2) * 23; xx < PX + PW; xx += 46) { c.beginPath(); c.arc(xx, yy, 5, 0, 6.29); c.fill(); }
+  // כותרת צ'אט
+  c.fillStyle = '#075e54'; c.fillRect(PX, PY, PW, 130);
+  c.fillStyle = '#ffcf8a'; c.beginPath(); c.arc(PX + PW - 90, PY + 75, 38, 0, 6.29); c.fill();
+  txt(c, '🧒', PX + PW - 90, PY + 77, { size: 44 });
+  txt(c, S2.contact || '', PX + PW - 150, PY + 60, { size: 40, w: 500, color: '#fff', align: 'right' });
+  const step = 3.8, SS = storyStarts(L); let i = 0; while (i < L.length - 1 && u >= SS[i + 1]) i++; const d = u - SS[i], stepI = L[i].dur || 3.8;
+  const typing = !!msgs_typing(L, u, step);
+  txt(c, typing ? 'מקליד/ה...' : 'מחובר/ת', PX + PW - 150, PY + 102, { size: 26, color: '#d6f5ee', align: 'right' });
+  c.fillStyle = '#e9f0f2'; c.fillRect(PX, PY + PH2 - 100, PW, 100);
+  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(PX + 30, PY + PH2 - 78, PW - 140, 60, 30); c.fill();
+  txt(c, 'הודעה', PX + PW - 140, PY + PH2 - 48, { size: 30, color: '#8696a0', align: 'right' });
+  // כל ההודעות עם זמני הופעה
+  const msgs = [];
+  L.forEach((q, k) => { const b = SS[k];
+    if (q.first === 'teacher') { msgs.push({ out: true, text: q.teacher, t: b + 0.4, time: q.time }); msgs.push({ out: false, text: q.kid, t: b + 1.2, time: q.time }); }
+    else msgs.push({ out: false, text: q.kid, t: b + 0.7, time: q.time });
+    if (q.kid2) msgs.push({ out: false, text: q.kid2, t: b + 2.1, time: q.time, del: b + 3.2 });
+    if (q.reply) msgs.push({ out: true, text: q.reply, t: b + (q.kid2 ? 3.7 : 2.7), time: q.time, ticks: true });
+  });
+  const vis = msgs.filter(m => u >= m.t);
+  // גובה כל בועה
+  const hOf = m => bubbleWrap(c, m.text, 520).length * 52 + 40 + 14;
+  const nextIn = msgs.find(m => !m.out && m.t > u && m.t - u < 0.7);
+  let y = PY + PH2 - 120 - (nextIn ? 84 : 0); const placed = [];
+  for (let k = vis.length - 1; k >= 0; k--) { const hh = hOf(vis[k]); y -= hh; placed.unshift([vis[k], y]); if (y < PY + 140) break; }
+  const newest = vis[vis.length - 1];
+  const slide = newest ? (1 - clamp((u - newest.t) / 0.25)) * 40 : 0;
+  c.save(); c.beginPath(); c.rect(PX, PY + 130, PW, PH2 - 230); c.clip();
+  for (const [m, yy] of placed) { const a2 = m === newest ? clamp((u - m.t) / 0.2) : 1;
+    const deleted = m.del && u >= m.del;
+    chatBubble(c, deleted ? '🚫 ההודעה הזו נמחקה' : m.text, m.time, !m.out, yy + slide, a2, m.ticks, deleted); }
+  c.restore();
+  if (nextIn) { const ty = PY + PH2 - 190; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(PX + PW - 170, ty, 140, 64, 18); c.fill();
+    for (let j = 0; j < 3; j++) { c.fillStyle = `rgba(120,130,140,${0.4 + 0.6 * Math.max(0, Math.sin(u * 9 - j))})`; c.beginPath(); c.arc(PX + PW - 135 + j * 34, ty + 32, 9, 0, 6.29); c.fill(); } }
+  if (u < SS[L.length]) {
+    const q = L[i];
+    c.restore();
+    // מכונת האמת – מעל הטלפון בצד שמאל
+    const kt = q.first === 'teacher' ? 1.5 : 1.1; const ma = clamp((d - kt) / 0.3) * (1 - clamp((d - (q.kid2 ? 2.0 : stepI - 0.2)) / 0.2));
+    if (ma > 0) {
+      c.save(); c.globalAlpha = ma;
+      const cx = 260, cy = 520, R = 170;
+      c.fillStyle = 'rgba(7,19,48,0.92)'; c.beginPath(); c.roundRect(cx - 230, cy - 260, 460, 420, 24); c.fill();
+      txt(c, 'מכונת האמת', cx, cy - 210, { size: 38, w: 700, color: '#ffcc33' });
+      for (let k = 0; k <= 20; k++) { const an = Math.PI + (k / 20) * Math.PI; const col = k < 7 ? '#e0464e' : k < 14 ? '#f0b43c' : '#4cc36b';
+        c.strokeStyle = col; c.lineWidth = 14; c.beginPath(); c.arc(cx, cy, R, an, an + Math.PI / 20 - 0.02); c.stroke(); }
+      const target = q.pct < 0 ? 0.5 : q.pct / 100;
+      const sp = clamp((d - kt - 0.1) / 1.0), jitter = (1 - sp) * Math.sin(u * 40) * 0.25;
+      const val = clamp(lerp(0.5, target, eo(sp)) + jitter);
+      const an = Math.PI + val * Math.PI;
+      c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(an) * (R - 30), cy + Math.sin(an) * (R - 30)); c.stroke();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, 12, 0, 6.29); c.fill();
+      if (sp >= 1) {
+        if (q.pct < 0) { txt(c, '⚠️ שגיאה', cx, cy + 60, { size: 46, w: 700, color: '#ffcc33' }); txt(c, 'לא ניתן לבדוק', cx, cy + 105, { size: 30, color: '#fff' }); txt(c, 'משפט לא נכון', cx, cy + 140, { size: 30, color: '#fff' }); }
+        else { txt(c, `רמת אמינות: ${q.pct}%`, cx, cy + 70, { size: 40, w: 700, color: q.pct > 60 ? '#4cc36b' : '#ff6b6b' }); }
+      }
+      c.restore();
+    }
+  } else {
+    c.restore();
+    const v = u - SS[L.length]; const E = S2.end || [];
+    c.fillStyle = `rgba(5,8,20,${clamp(v / 0.5) * 0.85})`; c.fillRect(0, 0, W, H);
+    E.forEach((ln, k) => reveal(c, ln, W / 2, 420 + k * 110, { size: k === 2 ? 50 : 70, f: 'serif', w: k === 2 ? 400 : 700, color: k === 1 ? '#ffd27a' : '#fff' }, v, 0.3 + k * 1.1, 6));
+  }
+}
+// ---------- נחיתת חירום ----------
+function sceneEmergency(c, u) {
+  c.fillStyle = '#050507'; c.fillRect(0, 0, W, H);
+  const blink = Math.sin(u * 6) > 0 ? 1 : 0.3, a = win(u, 0, EL, 0.4, 0.6);
+  c.save(); c.globalAlpha = a;
+  c.globalCompositeOperation = 'lighter'; sprite(c, glowSprite(255, 150, 40), W / 2, 150, 300, 0.25 * blink); c.globalCompositeOperation = 'source-over';
+  txt(c, '📢 הודעה מהקברניטית', W / 2, 150, { size: 46, w: 700, color: '#ffb03c', a: 0.6 + 0.4 * blink });
+  const L = CFG.emergencyLanding || [];
+  const slots = [[0.6, 7.2], [1.8, 7.2], [3.2, 7.2], [4.8, 7.2]];
+  L.slice(0, 4).forEach((ln, i) => reveal(c, ln, W / 2, 340 + i * 110, { size: i === 3 ? 46 : 60, f: 'serif', w: i === 2 ? 700 : 400, color: i === 3 ? '#ffcf8a' : '#fff4dc' }, u, slots[i][0], slots[i][1]));
+  if (L[4]) reveal(c, L[4], W / 2, H / 2, { size: 76, f: 'serif', w: 700, color: '#ffd27a', glow: 'rgba(255,160,60,0.6)', blur: 30 }, u, 7.8, EL);
+  c.restore();
+}
 function sceneNews(c, u) {
   newsBg(c, u);
   // 0–4.5: פתיח לוגו
   if (u < 5) {
     const pop = u < 1.2 ? eo(u / 1.2) : 1;
     newsLogo(c, W / 2, H / 2 - 30, lerp(0.4, 1.15, pop), u, win(u, 0, 5, 0.3, 0.5));
-    reveal(c, `מהדורת חנוכה · רבעון ראשון · ${CFG.year}`, W / 2, H / 2 + 150, { size: 40, w: 400, color: '#cfe0ff', ls: 4 }, u, 1.6, 5);
+    reveal(c, `חדשות ח׳3 · מהדורת חנוכה · רבעון ראשון · ${CFG.year}`, W / 2, H / 2 + 150, { size: 40, w: 400, color: '#cfe0ff', ls: 4 }, u, 1.6, 5);
     if (u > 1.15 && u < 1.6) { c.fillStyle = `rgba(255,255,255,${0.8 * (1 - (u - 1.15) / 0.45)})`; c.fillRect(0, 0, W, H); }
   }
-  // 5–19: שלוש כותרות
-  const H3 = CFG.newsHeadlines || [];
-  H3.forEach((h, i) => {
-    const t0 = 5 + i * 4.7;
-    let img = null;
-    if (h.photo) { const [k, j] = h.photo; img = (PH.station[k] || [])[j]; }
-    headline(c, u - t0, 4.7, h.label, h.text, img);
-  });
+  // 5–19: אולפן חדשות + שלוש כותרות
+  if (u >= 4.6) studio(c, u, win(u, 4.6, 20, 0.5, 0.6));
   // לוגו קטן בפינה
-  if (u >= 5) newsLogo(c, 190, 90, 0.28, u, win(u, 5, 20, 0.4, 0.6));
+  if (u >= 5) newsLogo(c, 200, 70, 0.26, u, win(u, 5, 20, 0.4, 0.6));
   lowerTicker(c, u, win(u, 5, 20, 0.5, 0.6));
 }
 // פס חדשות רץ בתחתית
@@ -1192,11 +1506,16 @@ function lowerThirds(c, ts) {
 function renderFrame(T0) {
   if (T0 < NEWS) {
     ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    sceneNews(ctx, T0);
+    if (T0 < 20) sceneNews(ctx, T0);
+    else if (T0 < 30) sceneMontage(ctx, T0 - 20);
+    else if (T0 < 40) sceneBoardDep(ctx, T0 - 30);
+    else sceneStories(ctx, T0 - 40);
     if (T0 > NEWS - 0.8) { ctx.fillStyle = `rgba(0,0,0,${ss(NEWS - 0.8, NEWS, T0)})`; ctx.fillRect(0, 0, W, H); }
     post(T0); return;
   }
-  const ts = T0 - NEWS;
+  const tr = T0 - NEWS;
+  if (tr >= EL0 && tr < EL0 + EL) { ctx.setTransform(S, 0, 0, S, 0, 0); sceneEmergency(ctx, tr - EL0); post(T0); return; }
+  const ts = tr < EL0 ? tr : tr - EL;
   renderStory(ts);
   ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1;
   lowerThirds(ctx, ts);

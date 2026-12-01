@@ -279,14 +279,14 @@ g = 10 ** ((-17.0 - 20 * np.log10(np.sqrt((ref ** 2).mean()) + 1e-12)) / 20)
 mix = np.tanh(mix * g * 1.1) / 1.1 * 0.95
 mix = mix[: int(END * SR)]
 # ===== פתיח "חדשות ח׳3" (20 שניות) לפני הכול =====
-NEWS = 20.0
+NEWS = 40.0
 nn = int(NEWS * SR); news = np.zeros((nn + SR, 2))
 def nadd(t0, sig, pan=0.0, gain=1.0):
     i = int(t0 * SR); sig = sig[: len(news) - i]
     l = np.cos((pan + 1) * np.pi / 4); r = np.sin((pan + 1) * np.pi / 4)
     news[i:i + len(sig), 0] += sig * l * gain * 1.414; news[i:i + len(sig), 1] += sig * r * gain * 1.414
 nb = 60 / 120
-for i in range(int(NEWS / nb)):                       # פעימה של מהדורה
+for i in range(int(20.0 / nb)):                       # פעימה של מהדורה
     t0 = i * nb
     nadd(t0, timpani(38, 0.5 if i % 4 == 0 else 0.25), 0)
     for j, m in enumerate([62, 69, 74]):
@@ -294,11 +294,50 @@ for i in range(int(NEWS / nb)):                       # פעימה של מהדו
 for t0 in [1.15, 5.0, 9.7, 14.4]:                     # מכה + וווש בכל כותרת
     nadd(t0, boom(0.9)); nadd(t0 - 0.5, swell(0.5, 800, 9000), gain=0.25)
     nadd(t0, strings([50, 57, 62, 69], 2.2, 0.7, att=0.02, rel=1.4), 0)
-nadd(0, strings([38, 50, 57], NEWS, 0.25, att=1.5, rel=1.5))
+nadd(0, strings([38, 50, 57], 20.0, 0.25, att=1.5, rel=1.5))
+# מונטאז' (20-30): בום בכל תמונה, ולוח המראות (30-40): קלאק-קלאק
+nadd(20.0, strings([38, 50, 57], 1.6, 0.4, att=0.3, rel=0.6))
+for i in range(10): nadd(21.6 + i * 0.8, boom(0.55)); nadd(21.6 + i * 0.8, cymbal(0.4, 0.08))
+nadd(29.6, boom(1.0)); nadd(29.6, strings([50, 62, 66, 69], 2.5, 0.6, att=0.05, rel=2))
+flap = noise(0.03, 1500, 7000)
+for i in range(6):
+    for j in range(18): nadd(30.3 + i * 0.45 + j * 0.045, flap * np.exp(-np.linspace(0, 6, len(flap))), gain=0.25)
+nadd(30.0, strings([50, 57, 62, 66], 10, 0.3, att=1.5, rel=2))
 news = news[:nn]
 news = news / (np.abs(news).max() + 1e-9) * 0.8
 fade = int(0.8 * SR); news[-fade:] *= np.linspace(1, 0, fade)[:, None]
-mix = np.concatenate([news, mix])
+# ===== מוקד תלונות (24 ש׳): מוזיקה קלילה, "טק" לכל פנייה, "טראח" לכל חותמת =====
+CL = 24.0; cn = int(CL * SR); comp = np.zeros((cn + SR, 2))
+def cadd(t0, sig, pan=0.0, gain=1.0):
+    i = int(t0 * SR); sig = sig[: len(comp) - i]
+    l = np.cos((pan + 1) * np.pi / 4); r = np.sin((pan + 1) * np.pi / 4)
+    comp[i:i + len(sig), 0] += sig * l * gain * 1.414; comp[i:i + len(sig), 1] += sig * r * gain * 1.414
+bt = 60 / 104
+pl = [62, 66, 69, 66, 64, 67, 71, 67]
+for i in range(int(19.2 / bt)):
+    cadd(i * bt, piano(pl[i % 8] + (12 if i % 4 == 3 else 0), 0.22, 0.9), 0.3 * ((i % 3) - 1))
+    if i % 2 == 0: cadd(i * bt, piano(38 + (0 if (i // 8) % 2 == 0 else 5), 0.25, 1.2), 0)
+for i in range(8):
+    t0 = i * 2.4
+    for j in range(4): cadd(t0 + 0.05 + j * 0.07, noise(0.02, 2000, 8000) * 0.5, 0.4)      # טק טק
+    cadd(t0 + 1.05, boom(0.45)); cadd(t0 + 1.05, noise(0.12, 200, 3000) * np.exp(-np.linspace(0, 8, int(0.12 * SR))), gain=0.6)
+cadd(19.2, strings([50, 57, 62, 66], 4.8, 0.35, att=0.4, rel=2)); cadd(19.3, bell(86, 0.5)); cadd(21.1, bell(81, 0.4))
+comp = comp[:cn]; comp = comp / (np.abs(comp).max() + 1e-9) * 0.7
+f = int(0.5 * SR); comp[:f] *= np.linspace(0, 1, f)[:, None]; comp[-f:] *= np.linspace(1, 0, f)[:, None]
+# ===== נחיתת חירום (12 ש׳) – נכנסת בזמן-סיפור 178 =====
+ELA = 12.0; en = int(ELA * SR); emer = np.zeros((en + SR, 2))
+def eadd(t0, sig, pan=0.0, gain=1.0):
+    i = int(t0 * SR); sig = sig[: len(emer) - i]
+    emer[i:i + len(sig), 0] += sig * gain; emer[i:i + len(sig), 1] += sig * gain
+eadd(0.3, bell(81, 0.9, 2.5)); eadd(0.85, bell(77, 0.9, 3))
+eadd(0.5, strings([47, 54, 59, 62], 7, 0.3, att=1.5, rel=2))
+eadd(7.6, strings([50, 62, 66, 69], 4.4, 0.45, att=0.4, rel=2)); eadd(7.6, bell(86, 0.4, 4))
+emer = emer[:en]; emer = emer / (np.abs(emer).max() + 1e-9) * 0.6
+f = int(0.4 * SR); emer[:f] *= np.linspace(0, 1, f)[:, None]; emer[-f:] *= np.linspace(1, 0, f)[:, None]
+cut = int(178.0 * SR); fd = int(0.4 * SR)
+a1 = mix[:cut].copy(); a2 = mix[cut:].copy()
+a1[-fd:] *= np.linspace(1, 0, fd)[:, None]; a2[:fd] *= np.linspace(0, 1, fd)[:, None]
+mix = np.concatenate([news, comp, a1, emer, a2])
 os.makedirs('out', exist_ok=True)
 with wave.open('out/soundtrack.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
