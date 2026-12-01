@@ -159,7 +159,7 @@ for i, q in enumerate(Q): q['n'] = i + 1
 assert sum(q['P'] for q in Q) == 100, sum(q['P'] for q in Q)
 MINS = sum(q['mins'] for q in Q)
 
-PAGES = [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10], [11, 12]]
+PAGES = [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10], [11, 12, 'end']]
 
 CSS = r"""
 *{box-sizing:border-box}html,body{margin:0}
@@ -196,9 +196,10 @@ table.claims th{height:auto;font-weight:700}
 .fb{text-align:right}.fb h3{font-size:12.5pt;font-weight:700;text-decoration:underline;margin:0 0 2mm}
 .fb ol{margin:0;padding-right:6mm}.fb li{margin:2.2mm 0}.fb .wl div{height:8mm}
 .good{font-size:26pt;margin-top:8mm}
-.end{border:.5mm solid #111;padding:3mm 4mm;margin-top:4mm;break-inside:avoid}
+.end{border:.5mm solid #111;padding:2mm 4mm;margin-top:1mm;break-inside:avoid}
 .end b{text-decoration:underline}
-.end div{margin:1.6mm 0}
+.last .wl div{height:8mm}.last .q{margin-bottom:2.5mm}
+.end div{margin:2.2mm 0}
 .end u{display:inline-block;border-bottom:.3mm solid #111;width:22mm}
 .end u.w{width:120mm}
 @media print{@page{size:A4;margin:0}body{background:#fff}.pg{margin:0;box-shadow:none;break-after:page}}
@@ -230,9 +231,8 @@ def cover():
             '<div class="good">בהצלחה ♥</div></div>')
 
 END = ('<div class="end"><div><b>רגע לפני הגשה – בדקו היטב שעניתם על כל הסעיפים.</b></div>'
-       '<div>מ־1 עד 10, כמה למדת ותרגלת לקראת המבחן? <u></u></div>'
-       '<div>מה הציון שאת/ה מעריך/ה שתקבל/י? <u></u></div>'
-       '<div>חשוב לי לומר למורה: <u class="w"></u></div><div><u class="w" style="width:100%"></u></div></div>')
+       '<div>מ־1 עד 10, כמה למדת ותרגלת לקראת המבחן? <u></u> &nbsp;&nbsp; מה הציון שאת/ה מעריך/ה שתקבל/י? <u></u></div>'
+       '<div style="display:flex;gap:2mm;align-items:flex-end">חשוב לי לומר למורה: <u class="w" style="flex:1"></u></div></div>')
 
 def exam_html():
     total = 1 + len(PAGES)
@@ -243,6 +243,7 @@ def exam_html():
             if i == 'end': inner += END; continue
             q = Q[i - 1]
             inner += f'<div class="q"><div class="qh">שאלה {q["n"]} ({q["P"]} נקודות)</div>{m(q["html"])}</div>'
+        if 'end' in ids: inner = f'<div class="last">{inner}</div>'
         out.append(page(inner, k, total))
     return (f'<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{TITLE} – ז׳ – 17.1.2027</title><style>{font_face()}{CSS}</style></head><body>{"".join(out)}</body></html>')
