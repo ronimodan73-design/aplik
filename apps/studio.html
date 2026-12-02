@@ -3,68 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>סטודיו הקליפים</title>
+<title>סטודיו החלומות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:"Assistant","Rubik",Arial,sans-serif;background:radial-gradient(circle at 50% 0,#3b0764,#0f0a1e 60%);color:#f5f3ff;min-height:100vh;padding-bottom:30px}
-h1{text-align:center;font-size:26px;padding:12px 0 4px;background:linear-gradient(90deg,#fde047,#f472b6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
-main{max-width:520px;margin:0 auto;padding:0 12px}
-#stage{display:flex;justify-content:center;margin-top:6px}
-#cv{height:min(56vh,600px);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 10px 40px rgba(168,85,247,.45);max-width:100%;cursor:pointer}
-#hint{text-align:center;color:#c4b5fd;font-size:15px;margin:6px 0}
-#idea{width:100%;border-radius:16px;border:2px solid #a78bfa;background:rgba(0,0,0,.35);color:#fff;font-size:19px;padding:14px;font-family:inherit;margin:8px 0}
-.big3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:6px}
-.bb{border:0;border-radius:18px;padding:16px 6px;font-size:18px;font-weight:bold;color:#fff;cursor:pointer;font-family:inherit;line-height:1.3}
-.bb span{display:block;font-size:34px}
-#bPhotos{background:#7c3aed}#bSong{background:#0891b2}#bMake{background:linear-gradient(135deg,#db2777,#f97316)}
-.bb:disabled{opacity:.45}
-.hidefile{position:fixed;top:0;right:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 html,body{overflow-x:hidden}
-#thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
-.th{position:relative;flex:0 0 54px;height:78px;border-radius:9px;overflow:hidden}
+body{font-family:"Rubik","Assistant",Arial,sans-serif;background:#0b0714;color:#f5f3ff;min-height:100vh;padding-bottom:120px;
+ background-image:radial-gradient(ellipse 90% 45% at 80% -5%,rgba(139,92,246,.35),transparent 70%),radial-gradient(ellipse 70% 40% at 0% 30%,rgba(219,39,119,.16),transparent 70%),radial-gradient(ellipse 80% 40% at 50% 100%,rgba(76,29,149,.35),transparent 70%);background-attachment:fixed}
+main{max-width:520px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 6px}
+.logo{font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1;background:linear-gradient(100deg,#c4b5fd,#a855f7 45%,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(168,85,247,.45))}
+.logo small{display:block;font-size:13px;font-weight:400;letter-spacing:0;-webkit-text-fill-color:#a78bfa;margin-top:4px}
+.icb{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:21px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+h2{font-size:21px;font-weight:800;margin:20px 2px 10px;display:flex;align-items:baseline;justify-content:space-between}
+h2 small{font-size:15px;font-weight:600;background:linear-gradient(90deg,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:14px}
+.chars{display:flex;gap:12px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.chars::-webkit-scrollbar,.styles::-webkit-scrollbar,#thumbs::-webkit-scrollbar{display:none}
+#thumbs{display:flex;gap:12px;align-items:center}
+.th{position:relative;flex:0 0 86px;height:86px;border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.12)}
 .th img{width:100%;height:100%;object-fit:cover}
-.th b{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.7);font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-#status{text-align:center;min-height:24px;margin-top:8px;color:#fde047;font-weight:bold;font-size:17px}
-details{margin-top:14px;background:rgba(255,255,255,.06);border-radius:16px;padding:10px 12px}
-summary{font-size:17px;font-weight:bold;cursor:pointer}
-label.lb{display:block;color:#c4b5fd;font-size:14px;margin:8px 0 2px}
-.cap{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;font-size:16px;padding:8px;font-family:inherit}
-.ai{display:block;width:100%;border:0;border-radius:14px;padding:13px;font-size:17px;font-weight:bold;color:#fff;background:#10a37f;margin-top:10px;cursor:pointer;font-family:inherit}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.th b{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.add{flex:0 0 86px;height:86px;border-radius:22px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:40px;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.add:active{transform:scale(.95)}
+.chint{font-size:13px;color:#a78bfa;margin:8px 4px 0}
+.prompt{position:relative;border-radius:28px;padding:2px;background:linear-gradient(135deg,#a855f7,#6d28d9 50%,#ec4899);box-shadow:0 0 28px rgba(168,85,247,.35)}
+.prompt-in{background:#15101f;border-radius:26px;padding:16px 16px 12px}
+#idea{width:100%;min-height:118px;resize:none;border:0;outline:0;background:transparent;color:#fff;font-size:21px;line-height:1.45;font-family:inherit}
+#idea::placeholder{color:#8b7fa8}
+.prow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.chip{border:0;border-radius:999px;padding:11px 16px;font-size:16px;font-weight:600;color:#fff;background:rgba(255,255,255,.1);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px}
+.chip.ai2{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.chip:active{transform:scale(.96)}
+.styles{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:10px 8px 14px;margin:0 -8px;scroll-snap-type:x mandatory}
+.sc{position:relative;flex:0 0 128px;height:176px;border-radius:22px;overflow:hidden;cursor:pointer;scroll-snap-align:start;border:3px solid transparent;transition:transform .2s,border-color .2s,box-shadow .2s;padding:0;font-family:inherit;color:#fff;background:#222}
+.sc .art{position:absolute;inset:0}
+.sc .em{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font-size:58px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.sc .nm{position:absolute;bottom:0;left:0;right:0;padding:26px 8px 10px;font-size:16px;font-weight:800;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.sc .nm i{display:block;font-style:normal;font-size:12px;font-weight:400;opacity:.85}
+.sc.on{border-color:#c084fc;box-shadow:0 0 0 2px #7c3aed,0 0 26px rgba(192,132,252,.65);transform:translateY(-3px)}
+.sc.on::after{content:"✓";position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:#a855f7;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.a-epic{background:radial-gradient(circle at 50% 30%,rgba(255,180,60,.55),transparent 45%),linear-gradient(160deg,#1a0a05,#7c2d12 55%,#0c0a09)}
+.a-happy{background:radial-gradient(circle at 30% 20%,#fde047,transparent 40%),radial-gradient(circle at 80% 60%,#f472b6,transparent 45%),linear-gradient(160deg,#f59e0b,#db2777)}
+.a-soft{background:radial-gradient(circle at 50% 30%,rgba(255,228,230,.7),transparent 45%),linear-gradient(160deg,#fda4af,#be185d 70%,#4c0519)}
+.a-own{background:radial-gradient(circle at 50% 30%,rgba(103,232,249,.6),transparent 45%),linear-gradient(160deg,#0e7490,#1e3a8a 70%,#0b1020)}
+#stage{display:flex;justify-content:center;position:relative}
+#cv{height:min(48vh,500px);aspect-ratio:9/16;border-radius:24px;background:#000;box-shadow:0 14px 44px rgba(168,85,247,.4),0 0 0 1px rgba(255,255,255,.08);max-width:100%;cursor:pointer}
+#hint{text-align:center;color:#a78bfa;font-size:14px;margin:10px 0 0}
+#status{text-align:center;min-height:22px;margin-top:8px;color:#f0abfc;font-weight:600;font-size:17px}
+.cta{position:fixed;bottom:0;left:0;right:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b0714 35%);z-index:4;display:flex;justify-content:center}
+#bMake{width:100%;max-width:488px;border:0;border-radius:999px;padding:18px;font-size:21px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;background:linear-gradient(100deg,#7c3aed,#a855f7 45%,#ec4899);box-shadow:0 10px 30px rgba(168,85,247,.55),inset 0 1px 0 rgba(255,255,255,.3);animation:glow 2.6s ease-in-out infinite}
+#bMake:disabled{opacity:.5;animation:none}
+@keyframes glow{50%{box-shadow:0 10px 42px rgba(236,72,153,.65),inset 0 1px 0 rgba(255,255,255,.3)}}
+.hidefile{position:fixed;top:0;right:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+label.lb{display:block;color:#c4b5fd;font-size:14px;margin:10px 0 3px}
+.cap{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-size:16px;padding:10px;font-family:inherit}
+.ai{display:block;width:100%;border:0;border-radius:999px;padding:14px;font-size:17px;font-weight:600;color:#fff;background:#10a37f;margin-top:6px;cursor:pointer;font-family:inherit}
+.ov{position:fixed;inset:0;background:rgba(5,2,12,.7);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:6}
 .ov.on{display:flex}
-.sheet{background:#1e1b4b;border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:18px}
-.sheet h3{font-size:20px;margin-bottom:10px}
-.opt{display:block;width:100%;text-align:right;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:14px;font-size:18px;margin:8px 0;cursor:pointer;font-family:inherit}
-.opt.on{border-color:#fde047;background:rgba(253,224,71,.15)}
-input[type=range]{width:100%}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#fde047;color:#3b0764;padding:12px 16px;border-radius:14px;font-weight:bold;display:none;z-index:9;max-width:92%;text-align:center}
-footer{text-align:center;color:#a78bfa;font-size:13px;margin-top:14px}
+.sheet{background:linear-gradient(180deg,#1f1633,#140e22);border:1px solid rgba(255,255,255,.08);border-bottom:0;border-radius:28px 28px 0 0;width:100%;max-width:520px;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{font-size:21px;font-weight:800;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:right;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;border-radius:18px;padding:14px 16px;font-size:18px;margin:8px 0;cursor:pointer;font-family:inherit}
+.opt.on{border-color:#c084fc;background:rgba(168,85,247,.18)}
+details{margin-top:10px}summary{font-size:16px;font-weight:600;cursor:pointer;color:#c4b5fd}
+input[type=range]{width:100%;accent-color:#a855f7}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#fff;color:#3b0764;padding:12px 18px;border-radius:16px;font-weight:600;display:none;z-index:9;max-width:92%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+footer{text-align:center;color:#7c6b9e;font-size:13px;margin-top:22px}
 </style>
 </head>
 <body>
-<h1>🎬 סטודיו הקליפים</h1>
 <main>
-  <div id="stage"><canvas id="cv" width="720" height="1280" onclick="togglePlay()"></canvas></div>
-  <div id="hint">👆 לחיצה על המסך = צפייה</div>
-  <input id="idea" placeholder="✨ מה הרעיון? למשל: טיול שנתי של ח׳3 לירושלים" oninput="regen();drawIdle()">
-  <button class="bb" style="width:100%;background:linear-gradient(135deg,#0ea5e9,#7c3aed);padding:14px;font-size:19px" onclick="openScript()">📝 תסריט – הבינה מעצבת את הקליפ</button>
-  <div class="big3">
-    <button class="bb" id="bPhotos" onclick="pickPhotos()"><span>📸</span>תמונות</button>
-    <button class="bb" id="bSong" onclick="openSong()"><span>🎵</span>שיר</button>
-    <button class="bb" id="bMake" onclick="record()"><span>🎬</span>צור קליפ</button>
+  <div class="top">
+    <div class="logo">סטודיו החלומות<small>משפט אחד ← קליפ קולנועי</small></div>
+    <button class="icb" onclick="$('ovMore').classList.add('on')" aria-label="הגדרות">⚙️</button>
   </div>
+
+  <h2>דמויות</h2>
+  <div class="panel">
+    <div class="chars"><div id="thumbs"></div><button class="add" onclick="pickPhotos()" aria-label="הוספת תמונות">+</button></div>
+    <div class="chint">תמונות או סרטונים מהטלפון · נגיעה בתמונה = לבחור פנים</div>
+  </div>
+
+  <h2>רעיון</h2>
+  <div class="prompt"><div class="prompt-in">
+    <textarea id="idea" rows="3" placeholder="מה הרעיון? למשל: טיול שנתי של ח׳3 לירושלים" oninput="regen();drawIdle();paintStyles()"></textarea>
+    <div class="prow">
+      <button class="chip" onclick="inspire()">🎲 השראה</button>
+      <button class="chip ai2" onclick="openScript()">✨ תסריט בבינה</button>
+    </div>
+  </div></div>
+
+  <h2>סגנון <small id="styleName"></small></h2>
+  <div class="styles">
+    <button class="sc" data-m="epic" onclick="selStyle('epic')"><div class="art a-epic"></div><div class="em">🎬</div><div class="nm">קולנועי<i>אפי ודרמטי</i></div></button>
+    <button class="sc" data-m="happy" onclick="selStyle('happy')"><div class="art a-happy"></div><div class="em">🎉</div><div class="nm">שמח<i>קצבי ומצחיק</i></div></button>
+    <button class="sc" data-m="soft" onclick="selStyle('soft')"><div class="art a-soft"></div><div class="em">💛</div><div class="nm">מרגש<i>להורים ולסיום</i></div></button>
+    <button class="sc" data-m="own" onclick="$('songIn').click()"><div class="art a-own"></div><div class="em">🎵</div><div class="nm">השיר שלי<i>מהטלפון</i></div></button>
+  </div>
+
+  <h2>תצוגה מקדימה</h2>
+  <div id="stage"><canvas id="cv" width="720" height="1280" onclick="togglePlay()"></canvas></div>
+  <div id="hint">👆 נגיעה במסך = צפייה</div>
+  <div id="status"></div>
   <input type="file" id="photoIn" class="hidefile" accept="image/*,video/*" multiple>
   <input type="file" id="songIn" class="hidefile" accept="audio/*">
-  <div id="thumbs"></div>
-  <div id="status"></div>
-  <details>
-    <summary>⚙️ עוד אפשרויות</summary>
-    <button class="ai" onclick="gpt()">✨ ליצור תמונה מיוחדת ב־ChatGPT</button>
-    <label class="lb">✏️ הכתוביות (אפשר לשנות כל שורה)</label>
-    <div id="caps"></div>
-  </details>
   <footer>ערכה: רוני מודן · שחקים</footer>
 </main>
+<div class="cta"><button id="bMake" onclick="record()">🎬 צור קליפ</button></div>
+<div class="ov" id="ovMore" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet">
+  <h3>⚙️ עוד אפשרויות</h3>
+  <button class="opt" onclick="$('ovMore').classList.remove('on');openSong()">🎵 שיר ונקודת התחלה בשיר</button>
+  <button class="ai" onclick="gpt()">✨ ליצור תמונה מיוחדת ב־ChatGPT</button>
+  <label class="lb">✏️ הכתוביות (אפשר לשנות כל שורה)</label>
+  <div id="caps"></div>
+  <button class="opt" style="background:#7c3aed;text-align:center;font-weight:bold" onclick="$('ovMore').classList.remove('on')">סיום</button>
+</div></div>
 <div class="ov" id="ovSong" onclick="if(event.target===this)closeSong()"><div class="sheet">
   <h3>🎵 בחירת שיר</h3>
   <button class="opt" data-m="epic" onclick="setMusic('epic')">🔥 שיר מקורי – אפי ודרמטי</button>
@@ -139,7 +192,7 @@ function loadImg(f){return new Promise(r=>{const u=URL.createObjectURL(f),im=new
   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.src=u;r(c)};im.onerror=()=>{toast('תמונה אחת לא נפתחה, דילגתי עליה');r(null)};im.src=u})}
 let fIdx=0;function focusOpen(i){fIdx=i;const p=photos[i];$('fImg').src=p.src;$('fMark').style.display=p.fx==null?'none':'block';$('ovFocus').classList.add('on');setTimeout(placeMark,60)}
 function placeMark(){const p=photos[fIdx],im=$('fImg');if(p.fx==null)return;$('fMark').style.left=(im.offsetLeft+p.fx*im.clientWidth)+'px';$('fMark').style.top=(im.offsetTop+p.fy*im.clientHeight)+'px';$('fMark').style.display='block'}
-function thumbs(){$('thumbs').innerHTML=photos.map((p,i)=>`<div class="th" onclick="focusOpen(${i})"><img src="${p.src}">${p.fx!=null?'<i style="position:absolute;top:2px;right:3px;font-style:normal">💛</i>':''}${p.vid?'<i style="position:absolute;bottom:2px;right:4px;font-style:normal">🎬</i>':''}<b onclick="event.stopPropagation();delPhoto(${i})">✖</b></div>`).join('')+(photos.length?'<div style="flex:0 0 auto;align-self:center;font-size:13px;color:#c4b5fd;padding:0 4px">👆 נגיעה בתמונה = לבחור פנים</div>':'')}
+function thumbs(){$('thumbs').innerHTML=photos.map((p,i)=>`<div class="th" onclick="focusOpen(${i})"><img src="${p.src}">${p.fx!=null?'<i style="position:absolute;top:2px;right:3px;font-style:normal">💛</i>':''}${p.vid?'<i style="position:absolute;bottom:2px;right:4px;font-style:normal">🎬</i>':''}<b onclick="event.stopPropagation();delPhoto(${i})">✖</b></div>`).join('')}
 $('fImg').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),p=photos[fIdx];p.fx=clamp((e.clientX-r.left)/r.width,0,1);p.fy=clamp((e.clientY-r.top)/r.height,0,1);placeMark();if(!playing)drawIdle()});
 
 async function photoFile(p){const b=await new Promise(r=>p.toBlob(r,'image/jpeg',.9));return new File([b],'photo.jpg',{type:'image/jpeg'})}
@@ -184,7 +237,11 @@ function applyScript(txt){const m=String(txt).match(/\{[\s\S]*\}/);if(!m)throw n
 function delPhoto(i){photos.splice(i,1);thumbs();regen();drawIdle()}
 
 /* ===== שיר ===== */
-function openSong(){[...document.querySelectorAll('.opt[data-m]')].forEach(b=>b.classList.toggle('on',b.dataset.m===music));$('ovSong').classList.add('on')}
+const SNAME={epic:'קולנועי',happy:'שמח',soft:'מרגש',own:'השיר שלי'};function paintStyles(){document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===music));const e=$('styleName');if(e)e.textContent=SNAME[music]||''}
+function selStyle(m){music=m;musicChosen=true;paintStyles();drawIdle()}
+const IDEAS=['טיול שנתי של ח׳3 לירושלים','חנוכה בח׳3 – אור קטן מגרש חושך','כל ילד בכיתה הוא כוכב – סיום רבעון מרגש','חולם להיות מהנדס, חזק כמו אריה','יום ספורט בשחקים – מי ינצח?','הכיתה שלנו בחדשות – כתבה מצחיקה'];let ideaI=-1;
+function inspire(){ideaI=(ideaI+1+Math.floor(Math.random()*(IDEAS.length-1)))%IDEAS.length;$('idea').value=IDEAS[ideaI];regen();drawIdle();paintStyles()}
+function openSong(){paintStyles();$('ovSong').classList.add('on')}
 function closeSong(){$('ovSong').classList.remove('on')}
 let musicChosen=false;function setMusic(m){music=m;musicChosen=true;openSong()}
 $('songIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;status('🎵 טוענת את השיר…');
@@ -464,7 +521,7 @@ async function record(){getAC();if(!window.MediaRecorder||!cv.captureStream){toa
   rec.start(250)}
 
 
-regen();drawIdle();
+regen();drawIdle();paintStyles();
 </script>
 </body>
 </html>
