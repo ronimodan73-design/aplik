@@ -24,7 +24,8 @@ h2 small{font-size:15px;font-weight:600;background:linear-gradient(90deg,#c084fc
 .th{position:relative;flex:0 0 86px;height:86px;border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.12)}
 .th img{width:100%;height:100%;object-fit:cover}
 .th b{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.add{flex:0 0 86px;height:86px;border-radius:22px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:40px;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ovf{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;z-index:2}
+.add{position:relative;overflow:hidden;flex:0 0 86px;height:86px;border-radius:22px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:40px;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .add:active{transform:scale(.95)}
 .chint{font-size:13px;color:#a78bfa;margin:8px 4px 0}
 .prompt{position:relative;border-radius:28px;padding:2px;background:linear-gradient(135deg,#a855f7,#6d28d9 50%,#ec4899);box-shadow:0 0 28px rgba(168,85,247,.35)}
@@ -80,7 +81,7 @@ footer{text-align:center;color:#7c6b9e;font-size:13px;margin-top:22px}
 
   <h2>דמויות</h2>
   <div class="panel">
-    <div class="chars"><div id="thumbs"></div><button class="add" onclick="pickPhotos()" aria-label="הוספת תמונות">+</button></div>
+    <div class="chars"><div id="thumbs"></div><div class="add" aria-label="הוספת תמונות">+<input type="file" id="photoIn" class="ovf" accept="image/*,video/*" multiple onclick="this.value=''"></div></div>
     <div class="chint">תמונות או סרטונים מהטלפון · נגיעה בתמונה = לבחור פנים</div>
   </div>
 
@@ -98,15 +99,13 @@ footer{text-align:center;color:#7c6b9e;font-size:13px;margin-top:22px}
     <button class="sc" data-m="epic" onclick="selStyle('epic')"><div class="art a-epic"></div><div class="em">🎬</div><div class="nm">קולנועי<i>אפי ודרמטי</i></div></button>
     <button class="sc" data-m="happy" onclick="selStyle('happy')"><div class="art a-happy"></div><div class="em">🎉</div><div class="nm">שמח<i>קצבי ומצחיק</i></div></button>
     <button class="sc" data-m="soft" onclick="selStyle('soft')"><div class="art a-soft"></div><div class="em">💛</div><div class="nm">מרגש<i>להורים ולסיום</i></div></button>
-    <button class="sc" data-m="own" onclick="$('songIn').click()"><div class="art a-own"></div><div class="em">🎵</div><div class="nm">השיר שלי<i>מהטלפון</i></div></button>
+    <div class="sc" data-m="own" role="button"><div class="art a-own"></div><div class="em">🎧</div><div class="nm">השיר שלי<i>מהטלפון</i></div><input type="file" id="songIn" class="ovf" accept="audio/*" onclick="this.value=''"></div>
   </div>
 
   <h2>תצוגה מקדימה</h2>
   <div id="stage"><canvas id="cv" width="720" height="1280" onclick="togglePlay()"></canvas></div>
   <div id="hint">👆 נגיעה במסך = צפייה</div>
   <div id="status"></div>
-  <input type="file" id="photoIn" class="hidefile" accept="image/*,video/*" multiple>
-  <input type="file" id="songIn" class="hidefile" accept="audio/*">
   <footer>ערכה: רוני מודן · שחקים</footer>
 </main>
 <div class="cta"><button id="bMake" onclick="record()">🎬 צור קליפ</button></div>
@@ -123,15 +122,14 @@ footer{text-align:center;color:#7c6b9e;font-size:13px;margin-top:22px}
   <button class="opt" data-m="epic" onclick="setMusic('epic')">🔥 שיר מקורי – אפי ודרמטי</button>
   <button class="opt" data-m="happy" onclick="setMusic('happy')">😄 שיר מקורי – שמח וקצבי</button>
   <button class="opt" data-m="soft" onclick="setMusic('soft')">💛 שיר מקורי – מרגש</button>
-  <button class="opt" data-m="own" onclick="$('songIn').click()">📁 שיר מהטלפון</button>
+  <div class="opt" data-m="own" style="position:relative;overflow:hidden">📁 שיר מהטלפון<input type="file" class="ovf" accept="audio/*" onclick="this.value=''" onchange="fwd(this,'songIn')"></div>
   <div id="startBox" style="display:none"><label class="lb">מאיזו שנייה בשיר להתחיל: <b id="startV">0</b></label><input type="range" id="start" min="0" max="120" value="0" oninput="startV.textContent=this.value"></div>
   <button class="opt" style="background:#7c3aed;text-align:center;font-weight:bold" onclick="closeSong()">סיום</button>
 </div></div>
 <div class="ov" id="ovFocus"><div class="sheet"><h3>👆 געי בפנים של הילד (שם ייפול הלב)</h3><div style="position:relative;display:flex;justify-content:center"><img id="fImg" style="max-width:100%;max-height:55vh;border-radius:12px"><div id="fMark" style="position:absolute;font-size:44px;transform:translate(-50%,-50%);pointer-events:none;display:none">💛</div></div>
   <label class="lb">✨ מה לשנות בתמונה? (בינה)</label><input id="eTxt" class="cap" placeholder="למשל: תהפוך אותו לאסטרונאוט בחלל">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="opt" style="text-align:center;background:#10a37f" onclick="editPhoto('gpt')">ChatGPT</button><button class="opt" style="text-align:center;background:#1a73e8" onclick="editPhoto('gemini')">Gemini</button></div>
-  <button class="opt" style="text-align:center" onclick="$('repIn').value='';$('repIn').click()">🔁 להחליף בתמונה הערוכה</button>
-  <input type="file" id="repIn" class="hidefile" accept="image/*">
+  <div class="opt" style="text-align:center;position:relative;overflow:hidden">🔁 להחליף בתמונה הערוכה<input type="file" id="repIn" class="ovf" accept="image/*" onclick="this.value=''"></div>
   <button class="opt" style="background:#7c3aed;text-align:center;font-weight:bold" onclick="$('ovFocus').classList.remove('on');thumbs();drawIdle()">סיום</button></div></div>
 <div class="ov" id="ovScript" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" style="max-height:92vh;overflow:auto">
   <h3>📝 ספרי לבינה מה הרעיון</h3>
@@ -174,6 +172,7 @@ function gpt(){const t=`צור תמונה מציאותית וקולנועית מ
   setTimeout(()=>window.open('https://chatgpt.com/','_blank'),400)}
 
 /* ===== תמונות ===== */
+function fwd(src,id){const t=$(id);try{t.files=src.files}catch(e){}t.dispatchEvent(new Event('change'))}
 function pickPhotos(){$('photoIn').value='';$('photoIn').click()}
 $('photoIn').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;status('📸 טוענת '+fs.length+' תמונות…');
   for(const f of fs){const img=/^video/.test(f.type)?await loadVid(f):await loadImg(f);if(img)photos.push(img)}status('');thumbs();regen();drawIdle();toast('✅ נוספו '+fs.length+' תמונות');segAll()});
