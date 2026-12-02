@@ -19,6 +19,9 @@ function config() {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
   cfg.stationPhotos = [1, 2, 3, 4, 5, 6, 7].map(k => list(`station-${k}`));
   cfg.studentPhotos = list('students');
+  cfg.shamashPhotos = list('shamash');
+  cfg.anchorPhotos = list('anchors');   // 1 = רוני, 2 = לביא
+  cfg.cut = process.env.CUT || 'v7';
   return cfg;
 }
 async function page(scale) {
@@ -70,4 +73,4 @@ if (mode === 'patch') {   // בנייה מחדש של קטע זמן בלבד: no
   const fps = 30, f0 = Math.round(Number(a) * fps), f1 = Math.round(Number(b) * fps);
   worker('patch-' + a, f0, f1, fps, 1).then(o => console.log('patch done', o));
 } else if (mode === 'stills') stills(a.split(',').map(Number), b ? Number(b) : 0.5);
-else video(a ? Number(a) : 30, b ? Number(b) : 1);
+else video(a ? Number(a) : 30, b ? Number(b) : 1, Number(process.env.WORKERS || 4));

@@ -275,6 +275,7 @@ function makeBoardingPass() {
   planeIcon(x, (mainX + 340 + w - 330) / 2, 232, 1.1, navy);
   // שדות
   const fields = [['טיסה', CFG.className], ['שער', '8'], ['תאריך', CFG.hebrewDate], ['נוסעים', String(CFG.studentCount)], ['דלק', 'פך אחד'], ['מחלקה', 'ראשונה']];
+  if (CFG.cut === 'v8' && CFG.v8 && CFG.v8.passenger) { fields[0] = ['מטוס', CFG.className]; fields[5] = ['נוסעת', CFG.v8.passenger]; }
   fields.forEach(([k, v], i) => {
     const col = i % 3, row = Math.floor(i / 3);
     const px = w - 60 - [0, 240, 480][col], py = 340 + row * 105;
@@ -1192,6 +1193,7 @@ function studio(c, u, a) {
   c.fillStyle = g; c.fillRect(-200, 700, W + 400, H);
   if (img) { c.save(); c.beginPath(); c.rect(wx, 700, ww, 220); c.clip(); c.translate(0, 700 * 2 + 20); c.scale(1, -1); c.globalAlpha = a * 0.12; coverDraw(c, img, wx, wy, ww, wh, 1.04); c.restore(); }
   const ff = c.createLinearGradient(0, 700, 0, 940); ff.addColorStop(0, 'rgba(1,3,9,0)'); ff.addColorStop(1, 'rgba(1,3,9,1)'); c.fillStyle = ff; c.fillRect(-200, 700, W + 400, 260);
+  if (window.drawAnchors) window.drawAnchors(c, u);   // גרסה 8: מגישים מאחורי השולחן
   // שולחן מגישים
   c.save();
   g = c.createLinearGradient(0, 740, 0, 900); g.addColorStop(0, '#22345f'); g.addColorStop(1, '#0a1430');

@@ -262,6 +262,7 @@ music = reverb(music)
 # קול מקורי מקטעי הווידאו, והמוזיקה מתמעטת מתחתיו
 duck = np.ones(N)
 for ca in json.load(open('config.json', encoding='utf-8')).get('clipAudio', []):
+    if not os.path.exists(ca['file']): continue
     with wave.open(ca['file']) as wf:
         x = np.frombuffer(wf.readframes(wf.getnframes()), '<i2').reshape(-1, 2) / 32767
     x = x / (np.sqrt((x ** 2).mean()) + 1e-9) * 0.08          # נרמול עוצמה
@@ -334,6 +335,57 @@ eadd(0.5, strings([47, 54, 59, 62], 7, 0.3, att=1.5, rel=2))
 eadd(7.6, strings([50, 62, 66, 69], 4.4, 0.45, att=0.4, rel=2)); eadd(7.6, bell(86, 0.4, 4))
 emer = emer[:en]; emer = emer / (np.abs(emer).max() + 1e-9) * 0.6
 f = int(0.4 * SR); emer[:f] *= np.linspace(0, 1, f)[:, None]; emer[-f:] *= np.linspace(1, 0, f)[:, None]
+# ===================== גרסה 8 (CUT=v8): כותרת → חדשות → הסיפור מ-7 ש׳ → רוני שרה =====================
+if os.environ.get('CUT') == 'v8':
+    PRE, TITLE, NE, FROM, SING = 26.0, 6.0, 22.6, 7.0, 10.0
+    story = mix[int(FROM * SR):]
+    tot = int((PRE + SING) * SR) + len(story)
+    out = np.zeros((tot, 2))
+    def oadd(t0, sig, pan=0.0, gain=1.0):
+        i = int(t0 * SR); sig = sig[: len(out) - i]
+        if sig.ndim == 1:
+            l = np.cos((pan + 1) * np.pi / 4); r = np.sin((pan + 1) * np.pi / 4)
+            out[i:i + len(sig), 0] += sig * l * gain * 1.414; out[i:i + len(sig), 1] += sig * r * gain * 1.414
+        else: out[i:i + len(sig)] += sig * gain
+    # שיר א׳ (זמני – עד שרוני תשלח שיר): פתיחת הפסקול, נעצר בבום של החדשות
+    a = mix[: int(TITLE * SR)].copy(); f = int(0.12 * SR); a[-f:] *= np.linspace(1, 0, f)[:, None]
+    oadd(0, a, gain=1.6)
+    # מוזיקת חדשות
+    nw = np.zeros((int((PRE - TITLE + 1) * SR), 2))
+    def wadd(t0, sig, pan=0.0, gain=1.0):
+        i = int(t0 * SR); sig = sig[: len(nw) - i]
+        l = np.cos((pan + 1) * np.pi / 4); r = np.sin((pan + 1) * np.pi / 4)
+        nw[i:i + len(sig), 0] += sig * l * gain * 1.414; nw[i:i + len(sig), 1] += sig * r * gain * 1.414
+    nb = 60 / 120; L = NE - TITLE
+    for i in range(int(L / nb)):
+        t0 = i * nb
+        wadd(t0, timpani(38, 0.5 if i % 4 == 0 else 0.25), 0)
+        for j, m in enumerate([62, 69, 74]):
+            if i % 2 == 0: wadd(t0 + 0.02 * j, piano(m + (0 if (i // 8) % 2 == 0 else -2), 0.22, 1.2), (j - 1) * 0.4)
+    wadd(0, strings([38, 50, 57], L, 0.25, att=1.0, rel=1.0))
+    for t0 in [0.0, 3.0, 7.2]:
+        wadd(t0, boom(0.9)); wadd(t0, strings([50, 57, 62, 69], 2.2, 0.7, att=0.02, rel=1.4))
+    t0 = 17.5 - TITLE                                     # המבזק
+    wadd(t0 - 0.5, swell(0.5, 800, 9000), gain=0.3); wadd(t0, boom(1.0)); wadd(t0, cymbal(2.5, 0.15))
+    for k in range(3): wadd(t0 + 0.15 + k * 0.32, bell(93, 0.55, 0.6))
+    wadd(t0, strings([49, 56, 61, 68], 3.0, 0.7, att=0.02, rel=1.6))
+    t0 = NE - TITLE                                       # סיום המהדורה
+    wadd(t0, boom(0.9)); wadd(t0, strings([50, 57, 62, 66, 74], 3.2, 0.7, att=0.05, rel=1.8)); wadd(t0 + 0.1, bell(86, 0.5, 3))
+    nw = nw / (np.abs(nw).max() + 1e-9) * 0.8
+    e = np.ones(len(nw)); i1 = int((PRE - TITLE - 0.9) * SR); i2 = int((PRE - TITLE) * SR); e[i1:i2] = np.linspace(1, 0, i2 - i1); e[i2:] = 0
+    oadd(TITLE, nw * e[:, None])
+    # השיר הראשון חוזר: הסיפור מ-7 ש׳ (כרטיס העלייה)
+    b = story.copy(); f = int(0.8 * SR); b[:f] *= np.linspace(0, 1, f)[:, None]
+    oadd(PRE, b)
+    # רוני שרה (מקום לסרטון שלה)
+    t0 = PRE + len(story) / SR
+    oadd(t0 + 0.4, bell(81, 0.35, 3)); oadd(t0 + 1.6, bell(86, 0.35, 3))
+    oadd(t0 + 3.8, strings([50, 57, 62, 66], 5.8, 0.25, att=1.0, rel=1.5))
+    os.makedirs('out', exist_ok=True)
+    with wave.open('out/soundtrack-v8.wav', 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(out, -1, 1) * 32767).astype('<i2').tobytes())
+    print('v8 ok', len(out) / SR, 'sec'); raise SystemExit
 cut = int(178.0 * SR); fd = int(0.4 * SR)
 a1 = mix[:cut].copy(); a2 = mix[cut:].copy()
 a1[-fd:] *= np.linspace(1, 0, fd)[:, None]; a2[:fd] *= np.linspace(0, 1, fd)[:, None]
