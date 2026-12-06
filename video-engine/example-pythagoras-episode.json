@@ -1,0 +1,268 @@
+{
+ "title": "פיתגורס: משימת הצלה",
+ "series": "מתמטיקה שמצילה חיים",
+ "output": "פיתגורס-משימת-הצלה",
+ "music": null,
+ "music_volume": 0.45,
+ "cover": {
+  "scene": 8,
+  "title": "פיתגורס: משימת הצלה",
+  "hook": "12 + 5 = 17 ?"
+ },
+ "vertical_title": "פיתגורס: משימת הצלה 🔥",
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "image",
+   "file": "images/hand.png",
+   "motion": "zoom_in",
+   "min_sec": 3,
+   "sfx_events": [
+    [
+     0.1,
+     "heartbeat"
+    ],
+    [
+     1.6,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "clip",
+   "file": "clips/cA.mp4",
+   "clip_volume": 0.7,
+   "caption": "קומה 4. גובה 12 מטר. אין זמן."
+  },
+  {
+   "id": "s03",
+   "type": "measure",
+   "bg": "/home/claude/ep/pyth/images/i1.png",
+   "min_sec": 7
+  },
+  {
+   "id": "s04",
+   "type": "image",
+   "file": "images/i2.png",
+   "motion": "zoom_in",
+   "min_sec": 4.5,
+   "caption": "הכבאי בטוח: 12 ועוד 5 זה 17."
+  },
+  {
+   "id": "s05",
+   "type": "freeze",
+   "file": "images/i2.png",
+   "circle": [
+    62,
+    22,
+    13
+   ],
+   "text": "רגע… 17?",
+   "min_sec": 3.5,
+   "caption": "רוב האנשים חושבים ככה."
+  },
+  {
+   "id": "s06",
+   "type": "ladder17",
+   "bg": "/home/claude/ep/pyth/images/i1.png",
+   "min_sec": 8
+  },
+  {
+   "id": "s07",
+   "type": "ask",
+   "bg": "/home/claude/ep/pyth/images/frozen.png",
+   "question": "הסולם הולך באלכסון. הוא ארוך או קצר מ־17?",
+   "options": [
+    "קצר מ־17",
+    "ארוך מ־17"
+   ],
+   "answer": 0,
+   "hints": [
+    null,
+    "17 זה ללכת על הקרקע {{ואז}} לטפס על הקיר. האלכסון הוא קיצור דרך."
+   ],
+   "why": "האלכסון הוא קיצור דרך, ולכן הסולם קצר מ־17.",
+   "min_sec": 6
+  },
+  {
+   "id": "s08",
+   "type": "image",
+   "file": "images/frozen.png",
+   "motion": "zoom_in",
+   "min_sec": 3.5,
+   "caption": "ואז… הזמן נעצר.",
+   "sfx_events": [
+    [
+     0.0,
+     "freeze"
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "type": "image",
+   "file": "images/i3.png",
+   "motion": "zoom_in",
+   "min_sec": 4.5,
+   "caption": "קוסמת המספרים: „כשהניצוץ ייגע ביד, הזמן חוזר.”",
+   "sfx_events": [
+    [
+     0.3,
+     "riser"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "image",
+   "file": "images/i4.png",
+   "motion": "zoom_in",
+   "min_sec": 4,
+   "caption": "„בנו ריבוע על כל צלע.”"
+  },
+  {
+   "id": "s11",
+   "type": "grid_tri",
+   "bg": "/home/claude/ep/pyth/images/i3.png"
+  },
+  {
+   "id": "s12",
+   "type": "image",
+   "file": "images/understand.png",
+   "motion": "zoom_in",
+   "min_sec": 3.5,
+   "caption": "הכבאי מבין: 13 מטר, לא 17."
+  },
+  {
+   "id": "s13",
+   "type": "proof_rearrange",
+   "bg": "/home/claude/ep/pyth/images/frozen.png",
+   "title": "אבל למה זה תמיד נכון?",
+   "steps": [
+    "4 משולשים כמו שלנו, בתוך ריבוע גדול.",
+    "מזיזים רק את המשולשים. הריבוע לא השתנה.",
+    "מה שנשאר: ורוד + ירוק = כחול!"
+   ],
+   "times": [
+    0.6,
+    5.6,
+    8.4
+   ],
+   "natural": 13.5
+  },
+  {
+   "id": "s14",
+   "type": "ask",
+   "bg": "/home/claude/ep/pyth/images/frozen.png",
+   "question": "מה צריך לחבר כדי למצוא את הסולם?",
+   "options": [
+    "את הצלעות",
+    "את הריבועים",
+    "לחסר צלעות"
+   ],
+   "answer": 1,
+   "hints": [
+    "הכבאי חיבר צלעות וקיבל 17. {{ארוך מדי}}.",
+    null,
+    "12 פחות 5 זה 7. סולם כזה {{קצר מהקיר}} עצמו."
+   ],
+   "why": "מחברים ריבועים: 25 + 144 = 169, ו־13 · 13 = 169.",
+   "min_sec": 7
+  },
+  {
+   "id": "s15",
+   "type": "image",
+   "file": "images/angle90.png",
+   "motion": "zoom_in",
+   "min_sec": 4,
+   "caption": "זה עובד רק כשיש זווית ישרה: 90°."
+  },
+  {
+   "id": "s16",
+   "type": "clip",
+   "file": "clips/cD.mp4",
+   "clip_volume": 0.6,
+   "caption": "הזמן חוזר. סולם של 13 מטר, בדיוק עד החלון.",
+   "sfx_events": [
+    [
+     0.0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "s17",
+   "type": "image",
+   "file": "images/i5.png",
+   "motion": "zoom_in",
+   "min_sec": 3.5,
+   "caption": "הסולם הוא היתר. הקיר והקרקע הם הניצבים."
+  },
+  {
+   "id": "s18",
+   "type": "image",
+   "file": "images/grab.png",
+   "motion": "zoom_in",
+   "min_sec": 3,
+   "sfx_events": [
+    [
+     0.2,
+     "pop"
+    ]
+   ]
+  },
+  {
+   "id": "s19",
+   "type": "image",
+   "file": "images/i6.png",
+   "motion": "zoom_out",
+   "min_sec": 4,
+   "caption": "מצאנו אורך בלי למדוד אותו. רק בחשבון."
+  },
+  {
+   "id": "s20",
+   "type": "image",
+   "file": "images/i8.png",
+   "motion": "zoom_in",
+   "min_sec": 3.5,
+   "caption": "גם המסך שלך נמדד באלכסון."
+  },
+  {
+   "id": "s21",
+   "type": "image",
+   "file": "images/i7.png",
+   "motion": "pan_left",
+   "min_sec": 3.5,
+   "caption": "בבל ידעה את זה לפני 3,800 שנה."
+  },
+  {
+   "id": "s22",
+   "type": "ask",
+   "bg": "/home/claude/ep/pyth/images/frozen.png",
+   "question": "משימה הבאה: החלון בגובה 8 מטר, הסולם 6 מטר מהקיר. איזה סולם?",
+   "options": [
+    "14 מטר",
+    "10 מטר",
+    "100 מטר"
+   ],
+   "answer": 1,
+   "hints": [
+    "כאן חיברו {{צלעות}}. מחברים ריבועים: 64 + 36.",
+    null,
+    "100 הוא {{השטח}} של הריבוע. איזה מספר כפול עצמו נותן 100?"
+   ],
+   "why": "64 + 36 = 100, ו־10 · 10 = 100. סולם של 10 מטר.",
+   "min_sec": 8
+  },
+  {
+   "id": "s23",
+   "type": "card",
+   "style": "hero",
+   "bg": "/home/claude/ep/pyth/images/i6.png",
+   "text": "יתר² = ניצב² + ניצב²",
+   "sub": "רק במשולש ישר־זווית · ערכה: רוני מודן · שחקים",
+   "min_sec": 5
+  }
+ ]
+}
