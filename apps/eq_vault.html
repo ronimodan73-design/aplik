@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14122b">
+<meta name="description" content="פורצי הכספות – משחק משוואות מדורג: פותרים על מאזניים אמיתיים, צוברים נקודות ופותחים כספות.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>פורצי הכספות – משוואות · ערכה: רוני מודן</title>
+<style>
+:root{--bg:#14122b;--pan:#221f45;--card:#2b2858;--ink:#f6f4ff;--mut:#c3bfe6;--x:#c58bff;--n:#ffb347;--ok:#5ee6a8;--bad:#ff6b7a;--gold:#ffd54a;--line:#4b4688;font-family:Rubik,Assistant,"Noto Sans Hebrew",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:radial-gradient(ellipse at 80% 0,#3a2f7a 0,transparent 55%),linear-gradient(170deg,#1a1640,#0d0c1f 75%);color:var(--ink);min-height:100svh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:auto;padding:12px 14px 70px}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px}
+.top h1{font-size:1.25rem;margin:0}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;white-space:nowrap}
+.pill b{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.big{font-size:1.15rem;line-height:1.55}
+.btn{background:linear-gradient(180deg,#8f6bff,#6a46e8);padding:13px 20px;border-radius:14px;font-weight:800;font-size:1.08rem;box-shadow:0 4px 0 #3e268f}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3e268f}
+.btn.g{background:linear-gradient(180deg,#34d399,#10a874);box-shadow:0 4px 0 #076b49}
+.btn.s{background:#3a3672;box-shadow:0 4px 0 #24214d;font-size:.95rem;padding:10px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vx{color:var(--x);font-weight:800}.vn{color:var(--n);font-weight:800}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-size:1.05em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.05;margin:0 2px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.eq{font-size:2.1rem;text-align:center;margin:6px 0 2px;min-height:2.6rem}
+.hist{font-size:1.1rem;color:var(--mut);display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.hist div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #3d3976;padding:2px 4px}
+.tag{color:#ff8fa0;font-size:.95rem;white-space:nowrap}
+svg{display:block;width:100%;height:auto}
+.msg{min-height:3.2em;border-radius:14px;padding:10px 12px;font-size:1.05rem;line-height:1.45;margin:8px 0;background:#1d1a3d}
+.msg.ok{background:#0f3b2c;border:2px solid var(--ok)}
+.msg.warn{background:#3b2a10;border:2px solid var(--n)}
+.msg.bad{background:#3d1520;border:2px solid var(--bad)}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}
+.ops button{background:#3a3672;border-radius:14px;padding:12px 0;font-size:1.6rem;font-weight:800;box-shadow:0 3px 0 #24214d}
+.ops button.on{background:var(--gold);color:#2a1d00;box-shadow:0 3px 0 #a37f00}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.pad button{background:#2f2b62;border-radius:12px;padding:11px 0;font-size:1.3rem;font-weight:700}
+.pad button.xk{color:var(--x)}.pad button.xk.on{background:var(--x);color:#1d0b33}
+.preview{text-align:center;font-size:1.35rem;margin:8px 0;min-height:1.6em}
+.preview .m{color:#ff8fa0;font-weight:800}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lv{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:right}
+.lv[disabled]{opacity:.45}
+.lv h3{margin:0 0 4px;font-size:1.1rem}.lv p{margin:0;color:var(--mut);font-size:.92rem;line-height:1.35}
+.stars{color:var(--gold);font-size:1.2rem;letter-spacing:2px}
+.locks{display:flex;gap:6px;justify-content:center;margin:4px 0}
+.lock{width:38px;height:38px;border-radius:10px;background:#1b1838;border:2px solid var(--line);display:grid;place-items:center;font-size:1.2rem;transition:.4s}
+.lock.open{background:var(--gold);border-color:var(--gold);transform:rotate(-8deg) scale(1.08)}
+.bar{height:10px;background:#1b1838;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--x),var(--gold));transition:width .5s}
+.opt{display:block;width:100%;text-align:center;background:#2f2b62;border:2px solid var(--line);border-radius:14px;padding:12px;font-size:1.5rem;margin:8px 0}
+.opt.right{border-color:var(--ok);background:#0f3b2c}.opt.wrong{border-color:var(--bad);background:#3d1520;animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .5s both}
+.credit{position:fixed;bottom:0;inset-inline:0;text-align:center;font-size:.8rem;color:var(--mut);padding:6px;background:rgba(13,12,31,.9)}
+table.inv{width:100%;border-collapse:collapse;font-size:1.25rem;text-align:center}
+table.inv td{border:1px solid var(--line);padding:8px}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:9;animation:fall 1.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+input.name{width:100%;font:inherit;font-size:1.2rem;padding:12px;border-radius:12px;border:2px solid var(--line);background:#1b1838;color:var(--ink);text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:700px){.eq{font-size:2.5rem}}
+@media print{body{background:#fff;color:#000}.credit{position:static}}
+</style></head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="credit">ערכה: רוני מודן · שחקים</div>
+<script>
+'use strict';
+/* ---------- שברים ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function F(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}}
+const add=(p,q)=>F(p.n*q.d+q.n*p.d,p.d*q.d), sub=(p,q)=>F(p.n*q.d-q.n*p.d,p.d*q.d),
+ mul=(p,q)=>F(p.n*q.n,p.d*q.d), dv=(p,q)=>F(p.n*q.d,p.d*q.n),
+ z=p=>p.n===0, one=p=>p.n===1&&p.d===1, eqF=(p,q)=>p.n===q.n&&p.d===q.d, I=n=>F(n,1);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const MI='−';
+/* ---------- תצוגה ---------- */
+const fr=(t,b)=>`<span class="fr"><span>${t}</span><span>${b}</span></span>`;
+const X='<span class="vx">x</span>';
+function num(p,abs){const n=abs?Math.abs(p.n):p.n;const s=n<0?MI:'';const a=Math.abs(n);
+ return `<span class="vn">${s}${p.d===1?a:fr(a,p.d)}</span>`}
+function xterm(a,abs){const n=abs?Math.abs(a.n):a.n,s=n<0?MI:'',k=Math.abs(n);
+ if(a.d===1)return s+(k===1?'':`<span class="vn">${k}</span>`)+X;
+ return s+fr((k===1?'':`<span class="vn">${k}</span>`)+X,`<span class="vn">${a.d}</span>`)}
+function side(S,br){
+ if(br)return `<span class="vn">${br.m}</span>(${X}${br.k<0?MI:'+'}<span class="vn">${Math.abs(br.k)}</span>)`;
+ const A=!z(S.a),B=!z(S.b);
+ if(!A&&!B)return '<span class="vn">0</span>';
+ if(!A)return num(S.b);
+ if(!B)return xterm(S.a);
+ return xterm(S.a)+(S.b.n<0?MI:'+')+num(S.b,true)}
+const fmtEq=e=>`<span class="m">${side(e.L,e.br)} = ${side(e.R)}</span>`;
+const opSym={'+':'+','-':MI,'*':'·','/':':'};
+function fmtMove(m){const v=m.v.n<0?`(${MI}${Math.abs(m.v.n)})`:m.v.n;return `<span class="m">${opSym[m.op]}${m.x&&Math.abs(m.v.n)===1&&m.v.d===1?(m.v.n<0?'('+MI+')':''):v}${m.x?'x':''}</span>`}
+/* ---------- מנוע המשוואה ---------- */
+const clone=e=>({L:{...e.L},R:{...e.R},br:e.br?{...e.br}:null});
+function mk(La,Lb,Ra,Rb,br){return{L:{a:I(La),b:I(Lb)},R:{a:I(Ra),b:I(Rb)},br:br||null}}
+function apply(e,m){
+ const r=clone(e);
+ if(m.op==='open'){if(!r.br)return{err:'אין כאן סוגריים.'};r.br=null;return{eq:r}}
+ if(r.br){
+  if(m.op==='/'&&!m.x&&m.v.n===r.br.m&&m.v.d===1){r.L={a:I(1),b:I(r.br.k)};r.br=null;r.R={a:dv(r.R.a,m.v),b:dv(r.R.b,m.v)};return{eq:r}}
+  return{err:`קודם מטפלים בסוגריים: אפשר לחלק את שני האגפים ב־<span class="m vn">${r.br.m}</span>, או ללחוץ „פתיחת סוגריים”.`}}
+ if((m.op==='*'||m.op==='/')&&m.x)return{err:'כפל או חילוק ב־x לא נשתמש כאן. עם x רק מוסיפים או מורידים.'};
+ if(z(m.v))return{err:m.op==='/'?'אסור לחלק ב־0!':m.op==='*'?'כפל ב־0 מוחק את כל המשוואה – לא כדאי 😉':'פעולה עם 0 לא משנה כלום. בחרו מספר.'};
+ const f={'+':add,'-':sub,'*':mul,'/':dv}[m.op];
+ for(const s of['L','R']){
+  if(m.x)r[s].a=f(r[s].a,m.v); else if(m.op==='+'||m.op==='-')r[s].b=f(r[s].b,m.v);
+  else{r[s].a=f(r[s].a,m.v);r[s].b=f(r[s].b,m.v)}}
+ return{eq:r}}
+function solved(e){if(e.br)return null;
+ const t=(A,B)=>one(A.a)&&z(A.b)&&z(B.a)?B.b:null;return t(e.L,e.R)??t(e.R,e.L)}
+function nextMove(e){
+ if(e.br){const c=e.R.b;if(c.d===1&&c.n%e.br.m===0)return{op:'/',v:I(e.br.m),why:`<span class="m">${e.br.m}</span> כופל את כל הסוגריים. הפעולה ההפוכה לכפל היא חילוק: מחלקים את שני האגפים ב־<span class="m">${e.br.m}</span>.`};
+  return{op:'open',why:'פותחים סוגריים (חוק הפילוג) ואז ממשיכים כרגיל.'}}
+ const{L,R:Rt}=e;
+ if(!z(L.a)&&!z(Rt.a)){const s=(L.a.n/L.a.d>=Rt.a.n/Rt.a.d)?Rt.a:L.a;
+  return{op:s.n>0?'-':'+',v:F(Math.abs(s.n),s.d),x:true,why:`יש <span class="m">x</span> בשני האגפים. מעבירים את כולם לצד אחד: ${s.n>0?'מורידים':'מוסיפים'} <span class="m">${xterm(F(Math.abs(s.n),s.d))}</span> משני האגפים.`}}
+ const S=z(L.a)?Rt:L; if(z(S.a))return null;
+ if(!z(S.b)){const pos=S.b.n>0;return{op:pos?'-':'+',v:F(Math.abs(S.b.n),S.b.d),why:`ליד ה־<span class="m">x</span> יש <span class="m">${pos?'+':MI}${Math.abs(S.b.n)}</span>. מבטלים אותו בפעולה ההפוכה: ${pos?'מורידים':'מוסיפים'} <span class="m">${Math.abs(S.b.n)}</span> לשני האגפים.`}}
+ if(!one(S.a)){const a=S.a;
+  if(a.d!==1&&Math.abs(a.n)===1)return{op:'*',v:I(a.d*Math.sign(a.n)),why:`ה־<span class="m">x</span> מחולק ב־<span class="m">${a.d}</span>. הפעולה ההפוכה לחילוק היא כפל: כופלים את שני האגפים ב־<span class="m">${a.n<0?'('+MI+a.d+')':a.d}</span>.`};
+  if(a.d!==1)return{op:'*',v:I(a.d),why:`יש כאן שבר. כופלים קודם ב־<span class="m">${a.d}</span>.`};
+  if(a.n===-1)return{op:'/',v:I(-1),why:`יש <span class="m">${MI}x</span>. מחלקים את שני האגפים ב־<span class="m">(${MI}1)</span>.`};
+  return{op:'/',v:I(a.n),why:`ה־<span class="m">x</span> מוכפל ב־<span class="m">${a.n}</span>. הפעולה ההפוכה לכפל היא חילוק: מחלקים את שני האגפים ב־<span class="m">${a.n<0?'('+MI+Math.abs(a.n)+')':a.n}</span>.`}}
+ return null}
+function remaining(e){let c=0,q=e;while(solved(q)===null&&c<8){const m=nextMove(q);if(!m)return 9;q=apply(q,m).eq;c++}return c}
+/* ---------- מחוללי שאלות ---------- */
+function L1(){const x=R(1,20),a=R(1,15),t=R(0,3);
+ if(t===0)return{e:mk(1,a,0,x+a)};
+ if(t===1){const x2=a+R(1,15);return{e:mk(1,-a,0,x2-a)}}
+ if(t===2)return{e:mk(0,x+a,1,a)};
+ return{e:mk(1,-a,0,x-a)}}
+function L2(){const a=R(2,9),k=R(2,12),t=R(0,4);
+ if(t<=1)return{e:mk(a,0,0,a*k)};
+ if(t===2)return{e:{L:{a:F(1,a),b:I(0)},R:{a:I(0),b:I(k)},br:null}};
+ if(t===3)return{e:mk(0,a*k,a,0)};
+ const n=R(3,6),each=R(3,9);
+ return{e:{L:{a:F(1,n),b:I(0)},R:{a:I(0),b:I(each)},br:null},story:`כמה ממתקים חולקו שווה בשווה בין <b>${n}</b> ילדים. כל ילד קיבל <b>${each}</b> ממתקים. כמה ממתקים היו? (x = מספר הממתקים)`,
+  opts:[{L:{a:F(1,n),b:I(0)},R:{a:I(0),b:I(each)}},mk(n,0,0,each),mk(1,n,0,each)]}}
+function L3(){const t=R(0,4);
+ if(t<=1){let x=R(-5,10)||3;const a=R(2,6),b=R(1,12)*(t?-1:1);return{e:mk(a,b,0,a*x+b)}}
+ if(t===2){const a=R(2,5),k=R(-3,6)||2,b=R(1,9);return{e:{L:{a:F(1,a),b:I(b)},R:{a:I(0),b:I(k+b)},br:null}}}
+ if(t===3){const x=R(-6,8)||-2,a=R(2,6),b=R(1,10);return{e:mk(0,a*x+b,a,b)}}
+ const a=R(2,6),b=R(1,12),x=R(2,12);
+ return{e:mk(a,b,0,a*x+b),story:`חשבתי על מספר. כפלתי אותו ב־<b>${a}</b> ואחר כך הוספתי <b>${b}</b>. קיבלתי <b>${a*x+b}</b>. על איזה מספר חשבתי?`,
+  opts:[mk(a,b,0,a*x+b),{...mk(a,a*b,0,a*x+b),br:{m:a,k:b}},mk(b,a,0,a*x+b)]}}
+function L4(){const t=R(0,5);
+ if(t<=1){const a=R(3,7),c=R(1,a-1),x=R(-4,8)||5,b=R(1,10)*(R(0,2)?1:-1);if((a-c)*x+b===0)return L4();return{e:mk(a,b,c,(a-c)*x+b)}}
+ if(t<=3){const m=R(2,5),k=R(-6,8)||3,x=R(-3,9)||4;return{e:{...mk(m,m*k,0,m*(x+k||1)),br:{m,k}}}}
+ if(t===4){const m=R(2,5),k=R(1,8),x=R(1,9);
+  return{e:{...mk(m,m*k,0,m*(x+k)),br:{m,k}},story:`חשבתי על מספר. הוספתי לו <b>${k}</b>, ואת כל הסכום כפלתי ב־<b>${m}</b>. קיבלתי <b>${m*(x+k)}</b>. על איזה מספר חשבתי?`,
+   opts:[{...mk(m,m*k,0,m*(x+k)),br:{m,k}},mk(m,k,0,m*(x+k)),mk(1,m*k,0,m*(x+k))]}}
+ const a=R(3,5),b=R(1,6),x=R(2,9),d=(a-1)*x+b;
+ return{e:mk(a,b,1,d),story:`בכל קופסה יש אותו מספר עפרונות (x). על כף אחת של המאזניים: <b>${a}</b> קופסאות ועוד <b>${b}</b> עפרונות. על הכף השנייה: קופסה <b>אחת</b> ועוד <b>${d}</b> עפרונות. המאזניים מאוזנים.`,
+  opts:[mk(a,b,1,d),mk(a,b,0,d+1),mk(a+b,0,1,d)]}}
+const LEVELS=[
+ {t:'כספת 1 · ★',n:'צעד אחד: חיבור וחיסור',g:L1,c:'#5ee6a8'},
+ {t:'כספת 2 · ★★',n:'צעד אחד: כפל וחילוק',g:L2,c:'#62b6ff'},
+ {t:'כספת 3 · ★★★',n:'שני צעדים + מספרים שליליים + סיפורים',g:L3,c:'#ffb347'},
+ {t:'כספת 4 · ★★★★',n:'x בשני האגפים, סוגריים, חשיבה ואוריינות',g:L4,c:'#ff6b9d'}];
+const PER=20;
+/* ---------- שמירה ---------- */
+const KEY='eqVault1';
+let P={name:'',lv:[{p:0,d:0},{p:0,d:0},{p:0,d:0},{p:0,d:0}],intro:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lv)P=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const total=()=>P.lv.reduce((s,l)=>s+l.p,0);
+const starsOf=i=>{const l=P.lv[i];if(l.d<PER)return 0;const r=l.p/(PER*100);return r>=.9?3:r>=.7?2:1};
+/* ---------- מאזניים (SVG) ---------- */
+function chips(S,br,cx,y){let out='',items=[];
+ if(br)items.push({w:96,t:`${br.m}(x${br.k<0?MI:'+'}${Math.abs(br.k)})`,c:'#9b6bff'});
+ else{const a=S.a;
+  if(a.d===1&&a.n>=1&&a.n<=5)for(let i=0;i<a.n;i++)items.push({w:30,t:'x',c:'#9b6bff'});
+  else if(a.d===1&&a.n<=-1&&a.n>=-3)for(let i=0;i<-a.n;i++)items.push({w:34,t:MI+'x',c:'#e0556a',bal:1});
+  else if(!z(a))items.push({w:58,t:a.d===1?`${a.n<0?MI:''}${Math.abs(a.n)}x`:`x:${a.d}`.replace(/^/,a.n===1?'':(a.n<0?MI:'')+Math.abs(a.n)+'·'),c:a.n<0?'#e0556a':'#9b6bff'});
+  const b=S.b;if(!z(b)){const t=(b.n<0?MI:'')+(b.d===1?Math.abs(b.n):Math.abs(b.n)+'/'+b.d);items.push({w:Math.max(36,14+t.length*11),t,c:b.n<0?'#e0556a':'#ff9f1c',bal:b.n<0,wt:b.n>0})}}
+ if(!items.length)items.push({w:30,t:'0',c:'#555'});
+ const rows=[[]];let w=0;for(const it of items){if(w+it.w>150&&rows[rows.length-1].length){rows.push([]);w=0}rows[rows.length-1].push(it);w+=it.w+4}
+ rows.reverse().forEach((r,ri)=>{const W=r.reduce((s,i)=>s+i.w+4,-4);let x0=cx-W/2;const yy=y-30-ri*30;
+  r.forEach(it=>{const tx=x0+it.w/2;
+   out+=it.bal?`<line x1="${tx}" y1="${yy+26}" x2="${tx}" y2="${yy+30}" stroke="#ccc"/><rect x="${x0}" y="${yy}" width="${it.w}" height="26" rx="13" fill="${it.c}"/>`
+     :`<rect x="${x0}" y="${yy}" width="${it.w}" height="26" rx="${it.wt?4:6}" fill="${it.c}" stroke="rgba(255,255,255,.35)"/>`;
+   out+=`<text x="${tx}" y="${yy+18.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Arial" direction="ltr">${it.t}</text>`;x0+=it.w+4})});
+ return out}
+function balance(e,tilt=0,id='bal'){
+ const th=tilt*Math.PI/180,dy=100*Math.sin(th);
+ return `<svg id="${id}" viewBox="0 0 360 210" role="img" aria-label="מאזניים">
+ <polygon points="180,62 160,200 200,200" fill="#4b4688"/><rect x="120" y="198" width="120" height="8" rx="4" fill="#4b4688"/>
+ <g style="transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform-origin:180px 62px;transform:rotate(${tilt}deg)"><rect x="70" y="58" width="220" height="8" rx="4" fill="#d9d4ff"/></g>
+ <circle cx="180" cy="62" r="8" fill="#ffd54a"/>
+ <g style="transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform:translateY(${-dy}px)">
+  <line x1="80" y1="62" x2="34" y2="150" stroke="#8d88c9"/><line x1="80" y1="62" x2="126" y2="150" stroke="#8d88c9"/>
+  <path d="M22 150 H138 Q132 166 80 166 Q28 166 22 150Z" fill="#6a63c9"/>${chips(e.L,e.br,80,150)}</g>
+ <g style="transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform:translateY(${dy}px)">
+  <line x1="280" y1="62" x2="234" y2="150" stroke="#8d88c9"/><line x1="280" y1="62" x2="326" y2="150" stroke="#8d88c9"/>
+  <path d="M222 150 H338 Q332 166 280 166 Q228 166 222 150Z" fill="#6a63c9"/>${chips(e.R,null,280,150)}</g>
+ </svg>`}
+/* SVG direction: הכף השמאלית בציור = האגף השמאלי במשוואה */
+/* ---------- מסכים ---------- */
+const $=s=>document.querySelector(s);const app=$('#app');
+function topBar(title){return `<div class="top"><h1>${title}</h1><div class="row"><span class="pill">⭐ <b id="pts">${total()}</b></span><button class="pill" onclick="home()" aria-label="חזרה לתפריט">🏠</button></div></div>`}
+function confetti(n=40){const cs=['#ffd54a','#c58bff','#5ee6a8','#ff6b9d','#62b6ff'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=pick(cs);d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
+
+function home(){
+ app.innerHTML=topBar('🔐 פורצי הכספות')+`
+ <div class="card big">פותרים משוואות על <b>מאזניים אמיתיים</b>. כל משוואה שפותרים = צעד לפתיחת הכספת. פחות צעדים = יותר נקודות!</div>
+ ${P.name?'':`<div class="card"><label for="nm">איך קוראים לך?</label><input id="nm" class="name" maxlength="30" placeholder="שם ושם משפחה"></div>`}
+ <div class="row" style="margin:10px 0"><button class="btn" onclick="intro(0)">🎬 איך זה עובד? (דקה)</button><button class="btn s" onclick="report()">📸 הדוח שלי</button></div>
+ <div class="levels">${LEVELS.map((L,i)=>{const open=i===0||P.lv[i-1].d>=PER,l=P.lv[i];
+  return `<button class="lv" ${open?'':'disabled'} style="border-color:${open?L.c:''}" onclick="startLevel(${i})">
+   <h3>${open?'🔓':'🔒'} ${L.t}</h3><p>${L.n}</p>
+   <div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,l.d/PER*100)}%"></i></div>
+   <p>${l.d}/${PER} · ⭐ ${l.p} <span class="stars">${'★'.repeat(starsOf(i))}</span></p></button>`}).join('')}</div>
+ <p style="color:var(--mut);font-size:.9rem;text-align:center">כספת נפתחת אחרי שמסיימים את הקודמת.</p>`;
+ const nm=$('#nm');if(nm)nm.onchange=()=>{P.name=nm.value.trim();save()};
+ if(!P.intro)setTimeout(()=>intro(0),50)}
+
+/* הסבר מונפש: 3 כרטיסים */
+function intro(k){P.intro=true;save();
+ const e=mk(1,3,0,7);
+ if(k===0){app.innerHTML=topBar('🎬 משוואה = מאזניים')+`<div class="card">${balance(e,0,'ib')}
+  <div class="eq">${fmtEq(e)}</div>
+  <p class="big">בכל כף אותו משקל → המאזניים <b style="color:var(--ok)">מאוזנים</b>. <br>בקופסה <span class="vx">x</span> מסתתר מספר. המטרה: לגלות אותו.</p>
+  <div class="msg">💡 מה עשינו? הבנו שסימן = אומר: שני הצדדים שוקלים אותו דבר.</div>
+  <button class="btn" onclick="intro(1)">הבא ◀</button></div>`;return}
+ if(k===1){app.innerHTML=topBar('🎬 החוק של המאזניים')+`<div class="card"><div id="ibw">${balance(e,0,'ib')}</div>
+  <div class="eq" id="ieq">${fmtEq(e)}</div>
+  <p class="big">רוצים ש־<span class="vx">x</span> יישאר לבד. ננסה להוריד את ה־<span class="vn">3</span>:</p>
+  <div class="row"><button class="btn s" onclick="introTry(0)">מורידים 3 רק משמאל</button><button class="btn s" onclick="introTry(1)">מורידים 3 משני הצדדים</button></div>
+  <div class="msg" id="imsg">לחצו על אחד הכפתורים 👆</div><button class="btn" id="inext" style="display:none" onclick="intro(2)">הבא ◀</button></div>`;return}
+ app.innerHTML=topBar('🎬 פעולה הפוכה')+`<div class="card"><p class="big">כדי <b>לבטל</b> מספר שליד ה־<span class="vx">x</span> – עושים את הפעולה ההפוכה, <b>לשני האגפים</b>:</p>
+ <table class="inv"><tr><td>יש <span class="m">+5</span></td><td>←</td><td>עושים <span class="m" style="color:#ff8fa0">${MI}5</span></td></tr>
+ <tr><td>יש <span class="m">${MI}5</span></td><td>←</td><td>עושים <span class="m" style="color:#ff8fa0">+5</span></td></tr>
+ <tr><td><span class="m">3x</span> (כפל)</td><td>←</td><td>עושים <span class="m" style="color:#ff8fa0">:3</span></td></tr>
+ <tr><td>${fr(X,'4')} (חילוק)</td><td>←</td><td>עושים <span class="m" style="color:#ff8fa0">·4</span></td></tr></table>
+ <div class="msg warn">⚠️ המוקש: קודם מבטלים את ה־<b>חיבור/חיסור</b>, ורק אחר כך את ה־<b>כפל/חילוק</b>.</div>
+ <div class="msg">🏆 נקודות: פתרון בכמה שפחות צעדים = 100. כל רמז מוריד 20. רצף פתרונות מושלמים = בונוס!</div>
+ <button class="btn g" onclick="home()">יאללה, לכספות! 🔐</button></div>`}
+function introTry(both){const e=both?mk(1,0,0,4):mk(1,0,0,7);
+ $('#ibw').innerHTML=balance(e,both?0:14,'ib');$('#ieq').innerHTML=both?fmtEq(e):`<span class="m">${side(e.L)} ≠ ${side(e.R)}</span>`;
+ const m=$('#imsg');
+ if(both){m.className='msg ok';m.innerHTML=`✅ מאוזן! הורדנו <span class="m">3</span> מכל צד ונשאר <span class="m">${X} = <span class="vn">4</span></span>. <br>💡 <b>החוק:</b> מה שעושים לצד אחד – עושים גם לצד השני.`;$('#inext').style.display='';confetti(20)}
+ else{m.className='msg bad';m.innerHTML='❌ המאזניים נטו! הורדנו משקל רק מצד אחד – הם כבר לא שווים. נסו את הכפתור השני.'}}
+
+/* ---------- המשחק ---------- */
+let G=null;
+function startLevel(i){const seen=new Set(),qs=[];let tries=0;
+ while(qs.length<PER&&tries<500){tries++;const q=LEVELS[i].g();const k=JSON.stringify(q.e);if(seen.has(k)||solved(q.e)!==null)continue;
+  if(q.e.R.b.d===1&&Math.abs(q.e.R.b.n)>120)continue;seen.add(k);q.par=remaining(q.e);qs.push(q)}
+ /* סיפורים לא ברצף, ולא בהתחלה */
+ G={lv:i,qs,idx:P.lv[i].d>=PER?0:P.lv[i].d,combo:0,fresh:P.lv[i].d>=PER};
+ if(G.fresh){P.lv[i]={p:0,d:0};G.idx=0;save()}
+ loadQ()}
+function loadQ(){const q=G.qs[G.idx];G.cur=clone(q.e);G.hist=[];G.steps=0;G.hints=0;G.storyMiss=0;G.op='-';G.val='';G.x=false;G.neg=false;
+ if(q.story)return storyScreen(q);render()}
+function storyScreen(q){
+ const opts=shufIdx(q.opts.length);
+ app.innerHTML=topBar(LEVELS[G.lv].t)+locksHTML()+`<div class="card"><p class="big">📖 ${q.story}</p>
+ <p class="big"><b>🔎 קודם מפצחים:</b> איזו משוואה מתאימה לסיפור?</p>
+ ${opts.map(j=>`<button class="opt" data-j="${j}">${fmtEq({...q.opts[j],br:q.opts[j].br||null})}</button>`).join('')}
+ <div class="msg" id="smsg" aria-live="polite">לחצו על המשוואה הנכונה.</div></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+  if(j===0){b.classList.add('right');$('#smsg').className='msg ok';$('#smsg').innerHTML='✅ נכון! עכשיו פותרים אותה על המאזניים.';setTimeout(render,1100)}
+  else{G.storyMiss++;b.classList.add('wrong');$('#smsg').className='msg bad';
+   $('#smsg').innerHTML=j===1&&q.opts[1].br?'❌ כאן הסוגריים אומרים שקודם מחברים ואז כופלים. בסיפור עשו קודם כפל ואחר כך חיבור. קראו שוב את הסדר.':
+    '❌ לא בדיוק. קראו שוב את הסיפור לאט: מה עשו קודם ומה אחר כך? מה שווה למה?'}})}
+function shufIdx(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function locksHTML(){const d=G.idx,o=Math.floor(d/4);
+ return `<div class="locks" aria-label="מנעולים">${[0,1,2,3,4].map(i=>`<div class="lock ${i<o?'open':''}">${i<o?'🔓':'🔒'}</div>`).join('')}</div>
+ <div class="row" style="justify-content:space-between;color:var(--mut)"><span>משוואה ${d+1} מתוך ${PER}</span><span>${G.combo>1?'🔥 רצף '+G.combo:''}</span></div>`}
+function render(msg,cls){const q=G.qs[G.idx],e=G.cur;
+ app.innerHTML=topBar(LEVELS[G.lv].t)+locksHTML()+`
+ <div class="card" style="padding:10px 12px">
+  <div id="bw">${balance(e)}</div>
+  <div class="eq" id="eq" aria-live="polite">${fmtEq(e)}</div>
+  ${G.hist.length?`<div class="hist">${G.hist.map(h=>`<div><span class="m">${h.eq}</span><span class="tag">${h.mv} לשני האגפים</span></div>`).join('')}</div>`:''}
+  <div class="row" style="justify-content:space-between;margin-top:6px;color:var(--mut);font-size:.95rem"><span>צעדים: <b>${G.steps}</b> · יעד: <b>${q.par}</b></span><span>מטרה: <span class="m">${X} = ?</span></span></div>
+ </div>
+ <div class="msg ${cls||''}" id="msg" aria-live="polite">${msg||'בחרו פעולה ומספר – והפעולה תיעשה <b>לשני האגפים</b> ⚖️'}</div>
+ <div class="card" style="padding:10px">
+  ${e.br?`<button class="btn s" style="width:100%;margin-bottom:6px" onclick="doMove({op:'open'})">פתיחת סוגריים <span class="m">${e.br.m}(x${e.br.k<0?MI:'+'}${Math.abs(e.br.k)}) → ${e.br.m}x${e.br.m*e.br.k<0?MI:'+'}${Math.abs(e.br.m*e.br.k)}</span></button>`:''}
+  <div class="ops">${['+','-','*','/'].map(o=>`<button class="${G.op===o?'on':''}" onclick="setOp('${o}')" aria-label="${{'+':'חיבור','-':'חיסור','*':'כפל','/':'חילוק'}[o]}">${opSym[o]}</button>`).join('')}</div>
+  <div class="preview" id="pv"></div>
+  <div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button onclick="key('${d}')">${d}</button>`).join('')}<button class="xk ${G.x?'on':''}" onclick="key('x')" aria-label="עם x">x</button><button onclick="key('±')" aria-label="מספר שלילי">±</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn g" style="flex:1" onclick="go()">⚖️ לשני האגפים</button><button class="btn s" onclick="key('⌫')" aria-label="מחיקה">⌫</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn s" onclick="undo()">↶ ביטול צעד</button><button class="btn s" onclick="hint()">💡 רמז (${MI}20)</button></div>
+ </div>`;
+ pv()}
+function setOp(o){G.op=o;app.querySelectorAll('.ops button').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${o}'`)));pv()}
+function key(k){if(k==='⌫')G.val=G.val.slice(0,-1);else if(k==='x'){G.x=!G.x;app.querySelector('.xk').classList.toggle('on',G.x)}else if(k==='±')G.neg=!G.neg;else if(G.val.length<3)G.val+=k;pv()}
+function pv(){const el=$('#pv');if(!el)return;const v=G.val||'?';const s=G.neg?`(${MI}${v})`:v;
+ el.innerHTML=`<span class="m">${opSym[G.op]}${s}${G.x?'x':''}</span> <span style="font-size:1rem;color:var(--mut)">לשני האגפים</span>`}
+function go(){if(!G.val&&!G.x){say('בחרו מספר במקלדת 👇','warn');return}
+ const n=(G.val?+G.val:1)*(G.neg?-1:1);doMove({op:G.op,v:I(n),x:G.x})}
+function say(h,c){const m=$('#msg');m.className='msg '+(c||'');m.innerHTML=h}
+function doMove(m){const before=G.cur,ideal=nextMove(before),r=apply(before,m);
+ if(r.err){say('🤔 '+r.err,'warn');return}
+ const remB=remaining(before),remA=remaining(r.eq);
+ G.hist.push({eq:fmtEq(before).replace(/^<span class="m">|<\/span>$/g,''),mv:m.op==='open'?'פתיחת סוגריים':fmtMove(m),prev:before});
+ if(m.op==='open')G.hist[G.hist.length-1].mv='פתיחת סוגריים';
+ G.cur=r.eq;G.steps++;G.val='';G.x=false;G.neg=false;
+ const sol=solved(G.cur);
+ if(sol!==null)return win(sol);
+ let msg,cls;
+ if(ideal&&m.op===ideal.op&&(m.op==='open'||(eqF(m.v,ideal.v)&&!!m.x===!!ideal.x))){msg=pick(['👏 בדיוק!','💪 צעד מושלם!','✅ יפה! המאזניים עדיין מאוזנים.']);cls='ok'}
+ else if(remA<remB){msg='✅ צעד טוב – התקרבנו ל־'+X+' לבד.';cls='ok'}
+ else{msg=`⚖️ המאזניים מאוזנים (עשית לשני האגפים 👍), אבל הצעד הזה <b>לא קירב</b> אותנו.<br>💡 ${ideal?ideal.why:''}<br>אפשר ללחוץ <b>↶ ביטול צעד</b>.`;cls='warn'}
+ render(msg,cls);const q=$('#eq');if(q)q.classList.add('pop')}
+function undo(){if(!G.hist.length){say('אין צעד לבטל.');return}const h=G.hist.pop();G.cur=h.prev;G.steps++;render('↶ בוטל. (ביטול נחשב צעד)')}
+function hint(){const m=nextMove(G.cur);if(!m)return;G.hints++;
+ if(m.op!=='open'){G.op=m.op;G.val=String(Math.abs(m.v.n));G.neg=m.v.n<0;G.x=!!m.x}
+ render('💡 '+m.why+(m.op!=='open'?'<br>הכנתי לכם את הפעולה – לחצו <b>⚖️ לשני האגפים</b>.':''),'warn')}
+function win(sol){const q=G.qs[G.idx];
+ let pts=100-20*G.hints-20*G.storyMiss-10*Math.max(0,G.steps-q.par);pts=Math.max(30,pts);
+ const perfect=G.steps<=q.par&&!G.hints&&!G.storyMiss;
+ if(perfect){G.combo++;pts+=Math.min(50,10*(G.combo-1))}else G.combo=0;
+ const L=P.lv[G.lv];L.p+=pts;L.d=G.idx+1;save();
+ const opened=(G.idx+1)%4===0;
+ app.innerHTML=topBar(LEVELS[G.lv].t)+`<div class="card" style="text-align:center">
+  ${balance(G.cur)}
+  <div class="eq pop">${fmtEq(G.cur)}</div>
+  <div class="hist" style="text-align:right">${G.hist.map(h=>`<div><span class="m">${h.eq}</span><span class="tag">${h.mv}</span></div>`).join('')}<div><span class="m">${fmtEq(G.cur).replace(/^<span class="m">|<\/span>$/g,'')}</span><span class="tag">✓</span></div></div>
+  <h2 class="pop" style="color:var(--gold);margin:12px 0 4px">+${pts} ⭐</h2>
+  <p class="big">${perfect?(G.combo>1?`🔥 רצף ${G.combo} פתרונות מושלמים!`:'🎯 מושלם – בדיוק במספר הצעדים של היעד!'):`פתרת ב־${G.steps} צעדים (יעד: ${q.par}). בפעם הבאה – נסו בפחות!`}</p>
+  <div class="msg">🧐 <b>בדיקה:</b> מציבים <span class="m">${X} = ${num(sol)}</span> במשוואה המקורית ${fmtEq(q.e)} – ושני האגפים יוצאים שווים.</div>
+  ${opened?`<p class="big pop">🔓 מנעול נפתח!</p>`:''}
+  <button class="btn g" onclick="next()">${G.idx+1>=PER?'🏆 פתיחת הכספת':'הבא ◀'}</button></div>`;
+ confetti(opened?70:30)}
+function next(){G.idx++;if(G.idx>=PER)return vaultOpen();loadQ()}
+function vaultOpen(){const i=G.lv,s=starsOf(i);
+ app.innerHTML=topBar('🏆 הכספת נפתחה!')+`<div class="card" style="text-align:center">
+ <div class="pop" style="font-size:5rem">💎</div><h2>${LEVELS[i].t} – נפתחה!</h2>
+ <p class="stars" style="font-size:2.4rem">${'★'.repeat(s)}<span style="color:#555">${'★'.repeat(3-s)}</span></p>
+ <p class="big">צברת <b style="color:var(--gold)">${P.lv[i].p}</b> נקודות בכספת הזו.</p>
+ ${i<3?`<button class="btn g" onclick="startLevel(${i+1})">לכספת הבאה ◀</button>`:'<p class="big">🎉 פרצת את כל הכספות! אלופ/ת המשוואות!</p>'}
+ <div class="row" style="justify-content:center;margin-top:10px"><button class="btn s" onclick="report()">📸 הדוח שלי</button><button class="btn s" onclick="home()">🏠 תפריט</button></div></div>`;
+ confetti(120)}
+function report(){
+ app.innerHTML=topBar('📸 הדוח שלי')+`<div class="card big">
+ <p><b>שם:</b> ${P.name||'<input id="nm2" class="name" placeholder="כתבו כאן את שמכם">'}</p>
+ ${LEVELS.map((L,i)=>`<p>${L.t}: ${P.lv[i].d}/${PER} משוואות · ⭐ ${P.lv[i].p} <span class="stars">${'★'.repeat(starsOf(i))}</span></p>`).join('')}
+ <p style="font-size:1.4rem"><b>סך הכול: <span style="color:var(--gold)">${total()}</span> נקודות</b></p>
+ <div class="msg ok">📸 צלמו את המסך הזה ושלחו למורה.</div>
+ <button class="btn s" onclick="home()">🏠 תפריט</button></div>`;
+ const n=$('#nm2');if(n)n.onchange=()=>{P.name=n.value.trim();save();report()}}
+home();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{})}
+</script>
+</body></html>
