@@ -1,0 +1,35 @@
+/* ---- עזרים ---- */
+const XC="var(--ele)", OPC="var(--bad)", OK="var(--good)", INK="var(--ink)", MU="var(--muted)", MUL="var(--det)";
+function HC(x,y,s,a){ return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{})); }
+function HR(x,y,s,a){ return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{})); }
+function M(x,y,parts,size,a){ const t=el("text",Object.assign({x,y,"font-size":size||30,direction:"ltr","text-anchor":"middle","font-weight":700},a||{}));
+  for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); sp.textContent=s; } return t; }
+function pop(t,a){ return E(t,a,a+.6); }
+/* פותר: שורות משוואה עם "=" מיושר, פעולה בצד ("/ −7") וכרטיס "מה עשינו?" */
+const EQX=330, Y1=95, DY=72, FS=40;
+function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-weight":700,direction:"ltr","text-anchor":anchor,opacity:op});
+  for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); sp.textContent=s; } return t; }
+function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
+function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.55;
+  el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"#FBF8EE",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"#FBF8EE",opacity:.7}); }
+function solve(t,lines){ let card=null;
+  lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=Y1+i*DY;
+    const uL=seg(t,ln.t,ln.t+.7), uE=seg(t,ln.t+.7,ln.t+.85), uR=seg(t,ln.t+.85,ln.t+1.4);
+    const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
+    if(uE>0) wr(tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK}),uE);
+    if(uR>0){ const Rt=wr(side(EQX+22,y,ln.R,"start",1),uR); chalk(Rt,uR); }
+    if(ln.fin && t>ln.t+1.5) el("rect",{x:EQX-120,y:y-44,width:240,height:60,rx:12,fill:"none",stroke:OK,"stroke-width":4,opacity:pop(t,ln.t+1.5)});
+    if(ln.arcs && t>ln.t+1.5) ln.arcs(Lt,t-ln.t-1.5);
+    if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const ot=wr(tx(590,y,"/ "+ln.op,{"text-anchor":"middle","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
+    if(ln.ex && t>=(ln.opt??ln.t)) card=[ln.ex,(ln.opt??ln.t)+.5,ln.why]; });
+  el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
+  HC(800,88,"מה עשינו?",{"font-size":25,"font-weight":700,fill:XC});
+  el("line",{x1:690,y1:258,x2:910,y2:258,stroke:"var(--grid)","stroke-width":2});
+  HC(800,296,"למה?",{"font-size":25,"font-weight":700,fill:OK});
+  if(card){ let tt=card[1]; const all=[...card[0].map((l,k)=>[l,132+k*38,22,k===0?700:400]),...(card[2]||[]).map((l,k)=>[l,340+k*38,21,400])];
+    all.forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+.55); tt+=.6; if(u<=0) return; const rtl=/[א-ת]/.test(l);
+      const e=wr(HC(800,y,l,{"font-size":fs,"font-weight":fw}),u,rtl); chalk(e,u,rtl); }); } }
+function arcs(Lt,u,from,targets){ const P0=i=>(Lt.getStartPositionOfChar(i).x+Lt.getEndPositionOfChar(i).x)/2, P=i=>Array.isArray(i)?(P0(i[0])+P0(i[1]))/2:P0(i), y=Lt.getAttribute("y")-38;
+  targets.forEach((j,k)=>{ const x1=P(from), x2=P(j), w=E(u,k*.7,k*.7+.7); if(w<=0) return;
+    el("path",{d:`M${x1},${y} Q${(x1+x2)/2},${y-40-k*16} ${x2},${y}`,fill:"none",stroke:MUL,"stroke-width":3,pathLength:1,"stroke-dasharray":`${w} 1`}); }); }
+
