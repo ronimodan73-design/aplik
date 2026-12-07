@@ -13,13 +13,15 @@ function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-
   for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); sp.textContent=s; } return t; }
 function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
 function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.55;
-  el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"#FBF8EE",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"#FBF8EE",opacity:.7}); }
+  el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"var(--muted)",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"var(--muted)",opacity:.5}); }
 function solve(t,lines){ let card=null;
   lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=Y1+i*DY;
     const uL=seg(t,ln.t,ln.t+.7), uE=seg(t,ln.t+.7,ln.t+.85), uR=seg(t,ln.t+.85,ln.t+1.4);
     const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
     if(uE>0) wr(tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK}),uE);
-    if(uR>0){ const Rt=wr(side(EQX+22,y,ln.R,"start",1),uR); chalk(Rt,uR); }
+    let Rt=null; if(uR>0){ Rt=wr(side(EQX+22,y,ln.R,"start",1),uR); chalk(Rt,uR); }
+    if(ln.ring && t>ln.t+1.5){ const T=(ln.ring[0]==="L"?Lt:Rt); const sp=T&&T.children[ln.ring[1]]; if(sp){ const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, end=ln.ringEnd??ln.opt??99, o=pop(t,ln.t+1.5)*(t>end+.6?0.35:1);
+      el("ellipse",{cx:b.x+lead+(b.width-lead)/2,cy:b.y+b.height/2+2,rx:(b.width-lead)/2+7,ry:b.height/2+4,fill:"none",stroke:OPC,"stroke-width":3.5,pathLength:1,"stroke-dasharray":`${E(t,ln.t+1.5,ln.t+2.3)} 1`,opacity:o}); } }
     if(ln.fin && t>ln.t+1.5) el("rect",{x:EQX-120,y:y-44,width:240,height:60,rx:12,fill:"none",stroke:OK,"stroke-width":4,opacity:pop(t,ln.t+1.5)});
     if(ln.arcs && t>ln.t+1.5) ln.arcs(Lt,t-ln.t-1.5);
     if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const ot=wr(tx(590,y,"/ "+ln.op,{"text-anchor":"middle","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
