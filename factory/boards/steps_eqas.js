@@ -1,11 +1,11 @@
-INTENT_COL=true;
+INTENT_COL=true; X_LEFT=true;
 /* ---- משוואות בחיבור וחיסור (דף bagrut עמ' 6): 5 תרגילים מדורגים ---- */
-function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
+function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0);
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,450,why,{"font-size":21,opacity:pop(t,t0+1)}); }
-function check(t,t0,parts,y){ if(t<t0) return; const o=pop(t,t0); y=y||344;
+function check(t,t0,parts,y){ t0+=XSH; if(t<t0) return; const o=pop(t,t0); y=Math.max(y||344,SOLVE_BOTTOM+48);
   HR(620,y,"בדיקה:",{"font-size":22,"font-weight":700,fill:OK,opacity:o}); M(330,y,parts,30,{opacity:o}); }
 /* מאזניים */
 function scale(t,L,R,tilt,op){ const cx=330, cy=230, a=(tilt||0)*Math.PI/180, dx=170*Math.cos(a), dy=170*Math.sin(a), g=el("g",{opacity:op??1});
@@ -34,7 +34,7 @@ const STEPS = [
  note:"דרך קצרה לתלמידים חלשים: \"6 פחות משהו = 3. מה המשהו?\" — שאלת השלמה.",
  draw(t){ goal(t,this.v); solve(t,[{L:[["6",INK],[" − x",XC]],R:[["3",INK]],t:0,ring:["L",1],under:true,op:"+x",opt:2.5,ex:["מוסיפים x","לשני האגפים"],why:["כך x כבר לא מחוסר","6 − x + x = 6"]},
                    {L:[["6",INK]],R:[["3",OPC],[" + x",XC]],t:4,ring:["R",0],under:true,op:"−3",opt:6.5,ex:["מחסרים 3","משני האגפים"],why:["הפעולה ההפוכה","לחיבור היא חיסור","3 + x − 3 = x"]},
-                   {L:[["3",OK]],R:[["x",XC]],t:9.6,fin:true,ex:["6 − 3 = 3"],why:["x לבד באגף ימין","3 = x כמו x = 3"]}]);
+                   {L:[["3",OK]],R:[["x",XC]],t:9.6,fin:true,ex:["6 − 3 = 3"],why:["x נשאר לבד —","זה הפתרון"]}]);
    check(t,11.5,[["6 − 3 = 3 ✓",OK]]); mine(t,14,"−x = −3 ⇐ x = −3","אם −x = −3 אז x = 3 (הפוכים)"); }},
 
 {g:"★★ בינונית", nm:"★★ x + 1½ = 4", title:"★★ בינונית (2א): מצאו את x בתוך x + 1½ = 4", key:"x + 1½ = 4 / −1½ ⇐ x = 2½", dur:17,
