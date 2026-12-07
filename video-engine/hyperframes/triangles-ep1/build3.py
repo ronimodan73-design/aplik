@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 D = Path(__file__).parent
 QS = json.load(open(D/'qs.json'))
-Q0, QL = 67.0, 4.0
+Q0, QL = 67.0, 16.0
 DUR = Q0 + QL*len(QS) + 1.0
 def P(pts): return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 def apex(a, b, L=(250, 820), base=720):
@@ -67,6 +67,7 @@ svg#g{position:absolute;left:0;top:0}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
 #title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:rtl}
 #hook,.qc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:rtl;background:#0d0820f2;opacity:0}
+.tm{width:700px;height:16px;border-radius:8px;background:#ffffff22;margin-top:34px;overflow:hidden;direction:ltr}.tmf{width:100%;height:100%;background:linear-gradient(90deg,#4cd38a,#ffd166,#ff7a7a);transform-origin:left}.tml{font-size:34px;margin-top:10px;color:#c8b6ff;font-weight:800}.ans{margin-top:26px;opacity:0;background:#4cd38a22;border:4px solid #4cd38a;border-radius:22px;padding:14px 30px;max-width:1500px;text-align:center}.anv{font-size:54px;font-weight:800;color:#4cd38a}.anw{font-size:38px;font-weight:800;margin-top:8px}
 .ql{font-size:44px;font-weight:800;color:#c8b6ff}.qq{font-size:62px;font-weight:800;color:#ffd166;margin-top:24px;max-width:1500px;text-align:center;line-height:1.35}
 '''
 stars = "".join(f'<div class="star" style="left:{(i*397)%1900}px;top:{(i*233)%640}px;opacity:{0.3+0.6*((i*7)%10)/10:.2f}"></div>' for i in range(70))
@@ -123,7 +124,7 @@ for k, ((a, b), t) in enumerate(zip(STOPS, T3)):
     A = apex(a, b)
     js.append(f'tl.to("#gl0,#gs{k-1 if k else 0}",{{opacity:0,duration:.1}},{t-0.5:.2f});' if k else f'tl.to("#gl0",{{opacity:0,duration:.1}},{t-0.5:.2f});')
     js.append(f'tl.to("#gp",{{attr:{{points:"{P([GL,GR,A])}"}},duration:.4,ease:"power2.inOut"}},{t-0.45:.2f});tl.to("#gs{k}",{{opacity:1,duration:.1}},{t:.2f});tl.to("#gs{k}",{{opacity:0,duration:.1}},{t+0.68:.2f});')
-qcards = "".join(f'<div class="qc" id="q{k}"><div class="ql">משימה {k+1} · {q["lvl"]}</div><div class="qq">{bidi(q["q"])}</div></div>' for k,q in enumerate(QS))
+qcards = "".join(f'<div class="qc" id="q{k}"><div class="ql">משימה {k+1} · {q["lvl"]}</div><div class="qq">{bidi(q["q"])}</div><div class="tm"><div class="tmf" id="tm{k}"></div></div><div class="tml" id="tml{k}">⏳ חשבו… 10 שניות</div><div class="ans" id="an{k}"><div class="anv">התשובה: {bidi(q["o"][q["a"]])}</div><div class="anw">{bidi(q["why"])}</div></div></div>' for k,q in enumerate(QS))
 html = f'''<!doctype html><html lang="he"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>{css}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1920" data-height="1080">
@@ -173,8 +174,8 @@ tl.fromTo("#lock2",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},64.6);
 tl.to("#gp",{{attr:{{points:"{P([GL,GR,A0])}",fill:"#ffd16699"}},duration:.5}},64.6);
 tl.fromTo("#flash",{{opacity:.8}},{{opacity:0,duration:.8,immediateRender:false}},65.2);
 tl.to("#cglow",{{opacity:1,duration:.6}},65.2);tl.to("#sandf",{{opacity:0,duration:.3}},65.2);
-tl.fromTo("#hook",{{opacity:0}},{{opacity:1,duration:.5}},66.4);tl.to("#hook",{{opacity:0,duration:.3}},{Q0-0.3});
-{''.join(f'tl.fromTo("#q{k}",{{opacity:0,scale:.95}},{{opacity:1,scale:1,duration:.35}},{Q0+QL*k:.2f});tl.to("#q{k}",{{opacity:0,duration:.25}},{Q0+QL*(k+1)-0.25:.2f});' for k in range(len(QS)))}
+tl.fromTo("#hook",{{opacity:0}},{{opacity:1,duration:.5}},66.4);tl.to("#gate,#lock,#lock2",{{opacity:0,duration:.4}},66.6);tl.to("#hook",{{opacity:0,duration:.3}},{Q0-0.3});
+{''.join(f'tl.fromTo("#q{k}",{{opacity:0,scale:.95}},{{opacity:1,scale:1,duration:.35}},{Q0+QL*k:.2f});tl.to("#q{k}",{{opacity:0,duration:.25}},{Q0+QL*(k+1)-0.25:.2f});tl.fromTo("#tm{k}",{{scaleX:1}},{{scaleX:0,duration:10,ease:"none"}},{Q0+QL*k+0.4:.2f});tl.to("#tml{k}",{{opacity:0,duration:.2}},{Q0+QL*k+10.4:.2f});tl.fromTo("#an{k}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{Q0+QL*k+10.6:.2f});' for k in range(len(QS)))}
 tl.to("#q{len(QS)-1}",{{opacity:1,duration:.01}},{Q0+QL*len(QS)+0.05:.2f});
 tl.set({{}},{{}},{DUR});
 window.__timelines=window.__timelines||{{}};window.__timelines["main"]=tl;
