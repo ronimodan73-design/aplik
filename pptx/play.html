@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1B2D">
+<title>מצגת עם קול · ח׳ א2</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0A1322;color:#F5F1E8;font-family:Arial,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0 0 64px 0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;cursor:pointer}
+.el{position:absolute;white-space:pre-wrap;overflow:visible}
+.tx{display:flex;flex-direction:column;line-height:1.15}
+.hid{visibility:hidden}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(60px)}}@keyframes zoom{from{opacity:0;transform:scale(0)}}
+@keyframes left{from{opacity:0;transform:translateX(-150px)}}@keyframes right{from{opacity:0;transform:translateX(150px)}}
+@keyframes wl{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes wr{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wd{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes wu{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:10px;background:#0F1B2D;border-top:1px solid #22344F}
+#bar button{font:inherit;font-size:22px;border:0;border-radius:14px;background:#22344F;color:#F5F1E8;min-width:52px;height:46px;cursor:pointer}
+#bar button.on{background:#FFD166;color:#0F1B2D}
+#cnt{min-width:70px;text-align:center;color:#B9C3D6;font-size:15px}
+#rot{position:fixed;top:8px;left:0;right:0;text-align:center;color:#B9C3D6;font-size:14px}
+</style>
+</head>
+<body>
+<div id="rot" hidden>📱 סובבו את הטלפון לרוחב כדי לראות גדול</div>
+<div id="wrap"><div id="stage" aria-live="polite"></div></div>
+<div id="bar">
+  <button id="prev" aria-label="אחורה">▶</button>
+  <button id="next" aria-label="קדימה">◀</button>
+  <span id="cnt"></span>
+  <button id="snd" aria-label="קול">🔊</button>
+  <button id="auto" aria-label="ניגון אוטומטי">⏯️</button>
+  <button id="fs" aria-label="מסך מלא">⛶</button>
+</div>
+<script src="engine.js"></script>
+<script src="topics/linear.js"></script>
+<script>
+const T = window.RoniTopicsLinear, E = window.RoniPPT;
+const P = new URLSearchParams(location.search);
+const keys = (P.get('k') || 'function,slope').split(',').filter(k => T[k] && T[k].build);
+let D, si = 0, st = 0, maxSt = [], soundOn = true, auto = false, timer = null;
+const stage = document.getElementById('stage'), $ = id => document.getElementById(id);
+const hex = c => '#' + (c || 'FFFFFF');
+
+// ---------- קול ----------
+const SS = window.speechSynthesis; let heV = null;
+const pickV = () => { const vs = SS ? SS.getVoices() : []; heV = vs.find(v => /^he|^iw/i.test(v.lang)) || null; };
+if (SS) { pickV(); SS.onvoiceschanged = pickV; }
+const spoken = t => String(t).replace(/[‎‏]/g, '').replace(/(\d)\s*·\s*(\d)/g, '$1 כפול $2').replace(/·/g, ' כפול ')
+  .replace(/=/g, ' שווה ').replace(/\+/g, ' ועוד ').replace(/−\s*(?=\d)/g, ' מינוס ').replace(/(\d)\s*:\s*(\d)/g, '$1 חלקי $2')
+  .replace(/\by\b/g, ' וַיי ').replace(/(\d)x\b/g, '$1 איקס').replace(/\bx\b/g, ' איקס ').replace(/_{2,}/g, ' ... ').replace(/[↓←➜]/g, ' ').replace(/\s+/g, ' ');
+function speak(t, done) {
+  if (!SS || !soundOn || !t) { if (done) timer = setTimeout(done, t ? 2500 : 900); return; }
+  SS.cancel(); const u = new SpeechSynthesisUtterance(spoken(t)); u.lang = 'he-IL'; if (heV) u.voice = heV; u.rate = .92;
+  u.onend = () => { if (done) timer = setTimeout(done, 700); }; SS.speak(u);
+}
+
+// ---------- ציור שקופית ----------
+function draw(animStep) {
+  const S = D.slides[si], A = {}; S.anims.forEach(a => { (A[a.name] = A[a.name] || []).push(a); });
+  stage.style.background = hex(S.bg); stage.innerHTML = '';
+  const svgNS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('width', 1920); svg.setAttribute('height', 1080); svg.style.cssText = 'position:absolute;inset:0;overflow:visible';
+  svg.innerHTML = '<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>';
+  const layers = [];
+  S.model.forEach(m => {
+    let el;
+    if (m.t === 'line') {
+      el = document.createElementNS(svgNS, 'line');
+      Object.entries({ x1: m.x1, y1: m.y1, x2: m.x2, y2: m.y2, stroke: hex(m.color), 'stroke-width': m.width * 2, 'stroke-linecap': 'round' }).forEach(([k, v]) => el.setAttribute(k, v));
+      if (m.dash) el.setAttribute('stroke-dasharray', '14 10'); if (m.arrow) el.setAttribute('marker-end', 'url(#ar)');
+      el.style.transformBox = 'fill-box'; svg.appendChild(el);
+    } else {
+      el = document.createElement('div'); el.className = 'el';
+      if (m.t === 'dot') Object.assign(el.style, { left: m.cx - m.r + 'px', top: m.cy - m.r + 'px', width: 2 * m.r + 'px', height: 2 * m.r + 'px', borderRadius: '50%', background: hex(m.fill), border: `${m.lw * 2}px solid ${hex(m.line)}` });
+      else Object.assign(el.style, { left: m.x + 'px', top: m.y + 'px', width: m.w + 'px', height: m.h + 'px' });
+      if (m.t === 'rect') Object.assign(el.style, { background: m.fill ? hex(m.fill) : 'transparent', opacity: m.alpha ? 1 - m.alpha / 100 : 1,
+        border: m.line ? `${(m.lw || 2) * 2}px ${m.dash ? 'dashed' : 'solid'} ${hex(m.line)}` : 'none', borderRadius: m.r ? m.r * Math.min(m.w, m.h) + 'px' : 0 });
+      if (m.t === 'txt') {
+        el.classList.add('tx');
+        Object.assign(el.style, { direction: m.rtl ? 'rtl' : 'ltr', textAlign: m.align === 'center' ? 'center' : (m.align === 'left' ? 'left' : 'right'),
+          justifyContent: m.valign === 'middle' ? 'center' : (m.valign === 'bottom' ? 'flex-end' : 'flex-start'), fontSize: m.size * 2 + 'px', lineHeight: m.spacing,
+          background: m.fill ? hex(m.fill) : 'transparent', borderRadius: m.r ? m.r * Math.min(m.w, m.h) + 'px' : (m.fill ? '6px' : 0), padding: '6px 10px' });
+        if (!m.rtl && m.align === 'right') el.style.textAlign = 'right';
+        const p = document.createElement('div');
+        m.runs.forEach(r => { const sp = document.createElement('span'); sp.textContent = r.text; sp.style.color = hex(r.options.color); if (r.options.bold) sp.style.fontWeight = 800; p.appendChild(sp); });
+        el.appendChild(p);
+      }
+      layers.push(el);
+    }
+    // מצב אנימציה
+    const an = (A[m.name] || []).find(a => a.kind !== 'pulse');
+    if (an) {
+      if (an.step > st) el.classList.add('hid');
+      else if (an.step === st && animStep) {
+        const k = an.kind === 'wipe' ? ({ left: 'wl', right: 'wr', down: 'wd', up: 'wu' }[an.dir] || 'wl') : an.kind;
+        el.style.animation = `${k} ${an.dur}ms ${an.delay}ms both cubic-bezier(.2,.8,.2,1)`;
+      }
+    }
+  });
+  stage.appendChild(svg); layers.forEach(l => stage.appendChild(l));
+  $('cnt').textContent = `${si + 1} / ${D.slides.length}`;
+  if (animStep) { clearTimeout(timer); speak(S.narr[st] || '', auto ? next : null); }
+}
+function next() { clearTimeout(timer); if (st < maxSt[si]) { st++; draw(true); } else if (si < D.slides.length - 1) { si++; st = 0; draw(true); } else { auto = false; $('auto').classList.remove('on'); } }
+function prev() { clearTimeout(timer); if (SS) SS.cancel(); if (st > 0) { st--; draw(false); } else if (si > 0) { si--; st = maxSt[si]; draw(false); } }
+
+// ---------- התאמה למסך ----------
+function fit() { const W = innerWidth, H = innerHeight - 64, k = Math.min(W / 1920, H / 1080); stage.style.transform = `translate(${(W - 1920 * k) / 2}px,${(H - 1080 * k) / 2}px) scale(${k})`;
+  $('rot').hidden = !(H > W && W < 700); }
+addEventListener('resize', fit);
+
+(async () => {
+  D = await T.buildDeck(E, keys.length ? keys : ['function'], { seed: +(P.get('s') || 1) });
+  maxSt = D.slides.map(S => S.anims.reduce((m, a) => Math.max(m, a.step), 0));
+  fit(); draw(true);
+})();
+stage.onclick = next; $('next').onclick = next; $('prev').onclick = prev;
+$('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn && SS) SS.cancel(); };
+$('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); if (auto) next(); else clearTimeout(timer); };
+$('fs').onclick = () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : (d.requestFullscreen ? d.requestFullscreen() : Promise.resolve())).catch(() => {}); };
+addEventListener('keydown', e => { if (['ArrowLeft', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); } if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); } });
+let x0 = null; stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+stage.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (dx > 60) next(); else if (dx < -60) prev(); }, { passive: true });
+</script>
+</body>
+</html>

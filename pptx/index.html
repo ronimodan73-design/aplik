@@ -54,6 +54,9 @@
       <button id="go">✨ צרי מצגת</button>
       <button id="dice" title="אותו שיעור עם מספרים אחרים">🎲 מספרים חדשים</button>
     </div>
+    <div class="row" style="margin-top:12px">
+      <button id="talk" style="background:#4CC9F0;color:#0F1B2D;flex:1;min-width:230px">🔊 מצגת מדברת לתלמידים (קישור)</button>
+    </div>
     <div class="row" id="after" hidden style="margin-top:12px">
       <button id="share" style="background:#25D366;color:#0F1B2D;flex:1;min-width:230px">📤 שליחה לוואטסאפ / שמירה בדרייב</button>
       <button id="dl" style="background:#22344F;color:#F5F1E8">⬇️ הורדה</button>
@@ -69,6 +72,7 @@
       <li>פותחים את הקובץ בפאוורפוינט ולוחצים על "הצגת שקופיות".</li>
       <li>הכותרת מופיעה לבד. כל לחיצה מראה את השלב הבא בדוגמה, ובלוח "מה עשינו?" מופיע ההסבר שלו.</li>
       <li>אפשר לשנות כל מילה בקובץ, כמו בכל מצגת רגילה.</li>
+      <li>🔊 "מצגת מדברת": קישור לתלמידים. אותה מצגת, נפתחת בטלפון, וכל שלב מוסבר בקול. טוב לחזרה בבית ולמי שהחסיר שיעור.</li>
     </ol>
   </div>
   <footer>ערכה: רוני מודן · שחקים</footer>
@@ -134,6 +138,16 @@
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
     $('msg').className = 'ok'; $('msg').textContent = '✓ הקובץ נשמר בתיקיית ההורדות.';
+  };
+  // קישור למצגת המדברת: אותם שיעורים ואותם מספרים, נפתח בכל טלפון בלי התקנה
+  $('talk').onclick = async () => {
+    const keys = [...box.querySelectorAll('input:checked')].map(i => i.value);
+    if (!keys.length) { $('msg').className = 'bad'; $('msg').textContent = 'צריך לבחור לפחות שיעור אחד.'; return; }
+    const url = new URL('play.html?k=' + keys.join(',') + '&s=' + seed, location.href).href;
+    const text = 'המצגת של השיעור, עם הסבר בקול 🔊\nלוחצים על החצים או על ⏯️ כדי שהמצגת תתקדם לבד:\n' + url;
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); $('msg').className = 'ok'; $('msg').textContent = '✓ הקישור הועתק. אפשר להדביק בוואטסאפ.'; }
+    catch (e) { location.href = 'https://wa.me/?text=' + encodeURIComponent(text); }
   };
   $('go').onclick = async () => {
     const keys = [...box.querySelectorAll('input:checked')].map(i => i.value);
