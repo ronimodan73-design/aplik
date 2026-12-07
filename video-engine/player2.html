@@ -94,7 +94,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}td,th{b
 const D=__DATA__;
 const $=id=>document.getElementById(id);
 const fmt=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[\[(.*?)\]\]/g,'<span class="m">$1</span>').replace(/\{\{(.*?)\}\}/g,'<span class="hl">$1</span>');
-const LETTERS=['א','ב','ג','ד'],COLS=['#4cc9f0','#f4a261','#b388ff','#2ec4b6'];
+const LETTERS=['א','ב','ג','ד'],COLS=['#cfd8e3','#cfd8e3','#cfd8e3','#cfd8e3'];
 const LKEY='rms_log_'+D.id;
 function log(rec){try{const a=JSON.parse(LS.getItem(LKEY)||'[]');a.push(Object.assign({name:$('name').value.trim()||'—',at:new Date().toISOString()},rec));LS.setItem(LKEY,JSON.stringify(a))}catch(e){}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==id));window.scrollTo(0,0)}

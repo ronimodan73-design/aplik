@@ -194,6 +194,22 @@ def card_html(text, style, sub="", bg=None):
 def caption_html(text):
     return anims.karaoke_state(tokenize(text), -1)
 
+def bubble_html(b, caption=None):
+    """בועת דיבור לבנה מעל דמות. b: text, at=[x%,y%] (נקודת הפה), side=right/left (לאיזה צד הבועה), w (רוחב px)."""
+    x, y = b.get("at", [50, 40]); side = b.get("side", "right"); w = b.get("w", 620)
+    px, py = x * 19.2, y * 10.8
+    left = px + 40 if side == "right" else px - 40 - w
+    left = max(30, min(1890 - w, left))
+    base = (caption_html(caption) if caption else anims.head().replace("background:radial-gradient(circle at 50% 35%,#1b2233,#07090d)", "background:transparent") + "</body></html>").replace("</body></html>", "")
+    t = anims.heb(b["text"])
+    tail_x = px
+    return base + f"""<div style="position:absolute;left:{left}px;bottom:{1080 - py + 70}px;width:{w}px;background:#fff;color:#14161c;
+border:6px solid #14161c;border-radius:46px;padding:22px 34px;font-size:{b.get('size', 54)}px;font-weight:800;line-height:1.25;
+text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)">{t}</div>
+<svg width="1920" height="1080" style="position:absolute;left:0;top:0"><path d="M {tail_x + (60 if side == 'right' else -60)} {py - 76}
+ L {tail_x} {py - 6} L {tail_x + (120 if side == 'right' else -120)} {py - 76} Z" fill="#fff" stroke="#14161c" stroke-width="6"
+ stroke-linejoin="round"/><rect x="{min(tail_x + (54 if side == 'right' else -126), 1900)}" y="{py - 84}" width="72" height="14" fill="#fff"/></svg></body></html>"""
+
 # ---------- בניית סצנה ----------
 def find_voice(ep_dir, s):
     """קול לסצנה: קודם הקלטה של רוני (voice/<id>.*), אחר כך קובץ שצוין, ובסוף קריינות אוטומטית (voice_tts/)."""
@@ -260,6 +276,8 @@ def build_scene(cam, ep_dir, s, i, work, sfx_dir, grade=""):
     overlay = None
     if s.get("karaoke") and s.get("say") and vclean:
         overlay = build_karaoke(cam, s["say"], vclean, d, work, i)
+    elif s.get("bubble"):
+        overlay = work / f"cap{i}.png"; cam.still(bubble_html(s["bubble"], s.get("caption")), work / "c.html", overlay, True)
     elif s.get("caption"):
         overlay = work / f"cap{i}.png"; cam.still(caption_html(s["caption"]), work / "c.html", overlay, True)
 

@@ -11,7 +11,7 @@ import numpy as np
 import anims
 
 LETTERS = ["א", "ב", "ג", "ד"]
-OPT_COLORS = ["#4cc9f0", "#f4a261", "#b388ff", "#2ec4b6"]
+OPT_COLORS = ["#cfd8e3"] * 4  # ניטרלי: לצבע בתשובות אין משמעות (כלל קשב: צבע רק עם משמעות)
 
 # ---------- 1. כרטיס שאלה (לגרסת ה-MP4) ----------
 def ask_html(s):

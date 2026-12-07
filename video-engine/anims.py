@@ -95,7 +95,7 @@ def equation(p):
 .note{width:560px;font-size:54px;color:#b9c3d6;opacity:0;text-align:right}
 .mw{flex:1;text-align:left;direction:ltr}.eq{font-size:120px;clip-path:inset(0 100% 0 0);padding:0 24px;border-radius:24px}"""
     n = len(p["lines"])
-    return head(css) + f"""<div class="title">{heb(p.get('title',''))}</div><div class="wrap">{rows}</div>
+    return head(css) + _bg(p) + f"""<div class="title">{heb(p.get('title',''))}</div><div class="wrap">{rows}</div>
 <script>{COMMON_JS}
 const N={n},T=1.7;window.NATURAL=0.6+N*T+1.6;
 window.EVENTS=[...Array(N).keys()].map(i=>[0.6+i*T,'pop']).concat([[0.6+N*T,'ding']]);
@@ -425,8 +425,12 @@ def stats_bars(p):
     vals = p["values"]; phases = p.get("phases", ["mean"]); notes = p.get("notes", [])
     data = dict(vals=vals, phases=phases, unit=p.get("unit", ""))
     css = """.panel{position:absolute;top:150px;right:50px;width:840px;display:flex;flex-direction:column;gap:18px}
-.nt{font-size:46px;font-weight:800;white-space:nowrap;background:rgba(8,10,16,.72);border:2px solid rgba(255,209,102,.5);border-radius:20px;padding:10px 28px;opacity:0}"""
-    nts = "".join(f"<div class='nt' id='n{i}'>{heb(n)}</div>" for i, n in enumerate(notes))
+.nt{font-size:46px;font-weight:800;white-space:nowrap;background:rgba(8,10,16,.72);border:4px solid;border-radius:20px;padding:10px 28px;opacity:0}"""
+    def _col(n):
+        for k in ("ממוצע", "חציון", "שכיחות", "שכיח", "קיצוני"):
+            if k in n: return {"ממוצע": "#4cc9f0", "חציון": "#b388ff", "שכיחות": "#2ec4b6", "שכיח": "#2ec4b6", "קיצוני": "#ff6b6b"}[k]
+        return "rgba(255,255,255,.35)"
+    nts = "".join(f"<div class='nt' id='n{i}' style='border-color:{_col(n)}'>{heb(n)}</div>" for i, n in enumerate(notes))
     return head(css) + _bg(p) + f"""<div class="title">{heb(p.get('title',''))}</div><div class="panel">{nts}</div>
 <svg id="s" width="1920" height="1080" style="position:absolute;left:0;top:0;direction:ltr"></svg>
 <script>{COMMON_JS}
@@ -438,10 +442,10 @@ const order=V.map((v,i)=>i).sort((a,b)=>V[a]-V[b]);const rank=[];order.forEach((
 const cnt={{}};V.forEach(v=>cnt[v]=(cnt[v]||0)+1);const MODE=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const med=a=>{{const s=[...a].sort((x,y)=>x-y),m=s.length;return m%2?s[(m-1)/2]:(s[m/2-1]+s[m/2])/2}};
-const big=V.indexOf(MX),rest=V.filter((v,i)=>i!=big);
+const big=V.indexOf(MX),rest=V.filter((v,i)=>i!=big);const OUT=MX>2*med(V)+5;  // אדום רק לערך קיצוני אמיתי
 el('line',{{x1:X0-30,y1:BY,x2:X1+30,y2:BY,stroke:'#f5f1e8','stroke-width':5}});
 const bars=V.map((v,i)=>{{const g=el('g',{{}});
- const r=el('rect',{{x:-BW/2,y:0,width:BW,height:0,rx:10,fill:'#ffd166',stroke:'#fff','stroke-width':3}},g);
+ const r=el('rect',{{x:-BW/2,y:0,width:BW,height:0,rx:10,fill:'#d9dee8',stroke:'#fff','stroke-width':3}},g);
  const t=el('text',{{x:0,y:0,'text-anchor':'middle','font-size':54,'font-weight':800,fill:'#fff','font-family':'A'}},g);t.textContent=v;
  const c=el('circle',{{cx:0,cy:BY+52,r:30,fill:'#2b3245'}},g);
  const u=el('text',{{x:0,y:BY+68,'text-anchor':'middle','font-size':40,'font-weight':800,fill:'#b9c3d6','font-family':'A'}},g);u.textContent=i+1;
@@ -457,7 +461,7 @@ window.draw=function(t){{
  bars.forEach((b,i)=>{{const v=V[i],x=sx(i)+(sx(rank[i])-sx(i))*us,vv=v+(MV-v)*ul,hh=h(vv)*grow;
   b.g.setAttribute('transform',`translate(${{x}},0)`);b.r.setAttribute('y',BY-hh);b.r.setAttribute('height',hh);
   b.t.setAttribute('y',BY-hh-18);b.t.textContent=Math.round(vv);b.u.textContent=us>.5?rank[i]+1:i+1;
-  const isMode=v==MODE&&t>=at('mode');b.r.setAttribute('fill',isMode?'#2ec4b6':(i==big&&t>=at('mean')?'#ff6b6b':'#ffd166'));
+  const isMode=v==MODE&&t>=at('mode');b.r.setAttribute('fill',isMode?'#2ec4b6':(OUT&&i==big&&t>=at('mean')?'#ff6b6b':'#d9dee8'));
   const gone=i==big?ur:0;b.g.setAttribute('opacity',1-0.85*gone)}});
  const mv=mean(V)+(mean(rest)-mean(V))*ur,my=BY-h(mv);
  mline.setAttribute('y1',my);mline.setAttribute('y2',my);mline.setAttribute('opacity',clamp((t-at('mean'))/0.5));
@@ -470,3 +474,27 @@ window.draw=function(t){{
 }};</script></body></html>"""
 
 BUILDERS["stats_bars"] = stats_bars
+
+# ---------- כרטיס מושג (המשגה): מילה אחת, משפט אחד, דוגמה אחת, בצבע הקבוע של המושג (נוסף 7.12.2026) ----------
+CONCEPT_COLORS = {"ממוצע": "#4cc9f0", "חציון": "#b388ff", "שכיח": "#2ec4b6", "שכיחות": "#2ec4b6",
+                  "שכיחות יחסית": "#2ec4b6", "ערך קיצוני": "#ff6b6b"}
+
+def concept(p):
+    """term: המושג. meaning: משפט אחד פשוט. example: דוגמה (ביטוי בין [[ ]]). icon: אימוג'י. color: אופציונלי (ברירת מחדל לפי המושג)."""
+    col = p.get("color") or CONCEPT_COLORS.get(p["term"], "#ffd166")
+    css = f""".k{{position:absolute;top:120px;width:100%;text-align:center;font-size:44px;font-weight:800;color:#b9c3d6;letter-spacing:2px}}
+.ic{{position:absolute;top:190px;width:100%;text-align:center;font-size:130px}}
+.t{{position:absolute;top:350px;width:100%;text-align:center;font-size:150px;font-weight:800;color:{col}}}
+.u{{position:absolute;top:540px;left:50%;height:12px;border-radius:8px;background:{col};transform:translateX(-50%)}}
+.mn{{position:absolute;top:600px;left:200px;right:200px;text-align:center;font-size:72px;font-weight:800;line-height:1.25}}
+.ex{{position:absolute;top:820px;left:200px;right:200px;text-align:center;font-size:58px;font-weight:800;color:{col}}}"""
+    return head(css) + _bg(p, dim=0.35, blur=10) + f"""<div class="k" id="k">{heb(p.get("kicker", "מושג חדש"))}</div><div class="ic" id="ic">{html.escape(p.get('icon',''))}</div>
+<div class="t" id="t">{heb(p['term'])}</div><div class="u" id="u"></div><div class="mn" id="mn">{heb(p.get('meaning',''))}</div>
+<div class="ex" id="ex">{heb(p.get('example',''))}</div>
+<script>{COMMON_JS}window.NATURAL={p.get('seconds', 5.5)};window.EVENTS=[[0.3,'pop'],[1.3,'ding']];
+window.draw=function(t){{const $=i=>document.getElementById(i);
+ $('k').style.opacity=clamp(t/0.3);$('ic').style.transform=`scale(${{pop((t-0.1)/0.5)}})`;
+ $('t').style.transform=`scale(${{pop((t-0.3)/0.5)}})`;$('u').style.width=(520*ease((t-0.7)/0.6))+'px';
+ $('mn').style.opacity=clamp((t-1.3)/0.4);$('ex').style.opacity=clamp((t-2.4)/0.4)}};</script></body></html>"""
+
+BUILDERS["concept"] = concept
