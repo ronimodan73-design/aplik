@@ -1,3 +1,4 @@
+INTENT_COL=true;
 /* ---- כינוס איברים דומים (דף "משוואות לכיתה", תרגילים 5–7) ---- */
 const NUM="var(--opt)";
 function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
