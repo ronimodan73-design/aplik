@@ -10,6 +10,7 @@ TYPES = [  # (מפתח, שם בעברית, סמל, תבניות קבצים)
     ("video", "סרטונים", "🎬", ["share/video/magic_*.mp4", "share/video/*.mp4", "share/video/*.html", "videos/out/*.mp4"]),
     ("app", "אפליקציות תרגול", "📱", ["apps/*.html", "tutor/ratio.html", "share/kids/*.html"]),
     ("lab", "מעבדות ללוח", "🧪", ["labs/*.html"]),
+    ("escape", "חדרי בריחה ללוח", "🗝️", ["escape/*.html"]),
     ("board", "מורה על הלוח", "🧑‍🏫", ["boards/*.html"]),
     ("deck", "מצגות", "🖥️", ["decks/*.html", "pptx/index.html", "share/*/deck*.html"]),
     ("lesson", "מערכי שיעור ודפי עבודה", "📄", ["lessons/*.html", "share/h8/ws_*.html", "share/z7/*.html", "share/t9/*.html"]),
