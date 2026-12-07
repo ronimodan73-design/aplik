@@ -81,12 +81,27 @@ for it in items:
 order = {k: i for i, (k, *_r) in enumerate(TYPES)}
 items.sort(key=lambda it: (order[it["t"]], ["ז׳", "ח׳ א2", "ט׳ א2", "י׳", "כל הכיתות"].index(it["k"]), it["n"]))
 
+# ---------- תוכן עניינים: כיתה → נושא (לפי תוכנית הלימודים) ----------
+import sys; sys.path.insert(0, os.path.join(ROOT, "tools"))
+from curriculum import CURRICULUM
+for it in items:
+    it["c"] = []
+    if it["t"] in ("tool", "other"): continue
+    hay = it["n"] + " " + it["u"]
+    for cls, topics in CURRICULUM.items():
+        if it["k"] not in (cls, "כל הכיתות"): continue
+        for i, (tn, rx) in enumerate(topics):
+            if re.search(rx, hay): it["c"].append([cls, i]); break
+        else:
+            if it["k"] == cls: it["c"].append([cls, -1])
+CURR = {cls: [tn for tn, _ in topics] for cls, topics in CURRICULUM.items()}
+
 TYPES_JS = [{"k": k, "n": n, "i": i} for k, n, i, _ in TYPES]
 CLASSES = ["הכול", "ז׳", "ח׳ א2", "ט׳ א2", "י׳", "כל הכיתות"]
 
 
 # ---------- האתר פתוח לכולם, בלי סיסמה (החלטת רוני, 7.12.2026) ----------
-payload_obj = {"items": items, "types": TYPES_JS}
+payload_obj = {"items": items, "types": TYPES_JS, "curr": CURR}
 counts = {T["k"]: sum(1 for it in items if it["t"] == T["k"]) for T in TYPES_JS}
 
 page = open(os.path.join(ROOT, "tools", "hub_template.html"), encoding="utf-8").read()

@@ -69,8 +69,35 @@ h3.sec{font-size:26px;margin:50px 0 0;text-align:center}
 @media(max-width:520px){.logo{font-size:15px}.logo i{width:32px;height:32px}#enterTop{padding:9px 14px;font-size:15px;white-space:nowrap}}
 footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 
+
+.crumb{margin:18px 0 4px;color:var(--mute);font-size:16px}.crumb a{color:var(--a2);text-decoration:none;font-weight:700}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+a.card.big{padding:26px 22px}a.card.big b{font-size:26px}
+ol.topics{list-style:none;padding:0;margin:0;counter-reset:t;display:grid;gap:10px}
+ol.topics li{counter-increment:t}ol.topics a.card{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+ol.topics a.card::after{content:counter(t);position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:900;color:rgba(245,199,107,.35)}
+ol.topics .tag{margin-top:0}.card.dim{opacity:.5}
+h2.tt{font-size:30px}
+
+/* תוכן עניינים מרתק */
+.toc{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+a.card.cls{padding:28px 24px 22px;min-height:190px;border:0;color:#fff;animation:rise .6s ease both}
+a.card.cls .em{font-size:46px;display:block;margin-bottom:6px;animation:bob 5s ease-in-out infinite}
+a.card.cls b{font-size:30px}a.card.cls p{margin:8px 0 0;font-size:16px;opacity:.9;line-height:1.5}
+a.card.cls .tag{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.18)}
+.g0{background:linear-gradient(135deg,#0ea5e9,#6366f1)}.g1{background:linear-gradient(135deg,#f59e0b,#ec4899)}.g2{background:linear-gradient(135deg,#10b981,#0ea5e9)}.g3{background:linear-gradient(135deg,#8b5cf6,#d946ef)}.g4{background:linear-gradient(135deg,#334155,#475569)}.g5{background:linear-gradient(135deg,#78350f,#b45309)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.path{position:relative;margin:10px 0 0;padding:0;list-style:none}
+.path::before{content:"";position:absolute;right:31px;top:30px;bottom:30px;border-right:3px dashed rgba(245,199,107,.45)}
+.path li{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 14px;animation:rise .5s ease both}
+.path .st{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;color:#120c2e;background:linear-gradient(135deg,var(--a2),#ffe3a3);box-shadow:0 0 0 6px rgba(245,199,107,.15);z-index:1}
+.path li.dim .st{background:#3b3556;color:var(--mute);box-shadow:none}
+.path a.card{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.path .ics{font-size:20px;letter-spacing:2px}
+.lead{color:var(--mute);font-size:18px;margin:4px 0 0}
 /* בלי כניסת מורים בשלב זה (רוני, 7.12.2026) */
-#enterTop,#enter,#modal,#pub{display:none!important}
+#enterTop,#modal{display:none!important}
 </style></head><body>
 <div class="wrap">
 <nav><div class="logo"><i>∑</i>עולם המספרים של רוני מודן</div><button class="btn ghost" id="enterTop">כניסה למורה</button></nav>
@@ -138,14 +165,30 @@ async function unlock(pw,silent){try{
 $("go").onclick=()=>unlock($("pw").value);$("pw").onkeydown=e=>{if(e.key==="Enter")unlock($("pw").value)};
 if(PLAIN){show(PLAIN);$("enterTop").style.display="none"}else{try{const m=location.hash.match(/^#k=(.+)$/);if(m){const k=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);unlock(k)}else{const s=localStorage.getItem("roni_hub_pw");if(s)unlock(s,true)}}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function show(D){$("modal").classList.remove("on");$("pub").style.display="none";$("app").style.display="block";$("enterTop").textContent="יציאה";
-  $("enterTop").onclick=()=>{try{localStorage.removeItem("roni_hub_pw")}catch(e){};location.reload()};
-  let cls="הכול";const chips=$("chips");chips.innerHTML="";
-  CLASSES.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c===cls?" on":"");b.textContent=c;b.onclick=()=>{cls=c;[...chips.children].forEach(x=>x.classList.toggle("on",x===b));draw()};chips.appendChild(b)});
-  $("q").oninput=draw;
-  function draw(){const s=$("q").value.trim();let h="";
-    D.types.forEach(T=>{const L=D.items.filter(it=>it.t===T.k&&(cls==="הכול"||it.k===cls||it.k==="כל הכיתות")&&(!s||it.n.includes(s)||it.u.includes(s)));if(!L.length)return;
-      h+=`<h2><span class="ico">${T.i}</span>${T.n} <small>${L.length}</small></h2><div class="grid">`+L.map(it=>`<a class="card" href="${esc(it.u)}" target="_blank" rel="noopener"><b>${esc(it.n)}</b><span class="tag">${esc(it.k)}</span></a>`).join("")+"</div>"});
-    $("main").innerHTML=h||'<div class="empty">לא נמצא. נסי מילה אחרת.</div>'}
-  draw()}
+function show(D){$("modal").classList.remove("on");$("app").style.display="block";const HG=document.querySelector(".heroGrid");$("app").before(HG);$("app").after($("pub"));$("enter").textContent="✦ כניסה לעולם";$("enter").onclick=()=>$("app").scrollIntoView({behavior:"smooth"});
+  const TI={};D.types.forEach(T=>TI[T.k]=T);const CL=Object.keys(D.curr);
+  $("chips").innerHTML="";$("q").oninput=()=>{route()};window.onhashchange=route;
+  const card=it=>`<a class="card" href="${esc(it.u)}" target="_blank" rel="noopener"><b>${TI[it.t].i} ${esc(it.n)}</b><span class="tag">${esc(TI[it.t].n)}</span></a>`;
+  const crumb=a=>`<div class="crumb"><a href="#">🏠 תוכן עניינים</a>${a.map(([n,u])=>` › ${u?`<a href="${u}">${esc(n)}</a>`:`<b>${esc(n)}</b>`}`).join("")}</div>`;
+  const inT=(c,i)=>D.items.filter(it=>it.c.some(x=>x[0]===c&&x[1]===i));
+  const byType=L=>D.types.map(T=>{const M=L.filter(it=>it.t===T.k);return M.length?`<h2><span class="ico">${T.i}</span>${T.n} <small>${M.length}</small></h2><div class="grid">${M.map(card).join("")}</div>`:""}).join("");
+  const icons=L=>[...new Set(L.map(it=>TI[it.t].i))].join(" ");
+  function route(){const s=$("q").value.trim();let h="";const hm=!s&&location.hash.length<3;$("pub").style.display=hm?"block":"none";HG.style.display=hm?"":"none";
+    if(s){const L=D.items.filter(it=>it.n.includes(s)||it.u.includes(s));h=crumb([["חיפוש: "+s]])+(L.length?`<div class="grid">${L.map(card).join("")}</div>`:'<div class="empty">לא נמצא. נסי מילה אחרת.</div>');$("main").innerHTML=h;return}
+    const p=decodeURIComponent(location.hash.slice(2)).split("/").filter(Boolean);
+    if(!p.length){
+      const EM={"ז׳":"🧭","ח׳ א2":"⚖️","ט׳ א2":"🔺","י׳":"📈"};
+      h=`<h2><span class="ico">📚</span>תוכן עניינים</h2><p class="lead">בוחרים כיתה, ואחר כך נושא מתוכנית הלימודים. בכל נושא מחכים סרטונים, אפליקציות, לוחות, מצגות ודפים.</p><div class="toc">`+CL.map((c,j)=>{const n=D.items.filter(it=>it.c.some(x=>x[0]===c)).length;const tp=D.curr[c].filter(t=>!t.includes("תוכנית")).slice(0,4).join(" · ");return `<a class="card cls g${j%4}" style="animation-delay:${j*.08}s" href="#/${encodeURIComponent(c)}"><span class="em">${EM[c]||"✨"}</span><b>כיתה ${esc(c)}</b><p>${esc(tp)}</p><span class="tag">${D.curr[c].length} נושאים · ${n} חומרים</span></a>`}).join("")+
+        `<a class="card cls g4" href="#/${encodeURIComponent("כלים")}"><span class="em">🛠️</span><b>כלים ומחוללים</b><p>מחולל מבחנים ודפי עבודה, יישומונים למורים, ספריית אנימציות</p><span class="tag">${D.items.filter(it=>it.t==="tool").length} כלים</span></a>`+
+        `<a class="card cls g5" href="#/${encodeURIComponent("אחר")}"><span class="em">📚</span><b>מקצועות אחרים</b><p>הכנה למבחנים בכימיה, מדעים, היסטוריה וספרות</p><span class="tag">${D.items.filter(it=>it.t==="other").length} חומרים</span></a></div>`;
+    } else if(p[0]==="כלים"||p[0]==="אחר"){const k=p[0]==="כלים"?"tool":"other";h=crumb([[TI[k].n]])+`<div class="grid">${D.items.filter(it=>it.t===k).map(card).join("")}</div>`;
+    } else if(p.length===1&&D.curr[p[0]]){const c=p[0];
+      h=crumb([["כיתה "+c]])+`<h2 class="tt">🗺️ המסע של כיתה ${esc(c)}</h2><p class="lead">הנושאים לפי הסדר של תוכנית הלימודים. לוחצים על תחנה ורואים כל מה שיש בה.</p><ol class="path">`+
+        D.curr[c].map((tn,i)=>{const L=inT(c,i);return `<li class="${L.length?"":"dim"}" style="animation-delay:${i*.06}s"><span class="st">${i+1}</span><a class="card" href="#/${encodeURIComponent(c)}/${i}"><b>${esc(tn)}</b><span><span class="ics">${icons(L)}</span> <span class="tag">${L.length?L.length+" חומרים":"בקרוב"}</span></span></a></li>`}).join("")+`</ol>`;
+      const R=inT(c,-1);if(R.length)h+=`<h2><span class="ico">➕</span>עוד חומרים לכיתה ${esc(c)} <small>${R.length}</small></h2><div class="grid">${R.map(card).join("")}</div>`;
+    } else if(p.length===2&&D.curr[p[0]]){const c=p[0],i=+p[1],tn=D.curr[c][i];const L=inT(c,i);
+      h=crumb([["כיתה "+c,"#/"+encodeURIComponent(c)],[(i+1)+". "+tn]])+`<h2 class="tt">${esc(tn)}</h2>`+(L.length?byType(L):'<div class="empty">עוד אין חומרים בנושא הזה.</div>');
+    } else {location.hash="";return}
+    $("main").innerHTML=h;window.scrollTo(0,0)}
+  route()}
 </script></body></html>
