@@ -319,6 +319,7 @@ def fraction(p):
 .bm{display:grid;width:520px;height:110px;gap:6px}.c{border-radius:10px;border:3px solid rgba(255,255,255,.35)}
 .eqs{font-size:150px;opacity:0}"""
     body = sep.join(blocks)
+    css = css.replace("width:520px", f"width:{p.get('bar_w', 520 if len(fr) < 3 else 400)}px")
     capd, capjs = _caps(p, p.get("caps", []))
     js = f"""<script>{COMMON_JS}{capjs}const N={len(fr)};window.NATURAL=1.0+N*1.6+2.0;
 window.EVENTS=[...Array(N).keys()].map(i=>[0.6+i*1.6,'pop']).concat([[0.6+N*1.6,'ding']]);

@@ -15,6 +15,11 @@ const {chromium}=require('playwright');
    const c=s(h.o.find(o=>o[1]===null)[0]);if(Math.abs(Math.hypot(nums[0],nums[1])-c)>1e-9)bad++;}
   for(let i=0;i<500;i++){const m=__GEN.mult?__GEN.mult():null;if(!m)break;const t=m.q.replace(/<[^>]+>/g,'').replace(/−/g,'-').match(/-?\d+/g).map(Number);
    const c=s(m.o.find(o=>o[1]===null)[0]);if(t[0]*t[1]!==c)bad++;}return bad});
+ r.calc=await pg.evaluate(()=>{let n=0,bad=0;const num=x=>+String(x).replace(/<[^>]+>/g,'').replace(/[^\d.]/g,'');
+  for(const k of Object.keys(__GEN))for(let i=0;i<300;i++){const q=__GEN[k]();if(!q.calc)break;n++;
+   if(!/^[\d.+\-*/() ]+$/.test(q.calc)){bad++;continue}const want=Function('return '+q.calc)();
+   const co=String(q.o.find(o=>o[1]===null)[0]);const dv=co.match(/data-v="([^"]+)"/);const got=dv?+dv[1]:num(co);
+   if(Math.abs(got-want)>1e-9)bad++;if(q.o.filter(o=>o[1]!==null).some(o=>{const m=String(o[0]).match(/data-v="([^"]+)"/);return m&&Math.abs(+m[1]-want)<1e-9}))bad++}return {checked:n,bad}});
  await pg.fill('#name','בדיקה');await pg.click('#start');r.map=await pg.isVisible('#map');
  // טעות פעמיים → רמז ואז דוגמה פתורה
  await pg.click('#enter');
@@ -23,7 +28,7 @@ const {chromium}=require('playwright');
   const tap=await pg.evaluate(()=>!!Q.tap);
   if(step<3&&!tap){await pg.evaluate(()=>{const o=[...document.querySelectorAll('#gOpts .opt')];const i=Q.o.findIndex(x=>x[1]!==null);o[i].click()});
    r['hint'+step]=await pg.textContent('#gFb');}
-  if(step==2)r.worked=await pg.isVisible('.worked');
+  if(step==1)r.worked=await pg.isVisible('.worked');
   if(tap){await pg.evaluate(()=>document.querySelector(`#gFig .sd[data-n="${Q.answer}"]`).dispatchEvent(new MouseEvent('click',{bubbles:true})))}
   else await pg.evaluate(()=>{const o=[...document.querySelectorAll('#gOpts .opt')];o[Q.o.findIndex(x=>x[1]===null)].click()});
   await pg.waitForTimeout(1000);

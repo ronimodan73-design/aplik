@@ -6,6 +6,10 @@
 :root{--sea:#0b3b4f;--sea2:#0f5a6e;--gold:#ffd166;--ok:#2ec4b6;--bad:#ff6b6b;--tx:#fdf6e3;--card:rgba(10,22,34,.92)}
 *{box-sizing:border-box;margin:0}
 html,body{min-height:100%;background:radial-gradient(ellipse at 50% 0%,#174a63,#06141f 70%);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+.crk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;margin:4px 0 8px}.ckh{text-align:center;font-weight:800;font-size:15px;line-height:1.1}
+.ckh small{display:block;font-size:11px;color:#9fb0c6;font-weight:400}.ck{border:3px solid;border-radius:12px;min-height:54px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;background:#0c2a3a}
+.ckop{border-color:#9fb0c6;font-size:16px;color:#ffd166}.ckm{color:#ffd166;box-shadow:0 0 14px rgba(255,209,102,.6);animation:ckp 1.4s infinite}@keyframes ckp{50%{box-shadow:0 0 4px rgba(255,209,102,.2)}}
+.vf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-weight:800;margin:0 4px;direction:ltr}.vf i{display:block;width:100%;min-width:1em;height:3px;background:currentColor;border-radius:2px;margin:2px 0}
 .m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800}.hl{color:var(--gold);font-weight:800}
 .screen{display:none;max-width:980px;margin:auto;padding:12px}.screen.on{display:block}
 h1{text-align:center;font-size:clamp(24px,6vw,40px);margin:10px 0 2px;text-shadow:0 0 24px rgba(255,209,102,.5)}
@@ -105,6 +109,29 @@ function triSvg(a,b,showC,tap){const k=Math.min(220/a,150/b);const rot=pick([0,1
   if(!tap)s+=`<text x="${(x1+x2)/2+(n==1?(rot?-22:22):n==2?(rot?14:-16):0)}" y="${(y1+y2)/2+(n==0?26:n==2?-10:6)}" fill="#fff" font-size="22" font-weight="800" text-anchor="middle">${lab[n]}</text>`});
  const [rx,ry]=P[0],d=rot?16:-16;s+=`<polyline points="${rx+d},${ry} ${rx+d},${ry-16} ${rx},${ry-16}" fill="none" stroke="#fff" stroke-width="3"/>`;
  return s+'</svg>'}
+function barSvg(k){let s='<svg viewBox="0 0 320 70" style="width:100%;max-height:14vh;direction:ltr">';for(let j=0;j<10;j++){const x=310-(j+1)*30;
+ s+=`<rect x="${x}" y="14" width="28" height="44" rx="4" fill="${j<k?'#ff4d8d':'rgba(255,255,255,.12)'}" stroke="rgba(255,255,255,.5)"/><text x="${x+14}" y="10" fill="#b9c3d6" font-size="9" text-anchor="middle">10%</text>`}return s+'</svg>'}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+// שבר אנכי אמיתי (data-v = הערך, לבדיקה האוטומטית)
+const fr=(n,d)=>`<span class="vf" data-v="${n/d}"><span>${n}</span><i></i><span>${d}</span></span>`;
+// טבלת פיצוח: השלם (המכנה) | איזה חלק (השבר) | חלק מכמות (המונה). miss = 'whole'|'frac'|'part'
+function crackHtml(whole,frac,part,miss,hideOp){const OPN={whole:'÷ מחלקים',part:'× כופלים',frac:'כותבים שבר'};const c=(k,v,col)=>`<div class="ck${miss==k?' ckm':''}" style="border-color:${col}">${miss==k?'?':v}</div>`;
+ return `<div class="crk"><div class="ckh" style="color:#4ea3ff">השלם<small>המכנה</small></div><div class="ckh" style="color:#ffd166">איזה חלק?<small>השבר</small></div><div class="ckh" style="color:#ff4d8d">חלק מכמות<small>המונה</small></div><div class="ckh" style="color:#e9edf5">איזו פעולה?<small>&nbsp;</small></div>`+
+  c('whole',whole,'#4ea3ff')+c('frac',frac,'#ffd166')+c('part',part,'#ff4d8d')+`<div class="ck ckop${hideOp?' ckm':''}">${hideOp?'?':OPN[miss]}</div></div>`}
+const RULE={whole:'חסר השלם ← מחלקים ÷',part:'חסר חלק מכמות ← כופלים ×',frac:'איזה חלק? ← שבר: חלק מכמות חלקי השלם'};
+const CRACK_OPTS={whole:'חסר השלם ← מחלקים',part:'חסר חלק מכמות ← כופלים',frac:'שואלים איזה חלק ← כותבים שבר',bad:'חסר השלם ← כופלים'};
+function crackQ(useP){const t=pick(['whole','part','frac']);let n,d,k,W,a,F,txt;
+ if(useP){const p=pick([10,20,25,40,50,60,75]);do{W=10*R(2,12)}while(W*p%100);a=W*p/100;F=M(p+'%')}else{d=pick([3,4,5,6,8]);do{n=R(1,d-1)}while(gcd(n,d)>1);k=R(2,6);W=d*k;a=n*k;F=fr(n,d)}
+ const ctx=pick([['ילדים','בכיתה','בחוג'],['שקים','בעגלה','על הקיר'],['מקומות','בסירה','תפוסים']]);
+ if(t=='whole')txt=`${M(a)} ${ctx[0]} הם ${F} מה${ctx[0]} ${ctx[1]}. כמה ${ctx[0]} ${ctx[1]}?`;
+ if(t=='part')txt=`${ctx[1]} ${M(W)} ${ctx[0]}. ${F} מהם ${ctx[2]}. כמה ${ctx[2]}?`;
+ if(t=='frac')txt=`${ctx[1]} ${M(W)} ${ctx[0]}. ${M(a)} מהם ${ctx[2]}. איזה חלק ${ctx[2]}?`;
+ const H={whole:{part:'החלק מכמות {{כבר נתון}}. חסר השלם: כמה יש בסך הכול?',frac:'השבר {{כבר נתון}}. חסר השלם.',bad:'נכון שחסר השלם! אבל השלם {{גדול}} מהחלק: מחלקים בשבר.'},
+  part:{whole:'השלם {{כבר נתון}}. חסר החלק מכמות.',frac:'השבר {{כבר נתון}}. שואלים כמה, כלומר חלק מכמות: כופלים.',bad:'השלם {{כבר נתון}}. חסר החלק: כופלים.'},
+  frac:{whole:'השלם {{כבר נתון}}. שואלים {{איזה חלק}}.',part:'החלק מכמות {{כבר נתון}}. שואלים איזה חלק: שבר.',bad:'שואלים {{איזה חלק}}: חלק מכמות חלקי השלם.'}};
+ const o=[[CRACK_OPTS[t],null]];for(const k2 of ['whole','part','frac','bad'])if(k2!=t)o.push([CRACK_OPTS[k2],k2=='bad'?'mult_instead':'crack_'+k2,H[t][k2]]);
+ return{fig:crackHtml(t=='whole'?'?':M(W),t=='frac'?'?':F,t=='part'?'?':M(a),t,true),q:txt+' מה {{חסר}}, ומה עושים?',o:opts(o),
+  work:`השלם = ${t=='whole'?'?':M(W)} · איזה חלק = ${t=='frac'?'?':F} · חלק מכמות = ${t=='part'?'?':M(a)}<br>${RULE[t]}`,speak:'מה חסר, ומה עושים?'}}
 const GEN={
  // ---------- משפט פיתגורס ----------
  tap_hyp(){const [a,b]=triple(20);return{fig:triSvg(a,b,false,true),q:'הקישו על {{היתר}}.',tap:true,answer:2,
@@ -148,10 +175,66 @@ const GEN={
  many(){const n=R(3,5);const f=[...Array(n)].map(()=>R(1,5)*pick([-1,1]));const negs=f.filter(x=>x<0).length;const p=f.reduce((s,x)=>s*x,1);
   return{q:`מה הסימן של ${M(f.map(par).join(' · '))}?`,o:opts([[p>0?'חיובי':'שלילי',null],[p>0?'שלילי':'חיובי','count_negs',`ספרו את {{המינוסים}}: יש ${negs}. ${negs%2?'אי־זוגי → מינוס':'זוגי → פלוס'}.`]]),
   work:`${negs} מינוסים → ${negs%2?'שלילי':'חיובי'}`,speak:'מה הסימן של המכפלה?'}},
+ // ---------- שברים: הבסיס (טבלת פיצוח) ----------
+ frac_crack(){return crackQ(false)},
+ pct_crack(){return crackQ(true)},
+ frac_which(){const d=pick([3,4,5,6,8,10]);let n;do{n=R(1,d-1)}while(gcd(n,d)>1);const k=R(2,6),W=d*k,a=n*k;
+  const rest=W-a,g2=gcd(rest,W),g3=gcd(a,rest);
+  return{fig:crackHtml(M(W),'?',M(a),'frac'),q:`${M(a)} מתוך ${M(W)}. איזה חלק? (מצמצמים)`,val:n/d,calc:`${a}/${W}`,
+  o:opts([[fr(n,d),null],[fr(W/gcd(a,W),a/gcd(a,W)),'inverted','הפכתם. {{השלם הוא המכנה}}: למטה.'],[fr(rest/g2,W/g2),'complement','זה החלק {{שנשאר}}. שואלים על '+M(a)+'.'],
+   [fr(a/g3,rest/g3),'part_over_rest','במכנה שמים את {{כל השלם}}, לא את מה שנשאר.']]),
+  work:`${fr(a,W)} ← מצמצמים ב־${M(k)} ← ${fr(n,d)}<br>${RULE.frac}`,speak:`${a} מתוך ${W}. איזה חלק?`}},
+ frac_part(){const d=pick([2,3,4,5,6,8,10]);let n;do{n=R(1,d-1)}while(gcd(n,d)>1);const k=R(2,9),W=d*k,a=n*k;
+  return{fig:crackHtml(M(W),fr(n,d),'?','part'),q:`כמה זה ${fr(n,d)} מ־${M(W)}?`,calc:`${W}*${n}/${d}`,
+  o:opts([[M(a),null],[M(k),n>1?'one_unit':'div_den',n>1?`${M(k)} זה {{חלק אחד}} (${fr(1,d)}). צריך ${M(n)} חלקים.`:'זה נכון רק לחלק אחד. בדקו שוב.'],
+   [M(W-a),'complement','זה מה {{שנשאר}}.'],[M(W*d/n%1?W+n:W*d/n),'div_instead','חילקתם. חסר {{חלק מכמות}}: כופלים.']].filter(x=>x[1]===null||+String(x[0]).replace(/<[^>]+>/g,'')>0)),
+  work:`${M(W+' : '+d+' = '+k)} ← חלק אחד · ${M(k+' · '+n+' = '+a)}<br>${RULE.part}`,speak:`כמה זה ${n} חלקי ${d} מ ${W}?`}},
+ frac_whole(){const d=pick([2,3,4,5,6,8,10]);let n;do{n=R(1,d-1)}while(gcd(n,d)>1);const k=R(2,9),W=d*k,a=n*k;
+  return{fig:crackHtml('?',fr(n,d),M(a),'whole'),q:`${M(a)} הם ${fr(n,d)} מהשלם. מה השלם?`,calc:`${a}*${d}/${n}`,
+  o:opts([[M(W),null],[M(a*n%d?a+d:a*n/d),a*n%d?'added':'mult_instead',a*n%d?'הוספתם את המכנה. {{חסר השלם}}: מחלקים בשבר.':`כפלתם. אבל ${M(a)} הוא {{החלק}}, והשלם גדול ממנו: מחלקים.`],
+   [M(k),'one_unit',`${M(k)} זה {{חלק אחד}} (${fr(1,d)}). בשלם יש ${M(d)} חלקים.`],[M(a*d),n>1?'no_num':'added',n>1?`כפלתם במכנה, אבל ${M(a)} הם ${M(n)} חלקים: קודם {{מחלקים ב־${n}}}.`:'בדקו שוב: חלק אחד כפול מספר החלקים.']].filter(x=>x[1]===null||+String(x[0]).replace(/<[^>]+>/g,'')>0)),
+  work:`${M(a+' : '+n+' = '+k)} ← חלק אחד · ${M(k+' · '+d+' = '+W)}<br>${RULE.whole}`,speak:`${a} הם ${n} חלקי ${d} מהשלם. מה השלם?`}},
+
+ // ---------- אחוזים: חלק, שלם ואחוז (מכווצים ל־10% ומותחים) ----------
+ pct_convert(){const p=pick([4,5,8,12,25,30,40,60,75,120,150]);const d=n=>String(+n.toFixed(4));return{fig:p<=100&&p%10==0?barSvg(p/10):'',
+  q:`איך כותבים ${M(p+'%')} כמספר עשרוני?`,calc:`${p}/100`,
+  o:opts([[M(d(p/100)),null],[M(d(p/10)),'PC5',`אחוז הוא חלק {{מתוך 100}}: ${M(p+'% = '+p+' : 100')}.`],[M(d(p/1000)),'PC5','זה חלק מתוך 1000. אחוז הוא {{מתוך 100}}.'],[M(d(p)),'pct_vs_amount',`${M(p)} זה ${M(p*100+'%')}. מחלקים {{ב־100}}.`]]),
+  work:`${M(p+'% = '+p+' : 100 = '+d(p/100))}`,speak:`איך כותבים ${p} אחוז כמספר עשרוני?`}},
+ pct_part(){let p,W;do{p=pick([10,20,30,40,50,60,70,80,90,25,75]);W=10*R(2,12)}while(W*p%100);const a=W*p/100;
+  return{fig:crackHtml(M(W),M(p+'%'),'?','part')+(p%10==0?barSvg(p/10):''),q:`כמה הם ${M(p+'%')} מ־${M(W)}?`,calc:`${W}*${p}/100`,
+  o:opts([[M(a),null],[M(W-a),'complement',`זה מה {{שנשאר}}: ${M((100-p)+'%')}. שואלים על ה־${M(p+'%')} עצמם.`],[M(p),'pct_vs_amount',`${M(p)} זה האחוז, לא הכמות. מכווצים: ${M('10% = '+W/10)}.`],
+   [M(W+a),'direction','חיברתם. {{חלק}} קטן מהשלם.']].filter(x=>x[1]===null||+String(x[0]).replace(/<[^>]+>/g,'')>0)),
+  work:p%10==0?`${M('100% = '+W)} → ${M('10% = '+W/10)} → ${M(p+'% = '+a)}`:`${M('100% = '+W)} → ${M('25% = '+W/4)} → ${M(p+'% = '+a)}`,
+  speak:`כמה הם ${p} אחוז מ ${W}?`}},
+ pct_what(){let p,W;do{p=pick([10,20,25,30,40,50,60,75,80]);W=pick([20,30,40,50,60,80,120,200])}while(W*p%100);const a=W*p/100;
+  return{fig:crackHtml(M(W),'?',M(a),'frac'),q:`${M(a)} מתוך ${M(W)} הם כמה אחוזים?`,calc:`${a}/${W}*100`,
+  o:opts([[M(p+'%'),null],[M(a+'%'),'pct_vs_amount',`${M(a)} זה {{מספר הפריטים}}, לא האחוז. מותחים את ${M(W)} ל־${M('100%')}.`],[M((100-p)+'%'),'complement','זה החלק {{שנשאר}}.'],
+   [M((W-a)+'%'),'subtracted',`חיסרתם. בודקים {{איזה חלק}}: ${M(a+' : '+W)}.`]]),
+  work:`${M(W+' = 100%')} → ${M(a+' : '+W+' = '+(+(a/W).toFixed(4)))} → ${M(p+'%')}`,speak:`${a} מתוך ${W} הם כמה אחוזים?`}},
+ pct_whole(){let p,W;do{p=pick([10,20,25,40,50,60,75,80]);W=10*R(2,15)}while(W*p%100||W*p/100<3);const a=W*p/100;const d=n=>String(+n.toFixed(2));
+  return{fig:crackHtml('?',M(p+'%'),M(a),'whole')+(p%10==0?barSvg(p/10):''),q:`${M(a)} הם ${M(p+'%')} מכמה?`,calc:`${a}*100/${p}`,
+  o:opts([[M(W),null],[M(d(a*p/100)),'mult_instead',`חישבתם ${M(p+'%')} מ־${M(a)}. אבל ${M(a)} הוא {{החלק}}, והשלם גדול ממנו.`],[M(a+p),'added','הוספתם מספר. {{מכווצים}} ל־10% ומותחים ל־100%.'],
+   [M(d(a+a*p/100)),'PC3',`הוספתם ${M(p+'%')} ל־${M(a)}. אבל ${M(a)} הם {{${p}%}} מהשלם, לא ${M('100%')}.`]]),
+  work:`${M(p+'% = '+a)} → ${M((p%10==0?'10% = '+a/(p/10):'1% = '+d(a/p)))} → ${M('100% = '+W)}`,speak:`${a} הם ${p} אחוז מכמה?`}},
+ pct_discount(){let p,W;do{p=pick([10,20,25,30,40,50]);W=10*R(4,30)}while(W*p%100);const off=W*p/100,a=W-off;
+  return{q:`מחיר ${M(W)} ₪. הנחה של ${M(p+'%')}. כמה משלמים?`,calc:`${W}*(100-${p})/100`,
+  o:opts([[M(a)+' ₪',null],[M(off)+' ₪','PC6',`${M(off)} ₪ זה {{גובה ההנחה}}. עכשיו מורידים אותו מ־${M(W)}.`],[M(W-p)+' ₪','PC5',`הורדתם ${M(p)} {{שקלים}}, לא ${M(p+'%')}.`],[M(W+off)+' ₪','direction','בהנחה המחיר {{יורד}}.']]),
+  work:`${M(p+'% = '+off)} → ${M(W+' − '+off+' = '+a)}`,speak:`מחיר ${W} שקלים. הנחה של ${p} אחוז. כמה משלמים?`}},
+ pct_original(){let p,W;do{p=pick([10,20,25,40,50]);W=10*R(4,30)}while(W*p%100||(W-W*p/100)*p%100);const F=W-W*p/100;
+  return{fig:crackHtml('?',M((100-p)+'%'),M(F),'whole'),q:`אחרי הנחה של ${M(p+'%')} שילמו ${M(F)} ₪. מה היה המחיר המקורי?`,calc:`${F}*100/(100-${p})`,
+  o:opts([[M(W)+' ₪',null],[M(F+F*p/100)+' ₪','PC3',`הוספתם ${M(p+'%')} מ־${M(F)}. אבל ${M(F)} הם {{${100-p}%}} מהמחיר המקורי.`],[M(F+p)+' ₪','PC5',`הוספתם ${M(p)} {{שקלים}}. ${M(F)} הם ${M((100-p)+'%')}.`],
+   [M(F-F*p/100)+' ₪','direction','הורדתם עוד הנחה. המחיר {{לפני}} ההנחה גדול יותר.']]),
+  work:`${M((100-p)+'% = '+F)} → ${M('10% = '+F/((100-p)/10))} → ${M('100% = '+W)}`,speak:`אחרי הנחה של ${p} אחוז שילמו ${F} שקלים. מה היה המחיר המקורי?`}},
+ pct_twice(){const W=pick([100,200,400]),p=pick([10,20,50]);const up=W+W*p/100,a=up-up*p/100;
+  return{q:`מחיר ${M(W)} ₪ עלה ב־${M(p+'%')}, ואחר כך ירד ב־${M(p+'%')}. מה המחיר עכשיו?`,calc:`${W}*(100+${p})/100*(100-${p})/100`,
+  o:opts([[M(a)+' ₪',null],[M(W)+' ₪','PC2',`הירידה נלקחה {{מ־${up}}}, לא מ־${M(W)}. לכן יורדים יותר.`],[M(up)+' ₪','stopped','עצרתם אחרי העלייה. חסרה {{הירידה}}.'],[M(W-W*p/100)+' ₪','PC1','חסרה {{העלייה}}: קודם עולים, ואז יורדים מהמחיר החדש.']]),
+  work:`${M(W+' → '+up)} → ${M(up+' − '+up*p/100+' = '+a)}`,speak:`מחיר ${W} שקלים עלה ב ${p} אחוז, ואחר כך ירד ב ${p} אחוז. מה המחיר עכשיו?`}},
 };
 const TAGS={sum_of_legs:'חיבור אורכים במקום ריבועים',no_root:'עצרו בסכום הריבועים',subtract:'חיסור אורכים במקום ריבועים',leg_vs_hyp:'בלבול ניצב/יתר',
  times_two:'בריבוע = כפול 2',square_sum:'ריבוע הסכום במקום סכום הריבועים',leg_longer:'ניצב ארוך מהיתר',need_drawing:'חשבו שצריך ציור',multiply:'כפל ניצבים',
- longest_only:'הצלע הארוכה מספיקה',sign_rule:'כלל הסימנים',added:'חיבור/חיסור במקום כפל/חילוק',zero:'אפס',calc:'טעות חישוב',count_negs:'ספירת מינוסים'};
+ longest_only:'הצלע הארוכה מספיקה',sign_rule:'כלל הסימנים',added:'חיבור/חיסור במקום כפל/חילוק',zero:'אפס',calc:'טעות חישוב',count_negs:'ספירת מינוסים',
+ PC1:'חיבור/השמטת שינוי באחוזים',PC2:'עלייה וירידה באותו אחוז מתקזזות',PC3:'מחיר מקורי: הוסיפו אחוז למחיר הסופי',PC5:'אחוז כאילו הוא שקלים / לא מתוך 100',PC6:'עצרו בגובה ההנחה',
+ complement:'בחרו את החלק שנשאר',pct_vs_amount:'בלבול בין אחוז לכמות',direction:'הוסיפו במקום להוריד (או להפך)',subtracted:'חיסור במקום חלק מתוך שלם',mult_instead:'כפל במקום חילוק (מציאת שלם)',stopped:'עצרו באמצע',inverted:'שבר הפוך (השלם במונה)',part_over_rest:'חלק חלקי מה שנשאר',one_unit:'עצרו בחלק אחד',div_den:'חילוק במכנה בלבד',div_instead:'חילוק במקום כפל (חלק מכמות)',no_num:'כפלו במכנה בלי לחלק במונה',crack_whole:'לא זיהו מה חסר (השלם)',crack_part:'לא זיהו מה חסר (חלק מכמות)',crack_frac:'לא זיהו מה חסר (איזה חלק)'};
 // ================= מצב השחקן (במכשיר בלבד) =================
 const KEY='rms_game_'+CFG.id;let DB=JSON.parse(localStorage.getItem(KEY)||'{"players":{},"log":[]}');let P=null,avatar='noa';
 function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
