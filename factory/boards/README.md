@@ -6,8 +6,13 @@
 
 - `template.html` – נגן (מהתוסף Tweenkit animation-html), מתורגם לעברית ע"י `tr.py`.
 - `common.js` – עזרים משותפים: `solve(t, lines)` לשורות פתרון עם "=" מיושר, פעולה בצד, כרטיס מה עשינו/למה; `M()` ביטוי צבעוני; `HC()` טקסט עברי; `arcs()` קשתות פילוג.
-- `steps.js` משוואות · `steps_ratio.js` יחס ויחס הפוך · `steps_pyth.js` פיתגורס · `steps_slope.js` שיפוע · `steps_neg.js` מינוס ועוד מינוס (ז׳) · `steps_stat.js` דיאגרמת עמודות (שאלות 5, 14).
+- `steps.js` משוואות · `steps_ratio.js` יחס ויחס הפוך · `steps_pyth.js` פיתגורס · `steps_slope.js` שיפוע · `steps_neg.js` מינוס ועוד מינוס (ז׳) · `steps_stat.js` דיאגרמת עמודות (שאלות 5, 14) · `steps_eqas.js` משוואות בחיבור וחיסור (5 תרגילים מדף).
 - בנייה: `python3 build.py` (משוואות) · `python3 build.py ratio` · `python3 build.py pyth` → מעתיקים לתיקייה `boards/`.
 - נושא חדש: קובץ steps חדש באותו מבנה + שורה ב־TT בתוך build.py. עברית ומתמטיקה: מתמטיקה תמיד LTR (`M`), בכיתובים `wrapMath` עוטף אוטומטית.
 
 קישורים: https://ronimodan73-design.github.io/aplik/boards/equations.html · ratio.html · pythagoras.html · slope.html
+
+## דף פתור מונפש מדף תרגילים (חוסך טוקנים)
+רוני שולחת צילום דף → בוחרים 5 תרגילים בדרגות ★/★/★★/★★/★★★ + צעד "הרעיון" + כרטיס יציאה.
+לכל תרגיל: `solve()` עם op ("/ −6") · `check()` שורת בדיקה · `mine()` המוקש. תבנית מוכנה: `steps_eqas.js` — מעתיקים ומחליפים מספרים בלבד.
+טקסט עברי בתוך HC: לא לשים מספר עם סימן (−6) — לכתוב במילים או ב־M.
