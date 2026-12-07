@@ -62,51 +62,23 @@ for key, name, icon, pats in TYPES:
 TYPES_JS = [{"k": k, "n": n, "i": i} for k, n, i, _ in TYPES]
 CLASSES = ["הכול", "ז׳", "ח׳ א2", "ט׳ א2", "י׳", "כל הכיתות"]
 
-page = """<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>אתר המתמטיקה של רוני · שחקים</title>
-<style>
-:root{--ink:#14183a;--gold:#e8a33a;--paper:#fbf7ee;--card:#fff;--mute:#6a6f8a}
-*{box-sizing:border-box}body{margin:0;font-family:"Open Sans","Rubik","Assistant",Arial,sans-serif;background:var(--paper);color:var(--ink)}
-header{background:linear-gradient(135deg,#14183a,#2b2f6b);color:#fff;padding:22px 18px 18px}
-h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.85;font-size:17px}
-.bar{position:sticky;top:0;background:var(--paper);padding:12px 14px;border-bottom:1px solid #e6dcc6;z-index:2}
-input{width:100%;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid #d9cba9;font-family:inherit}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 15px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
-.chip.on{background:var(--ink);color:#fff}
-main{padding:10px 14px 40px;max-width:1200px;margin:auto}
-h2{font-size:24px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
-h2 small{font-size:15px;color:var(--mute);font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-a.card{display:block;background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:0 2px 6px rgba(20,24,58,.08);border-right:6px solid var(--gold)}
-a.card:hover{transform:translateY(-2px)}
-.card b{display:block;font-size:18px;line-height:1.35}
-.tag{display:inline-block;margin-top:8px;font-size:14px;background:#efe6d2;border-radius:999px;padding:2px 10px}
-.empty{color:var(--mute);font-size:18px;padding:30px 0}
-footer{text-align:center;color:var(--mute);padding:20px;font-size:15px}
-</style></head><body>
-<header><h1>אתר המתמטיקה של רוני</h1><p>כל החומרים במקום אחד: סרטונים, אפליקציות, מעבדות, מצגות ודפים. בחרי כיתה או חפשי נושא.</p></header>
-<div class="bar"><input id="q" placeholder="חיפוש נושא, למשל: יחס, פיתגורס, צירים..." autocomplete="off">
-<div class="chips" id="chips"></div></div>
-<main id="main"></main>
-<footer>ערכה: רוני מודן · שחקים · <span id="cnt"></span></footer>
-<script>
-const ITEMS=__ITEMS__, TYPES=__TYPES__, CLASSES=__CLASSES__;
-let cls="הכול";
-const chips=document.getElementById("chips");
-CLASSES.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c===cls?" on":"");b.textContent=c;b.onclick=()=>{cls=c;[...chips.children].forEach(x=>x.classList.toggle("on",x===b));draw()};chips.appendChild(b)});
-const q=document.getElementById("q");q.oninput=draw;
-function esc(s){return s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[ch]))}
-function draw(){const s=q.value.trim();const m=document.getElementById("main");let html="",n=0;
-  TYPES.forEach(T=>{const list=ITEMS.filter(it=>it.t===T.k&&(cls==="הכול"||it.k===cls||it.k==="כל הכיתות")&&(!s||it.n.includes(s)||it.u.includes(s)));
-    if(!list.length)return;n+=list.length;
-    html+=`<h2>${T.i} ${T.n} <small>(${list.length})</small></h2><div class="grid">`+list.map(it=>`<a class="card" href="${esc(it.u)}" target="_blank" rel="noopener"><b>${esc(it.n)}</b><span class="tag">${esc(it.k)}</span></a>`).join("")+"</div>"});
-  m.innerHTML=html||'<div class="empty">לא נמצא. נסי מילה אחרת.</div>';document.getElementById("cnt").textContent=n+" חומרים"}
-draw();
-</script></body></html>"""
-page = (page.replace("__ITEMS__", json.dumps(items, ensure_ascii=False))
-            .replace("__TYPES__", json.dumps(TYPES_JS, ensure_ascii=False))
-            .replace("__CLASSES__", json.dumps(CLASSES, ensure_ascii=False)))
+
+# ---------- encryption: only Roni sees the list ----------
+import base64, secrets
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives import hashes
+PW = os.environ.get("HUB_PASSWORD") or open(os.path.join(ROOT, "tools", ".hub_pass"), encoding="utf-8").read().strip()
+salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=250000).derive(PW.encode("utf-8"))
+payload = json.dumps({"items": items, "types": TYPES_JS}, ensure_ascii=False).encode("utf-8")
+ct = AESGCM(key).encrypt(iv, payload, None)
+B = lambda b: base64.b64encode(b).decode()
+counts = {T["k"]: sum(1 for it in items if it["t"] == T["k"]) for T in TYPES_JS}
+
+page = open(os.path.join(ROOT, "tools", "hub_template.html"), encoding="utf-8").read()
+page = (page.replace("__SALT__", B(salt)).replace("__IV__", B(iv)).replace("__CT__", B(ct))
+            .replace("__CLASSES__", json.dumps(CLASSES, ensure_ascii=False))
+            .replace("__PUBLIC__", json.dumps({"total": len(items), "types": [dict(T, c=counts[T["k"]]) for T in TYPES_JS]}, ensure_ascii=False)))
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
 print(len(items), "items")

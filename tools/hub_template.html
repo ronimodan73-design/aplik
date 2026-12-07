@@ -1,0 +1,108 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>רוני מודן · סטודיו למתמטיקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060816;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#eef1ff;--mute:#9aa3c7;--a1:#7c5cff;--a2:#22d3ee;--a3:#f5b544}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--txt);font-family:Heebo,"Open Sans",Arial,sans-serif;min-height:100%}
+body::before{content:"";position:fixed;inset:0;background:
+ radial-gradient(600px 400px at 85% 10%,rgba(124,92,255,.35),transparent 60%),
+ radial-gradient(500px 380px at 10% 30%,rgba(34,211,238,.22),transparent 60%),
+ radial-gradient(700px 500px at 50% 110%,rgba(245,181,68,.16),transparent 60%);z-index:-2;animation:drift 18s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);z-index:-1}
+@keyframes drift{to{transform:translate3d(0,-30px,0) scale(1.05)}}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.2px}
+.logo i{width:38px;height:38px;border-radius:12px;background:conic-gradient(from 200deg,var(--a1),var(--a2),var(--a3),var(--a1));display:grid;place-items:center;font-style:normal;color:#060816;font-weight:900}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:17px;color:#060816;background:linear-gradient(90deg,var(--a2),var(--a1));padding:12px 22px;border-radius:999px;box-shadow:0 8px 30px rgba(124,92,255,.35)}
+.btn.ghost{background:var(--glass);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.hero{padding:60px 0 30px;text-align:center}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--glass);padding:6px 14px;border-radius:999px;color:var(--mute);font-size:15px}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.05;margin:18px 0 10px;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--a2),var(--a1) 50%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:clamp(17px,2.4vw,21px);max-width:720px;margin:0 auto 26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin:34px 0 60px}
+.stat,.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stat{padding:18px;text-align:center}.stat b{display:block;font-size:32px;font-weight:900}.stat span{color:var(--mute);font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(3,4,12,.7);display:none;place-items:center;z-index:9;padding:18px}
+.modal.on{display:grid}
+.box{width:min(420px,100%);padding:28px;border-radius:22px;background:#0d1130;border:1px solid var(--line);text-align:center}
+.box h3{margin:0 0 6px;font-size:24px}.box p{color:var(--mute);margin:0 0 16px}
+input{width:100%;font-family:inherit;font-size:19px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);outline:none}
+input:focus{border-color:var(--a2);box-shadow:0 0 0 4px rgba(34,211,238,.15)}
+.err{color:#ff8a8a;min-height:22px;margin-top:8px;font-size:15px}
+#app{display:none}
+.tools{position:sticky;top:0;z-index:3;padding:14px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:var(--txt);background:var(--glass);border:1px solid var(--line);padding:8px 16px;border-radius:999px}
+.chip.on{background:linear-gradient(90deg,var(--a2),var(--a1));color:#060816;border-color:transparent}
+h2{display:flex;align-items:center;gap:10px;font-size:24px;margin:34px 0 14px}
+h2 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);font-size:21px}
+h2 small{color:var(--mute);font-weight:400;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.card{display:block;padding:16px 18px;text-decoration:none;color:var(--txt);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+a.card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(124,92,255,.18),transparent 70%);transform:translateX(100%);transition:transform .5s}
+a.card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.5)}a.card:hover::before{transform:translateX(-100%)}
+.card b{display:block;font-size:18px;line-height:1.35;font-weight:800}
+.tag{display:inline-block;margin-top:10px;font-size:13px;color:var(--a2);border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:2px 10px}
+.empty{color:var(--mute);padding:40px 0;text-align:center;font-size:18px}
+@media(max-width:520px){.logo{font-size:15px}.logo i{width:32px;height:32px}#enterTop{padding:9px 14px;font-size:15px;white-space:nowrap}}
+footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
+</style></head><body>
+<div class="wrap">
+<nav><div class="logo"><i>∑</i>רוני מודן · סטודיו למתמטיקה</div><button class="btn ghost" id="enterTop">כניסה למורה</button></nav>
+
+<section id="pub">
+ <div class="hero">
+  <span class="pill">שחקים · מתמטיקה לחטיבת הביניים</span>
+  <h1>מתמטיקה <span>שמבינים</span><br>ולא רק משננים</h1>
+  <p class="sub">סרטונים בעולם קסום, אפליקציות תרגול, מעבדות ללוח ומצגות מונפשות. כל רעיון מתמטי בנוי כך שכל תלמיד יבין למה הוא נכון.</p>
+  <button class="btn" id="enter">כניסה למורה</button>
+ </div>
+ <div class="stats" id="stats"></div>
+</section>
+
+<section id="app">
+ <div class="tools"><input id="q" placeholder="חיפוש: יחס, פיתגורס, צירים, רביעים..." autocomplete="off"><div class="chips" id="chips"></div></div>
+ <main id="main"></main>
+</section>
+<footer>ערכה: רוני מודן · שחקים · כל הזכויות שמורות</footer>
+</div>
+
+<div class="modal" id="modal"><div class="box">
+ <h3>כניסה למורה</h3><p>הכניסה לספרייה המלאה מיועדת לרוני בלבד</p>
+ <input id="pw" type="password" placeholder="סיסמה" autocomplete="current-password">
+ <div class="err" id="err"></div>
+ <button class="btn" id="go" style="width:100%;margin-top:6px">כניסה</button>
+</div></div>
+
+<script>
+const ENC={salt:"__SALT__",iv:"__IV__",ct:"__CT__"},CLASSES=__CLASSES__,PUB=__PUBLIC__;
+const $=id=>document.getElementById(id);
+$("stats").innerHTML=`<div class="stat"><b>${PUB.total}</b><span>חומרים</span></div>`+PUB.types.map(t=>`<div class="stat"><b>${t.c}</b><span>${t.i} ${t.n}</span></div>`).join("");
+const open=()=>{$("modal").classList.add("on");setTimeout(()=>$("pw").focus(),50)};
+$("enter").onclick=open;$("enterTop").onclick=open;
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("on")};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(pw,silent){try{
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(ENC.salt),iterations:250000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(ENC.iv)},key,b64(ENC.ct))));
+  try{localStorage.setItem("roni_hub_pw",pw)}catch(e){}
+  show(data)}catch(e){if(!silent)$("err").textContent="הסיסמה לא נכונה"}}
+$("go").onclick=()=>unlock($("pw").value);$("pw").onkeydown=e=>{if(e.key==="Enter")unlock($("pw").value)};
+try{const s=localStorage.getItem("roni_hub_pw");if(s)unlock(s,true)}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function show(D){$("modal").classList.remove("on");$("pub").style.display="none";$("app").style.display="block";$("enterTop").textContent="יציאה";
+  $("enterTop").onclick=()=>{try{localStorage.removeItem("roni_hub_pw")}catch(e){};location.reload()};
+  let cls="הכול";const chips=$("chips");chips.innerHTML="";
+  CLASSES.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c===cls?" on":"");b.textContent=c;b.onclick=()=>{cls=c;[...chips.children].forEach(x=>x.classList.toggle("on",x===b));draw()};chips.appendChild(b)});
+  $("q").oninput=draw;
+  function draw(){const s=$("q").value.trim();let h="";
+    D.types.forEach(T=>{const L=D.items.filter(it=>it.t===T.k&&(cls==="הכול"||it.k===cls||it.k==="כל הכיתות")&&(!s||it.n.includes(s)||it.u.includes(s)));if(!L.length)return;
+      h+=`<h2><span class="ico">${T.i}</span>${T.n} <small>${L.length}</small></h2><div class="grid">`+L.map(it=>`<a class="card" href="${esc(it.u)}" target="_blank" rel="noopener"><b>${esc(it.n)}</b><span class="tag">${esc(it.k)}</span></a>`).join("")+"</div>"});
+    $("main").innerHTML=h||'<div class="empty">לא נמצא. נסי מילה אחרת.</div>'}
+  draw()}
+</script></body></html>
