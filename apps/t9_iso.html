@@ -147,7 +147,7 @@ body.spopen .app{padding-bottom:62vh}
 .wstep{border-right:4px solid var(--acc);background:#ffffff08;border-radius:10px;padding:8px 10px;margin:8px 0;text-align:right}.wstep .wq{font-size:17px}.wstep .wa{font-size:19px;font-weight:800;color:#4ade80;margin:4px 0}.wstep .ww{font-size:15px;background:#c084fc14;border-right:3px solid #c084fc;border-radius:6px;padding:4px 8px}.wfin{font-size:19px;text-align:center;margin-top:8px}.fadebox,.lad{border-radius:10px;padding:8px 12px;margin:8px 0;font-size:17px;line-height:1.6}.fadebox{background:#5ec8ff14;border-right:5px solid var(--blue)}.lad{background:#ffb02012;border-right:5px solid var(--acc)}.fadebox .fh,.lad .fh{font-weight:800;font-family:Rubik}.fadebox .fh{color:var(--blue)}.lad .fh{color:var(--acc)}.fs{margin:4px 0}.fs b{color:var(--ok)}.fnow{color:var(--acc);font-weight:800;margin-top:4px}.qex{margin-top:12px;border:2px dashed #5ec8ff55;border-radius:14px;padding:10px}.qexh{font-weight:800;color:var(--acc);margin-bottom:6px}</style></head>
 <body>
 <div class="app">
- <div class="top"><b>משולש שווה שוקיים<small class="cr" style="display:block;font-weight:400;font-size:12px;opacity:.85">ערכה: רוני מודן · שחקים</small></b><span id="sc"></span><button id="spb" class="spbtn" type="button" aria-label="פתיחת דף טיוטה">✏️ טיוטה</button><button id="home" type="button">תפריט</button></div>
+ <div class="top"><b>משולש שווה שוקיים<small class="cr" style="display:block;font-weight:400;font-size:12px;opacity:.85">ערכה: רוני מודן · שחקים</small></b><span id="sc"></span><button id="ttsb" class="spbtn" type="button" aria-label="הקראת השאלה בקול" hidden>🔊</button><button id="micb" class="spbtn" type="button" aria-label="תשובה בדיבור" hidden>🎤</button><button id="spb" class="spbtn" type="button" aria-label="פתיחת דף טיוטה">✏️ טיוטה</button><button id="home" type="button">תפריט</button></div>
  <div id="view"></div>
  <div class="foot"><b>ערכה: רוני מודן · שחקים</b> · © כל הזכויות שמורות</div>
 </div>
@@ -680,5 +680,39 @@ if(ONSITE&&'serviceWorker' in navigator){navigator.serviceWorker.register('../sw
  aiOn();
  addEventListener('resize',()=>{if(!P.hidden)size();});})();
 $('#home').onclick=menu;menu();if(/quick/.test(location.hash)&&typeof QUICK!=='undefined')quick();
+
+/* ===== הקראה בקול + תשובה בדיבור (נוסף 7.12.2026). חינם: הקול של הדפדפן, בלי שרת ===== */
+(()=>{
+ const tb=$('#ttsb'),mb=$('#micb'),SS=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const say=t=>String(t).replace(/(\d)\s*·\s*(\d)/g,'$1 כפול $2').replace(/·/g,' כפול ').replace(/=/g,' שווה ').replace(/\+/g,' ועוד ')
+  .replace(/[−–-](?=\s*\d)/g,' מינוס ').replace(/(\d)\s*:\s*(\d)/g,'$1 חלקי $2').replace(/(\d)\s*\/\s*(\d)/g,'$1 חלקי $2').replace(/(\d)x\b/g,'$1 איקס').replace(/\bx\b/g,' איקס ').replace(/\by\b/g,' וַיי ')
+  .replace(/π/g,' פאי ').replace(/²/g,' בריבוע ').replace(/°/g,' מעלות ').replace(/_{2,}/g,' ... ').replace(/\s+/g,' ').trim();
+ const txt=el=>el?el.innerText.replace(/\s+/g,' ').trim():'';
+ let heV=null;const pickV=()=>{const vs=SS?SS.getVoices():[];heV=vs.find(v=>/^he|^iw/i.test(v.lang))||null;};
+ if(SS){pickV();SS.onvoiceschanged=pickV;tb.hidden=false;
+  tb.onclick=()=>{if(SS.speaking){SS.cancel();return;}
+   const q=V.querySelector('.qtext')||V.querySelector('h2');if(!q)return;
+   const ops=[...V.querySelectorAll('.opt,.ch button,.choices button')].map(txt).filter(Boolean);
+   let t=txt(q)+(ops.length?'. האפשרויות: '+ops.join('. '):'');
+   const u=new SpeechSynthesisUtterance(say(t));u.lang='he-IL';if(heV)u.voice=heV;u.rate=.9;SS.speak(u);};}
+ // מספרים במילים ← ספרות
+ const W={'אפס':0,'אחת':1,'אחד':1,'שתיים':2,'שניים':2,'שתי':2,'שני':2,'שתים':2,'שלוש':3,'שלושה':3,'ארבע':4,'ארבעה':4,'חמש':5,'חמישה':5,'שש':6,'שישה':6,'שבע':7,'שבעה':7,'שמונה':8,'תשע':9,'תשעה':9,'עשר':10,'עשרה':10,'עשרים':20,'שלושים':30,'ארבעים':40,'חמישים':50,'שישים':60,'שבעים':70,'שמונים':80,'תשעים':90,'מאה':100,'מאתיים':200,'אלף':1000};
+ const toNum=s=>{s=s.trim().replace(/,/g,'');let neg=/מינוס|פחות/.test(s);const d=s.match(/\d+(\.\d+)?/);
+  if(d)return (neg?'-':'')+d[0];let tot=0,any=false,half=false;
+  s.split(/\s+/).forEach(w=>{w=w.replace(/^ו/,'');if(w==='חצי'){half=true;return;}if(w==='מאות'&&tot){tot=tot%100*100+Math.floor(tot/100)*100;any=true;return;}
+   if(W[w]!==undefined){tot+=W[w];any=true;}else if(W['ו'+w]!==undefined){tot+=W['ו'+w];any=true;}});
+  if(!any&&!half)return null;return (neg?'-':'')+(tot+(half?.5:0));};
+ let target=null;document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#view input:not(.nameIn)'))target=e.target;});
+ if(SR){const upd=()=>{mb.hidden=!V.querySelector('input:not(.nameIn)');};new MutationObserver(upd).observe(V,{childList:true,subtree:true});upd();
+  let rec=null;
+  mb.onclick=()=>{if(rec){rec.stop();return;}
+   const inp=(target&&document.body.contains(target)&&!target.value)?target:[...V.querySelectorAll('input:not(.nameIn)')].find(i=>!i.value)||target;
+   if(!inp)return;rec=new SR();rec.lang='he-IL';rec.interimResults=false;rec.maxAlternatives=3;mb.textContent='⏺️';
+   rec.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);let v=null;for(const a of alts){v=toNum(a);if(v!==null)break;}
+    if(v===null)v=alts[0];inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus();
+    inp.style.outline='4px solid #2EC4B6';setTimeout(()=>inp.style.outline='',900);};
+   rec.onend=()=>{rec=null;mb.textContent='🎤';};rec.onerror=()=>{rec=null;mb.textContent='🎤';};
+   try{rec.start();}catch(e){rec=null;mb.textContent='🎤';}};}
+})();
 </script>
 </body></html>
