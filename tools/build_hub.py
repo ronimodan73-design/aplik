@@ -63,21 +63,12 @@ TYPES_JS = [{"k": k, "n": n, "i": i} for k, n, i, _ in TYPES]
 CLASSES = ["הכול", "ז׳", "ח׳ א2", "ט׳ א2", "י׳", "כל הכיתות"]
 
 
-# ---------- encryption: only Roni sees the list ----------
-import base64, secrets
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-from cryptography.hazmat.primitives import hashes
-PW = os.environ.get("HUB_PASSWORD") or open(os.path.join(ROOT, "tools", ".hub_pass"), encoding="utf-8").read().strip()
-salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
-key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=250000).derive(PW.encode("utf-8"))
-payload = json.dumps({"items": items, "types": TYPES_JS}, ensure_ascii=False).encode("utf-8")
-ct = AESGCM(key).encrypt(iv, payload, None)
-B = lambda b: base64.b64encode(b).decode()
+# ---------- האתר פתוח לכולם, בלי סיסמה (החלטת רוני, 7.12.2026) ----------
+payload_obj = {"items": items, "types": TYPES_JS}
 counts = {T["k"]: sum(1 for it in items if it["t"] == T["k"]) for T in TYPES_JS}
 
 page = open(os.path.join(ROOT, "tools", "hub_template.html"), encoding="utf-8").read()
-page = (page.replace("__SALT__", B(salt)).replace("__IV__", B(iv)).replace("__CT__", B(ct))
+page = (page.replace("__SALT__", "").replace("__IV__", "").replace("__CT__", "").replace("__PLAIN__", json.dumps(payload_obj, ensure_ascii=False))
             .replace("__CLASSES__", json.dumps(CLASSES, ensure_ascii=False))
             .replace("__PUBLIC__", json.dumps({"total": len(items), "types": [dict(T, c=counts[T["k"]]) for T in TYPES_JS]}, ensure_ascii=False)))
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)

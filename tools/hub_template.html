@@ -119,7 +119,7 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 
 <script>
 for(let i=0;i<14;i++){const d=document.createElement('i');d.className='spark';d.style.left=Math.random()*100+'vw';d.style.animationDuration=(10+Math.random()*16)+'s';d.style.animationDelay=(-Math.random()*20)+'s';d.style.opacity=.25+Math.random()*.6;document.body.appendChild(d)}
-const ENC={salt:"__SALT__",iv:"__IV__",ct:"__CT__"},CLASSES=__CLASSES__,PUB=__PUBLIC__;
+const ENC={salt:"__SALT__",iv:"__IV__",ct:"__CT__"},CLASSES=__CLASSES__,PUB=__PUBLIC__,PLAIN=__PLAIN__;
 const $=id=>document.getElementById(id);
 $("stats").innerHTML=`<div class="stat"><b>${PUB.total}</b><span>חומרים</span></div>`+PUB.types.filter(t=>["video","app","lab","board"].includes(t.k)).map(t=>`<div class="stat"><b>${t.c}</b><span>${t.i} ${t.n}</span></div>`).join("");
 const open=()=>{$("modal").classList.add("on");setTimeout(()=>$("pw").focus(),50)};
@@ -133,7 +133,7 @@ async function unlock(pw,silent){try{
   try{localStorage.setItem("roni_hub_pw",pw)}catch(e){}
   show(data)}catch(e){if(!silent)$("err").textContent="הסיסמה לא נכונה"}}
 $("go").onclick=()=>unlock($("pw").value);$("pw").onkeydown=e=>{if(e.key==="Enter")unlock($("pw").value)};
-try{const s=localStorage.getItem("roni_hub_pw");if(s)unlock(s,true)}catch(e){}
+if(PLAIN){show(PLAIN);$("enterTop").style.display="none"}else{try{const m=location.hash.match(/^#k=(.+)$/);if(m){const k=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);unlock(k)}else{const s=localStorage.getItem("roni_hub_pw");if(s)unlock(s,true)}}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function show(D){$("modal").classList.remove("on");$("pub").style.display="none";$("app").style.display="block";$("enterTop").textContent="יציאה";
   $("enterTop").onclick=()=>{try{localStorage.removeItem("roni_hub_pw")}catch(e){};location.reload()};
