@@ -110,10 +110,13 @@ function hello(){show(`${chipSays('היי! אני צ׳יפ 🤖. נתקעתי ב
  <p class="q">איך קוראים לך? (שם פרטי)</p><input class="nm" id="nm" aria-label="השם שלי" autocomplete="off">
  <p class="q" style="font-size:16px">הכיתה שלי (המורה תגיד, לא חובה):</p><input class="nm" id="cl" aria-label="הכיתה שלי" autocomplete="off" placeholder="ח א2" value="${new URLSearchParams(location.search).get('cls')||''}"><button class="go" id="ok">יאללה, מתחילים</button>`,c=>{
  const go=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();return}ST.name=v;ST.cls=$('#cl').value.trim();save();mapScreen()};$('#ok').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()}})}
-function mapScreen(){room=-1;$('#where').textContent='';const all=ROOMS.every((r,i)=>ST.done[i]);
- show(`${chipSays(`${ST.name}, יש ${ROOMS.length} דלתות ואז דלת הבוס. כל דלת שאת/ה מלמד/ת אותי, נפתחת!`)}
- <div class="doors">${ROOMS.map((r,i)=>{const lock=i>0&&!ST.done[i-1];return`<button class="door${ST.done[i]?' done':''}${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''}><div class="n">${ST.done[i]?'🔓':lock?'🔒':r.e}</div><div class="t">דלת ${i+1}: ${r.t}</div></button>`}).join('')}
- <button class="door boss${ST.done.boss?' done':''}${all?'':' lock'}" data-i="boss"><div class="n">${ST.done.boss?'🏆':all?'👾':'🔒'}</div><div class="t">דלת הבוס: הכול ביחד</div></button></div>
+function mapScreen(){room=-1;$('#where').textContent='';const H8=ROOMS.map((r,i)=>i).filter(i=>ROOMS[i].h8),BASE=ROOMS.map((r,i)=>i).filter(i=>!ROOMS[i].h8),all=H8.every(i=>ST.done[i]);
+ const door=(i,lock)=>{const r=ROOMS[i];return`<button class="door${ST.done[i]?' done':''}${lock?' lock':''}" data-i="${i}"><div class="n">${ST.done[i]?'🔓':lock?'🔒':r.e}</div><div class="t">דלת ${i+1}: ${r.t}</div></button>`};
+ show(`${chipSays(`${ST.name}, בחר/י דלת! התחלתי מהבסיס, ואז רמת כיתה ח׳ ודלת הבוס.`)}
+ <div class="bub" style="font-size:16px"><span class="who">🪄 טבלה אחת פותרת הכול</span>שורה למעלה: המתכון (יחס, אחוזים, משולש קטן). שורה למטה: המציאות. מוצאים עמודה מלאה ← גורם ההרחבה ← משלימים את השאר.</div>
+ <p class="h" style="font-size:18px">🧱 הבסיס</p><div class="doors">${BASE.map((i,k)=>door(i,k>0&&!ST.done[BASE[k-1]])).join('')}</div>
+ <p class="h" style="font-size:18px">🚀 רמת כיתה ח׳</p><div class="doors">${H8.map(i=>door(i,false)).join('')}
+ <button class="door boss${ST.done.boss?' done':''}${all?'':' lock'}" data-i="boss"><div class="n">${ST.done.boss?'🏆':all?'👾':'🔒'}</div><div class="t">דלת הבוס: כל רמת ח׳</div></button></div>
  <button class="go sec" id="rep">📨 הדוח שלי למורה</button>`,c=>{
  c.querySelectorAll('.door').forEach(d=>d.onclick=()=>{if(d.classList.contains('lock'))return;d.dataset.i==='boss'?boss():openRoom(+d.dataset.i)});$('#rep').onclick=report;
  say(`${ST.name}, בחר דלת`)})}
@@ -147,7 +150,7 @@ function cDoor(){const code=String(R(100,999));ST.done[room]=true;save();bar();
  ${chipSays(mist===0?`וואו ${ST.name}, בלי אף טעות! את/ה מורה מעולה 🏆`:`הצלחנו ביחד! כל טעות לימדה אותי משהו 💪`)}
  <button class="go" id="n">למפת הדלתות 🚪</button>`,()=>{say(`דלת ${room+1} נפתחה!`);$('#n').onclick=mapScreen})}
 function boss(){room='boss';mist=0;$('#where').textContent='· דלת הבוס';const qs=[];
- [3,4,2].forEach(i=>{const d=ROOMS[i].gen();qs.push(d.fix)});
+ shuffle(ROOMS.map((r,i)=>i).filter(i=>ROOMS[i].h8)).slice(0,3).forEach(i=>{const d=ROOMS[i].gen();qs.push(d.fix)});
  cards=[()=>show(`<p class="h">👾 דלת הבוס</p>${chipSays('שלוש שאלות, בלי שאני אטעה קודם. עכשיו את/ה לבד. אני סומך עליך!')}<button class="go" id="n">קדימה ⬆️</button>`,()=>{say('דלת הבוס. שלוש שאלות, עכשיו את או אתה לבד');$('#n').onclick=next}),
   ...qs.map((q,k)=>()=>cAsk(q,`שאלת בוס ${k+1}/3`)),
   ()=>{ST.done.boss=true;save();bar();show(`<div class="big">🏆</div><p class="h" style="text-align:center">ניצחת את הבוס!</p>${chipSays(`${ST.name}, יצאנו מהחללית! עכשיו את/ה יודע/ת יחס מההתחלה ועד הסוף.`)}<button class="go" id="r">📨 שליחת הדוח למורה</button><button class="go sec" id="m">למפה</button>`,()=>{say('ניצחת את הבוס!');$('#r').onclick=report;$('#m').onclick=mapScreen})}];ci=0;cards[0]()}

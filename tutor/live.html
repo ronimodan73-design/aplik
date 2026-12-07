@@ -64,7 +64,7 @@ async function boot(){screen(`<div class="card"><p class="q">מתחבר…</p></
 
 /* ===== מורה ===== */
 function teacherSetup(){screen(`<h1>משחק חדש</h1><div class="card"><h2>איזו כיתה?</h2><input id="cls" placeholder="ח א2" value="${localStorage.getItem('chip:cls')||''}">
- <h2 style="margin-top:14px">אילו דלתות?</h2><div class="chips">${ROOMS.map((r,i)=>`<label><input type="checkbox" value="${i}" checked style="width:auto"> ${r.e} ${r.t}</label>`).join('')}</div>
+ <h2 style="margin-top:14px">אילו דלתות?</h2><div class="chips">${ROOMS.map((r,i)=>`<label><input type="checkbox" value="${i}" ${r.h8?"checked":""} style="width:auto"> ${r.e} ${r.t}</label>`).join('')}</div>
  <p class="note">שתי שאלות מכל דלת. המספרים חדשים בכל משחק.</p><button id="go">יצירת משחק</button></div>`);
  $('#go').onclick=async()=>{const cls=Cloud.key($('#cls').value)||'כיתה';localStorage.setItem('chip:cls',cls);
   const doors=[...document.querySelectorAll('.chips input:checked')].map(i=>+i.value);if(!doors.length)return;
