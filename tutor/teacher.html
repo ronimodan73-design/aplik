@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מעקב תלמידים · צ׳יפ</title>
+<style>
+:root{--bg:#0E1530;--card:#18224A;--card2:#22305F;--ink:#F4F1FF;--soft:#AFB8E0;--gold:#FFD166;--ok:#2EE59D;--bad:#FF6B6B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:14px}h1{color:var(--gold)}.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;overflow-x:auto}
+input{font:inherit;font-size:20px;padding:10px;border-radius:12px;border:2px solid #3A4A85;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 18px;background:var(--gold);color:#2A1E00;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:8px;border-bottom:1px solid #2D3D78;text-align:right;white-space:nowrap}th{color:var(--soft)}
+.d{display:inline-block;width:22px;height:22px;border-radius:6px;background:#2D3D78;margin-left:3px;text-align:center;font-size:13px;line-height:22px}.d.ok{background:var(--ok);color:#06301F}
+.note{color:var(--soft);font-size:14px}.cr{text-align:center;color:var(--soft);font-size:12px;margin:10px 0}
+</style>
+</head>
+<body><main>
+<h1>📈 מעקב תלמידים · יחס עם צ׳יפ</h1>
+<div class="card"><input id="cls" placeholder="שם הכיתה, למשל ח א2"> <button id="go">הצגה</button></div>
+<div id="out"></div>
+</main><div class="cr">ערכה: רוני מודן · שחקים</div>
+<script src="fb-config.js"></script><script src="cloud.js"></script><script src="ratio-bank.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const p=new URLSearchParams(location.search);$('#cls').value=p.get('cls')||localStorage.getItem('chip:cls')||'';
+async function show(){const C=await Cloud.ready;const o=$('#out');if(!C){o.innerHTML='<div class="card">הענן עוד לא מופעל.</div>';return}
+ const cls=Cloud.key($('#cls').value);if(!cls)return;localStorage.setItem('chip:cls',cls);const data=await C.get('progress/'+cls)||{};
+ const names=Object.keys(data).sort();if(!names.length){o.innerHTML='<div class="card">עוד אין נתונים לכיתה הזו.</div>';return}
+ o.innerHTML=`<div class="card"><table><tr><th>תלמיד/ה</th><th>דלתות שנפתחו</th><th>איפה קשה (טעויות)</th><th>משחקי כיתה</th><th>עודכן</th></tr>${names.map(n=>{const s=data[n],d=s.doors||{},m=Object.assign({},s.mistakes||{}),L=Object.values(s.live||{});L.forEach(x=>Object.entries(x.miss||{}).forEach(([k,c])=>m[k]=(m[k]||0)+c));
+  const hard=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([t,c])=>`${esc(t)} (${c})`).join(', ')||'✓';
+  return`<tr><td><b>${esc(s.name||n)}</b></td><td>${ROOMS.map((r,i)=>`<span class="d ${d[i]?'ok':''}">${i+1}</span>`).join('')}${d.boss?' 🏆':''}</td><td>${hard}</td><td>${L.map(x=>`${x.ok}/${x.of}`).join(' · ')||'–'}</td><td>${s.updated?new Date(s.updated).toLocaleDateString('he-IL'):''}</td></tr>`}).join('')}</table>
+ <p class="note">"איפה קשה" = הדלת שבה התלמיד טעה הכי הרבה פעמים. כדאי להתחיל ממנה בשיעור פרטני.</p></div>`}
+$('#go').onclick=show;if($('#cls').value)show();
+</script></body></html>
