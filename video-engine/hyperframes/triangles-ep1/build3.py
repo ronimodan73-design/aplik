@@ -16,8 +16,8 @@ SP = {"עקמקם": "#c58bff", "נועם": "#ff7a7a", "אלה": "#4cd38a", "תא
 caps = [
  (0.6, 5.6, "", "לילה במצודת המשולשים. האור של הבדולח הולך וכבה."),
  (5.8, 10.6, "עקמקם", "השער ייסגר רק למי שיודע כמה מעלות יש בכל משולש. כשהחול ייגמר, הבדולח יכבה!"),
- (10.8, 14.6, "נועם", "קל! משולש גדול יותר = יותר מעלות. אגדיל את השער!"),
- (14.8, 18.4, "", "נועם הגדיל את השער באותה צורה בדיוק… ומוני הזוויות לא זזו."),
+ (10.8, 14.6, "נועם", "קל! משולש קטן = מעט מעלות, משולש ענק = הרבה מעלות!"),
+ (14.8, 18.4, "", "נועם הקטין והגדיל את השער באותה צורה בדיוק… ומוני הזוויות לא זזו!"),
  (19.8, 23.6, "אלה", "נועם, זה בסדר לטעות. ככה מגלים דברים."),
  (23.8, 27.8, "תאלס", "באיזו צורה אתם כבר יודעים בדיוק כמה מעלות יש בכל פינה?"),
  (28.0, 31.4, "אלה", "במלבן! ארבע פינות ישרות: [[90 + 90 + 90 + 90 = 360]]"),
@@ -75,14 +75,16 @@ chars = "".join(f'<img class="ch" id="c_{n}" src="assets/cast/{n}.png">' for n i
 capsh = "".join((f'<div class="cap sp" id="cap{i}" style="border-color:{SP[s]}"><b style="color:{SP[s]}">{s}</b><br>{bidi(t)}<i style="border-left-color:{SP[s]}"></i></div>' if s else f'<div class="cap" id="cap{i}">{bidi(t)}</div>') for i, (_, _, s, t) in enumerate(caps))
 A0 = apex(50, 70)
 # gate labels
+LABPOS = {}
 def labs(a, b, pre):
     A = apex(a, b); c = 180-a-b
     def at(v, ang, d=95): return v[0]+d*math.cos(math.radians(ang)), v[1]-d*math.sin(math.radians(ang))
     L1 = at(GL, a/2); R1 = at(GR, 180-b/2); vl = math.degrees(math.atan2(-(GL[1]-A[1]), GL[0]-A[0])); vr = math.degrees(math.atan2(-(GR[1]-A[1]), GR[0]-A[0]))
     C1 = at(A, (vl+vr)/2 if abs(vl-vr) < 180 else (vl+vr)/2+180, 90)
-    return (f'<g id="{pre}" opacity="0"><text x="{L1[0]:.0f}" y="{L1[1]+16:.0f}" fill="#ff5fa2" font-size="44" font-weight="800" text-anchor="middle">{a}°</text>'
-            f'<text x="{R1[0]:.0f}" y="{R1[1]+16:.0f}" fill="#3ddc84" font-size="44" font-weight="800" text-anchor="middle">{b}°</text>'
-            f'<text x="{C1[0]:.0f}" y="{C1[1]+16:.0f}" fill="#4ea8ff" font-size="44" font-weight="800" text-anchor="middle">{c}°</text></g>')
+    LABPOS[pre] = [L1, R1, C1]
+    return (f'<g id="{pre}" opacity="0"><text id="{pre}a" x="{L1[0]:.0f}" y="{L1[1]+16:.0f}" fill="#ff5fa2" font-size="44" font-weight="800" text-anchor="middle">{a}°</text>'
+            f'<text id="{pre}b" x="{R1[0]:.0f}" y="{R1[1]+16:.0f}" fill="#3ddc84" font-size="44" font-weight="800" text-anchor="middle">{b}°</text>'
+            f'<text id="{pre}c" x="{C1[0]:.0f}" y="{C1[1]+16:.0f}" fill="#4ea8ff" font-size="44" font-weight="800" text-anchor="middle">{c}°</text></g>')
 gatelabs = labs(50, 70, "gl0") + "".join(labs(a, b, f"gs{k}") for k, (a, b) in enumerate(STOPS))
 # rectangle (WOW1)
 RX, RY, RW_, RH = 260, 300, 640, 420; CX, CY = RX+RW_/2, RY+RH/2
@@ -125,6 +127,21 @@ for k, ((a, b), t) in enumerate(zip(STOPS, T3)):
     js.append(f'tl.to("#gl0,#gs{k-1 if k else 0}",{{opacity:0,duration:.1}},{t-0.5:.2f});' if k else f'tl.to("#gl0",{{opacity:0,duration:.1}},{t-0.5:.2f});')
     js.append(f'tl.to("#gp",{{attr:{{points:"{P([GL,GR,A])}"}},duration:.4,ease:"power2.inOut"}},{t-0.45:.2f});tl.to("#gs{k}",{{opacity:1,duration:.1}},{t:.2f});tl.to("#gs{k}",{{opacity:0,duration:.1}},{t+0.68:.2f});')
 qcards = "".join(f'<div class="qc" id="q{k}"><div class="ql">משימה {k+1} · {q["lvl"]}</div><div class="qq">{bidi(q["q"])}</div><div class="tm"><div class="tmf" id="tm{k}"></div></div><div class="tml" id="tml{k}">⏳ חשבו… 10 שניות</div><div class="ans" id="an{k}"><div class="anv">התשובה: {bidi(q["o"][q["a"]])}</div><div class="anw">{bidi(q["why"])}</div></div></div>' for k,q in enumerate(QS))
+G = ((GL[0]+GR[0]+A0[0])/3, (GL[1]+GR[1]+A0[1])/3)
+def sc(pt, k): return (G[0]+k*(pt[0]-G[0]), G[1]+k*(pt[1]-G[1]))
+SC = [(12.4, 0.8, 0.38), (13.9, 1.2, 1.3), (15.6, 0.7, 1.0)]
+SCALEJS = ''
+for t0, d, k in SC:
+    SCALEJS += f'tl.to("#gp",{{{{attr:{{{{points:"{P([sc(GL,k),sc(GR,k),sc(A0,k)])}"}}}},duration:{d},ease:"power2.inOut"}}}},{t0});'
+    for j, sfx in enumerate("abc"):
+        if k < 1:
+            V = [GL, GR, A0][j]; vx, vy = sc(V, k); dx, dy = vx-G[0], vy-G[1]; n = (dx*dx+dy*dy)**.5
+            x, y = vx+62*dx/n, vy+62*dy/n
+        else:
+            x, y = sc(LABPOS["gl0"][j], k)
+        SCALEJS += f'tl.to("#gl0{sfx}",{{{{attr:{{{{x:{x:.0f},y:{y+16:.0f}}}}},duration:{d},ease:"power2.inOut"}}}},{t0});'
+SCALEJS += 'tl.fromTo("#big",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.4}},13.3);tl.to("#big",{{opacity:0,duration:.3}},16.4);'
+SCALEJS = SCALEJS.replace('{{','{').replace('}}','}')
 html = f'''<!doctype html><html lang="he"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>{css}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1920" data-height="1080">
@@ -134,6 +151,7 @@ html = f'''<!doctype html><html lang="he"><head><meta charset="UTF-8"><meta name
 <div id="hour">⏳ החול אוזל</div><div id="sand"><div id="sandf"></div></div>
 {svg}{rows}{chars}{capsh}
 <div id="title"><div style="font-size:118px;font-weight:800;color:#ffd166;text-shadow:0 0 40px #ffd16688">בדולח המשולש</div><div style="font-size:60px;font-weight:800">פרק 1: השער שלא נסגר</div></div>
+<div id="big" style="position:absolute;left:1000px;top:520px;direction:rtl;font-size:64px;font-weight:800;color:#ffd166;text-shadow:0 0 30px #ffd16688;opacity:0">הזוויות לא השתנו!</div>
 <div id="flash"></div>
 <div id="hook"><div style="font-size:58px;font-weight:800;color:#c8b6ff">תורכם! הבדולח צריך 7 משימות</div><div style="font-size:34px;margin-top:14px;opacity:.85">מרמה 1 עד רמה 4 · ערכה: רוני מודן · שחקים</div></div>
 {qcards}
@@ -144,7 +162,7 @@ tl.fromTo("#title",{{opacity:1}},{{opacity:0,duration:.6}},.1);
 tl.fromTo("#sandf",{{scaleX:1}},{{scaleX:.08,duration:62,ease:"none"}},.5);
 tl.fromTo("#cglow",{{opacity:1}},{{opacity:.15,duration:18,ease:"none"}},.5);
 tl.fromTo("#gate",{{opacity:0}},{{opacity:1,duration:.6}},5.6);tl.to("#gl0",{{opacity:1,duration:.4}},6.6);
-tl.fromTo("#gate",{{scale:1}},{{scale:1.15,duration:1.6,svgOrigin:"610 820",ease:"power2.inOut",immediateRender:false}},13.0);
+{SCALEJS}
 tl.fromTo("#gate",{{x:0}},{{keyframes:[{{x:12,duration:.05}},{{x:-12,duration:.05}},{{x:8,duration:.05}},{{x:0,duration:.05}}],immediateRender:false}},16.4);
 tl.to("#gate",{{opacity:0,duration:.5}},18.6);
 tl.to("#bg",{{opacity:.45,duration:.4}},18.4);tl.to("#bg",{{opacity:1,duration:.6}},19.8);
