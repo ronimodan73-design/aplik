@@ -308,6 +308,12 @@ function arcs(Lt,u,from,targets){ const P0=i=>(Lt.getStartPositionOfChar(i).x+Lt
   targets.forEach((j,k)=>{ const x1=P(from), x2=P(j), w=E(u,k*.7,k*.7+.7); if(w<=0) return;
     el("path",{d:`M${x1},${y} Q${(x1+x2)/2},${y-40-k*16} ${x2},${y}`,fill:"none",stroke:MUL,"stroke-width":3,pathLength:1,"stroke-dasharray":`${w} 1`}); }); }
 
+
+/* המטרה: לבודד את הנעלם */
+function goal(t,v){ v=v||"x"; const o=pop(t,.1);
+  el("rect",{x:40,y:2,width:600,height:36,rx:10,fill:"rgba(199,122,0,.10)",stroke:XC,"stroke-width":2,opacity:o});
+  const g=el("text",{x:620,y:28,"font-size":21,"font-weight":700,direction:"rtl","text-anchor":"start",fill:INK,opacity:o});
+  [["🎯 המטרה: לבודד את ",INK],[v,XC],[" — ש־",INK],[v,XC],[" יישאר לבד באגף",INK]].forEach(([a,c])=>{ const sp=el("tspan",{fill:c},g); sp.textContent=a; }); }
 /* ---- עזרים ליחס ---- */
 const BOY="var(--opt)", GIRL="#F7A8C8", PART="var(--ele)";
 function frac(x,y,n,d,cn,cd,size,op){ const fs=size||46, g=el("g",{opacity:op??1});
