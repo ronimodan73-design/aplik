@@ -1,7 +1,9 @@
 /* ---- עזרים ---- */
 const XC="var(--ele)", OPC="var(--bad)", OK="var(--good)", INK="var(--ink)", MU="var(--muted)", MUL="var(--det)";
-function HC(x,y,s,a){ return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{})); }
-function HR(x,y,s,a){ return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{})); }
+const SVGM=/[+\-−]?[0-9xyma-zA-Z²₁₂½√(][0-9xyma-zA-Z²₁₂½√\s+\-−·:=(),/.°]*[0-9xyma-zA-Z²₁₂½)°]/g;
+function heb(s){ s=String(s); return /[א-ת]/.test(s)?s.replace(SVGM,m=>/[+\-−·:=]/.test(m)?"\u202A"+m+"\u202C":m):s; }
+function HC(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{})); }
+function HR(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{})); }
 function M(x,y,parts,size,a){ const t=el("text",Object.assign({x,y,"font-size":size||30,direction:"ltr","text-anchor":"middle","font-weight":700},a||{}));
   for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); sp.textContent=s; } return t; }
 function pop(t,a){ return E(t,a,a+.6); }
