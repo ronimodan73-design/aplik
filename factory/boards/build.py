@@ -24,6 +24,7 @@ s=s.replace('$("key").textContent=s.key;','$("key").innerHTML=s.keyH||s.key;')
 assert '$("title").textContent=s.title;' in s
 s=s.replace('$("title").textContent=s.title;','$("title").innerHTML=wrapMath(s.title);')
 s=s.replace('</body>','<script>document.getElementById("svg").addEventListener("click",()=>{ if(document.body.classList.contains("editing")) return; if(t<STEPS[cur].dur-1e-3){ t=STEPS[cur].dur; playing=false; render(); } else if(cur<STEPS.length-1) go(cur+1); });</script></body>',1)
+s=s.replace('step="0.1" value="2"','step="0.1" value="1.2"').replace('>2.0×</span>','>1.2×</span>')
 OUT=TT[3]
 if os.path.exists(OUT):
     m=re.search(r'<script id="edits" type="application/json">.*?</script>',open(OUT,encoding='utf-8').read(),re.S)
