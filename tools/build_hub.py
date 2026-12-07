@@ -59,6 +59,28 @@ for key, name, icon, pats in TYPES:
             seen.add(rel)
             items.append({"t": key, "k": klass(rel), "n": title_of(rel), "u": rel})
 
+# ---------- סידור (רוני, 7.12.2026): כיתה נכונה, שם נקי, חומרי מורה ומקצועות אחרים בנפרד ----------
+TYPES += [("teacher", "למורה: מערכים, מפתחות ותוכניות", "🗂️", []), ("other", "מקצועות אחרים", "📚", [])]
+OTHER = re.compile(r"apps/(prep_kimia|prep_particles|prep_dfus|lit_shirim)\.html$")
+TEACHER = re.compile(r"מפתח|למורה|מדריך|נספח|רשימת שיעורים|צוות מתמטיקה|מערך|תוכנית לימודים|מאגר שאלות")
+KL = [("ח׳ א2", r"ח׳ ?א2|ח' ?א2"), ("ט׳ א2", r"ט׳ ?א2|ט' ?א2"), ("ז׳", r"(^|[\s·])ז׳(?=[\s·]|$)|כיתה ז׳"), ("י׳", r"(^|[\s·])י׳(?=[\s·]|$)")]
+for it in items:
+    if it["k"] == "כל הכיתות":
+        for k, rx in KL:
+            if re.search(rx, it["n"]): it["k"] = k; break
+    n = it["n"]
+    n = re.sub(r"^(ח׳ א2|ט׳ א2|ז׳)\s*·\s*", "", n)
+    n = re.sub(r"\s*·\s*(ח׳ א2|ט׳ א2|כיתה ז׳|ז׳|ט׳)\s*$", "", n)
+    n = re.sub(r"\s*·\s*שחקים", "", n)
+    it["n"] = n.replace(" | ", " · ")
+    if OTHER.search(it["u"]): it["t"], it["k"] = "other", "כל הכיתות"
+    elif it["t"] == "lesson" and TEACHER.search(n): it["t"] = "teacher"
+    elif it["u"] == "apps/studio.html": it["t"] = "tool"
+    for k, rx in (("ח׳ א2", r"apps/prep_(percent|ratio|angles|circle)\.html$"), ("ז׳", r"apps/prep_(signed|pilug)\.html$")):
+        if re.search(rx, it["u"]): it["k"] = k
+order = {k: i for i, (k, *_r) in enumerate(TYPES)}
+items.sort(key=lambda it: (order[it["t"]], ["ז׳", "ח׳ א2", "ט׳ א2", "י׳", "כל הכיתות"].index(it["k"]), it["n"]))
+
 TYPES_JS = [{"k": k, "n": n, "i": i} for k, n, i, _ in TYPES]
 CLASSES = ["הכול", "ז׳", "ח׳ א2", "ט׳ א2", "י׳", "כל הכיתות"]
 
