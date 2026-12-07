@@ -84,13 +84,14 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}td,th{b
  <p class="note">הנתונים נשמרים רק בדפדפן של המכשיר. שום דבר לא נשלח לאינטרנט.</p>
 </div></section>
 
-<script>
+<script>var LS=(function(){try{var s=window.localStorage;s.setItem('_rms','1');s.removeItem('_rms');return s}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
+
 const D=__DATA__;
 const $=id=>document.getElementById(id);
 const fmt=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[\[(.*?)\]\]/g,'<span class="m">$1</span>').replace(/\{\{(.*?)\}\}/g,'<span class="hl">$1</span>');
 const LETTERS=['א','ב','ג','ד'],COLS=['#4cc9f0','#f4a261','#b388ff','#2ec4b6'];
 const LKEY='rms_log_'+D.id;
-function log(rec){try{const a=JSON.parse(localStorage.getItem(LKEY)||'[]');a.push(Object.assign({name:$('name').value.trim()||'—',at:new Date().toISOString()},rec));localStorage.setItem(LKEY,JSON.stringify(a))}catch(e){}}
+function log(rec){try{const a=JSON.parse(LS.getItem(LKEY)||'[]');a.push(Object.assign({name:$('name').value.trim()||'—',at:new Date().toISOString()},rec));LS.setItem(LKEY,JSON.stringify(a))}catch(e){}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==id));window.scrollTo(0,0)}
 const vid=$('vid'),bvid=$('bvid');vid.src=D.video;if(D.poster)vid.poster=D.poster;
 let mode='film',pending=[...D.decisions],busy=false;window.__state={mode:()=>mode,events:[]};
@@ -131,8 +132,8 @@ $('pnext').onclick=()=>{qi++;if(qi<D.practice.length)renderQ();else{show('sEnd')
 $('again').onclick=()=>show('sHome');
 // ---------- מפת טעויות למורה ----------
 $('goTeacher').onclick=()=>{show('sTeacher');renderTeacher()};$('tback').onclick=()=>show('sHome');
-$('tclear').onclick=()=>{if(confirm('למחוק את כל הנתונים במכשיר?')){localStorage.removeItem(LKEY);renderTeacher()}};
-function rows(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}}
+$('tclear').onclick=()=>{if(confirm('למחוק את כל הנתונים במכשיר?')){LS.removeItem(LKEY);renderTeacher()}};
+function rows(){try{return JSON.parse(LS.getItem(LKEY)||'[]')}catch(e){return[]}}
 function renderTeacher(){const r=rows(),tags={};r.filter(x=>!x.correct&&x.tag).forEach(x=>{tags[x.tag]=(tags[x.tag]||0)+1});
  const names=Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<tr><td>${fmt(D.tag_names[t]||t)}</td><td class="m">${n}</td></tr>`).join('');
  $('tsum').innerHTML=r.length?`<table><tr><th>הטעות</th><th>כמה פעמים</th></tr>${names||'<tr><td>אין טעויות 🎉</td><td></td></tr>'}</table>`:'<p class="note">עוד אין נתונים.</p>';
