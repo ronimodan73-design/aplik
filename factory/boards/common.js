@@ -1,7 +1,7 @@
 /* ---- עזרים ---- */
 const XC="var(--ele)", OPC="var(--bad)", OK="var(--good)", INK="var(--ink)", MU="var(--muted)", MUL="var(--det)";
 const SVGM=/[+\-−]?[0-9xyma-zA-Z²₁₂½¼√(](?:[0-9xyma-zA-Z²₁₂½¼√\s+\-−·:=(),/.°]*[0-9xyma-zA-Z²₁₂½¼)°])?/g;
-function heb(s){ s=String(s); return /[א-ת]/.test(s)?s.replace(SVGM,m=>/[+\-−·:=]/.test(m)?"\u202A"+m+"\u202C":m):s; }
+function heb(s){ s=String(s); return /[א-ת]/.test(s)?s.replace(SVGM,m=>/[+\-−·:=½¼]/.test(m)?"\u202A"+m+"\u202C":m):s; }
 function HC(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{})); }
 function HR(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{})); }
 function M(x,y,parts,size,a){ const t=el("text",Object.assign({x,y,"font-size":size||30,direction:"ltr","text-anchor":"middle","font-weight":700},a||{}));
@@ -35,7 +35,7 @@ function solve(t,lines){ let card=null;
   el("line",{x1:690,y1:258,x2:910,y2:258,stroke:"var(--grid)","stroke-width":2});
   HC(800,296,"למה?",{"font-size":25,"font-weight":700,fill:OK});
   if(card){ let tt=card[1]; const all=[...card[0].map((l,k)=>[l,132+k*38,22,k===0?700:400]),...(card[2]||[]).map((l,k)=>[l,340+k*38,21,400])];
-    all.forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+.55); tt+=.6; if(u<=0) return; const rtl=/[א-ת]/.test(l);
+    all.forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+.4); tt+=.45; if(u<=0) return; const rtl=/[א-ת]/.test(l);
       const e=wr(HC(800,y,l,{"font-size":fs,"font-weight":fw}),u,rtl); chalk(e,u,rtl); }); } }
 function arcs(Lt,u,from,targets){ const P0=i=>(Lt.getStartPositionOfChar(i).x+Lt.getEndPositionOfChar(i).x)/2, P=i=>Array.isArray(i)?(P0(i[0])+P0(i[1]))/2:P0(i), y=Lt.getAttribute("y")-38;
   targets.forEach((j,k)=>{ const x1=P(from), x2=P(j), w=E(u,k*.7,k*.7+.7); if(w<=0) return;
