@@ -1,0 +1,11 @@
+{"id":"percent-gates","title":"שערי העיר הטבועה · אחוזים","tagline":"מכווצים ל־10% ומותחים לכל מה שצריך. כל שער מוריד את המים.",
+ "portrait":"../../episodes/noa-nevo-last-boat/images/gate.jpg","need":2,
+ "gates":[
+  {"name":"שער המאה","level":"זיהוי","kinds":["pct_convert"]},
+  {"name":"גשר החלק","level":"יישום","kinds":["pct_part"]},
+  {"name":"תעלת האחוז","level":"יישום","kinds":["pct_what"]},
+  {"name":"שוק ההנחות","level":"יישום","kinds":["pct_discount"]},
+  {"name":"מגדל השלם","level":"חשיבה הפוכה","kinds":["pct_whole"]},
+  {"name":"שער המחיר המקורי","level":"חשיבה הפוכה","kinds":["pct_original"]},
+  {"name":"מבוך העלייה והירידה","level":"נימוק","kinds":["pct_twice"]},
+  {"name":"ארמון הכתר","level":"הכול ביחד","kinds":["pct_part","pct_what","pct_whole","pct_original","pct_twice"]}]}

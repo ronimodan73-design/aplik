@@ -10,7 +10,7 @@
 """
 import json, subprocess, sys, shutil, html, re, os
 from pathlib import Path
-import anims, anims2, sfx, extras
+import anims, anims2, anims3, sfx, extras
 
 ROOT = Path(__file__).parent
 W, H, FPS = 1920, 1080, 30

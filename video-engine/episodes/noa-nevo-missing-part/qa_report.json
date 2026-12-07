@@ -1,0 +1,244 @@
+{
+ "video": {
+  "ok": true,
+  "size": "1920x1080",
+  "audio": true,
+  "seconds": 138.1,
+  "decode_errors": "",
+  "mean_volume_db": -19.5
+ },
+ "math": {
+  "ok": true,
+  "problems": []
+ },
+ "gif": {
+  "ok": true,
+  "frames": 136,
+  "size_mb": 3.21
+ },
+ "vertical": {
+  "ok": true,
+  "size": "1080x1920",
+  "audio": true,
+  "seconds": 138.0,
+  "decode_errors": "",
+  "mean_volume_db": -19.5
+ },
+ "voice": {
+  "ok": true,
+  "average_match": 0.97,
+  "scenes": [
+   {
+    "scene": "s01",
+    "source": "tts",
+    "match": 0.86,
+    "said": "העיר הטבועה. המים מתקרבים למקלט של הילדים.",
+    "heard": "העיר התבואה. המים מתקרבים למקלט של הילדים."
+   },
+   {
+    "scene": "s02",
+    "source": "tts",
+    "match": 1.0,
+    "said": "שני קירות של שקי חול. יש זמן לסיים רק אחד קודם.",
+    "heard": "שני קירות של שקי חול. יש זמן לסיים רק אחד קודם."
+   },
+   {
+    "scene": "s03",
+    "source": "tts",
+    "match": 1.0,
+    "said": "נבו צועק: בקיר הגדול כבר חמישה עשר שקים. בקטן רק תשעה. לגדול!",
+    "heard": "נבו צועק בקיר הגדול כבר 15 שקים. בקטן רק 9. לגדול!"
+   },
+   {
+    "scene": "s04",
+    "source": "tts",
+    "match": 1.0,
+    "said": "בקיר הגדול צריך עשרים שקים, ויש חמישה עשר. בקיר הקטן צריך שנים עשר, ויש תשעה. איזה קיר קרוב יותר לסיום? נחשו בלב.",
+    "heard": "בקיר הגדול צריך 20 שקים, ויש 15. בקיר הקטן צריך 12, ויש 9. איזה קיר קרוב יותר לסיום. נחשו בלב."
+   },
+   {
+    "scene": "s05",
+    "source": "tts",
+    "match": 1.0,
+    "said": "רגע. חמישה עשר יותר מתשעה. אבל מתוך כמה?",
+    "heard": "רגע, 15 יותר מתשעה, אבל מתוך כמה?"
+   },
+   {
+    "scene": "s06",
+    "source": "tts",
+    "match": 0.92,
+    "said": "נועה עוצרת: השאלה היא איזה חלק כבר בנוי. את זה כותבים כשבר.",
+    "heard": "נועה עוצר את השאלה היא איזה חלק כבר בנוי. את זה כותבים כשבר."
+   },
+   {
+    "scene": "s07",
+    "source": "tts",
+    "match": 1.0,
+    "said": "טבלת הפיצוח. השלם הוא עשרים שקים: הוא המכנה. החלק מכמות הוא חמישה עשר: הוא המונה. חמישה עשר עשרים. מצמצמים בחמש: שלושה רבעים.",
+    "heard": "טבלת הפיצוח, השלם הוא עשרים שקים הוא המכנה, החלק מכמות הוא חמישה עשר הוא המונה. חמישה עשר עשרים. מצמצמים בחמש שלושה רבעים."
+   },
+   {
+    "scene": "s08",
+    "source": "tts",
+    "match": 1.0,
+    "said": "בקיר הקטן: תשעה מתוך שנים עשר. מצמצמים בשלוש: גם כאן שלושה רבעים!",
+    "heard": "בקיר הקטן תשעה מתוך שנים עשר. מצמצמים בשלוש גם כאן שלושה רבעים."
+   },
+   {
+    "scene": "s09",
+    "source": "tts",
+    "match": 1.0,
+    "said": "חמישה עשר עשרים, שלושה רבעים, תשעה שנים עשר. אותו חלק בדיוק. מצמצמים או מרחיבים, והשבר לא משתנה.",
+    "heard": "חמישה עשר עשרים, שלושה רבעים, תשעה שנים עשר. אותו חלק בדיוק. מצמצמים או מרחיבים, והשבר לא משתנה."
+   },
+   {
+    "scene": "s10",
+    "source": "tts",
+    "match": 1.0,
+    "said": "שני הקירות בנויים באותו חלק. בשניהם חסר רבע. אבל כמה שקים זה?",
+    "heard": "שני הקירות בנויים באותו חלק, בשניהם חסר רבע, אבל כמה שקים זה?"
+   },
+   {
+    "scene": "s11",
+    "source": "tts",
+    "match": 0.73,
+    "said": "חסר חלק מכמות? כופלים. רבע מעשרים: עשרים כפול רבע, חמישה שקים.",
+    "heard": "חסר חלק מכמות כופלים רבע מ-2020 כפול רבע חמישה עסקים."
+   },
+   {
+    "scene": "s12",
+    "source": "tts",
+    "match": 0.88,
+    "said": "ובקיר הקטן: רבע משנים עשר. שלושה שקים בלבד.",
+    "heard": "ובקיר הקטן רבע מ-12, שלוש עסקים בלבד."
+   },
+   {
+    "scene": "s13",
+    "source": "tts",
+    "match": 1.0,
+    "said": "בקיר הקטן חסרים רק שלושה שקים. מסיימים אותו קודם!",
+    "heard": "בקיר הקטן חסרים רק שלושה שקים. מסיימים אותו קודם."
+   },
+   {
+    "scene": "s14",
+    "source": "tts",
+    "match": 1.0,
+    "said": "שלושת השקים האלה היו רבע מהשקים שהיו בעגלה. כמה שקים היו בעגלה? ויש מספיק לקיר הגדול?",
+    "heard": "שלושת השקים האלה היו רבע מהשקים שהיו בעגלה. כמה שקים היו בעגלה, ויש מספיק לקיר הגדול?"
+   },
+   {
+    "scene": "s15",
+    "source": "tts",
+    "match": 1.0,
+    "said": "נבו מחשב: רבע משלושה? יוצא פחות משק אחד?!",
+    "heard": "נבו מחשב רבע משלושה, יוצא פחות משק אחד."
+   },
+   {
+    "scene": "s16",
+    "source": "tts",
+    "match": 1.0,
+    "said": "לא. שלושה הם החלק, לא השלם. חסר השלם? מחלקים. שלוש לחלק לרבע: שנים עשר שקים.",
+    "heard": "לא, שלושה הם החלק, לא השלם. חסר השלם, מחלקים. שלוש לחלק לרבע שנים עשר שקים."
+   },
+   {
+    "scene": "s17",
+    "source": "tts",
+    "match": 1.0,
+    "said": "בעגלה נשארו תשעה שקים. בקיר הגדול חסרים חמישה. יש מספיק!",
+    "heard": "בעגלה נשארו תשעה שקים. בקיר הגדול חסרים חמישה. יש מספיק."
+   },
+   {
+    "scene": "s18",
+    "source": "tts",
+    "match": 1.0,
+    "said": "שני הקירות סגורים. המים נעצרים, והמקלט נשאר יבש.",
+    "heard": "שני הקירות סגורים, המים נעצרים והמקלט נשאר יבש."
+   },
+   {
+    "scene": "s19",
+    "source": "tts",
+    "match": 1.0,
+    "said": "טבלת הפיצוח. שואלים איזה חלק? כותבים שבר. חסר חלק מכמות? כופלים. חסר השלם? מחלקים.",
+    "heard": "טבלת הפיצוח, שואלים איזה חלק? כותבים שבר, חסר חלק מכמות? כופלים. חסר השלם? מחלקים."
+   },
+   {
+    "scene": "s20",
+    "source": "tts",
+    "match": 1.0,
+    "said": "בפרק הבא: אחוזים. אותה טבלה בדיוק.",
+    "heard": "בפרק הבא אחוזים אותה טבלה בדיוק."
+   }
+  ]
+ },
+ "player": {
+  "ok": true,
+  "phone": {
+   "errors": [],
+   "rtl": "rtl",
+   "canPlay": "probably",
+   "film_playing": true,
+   "film_no_stop_at_decision": true,
+   "practice_after_film": true,
+   "practice": [
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    }
+   ],
+   "end_score": "סיימתם! 0 / 4 בניסיון ראשון.",
+   "story_paused_at_choice": true,
+   "branch_playing": true,
+   "back_to_choice_with_hint": true,
+   "story_resumed": true,
+   "log_rows": 10,
+   "teacher_table": 5,
+   "passed": true
+  },
+  "desktop": {
+   "errors": [],
+   "rtl": "rtl",
+   "canPlay": "probably",
+   "film_playing": true,
+   "film_no_stop_at_decision": true,
+   "practice_after_film": true,
+   "practice": [
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    }
+   ],
+   "end_score": "סיימתם! 0 / 4 בניסיון ראשון.",
+   "story_paused_at_choice": true,
+   "branch_playing": true,
+   "back_to_choice_with_hint": true,
+   "story_resumed": true,
+   "log_rows": 10,
+   "teacher_table": 5,
+   "passed": true
+  }
+ }
+}

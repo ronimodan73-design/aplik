@@ -14,7 +14,7 @@
 """
 import json, re, subprocess, sys, os
 from pathlib import Path
-import anims, anims2, voice
+import anims, anims2, anims3, voice
 
 HERE = Path(__file__).parent
 
@@ -53,6 +53,15 @@ def check_math(ep):
             if abs((nums[0] ** 2 + nums[1] ** 2) ** 0.5 - float(ans)) > 1e-9: problems.append(f"practice: {q['question']}")
         if q["question"].startswith("יתר") and len(nums) == 2 and ans:
             if abs((nums[0] ** 2 - nums[1] ** 2) ** 0.5 - float(ans)) > 1e-9: problems.append(f"practice: {q['question']}")
+        # שאלה עם "calc": מחשבים מחדש את התשובה ומשווים למספר באפשרות הנכונה
+        if q.get("calc"):
+            if not re.fullmatch(r"[\d.+\-*/() ]+", q["calc"]):
+                problems.append(f"practice: calc לא תקין {q['calc']}")
+            else:
+                got = eval(q["calc"], {"__builtins__": {}})
+                m = re.search(r"\d+(?:\.\d+)?", q["options"][q["answer"]])
+                if not m or abs(float(m.group()) - got) > 1e-9:
+                    problems.append(f"practice: {q['question']} — התשובה צריכה להיות {got:g}")
     return dict(ok=not problems, problems=problems)
 
 
@@ -67,6 +76,40 @@ for f in json.loads(sys.stdin.read()):
     out[f] = " ".join(s.text.strip() for s in segs)
 print(json.dumps(out, ensure_ascii=False))
 '''
+
+
+_UF = "אפס אחת שתיים שלוש ארבע חמש שש שבע שמונה תשע".split()
+_UM = "אפס אחד שניים שלושה ארבעה חמישה שישה שבעה שמונה תשעה".split()
+_TENS = {2: "עשרים", 3: "שלושים", 4: "ארבעים", 5: "חמישים", 6: "שישים", 7: "שבעים", 8: "שמונים", 9: "תשעים"}
+
+
+def _he_int(n):
+    """מספר שלם (0–999) במילים, בזכר ובנקבה — כדי שמתמלל שכותב '15' ייחשב כמו 'חמישה עשר'."""
+    out = []
+    h, r = divmod(n, 100)
+    if h:
+        out.append({1: "מאה", 2: "מאתיים"}.get(h, f"{_UF[h]} מאות"))
+    if r == 0 and n:
+        return " ".join(out)
+    t, u = divmod(r, 10)
+    if t == 0:
+        out += [_UF[u], _UM[u], "שתי", "שני", "שתים", "שנים"]
+    elif t == 1:
+        out += ["עשר", "עשרה"] + ([_UF[u], _UM[u], "שתים", "שנים"] if u else [])
+    else:
+        out.append(_TENS[t])
+        if u:
+            out += [_UF[u], _UM[u]]
+    return " ".join(out)
+
+
+def spell_numbers(t):
+    t = t.replace("%", " אחוז אחוזים ").replace("x", " איקס ").replace("X", " איקס ")
+    def one(m):
+        a, _, b = m.group(0).partition(".")
+        words = _he_int(int(a)) if int(a) < 1000 else a
+        return f" {words} נקודה {_he_int(int(b))} " if b and int(b) < 1000 else f" {words} "
+    return re.sub(r"\d+(?:\.\d+)?", one, t)
 
 
 def norm_words(t):
@@ -90,7 +133,7 @@ def check_voice(ep_dir, ep):
     if r.returncode: return dict(ok=False, note=r.stderr[-500:])
     heard = json.loads(r.stdout.strip().splitlines()[-1]); rows = []
     for f, (sid, text, src) in items.items():
-        want, got = norm_words(text), set(norm_words(heard.get(f, "")))
+        want, got = norm_words(text), set(norm_words(spell_numbers(heard.get(f, ""))))
         hit = sum(1 for w in want if w in got) / max(len(want), 1)
         rows.append(dict(scene=sid, source=src, match=round(hit, 2), said=text, heard=heard.get(f, "")))
     avg = sum(r["match"] for r in rows) / max(len(rows), 1)

@@ -1,0 +1,11 @@
+{"id":"fractions-percent-gates","title":"שערי העיר הטבועה · שברים ואחוזים","tagline":"טבלת הפיצוח פותחת כל שער: השלם, איזה חלק, חלק מכמות.",
+ "portrait":"../../episodes/noa-nevo-missing-part/images/gate.jpg","need":2,
+ "gates":[
+  {"name":"שער הפיצוח","level":"זיהוי","kinds":["frac_crack"]},
+  {"name":"גשר החלק","level":"איזה חלק","kinds":["frac_which"]},
+  {"name":"תעלת הכפל","level":"חלק מכמות","kinds":["frac_part"]},
+  {"name":"מגדל השלם","level":"חשיבה הפוכה","kinds":["frac_whole"]},
+  {"name":"שער המאה","level":"פיצוח באחוזים","kinds":["pct_crack","pct_convert"]},
+  {"name":"שוק האחוזים","level":"יישום","kinds":["pct_part","pct_what"]},
+  {"name":"מגדל השלם באחוזים","level":"חשיבה הפוכה","kinds":["pct_whole","pct_original"]},
+  {"name":"ארמון הכתר","level":"הכול ביחד","kinds":["frac_part","frac_whole","pct_part","pct_whole","pct_original","pct_twice"]}]}
