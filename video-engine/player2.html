@@ -39,6 +39,9 @@ video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 input{font:inherit;font-size:22px;padding:12px;border-radius:12px;border:2px solid #3a4660;background:#0d1320;color:var(--tx);width:100%}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}td,th{border-bottom:1px solid #2b3245;padding:8px;text-align:right}
 .note{color:var(--mut);font-size:15px;text-align:center;margin-top:8px}
+.btn:disabled{opacity:.45}#wrap{position:relative}
+#tapPlay{display:none;position:absolute;inset:0;margin:auto;width:80%;height:110px;z-index:5;border-radius:22px;border:3px solid var(--gold);background:rgba(8,10,16,.88);color:var(--tx);font:inherit;font-size:26px;font-weight:800;align-items:center;justify-content:center}
+#csvbox{display:none;width:100%;height:160px;margin-top:8px;font-size:13px;direction:ltr}
 </style></head><body>
 <h1>__TITLE__</h1>
 
@@ -46,8 +49,9 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}td,th{b
 <section class="screen on" id="sHome">
  <div class="card">
   <p class="big">איך רוצים לצפות?</p>
-  <button class="btn" id="goFilm">▶️ סרט רציף, ואחריו תרגול קצר</button>
-  <button class="btn alt" id="goStory">🔀 הסיפור שלך: אתם מחליטים מה קורה</button>
+  <p class="note" id="loadNote">⏳ הסרט נטען… רגע אחד</p>
+  <button class="btn" id="goFilm" disabled>▶️ סרט רציף, ואחריו תרגול קצר</button>
+  <button class="btn alt" id="goStory" disabled>🔀 הסיפור שלך: אתם מחליטים מה קורה</button>
   <p class="note">שם (לא חובה, נשמר רק במכשיר הזה):</p>
   <input id="name" placeholder="שם פרטי">
   <p class="note"><button class="btn small" id="goTeacher">👩‍🏫 למורה: מפת טעויות</button></p>
@@ -56,7 +60,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}td,th{b
 
 <!-- הנגן -->
 <section class="screen" id="sPlay">
- <div id="wrap"><video id="vid" playsinline controls preload="auto"></video><video id="bvid" playsinline preload="auto"></video>
+ <div id="wrap"><video id="vid" playsinline controls preload="auto"></video><video id="bvid" playsinline preload="auto"></video><button id="tapPlay">▶ לחצו כאן להתחלה</button>
   <div id="choice"><div class="q" id="cq"></div><div id="copts"></div><div id="cfb"></div></div></div>
  <div id="bar"><i></i></div>
  <p class="note" id="modeNote"></p>
@@ -80,6 +84,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}td,th{b
  <div id="tsum"></div><div id="ttab"></div>
  <button class="btn small" id="tcsv">⬇️ הורדה לאקסל (CSV)</button>
  <button class="btn small" id="tclear">🗑️ מחיקה</button>
+ <textarea id="csvbox" readonly></textarea>
  <button class="btn small" id="tback">→ חזרה</button>
  <p class="note">הנתונים נשמרים רק בדפדפן של המכשיר. שום דבר לא נשלח לאינטרנט.</p>
 </div></section>
@@ -93,22 +98,28 @@ const LETTERS=['א','ב','ג','ד'],COLS=['#4cc9f0','#f4a261','#b388ff','#2ec4b6
 const LKEY='rms_log_'+D.id;
 function log(rec){try{const a=JSON.parse(LS.getItem(LKEY)||'[]');a.push(Object.assign({name:$('name').value.trim()||'—',at:new Date().toISOString()},rec));LS.setItem(LKEY,JSON.stringify(a))}catch(e){}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==id));window.scrollTo(0,0)}
-const vid=$('vid'),bvid=$('bvid');vid.src=D.video;if(D.poster)vid.poster=D.poster;
+const vid=$('vid'),bvid=$('bvid');
+function toBlobURL(u){try{if(!u||u.slice(0,5)!='data:')return u;const i=u.indexOf(','),mime=u.slice(5,u.indexOf(';')),b=atob(u.slice(i+1)),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return URL.createObjectURL(new Blob([a],{type:mime}))}catch(e){return u}}
+const BURL={};const burl=u=>BURL[u]||(BURL[u]=toBlobURL(u));
+vid.src=burl(D.video);if(D.poster)vid.poster=D.poster;
+function startPlay(v){try{v.currentTime=0}catch(e){}const p=v.play();if(p&&p.catch)p.catch(()=>{$('tapPlay').style.display='flex'})}
+$('tapPlay').onclick=()=>{$('tapPlay').style.display='none';const v=bvid.style.display=='block'?bvid:vid;v.play()};
+$('goFilm').disabled=$('goStory').disabled=false;$('loadNote').style.display='none';
 let mode='film',pending=[...D.decisions],busy=false;window.__state={mode:()=>mode,events:[]};
 function ev(x){window.__state.events.push(x)}
 vid.addEventListener('timeupdate',()=>{$('bar').firstChild.style.width=(100*vid.currentTime/(vid.duration||1))+'%';
  if(mode!='story'||busy)return;const d=pending[0];if(d&&vid.currentTime>=d.t-0.05){vid.pause();vid.currentTime=d.t;openChoice(d)}});
 vid.addEventListener('seeking',()=>{if(mode=='story'&&pending[0]&&vid.currentTime>pending[0].t+0.2){vid.currentTime=pending[0].t}});
 vid.addEventListener('ended',()=>{ev('ended');if(mode=='film')startPractice();else{show('sEnd');$('endTxt').innerHTML=fmt(D.story_end||'כל הכבוד! עכשיו נתרגל.');setTimeout(startPractice,1800)}});
-$('goFilm').onclick=()=>{mode='film';$('modeNote').textContent='צופים עד הסוף. התרגול מגיע אחרי הסרט.';show('sPlay');vid.currentTime=0;vid.play();ev('film')};
-$('goStory').onclick=()=>{mode='story';pending=[...D.decisions];$('modeNote').textContent='בנקודות ההחלטה הסרט מחכה לבחירה שלכם.';show('sPlay');vid.currentTime=0;vid.play();ev('story')};
+$('goFilm').onclick=()=>{mode='film';$('modeNote').textContent='צופים עד הסוף. התרגול מגיע אחרי הסרט.';show('sPlay');startPlay(vid);ev('film')};
+$('goStory').onclick=()=>{mode='story';pending=[...D.decisions];$('modeNote').textContent='בנקודות ההחלטה הסרט מחכה לבחירה שלכם.';show('sPlay');startPlay(vid);ev('story')};
 let firstTry={};
 function openChoice(d){busy=true;ev('choice:'+d.id);$('choice').classList.add('on');$('cq').innerHTML=fmt(d.question);$('cfb').innerHTML='';const box=$('copts');box.innerHTML='';
  d.options.forEach((o,i)=>{const b=document.createElement('button');b.className='copt';b.style.borderColor=COLS[i];b.innerHTML=fmt(o);b.onclick=()=>pick(d,i,b);box.appendChild(b)})}
 function pick(d,i,b){const ok=i==d.correct;const first=!(d.id in firstTry);if(first)firstTry[d.id]=ok;
  log({mode:'story',q:d.id,level:'החלטה בסיפור',choice:d.options[i],correct:ok,tag:(d.tags||[])[i]||'',first});ev('pick:'+i);
  $('choice').classList.remove('on');const br=d.branch_videos[i];
- if(br){bvid.src=br;bvid.style.display='block';bvid.currentTime=0;bvid.play();ev('branch:'+i);
+ if(br){bvid.src=burl(br);bvid.style.display='block';startPlay(bvid);ev('branch:'+i);
   bvid.onended=()=>{bvid.style.display='none';ev('branch_end:'+i);if(ok){continueMain(d)}else{openChoice(d);$('cfb').innerHTML=fmt(d.hints[i]||'נסו שוב.');
    [...$('copts').children][i].disabled=true;[...$('copts').children][i].style.opacity=.35}}}
  else if(ok)continueMain(d);else{openChoice(d);$('cfb').innerHTML=fmt(d.hints[i]||'נסו שוב.')}}
@@ -132,7 +143,7 @@ $('pnext').onclick=()=>{qi++;if(qi<D.practice.length)renderQ();else{show('sEnd')
 $('again').onclick=()=>show('sHome');
 // ---------- מפת טעויות למורה ----------
 $('goTeacher').onclick=()=>{show('sTeacher');renderTeacher()};$('tback').onclick=()=>show('sHome');
-$('tclear').onclick=()=>{if(confirm('למחוק את כל הנתונים במכשיר?')){LS.removeItem(LKEY);renderTeacher()}};
+$('tclear').onclick=()=>{const b=$('tclear');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='לחצו שוב כדי למחוק הכול';setTimeout(()=>{delete b.dataset.sure;b.textContent='🗑️ מחיקה'},4000);return}delete b.dataset.sure;b.textContent='🗑️ מחיקה';LS.removeItem(LKEY);renderTeacher()};
 function rows(){try{return JSON.parse(LS.getItem(LKEY)||'[]')}catch(e){return[]}}
 function renderTeacher(){const r=rows(),tags={};r.filter(x=>!x.correct&&x.tag).forEach(x=>{tags[x.tag]=(tags[x.tag]||0)+1});
  const names=Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<tr><td>${fmt(D.tag_names[t]||t)}</td><td class="m">${n}</td></tr>`).join('');
@@ -140,5 +151,6 @@ function renderTeacher(){const r=rows(),tags={};r.filter(x=>!x.correct&&x.tag).f
  $('ttab').innerHTML=r.length?`<table><tr><th>שם</th><th>שאלה</th><th>בחירה</th><th></th></tr>${r.slice(-60).reverse().map(x=>`<tr><td>${fmt(x.name)}</td><td>${fmt(x.level)}</td><td>${fmt(x.choice)}</td><td>${x.correct?'✅':'❌'}</td></tr>`).join('')}</table>`:''}
 $('tcsv').onclick=()=>{const r=rows();const h='name,at,mode,question,level,choice,correct,first_try,error\n';
  const esc=s=>'"'+String(s).replace(/"/g,'""')+'"';const body=r.map(x=>[x.name,x.at,x.mode,x.q,x.level,x.choice,x.correct,x.first,D.tag_names[x.tag]||x.tag].map(esc).join(',')).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+h+body],{type:'text/csv'}));a.download=D.id+'-errors.csv';a.click()};
+ const box=$('csvbox');box.value=h+body;box.style.display='block';box.select();try{navigator.clipboard.writeText(h+body).then(()=>{$('tcsv').textContent='✅ הועתק! מדביקים באקסל'},()=>{})}catch(e){}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+h+body],{type:'text/csv'}));a.download=D.id+'-errors.csv';a.click()}catch(e){}};
 </script></body></html>
