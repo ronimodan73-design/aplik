@@ -39,7 +39,8 @@
 
     class Deck {
       constructor(title) {
-        this.p = new PptxGenJS();
+        // בלי PptxGenJS (בנגן הקישור לתלמידים) – רק מודל לציור בדפדפן
+        this.p = PptxGenJS ? new PptxGenJS() : { addSlide: () => ({ addText() {}, addShape() {} }), ShapeType: {} };
         this.p.layout = 'LAYOUT_WIDE';
         this.p.rtlMode = true;
         this.p.title = title; this.p.author = 'רוני מודן'; this.p.company = 'שחקים';
@@ -49,6 +50,7 @@
         const s = this.p.addSlide();
         s.background = { color: opt.bg || C.bg };
         const S = new Slide(this, s, this.slides.length + 1, opt);
+        S.bg = opt.bg || C.bg;
         this.slides.push(S);
         if (opt.footer !== false) {
           S.txt(60, 1010, 700, 50, 'ערכה: רוני מודן · שחקים', { size: 13, color: C.soft, align: 'left', anim: null });
@@ -80,7 +82,7 @@
 
     class Slide {
       constructor(deck, s, idx, opt) {
-        this.deck = deck; this.s = s; this.idx = idx; this.k = 0; this.anims = []; this.ltr = new Set();
+        this.deck = deck; this.s = s; this.idx = idx; this.k = 0; this.anims = []; this.ltr = new Set(); this.model = []; this.narr = {};
         this.trans = opt.trans || 'fade'; this.cur = 0;           // cur = שלב (0 = אוטומטי בכניסה, 1.. = לחיצות)
       }
       nm() { return `r${this.idx}_${++this.k}`; }
@@ -94,7 +96,9 @@
         const name = this.nm();
         const base = { color: o.color || C.ink, bold: !!o.bold };
         if (o.rtl === false) this.ltr.add(name);
-        this.s.addText(runs(text, base, o.rtl !== false), {
+        const rr = runs(text, base, o.rtl !== false);
+        this.model.push({ t: 'txt', name, x, y, w, h, runs: rr, size: o.size || 28, align: o.align || 'right', valign: o.valign || 'top', rtl: o.rtl !== false, fill: o.fill, r: o.shapeR, spacing: o.spacing || 1.1 });
+        this.s.addText(rr, {
           x: IN(x), y: IN(y), w: IN(w), h: IN(h), fontFace: o.font || FONT, fontSize: o.size || 28,
           align: o.align || 'right', valign: o.valign || 'top', rtlMode: o.rtl !== false, lang: o.rtl === false ? 'en-US' : 'he-IL',
           color: base.color, bold: base.bold, margin: o.margin === undefined ? 4 : o.margin,
@@ -107,6 +111,7 @@
       math(x, y, w, h, text, o = {}) { return this.txt(x, y, w, h, text, Object.assign({ rtl: false, bold: true }, o)); }
       rect(x, y, w, h, o = {}) {
         const name = this.nm();
+        this.model.push({ t: 'rect', name, x, y, w, h, fill: o.fill, alpha: o.alpha, line: o.line, lw: o.lw, dash: o.dash, r: o.r });
         this.s.addShape(o.r ? this.deck.p.ShapeType.roundRect : this.deck.p.ShapeType.rect, {
           x: IN(x), y: IN(y), w: IN(w), h: IN(h), rectRadius: o.r, objectName: name,
           fill: o.fill ? { color: o.fill, transparency: o.alpha || 0 } : { type: 'none' },
@@ -117,6 +122,7 @@
       }
       dot(cx, cy, r, o = {}) {
         const name = this.nm();
+        this.model.push({ t: 'dot', name, cx, cy, r, fill: o.fill || C.pt, line: o.line || 'FFFFFF', lw: o.lw || 2 });
         this.s.addShape(this.deck.p.ShapeType.ellipse, {
           x: IN(cx - r), y: IN(cy - r), w: IN(2 * r), h: IN(2 * r), objectName: name,
           fill: { color: o.fill || C.pt }, line: { color: o.line || 'FFFFFF', width: o.lw || 2 }
@@ -127,6 +133,7 @@
       line(x1, y1, x2, y2, o = {}) {
         const name = this.nm();
         const dx = x2 - x1, dy = y2 - y1;
+        this.model.push({ t: 'line', name, x1, y1, x2, y2, color: o.color || C.ink, width: o.width || 3, dash: o.dash, arrow: o.arrow });
         this.s.addShape(this.deck.p.ShapeType.line, {
           x: IN(Math.min(x1, x2)), y: IN(Math.min(y1, y2)), w: IN(Math.abs(dx)), h: IN(Math.abs(dy)),
           flipH: dx < 0, flipV: (dx >= 0 && dy < 0) || (dx < 0 && dy < 0), objectName: name,
@@ -137,6 +144,8 @@
         if (o.anim !== null) this.a(name, o.anim || 'wipe', Object.assign({ dir }, o));
         return name;
       }
+      // קריינות לשלב (לנגן הקישור עם הקול)
+      say(t, step) { if (!t) return; const st = step === undefined ? this.cur : step; const plain = Array.isArray(t) ? t.map(r => Array.isArray(r) ? r[0] : r).join('') : String(t); this.narr[st] = ((this.narr[st] || '') + ' ' + plain).trim(); }
       // שלב חדש = לחיצה חדשה של המורה
       next() { this.cur += 1; return this; }
     }
@@ -190,6 +199,7 @@
     const K = {};
     // כותרת שקופית + תגית רמה
     K.head = (S, title, level) => {
+      S.say(title, 0);
       S.txt(560, 50, 1300, 100, title, { size: title.length > 30 ? 32 : 40, bold: true, color: C.gold, anim: 'rise' });
       if (level) S.txt(60, 60, 460, 70, level, { size: 24, bold: true, color: C.bg, fill: C.gold, align: 'center', valign: 'middle', shapeR: 0.3, anim: 'zoom', delay: 200 });
     };
@@ -200,7 +210,7 @@
       S.txt(x + 20, y0 + 18, w - 40, 60, 'מה עשינו?', { size: 26, bold: true, color: C.gold, anim: null });
       let y = y0 + 95, k = 0;
       return (text, hh) => {
-        hh = hh || 120; k++;
+        hh = hh || 120; k++; S.say(text);
         S.txt(x + 20, y, w - 40, hh, [[k + '. ', C.gold, true]].concat(Array.isArray(text) ? text : [[text]]), { size: 22, color: C.ink, anim: 'rise', spacing: 1.15 });
         y += hh + 10;
       };
@@ -246,12 +256,14 @@
       S.rect(200, 450, 1600, 300, { fill: C.panel, r: 0.1, anim: 'fade', delay: 800 });
       S.txt(240, 475, 1520, 60, 'למה צריך את זה?', { size: 28, bold: true, color: C.y, anim: 'fade', delay: 900 });
       S.txt(240, 545, 1520, 190, o.why, { size: 30, anim: 'rise', delay: 1100 });
-      if (o.hook) { S.next(); S.txt(200, 790, 1600, 160, o.hook, { size: 30, bold: true, color: C.x, anim: 'zoom' }); }
+      S.say(o.title + '. למה צריך את זה? ' + o.why, 0);
+      if (o.hook) { S.next(); S.say(o.hook); S.txt(200, 790, 1600, 160, o.hook, { size: 30, bold: true, color: C.x, anim: 'zoom' }); }
       return S;
     };
     K.list = (D, o) => {
       const S = D.slide({ label: o.label, trans: o.trans || 'push' });
       K.head(S, o.title);
+      S.say(o.items.join('. '), 0);
       o.items.forEach((it, i) => {
         S.rect(200, 220 + i * 175, 1600, 150, { fill: C.panel, r: 0.15, anim: 'rise', delay: 300 + i * 450 });
         S.txt(1640, 240 + i * 175, 120, 110, o.icons ? o.icons[i] : String(i + 1), { size: 44, bold: true, color: C.gold, align: 'center', valign: 'middle', anim: 'zoom', delay: 450 + i * 450, rtl: false });
@@ -263,6 +275,7 @@
       const S = D.slide({ label: o.label, trans: 'wipe' });
       K.head(S, o.title);
       S.rect(200, 220, 1600, 720, { fill: C.panel, r: 0.08, anim: 'fade', delay: 200 });
+      S.say(o.text || '', 0);
       S.txt(260, 260, 1480, 640, o.text || '', { size: 32, anim: 'rise', delay: 500, spacing: 1.3 });
       return S;
     };

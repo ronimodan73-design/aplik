@@ -2,7 +2,7 @@
    כל שיעור = פונקציה שמקבלת (D, E, r, o) ובונה את השקופיות. המספרים מוגרלים, החישובים בקוד. */
 (function (root) {
   function makeTopics(E) {
-    const { K, C, num } = E;
+    const { K, C, num, MINUS } = E;
     const T = {};
 
     // ---------- עזרים ----------
@@ -16,6 +16,7 @@
     function recapJumps(D, r, label, k1) {
       const S = D.slide({ label, trans: 'push' });
       K.head(S, 'תזכורת: קפיצות בציר', 'חימום');
+      S.say('לפני כל גרף בודקים: בכמה עולה כל שנתה? מה המספר החסר?', 0);
       S.txt(200, 170, 1600, 60, 'לפני כל גרף בודקים: בכמה עולה כל שנתה?', { size: 28, color: C.soft, anim: 'fade', delay: 300 });
       const k2 = r.pick([50, 80].filter(v => v !== k1));
       [k1, k2].forEach((k, row) => {
@@ -27,12 +28,13 @@
         S.txt(660, y, 240, 130, '?', { size: 60, bold: true, align: 'center', valign: 'middle', fill: C.panel, color: C.gold, anim: 'zoom', delay: row === 0 ? 1500 : 900, rtl: false });
         S.next();
         S.math(660, y, 240, 130, String(3 * k), { size: 54, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+        S.say(`${3 * k}. כל קפיצה ועוד ${k}.`);
         S.txt(200, y + 20, 420, 90, [['כל קפיצה ', C.ink], ['+' + k, C.line, true]], { size: 34, valign: 'middle', anim: 'rise', delay: 300 });
       });
       return S;
     }
     const exitAnswer = (S, items) => {
-      S.next();
+      S.next(); S.say('בדיקה עצמית. ' + items.join('. '));
       S.txt(200, 730, 1600, 60, 'בדיקה עצמית ✓', { size: 28, bold: true, color: C.ok, anim: 'fade' });
       items.forEach((t, i) => S.txt(200 + (items.length - 1 - i) * 540, 815, 520, 80, t, { size: 28, valign: 'middle', fill: C.panel2, anim: 'rise', delay: 200 + i * 300 }));
     };
@@ -160,7 +162,7 @@
           const e = r.pick([3, 7, 8, 9].filter(v => v !== p));
           const n = r.pick([3, 4, 6]);
           const S = D.slide({ label: L, trans: 'circle' });
-          K.head(S, 'כרטיס יציאה', 'סיום');
+          K.head(S, 'כרטיס יציאה', 'סיום'); S.say('ענו לבד במחברת, ואז לחצו לבדיקה עצמית.', 0);
           S.rect(200, 220, 1600, 500, { fill: C.panel, r: 0.08, anim: 'fade', delay: 200 });
           S.txt(260, 260, 1480, 90, `א. כל ק״ג עולה ${e} ₪. כמה עולים ${n} ק״ג?`, { size: 34, anim: 'rise', delay: 400 });
           S.txt(260, 380, 1480, 90, 'ב. כתבו את הכלל: y = ___·x', { size: 34, anim: 'rise', delay: 700 });
@@ -226,6 +228,33 @@
           S.next();
           S.math(140, 800, 520, 100, [['y', C.y], [' = '], [String(v), C.line], ['·'], ['x', C.x]], { size: 50, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
           add([['שיפוע = '], [String(v), C.line, true], ['. הוא המספר בכלל.']]);
+        }
+
+        // --- עולה, יורדת או קבועה: לפי המקדם של x (מהציור) ---
+        {
+          const S = D.slide({ label: L, trans: 'wipe' });
+          K.head(S, 'עולה, יורדת או קבועה?', 'הרעיון');
+          const G3 = [
+            { x: 1330, f: v => 2 * v, rule: [['y', C.y], [' = '], ['2', C.line], ['·'], ['x', C.x]], m: '2', word: 'עולה', col: C.ok, say: 'הקו עולה. המקדם של x הוא 2, מספר חיובי. מקדם חיובי: הפונקציה עולה.' },
+            { x: 730, f: v => 8 - 2 * v, rule: [['y', C.y], [' = '], [MINUS + '2', C.bad], ['·'], ['x', C.x], [' + 8']], m: MINUS + '2', word: 'יורדת', col: C.bad, say: 'הקו יורד. המקדם של x הוא מינוס 2, מספר שלילי. מקדם שלילי: הפונקציה יורדת.' },
+            { x: 130, f: () => 4, rule: [['y', C.y], [' = 4']], m: '0', word: 'קבועה', col: C.gold, say: 'הקו שטוח. אין x בכלל, המקדם הוא 0. מקדם 0: הפונקציה קבועה.' }];
+          const gs = G3.map(o => K.graph(S, { x: o.x + 40, y: 230, w: 400, h: 360, xmax: 4, ymax: 8, ystep: 2 }));
+          S.txt(200, 160, 1600, 50, 'בגרף תמיד הולכים משמאל לימין, כמו ש־x גדל ➜', { size: 24, color: C.x, bold: true, align: 'center', anim: 'fade', delay: 600 });
+          S.say('בגרף תמיד הולכים משמאל לימין, כמו ש איקס גדל.', 0);
+          G3.forEach((o, i) => {
+            S.next(); const g = gs[i];
+            S.line(g.X(0), g.Y(o.f(0)), g.X(4), g.Y(o.f(4)), { color: o.col, width: 6, dur: 1000 });
+            S.math(o.x + 40, 652, 420, 62, o.rule, { size: 34, align: 'center', valign: 'middle', fill: C.panel2, anim: 'rise', delay: 800 });
+            S.txt(o.x + 40, 718, 420, 60, [[o.word, o.col, true]], { size: 34, align: 'center', valign: 'middle', anim: 'zoom', delay: 1200 });
+            S.txt(o.x + 250, 778, 200, 50, 'המקדם:', { size: 24, align: 'right', anim: 'fade', delay: 1500 });
+            S.math(o.x + 40, 778, 200, 50, [[o.m, o.col]], { size: 26, align: 'right', anim: 'fade', delay: 1500 });
+            S.say(o.say);
+          });
+          S.next();
+          S.rect(160, 845, 1600, 135, { fill: C.panel, r: 0.1, anim: 'zoom' });
+          S.txt(160, 852, 1600, 56, 'המקדם של x הוא השיפוע:', { size: 26, align: 'center', anim: 'fade', delay: 200 });
+          S.txt(160, 910, 1600, 60, [['חיובי ← עולה', C.ok, true], ['   ·   '], ['שלילי ← יורדת', C.bad, true], ['   ·   '], ['אפס ← קבועה', C.gold, true]], { size: 28, align: 'center', valign: 'middle', anim: 'fade', delay: 400 });
+          S.say('הכלל: המקדם של איקס הוא השיפוע. חיובי, עולה. שלילי, יורדת. אפס, קבועה.');
         }
 
         // --- ★ ידע: מדרגה בגרף (משבצת ≠ 1) ---
@@ -305,7 +334,7 @@
         {
           const k = r.pick([4, 6, 7, 9]);
           const S = D.slide({ label: L, trans: 'circle' });
-          K.head(S, 'כרטיס יציאה', 'סיום');
+          K.head(S, 'כרטיס יציאה', 'סיום'); S.say('ענו לבד במחברת, ואז לחצו לבדיקה עצמית.', 0);
           S.rect(200, 220, 1600, 500, { fill: C.panel, r: 0.08, anim: 'fade', delay: 200 });
           K.table(S, { x: 300, y: 250, rows: [[1, k], [2, 2 * k], [3, 3 * k]], cw: 130, rh: 62, rowDelay: 200 });
           S.txt(700, 260, 1040, 90, 'א. מה גובה המדרגה בטבלה?', { size: 34, anim: 'rise', delay: 400 });

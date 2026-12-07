@@ -8,8 +8,13 @@ const table=(w,fr,p)=>`<div class="tbl"><div class="hd">השלם</div><div class
 /* ===== הדלתות: בכל דלת צ׳יפ עושה את הטעות הקלאסית ===== */
 
 /* טבלת היחס הקבועה (כמו במבחן כנות): עמודה לכל חלק + השלם; שורת "יחס" ושורת "כמות" */
-const RT=(names,ratio,qty,extra,labs)=>{labs=labs||['יחס','כמות'];const cols=['',...names.map(n=>labs[0]==='יחס'?`${n}<br><small>(חלק)</small>`:n),...(extra?[extra]:[]),...(ratio.length>names.length+(extra?1:0)?['השלם']:[])];
- return`<div class="tbl" style="grid-template-columns:repeat(${cols.length},1fr)">${cols.map(c=>`<div class="hd">${c}</div>`).join('')}${labs.map((lab,k)=>`<div class="hd">${lab}</div>`+(k?qty:ratio).map(v=>`<div class="v">${v}</div>`).join('')).join('')}</div>`};
+const RT=(names,ratio,qty,extra,labs)=>{labs=labs||['יחס','כמות'];
+ const hasW=ratio.length>names.length+(extra?1:0),W=hasW?ratio[ratio.length-1]:(labs[0]==='אחוזים'?100:null);
+ const cols=['',...names.map(n=>labs[0]==='יחס'?`${n}<br><small>(חלק)</small>`:n),...(extra?[extra]:[]),...(hasW?['השלם']:[])];
+ // שורת השבר: תמיד רואים מה החלק ומה השלם (החלק היחסי)
+ const frRow=W?ratio.map((v,i)=>{const last=i===ratio.length-1&&hasW;return last?FR(W,W,'g'):FR(v,W,'g')}):null;
+ const rows=[[labs[0],ratio],...(frRow?[['החלק היחסי<br><small>(שבר)</small>',frRow]]:[]),[labs[1],qty]];
+ return`<div class="tbl" style="grid-template-columns:repeat(${cols.length},1fr)">${cols.map(c=>`<div class="hd">${c}</div>`).join('')}${rows.map(([lab,vals])=>`<div class="hd">${lab}</div>`+vals.map(v=>`<div class="v">${v}</div>`).join('')).join('')}</div>`};
 const RATIOS=[[2,3],[3,4],[2,5],[3,5],[4,5]];
 const ROOMS=[
  {t:'מה זה יחס?',e:'📦',gen(){const[a,b]=pick(RATIOS),g=R(3,4);return{
