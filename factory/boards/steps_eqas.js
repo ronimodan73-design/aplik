@@ -1,3 +1,4 @@
+INTENT_COL=true;
 /* ---- משוואות בחיבור וחיסור (דף bagrut עמ' 6): 5 תרגילים מדורגים ---- */
 function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});

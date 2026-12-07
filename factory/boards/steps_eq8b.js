@@ -1,3 +1,4 @@
+INTENT_COL=true;
 /* ---- משוואות כיתה ח׳ – עוד תרגילים (8 תרגילים, ★ עד ★★★) ---- */
 function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
   el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
