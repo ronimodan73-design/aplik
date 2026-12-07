@@ -211,7 +211,7 @@
       let y = y0 + 95, k = 0;
       return (text, hh) => {
         hh = hh || 120; k++; S.say(text);
-        S.txt(x + 20, y, w - 40, hh, [[k + '. ', C.gold, true]].concat(Array.isArray(text) ? text : [[text]]), { size: 22, color: C.ink, anim: 'rise', spacing: 1.15 });
+        S.txt(x + 20, y, w - 40, hh, [[k + '. ', C.gold, true]].concat(Array.isArray(text) ? text : [[text]]), { size: 26, color: C.ink, anim: 'rise', spacing: 1.15 });
         y += hh + 10;
       };
     };

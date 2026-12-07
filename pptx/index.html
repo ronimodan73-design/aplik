@@ -78,14 +78,14 @@
   <footer>ערכה: רוני מודן · שחקים</footer>
 </main>
 
-<script src="lib/jszip.min.js"></script>
-<script src="lib/pptxgen.bundle.js"></script>
-<script src="engine.js"></script>
-<script src="topics/linear.js"></script>
+<script src="lib/jszip.min.js?v=1796629262"></script>
+<script src="lib/pptxgen.bundle.js?v=1796629262"></script>
+<script src="engine.js?v=1796629262"></script>
+<script src="topics/linear.js?v=1796629262"></script>
 <script>
 (function () {
   const T = window.RoniTopicsLinear, E = window.RoniPPT;
-  const KEYS = ['function', 'slope'];
+  const KEYS = ['function', 'slope', 'line', 'twopts', 'cross'];
   const store = { get(k) { try { return JSON.parse(localStorage.getItem('roniPPT:' + k)); } catch (e) { return null; } },
                   set(k, v) { try { localStorage.setItem('roniPPT:' + k, JSON.stringify(v)); } catch (e) {} } };
   const saved = store.get('texts') || {};
@@ -95,13 +95,13 @@
   // שיעורים
   const box = $('topics');
   KEYS.forEach(k => {
-    box.insertAdjacentHTML('beforeend', `<label class="t"><input type="checkbox" value="${k}" checked> ${T[k].title}</label>`);
+    box.insertAdjacentHTML('beforeend', `<label class="t"><input type="checkbox" value="${k}" ${k === KEYS[0] ? "checked" : ""}> ${T[k].title}</label>`);
   });
   T.soon.forEach(s => box.insertAdjacentHTML('beforeend', `<label class="t soon"><input type="checkbox" disabled> ${s}<span class="tag">בקרוב</span></label>`));
 
   // טקסטים
   const tb = $('texts');
-  const PKG = { function: 'L01', slope: 'L02' }, H = '../share/h8/dec/';
+  const PKG = { function: 'L01', slope: 'L02', line: 'L04', twopts: 'L10', cross: 'L13' }, H = '../share/h8/dec/';
   KEYS.forEach(k => {
     const s = saved[k] || {}, L = PKG[k];
     tb.insertAdjacentHTML('beforeend', `<details data-k="${k}" open><summary>${T[k].title}</summary>

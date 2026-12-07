@@ -91,16 +91,16 @@
           S.next();
           const rows = [1, 2, 3, 4].map(v => [v, v * p]);
           K.table(S, { x: 770, y: 230, rows, xl: 'ק״ג', yl: '₪', cw: 150, rh: 68, rowDelay: 350 });
-          add([['כל ק״ג עולה '], [p + ' ₪', C.y, true], ['. בטבלה: כמה קנינו, וכמה שילמנו.']]);
+          add([['כל ק״ג עולה '], [p + ' ₪', C.y, true], ['. בטבלה: כמה קנינו, כמה שילמנו.']]);
           S.next();
           rows.forEach(([a, b], i) => S.dot(g.X(a), g.Y(b), 13, { delay: i * 300 }));
-          add('כל שורה בטבלה היא נקודה אחת בגרף. כמו לתלות תמונה על הקיר: כמה ימינה, כמה למעלה.');
+          add('כל שורה בטבלה היא נקודה בגרף.');
           S.next();
           S.line(g.X(0), g.Y(0), g.X(6), g.Y(6 * p), { color: C.line, width: 5, dur: 1200 });
-          add('כל הנקודות על קו אחד, כמו חרוזים על חוט. זה הגרף של הפונקציה.');
+          add('הנקודות על קו אחד, כמו חרוזים על חוט.');
           S.next();
           S.math(770, 830, 420, 110, [['y', C.y], [' = '], [String(p), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
-          add([['הכלל: מכפילים את מספר הק״ג ב־'], [String(p), C.line, true], ['. לכל '], ['x', C.x, true], [' יש '], ['y', C.y, true], [' אחד בלבד: זו פונקציה!']], 150);
+          add([['הכלל: כופלים ב־'], [String(p), C.line, true], ['. לכל '], ['x', C.x, true], [' יש '], ['y', C.y, true], [' אחד.']]);
         }
 
         // --- ★ ידע: קוראים נקודה ---
@@ -113,15 +113,15 @@
           S.line(g.X(0), g.Y(0), g.X(6), g.Y(6 * p), { color: C.line, width: 5, delay: 400, dur: 900 });
           S.next();
           S.dot(g.X(a), g.Y(0), 14, { fill: C.x });
-          add([['מתחילים למטה, בשורה של הכמות: '], [a + ' ק״ג', C.x, true]]);
+          add([['מתחילים למטה: '], [a + ' ק״ג', C.x, true]]);
           S.next();
           S.line(g.X(a), g.Y(0), g.X(a), g.Y(a * p), { color: C.x, width: 3, dash: true, dur: 700 });
           S.dot(g.X(a), g.Y(a * p), 14, { delay: 700 });
-          add('עולים ישר למעלה, כמו מעלית, עד שפוגשים את הקו.');
+          add('עולים כמו מעלית עד הקו.');
           S.next();
           S.line(g.X(a), g.Y(a * p), g.X(0), g.Y(a * p), { color: C.y, width: 3, dash: true, dur: 700 });
           S.txt(g.X(0) - 190, g.Y(a * p) - 32, 170, 64, `${a * p} ₪`, { size: 28, bold: true, color: C.bg, fill: C.y, align: 'center', valign: 'middle', anim: 'zoom', delay: 700 });
-          add([['ומשם הולכים שמאלה אל המחיר: '], [a * p + ' ₪', C.y, true]]);
+          add([['הולכים שמאלה למחיר: '], [a * p + ' ₪', C.y, true]]);
           S.next();
           add([['בודקים בחשבון: '], [`${a}·${p} = ${a * p}`, C.gold, true], [' ✓']]);
         }
@@ -136,13 +136,13 @@
           const add = K.panel(S);
           S.next();
           K.table(S, { x: 1300, y: 220, rows: [[1, c], [2, 2 * c], [3, 3 * c]], xl: 'כמות', yl: '₪', rowDelay: 350 });
-          add('כל ' + 'פריט נוסף מוסיף עוד ' + c + ' ₪, כמו לשים עוד מטבעות בקופה.');
+          add('כל פריט נוסף: עוד ' + c + ' ₪.');
           S.next();
           S.math(780, 300, 460, 110, [[String(n), C.x], ['·'], [String(c), C.line], [' = '], [String(n * c), C.y]], { size: 50, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
-          add([['מכפילים כמות במחיר של אחד: '], [`${n}·${c} = ${n * c}`, C.gold, true]]);
+          add([['כמות כפול מחיר של אחד: '], [`${n}·${c} = ${n * c}`, C.gold, true]]);
           S.next();
           S.math(780, 480, 460, 110, [['y', C.y], [' = '], [String(c), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
-          add([['הכלל: המחיר של אחד הוא המספר שכופל את '], ['x', C.x, true]], 130);
+          add([['המחיר של אחד הוא המספר שליד '], ['x', C.x, true]]);
         }
 
         // --- ★★★ נימוק: האם זו פונקציה? ---
@@ -160,7 +160,7 @@
           else add([['ל־'], ['x = 2', C.x, true], [' ול־'], ['x = 3', C.x, true], [' אותו '], ['y', C.y, true], [`: ${2 * k}. זה מותר!`]], 130);
           S.next();
           S.txt(740, 560, 520, 150, notFn ? 'לא פונקציה ✗' : 'כן, פונקציה ✓', { size: 40, bold: true, color: C.bg, fill: notFn ? C.bad : C.ok, align: 'center', valign: 'middle', anim: 'zoom' });
-          add(notFn ? 'בפונקציה לכל x יש y אחד בלבד. כאן יש x עם שני ערכים.' : 'הכלל רק אומר: לכל x יש y אחד. מותר ששני x יקבלו אותו y.', 150);
+          add(notFn ? 'מכונה לא נותנת שתי תשובות לאותו מספר.' : 'מותר ששני מספרים יתנו אותה תשובה.');
         }
 
         // --- ★★★★ חשיבה: ממחיר של כמה ק״ג לכלל ---
@@ -173,13 +173,13 @@
           const add = K.panel(S);
           S.next();
           S.math(900, 250, 860, 110, [[`${k * q} : ${k} = `], [String(q), C.line]], { size: 50, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
-          add([['קודם מוצאים כמה עולה '], ['1 ק״ג', C.x, true], [': מחלקים.']]);
+          add([['קודם: כמה עולה '], ['1 ק״ג', C.x, true], ['? מחלקים.']]);
           S.next();
           S.math(900, 420, 860, 110, [[String(n), C.x], ['·'], [String(q), C.line], [' = '], [String(n * q), C.y]], { size: 50, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
           add([['עכשיו כופלים: '], [`${n}·${q} = ${n * q} ₪`, C.gold, true]]);
           S.next();
           S.math(900, 590, 860, 110, [['y', C.y], [' = '], [String(q), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
-          add('הסוד: קודם מוצאים כמה עולה אחד. אחרי זה כל כמות קלה.', 130);
+          add('הסוד: קודם כמה עולה אחד.');
         }
 
         K.textCard(D, { label: L, title: 'מה עושים היום בכיתה?', text: o.inClass || this.inClass });
@@ -225,7 +225,7 @@
           add(`כל ק״ג נוסף מוסיף ${p} ₪.`);
           S.next();
           S.math(780, 500, 460, 110, [['y', C.y], [' = '], [String(p), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
-          add('המספר שמוסיפים בכל צעד הוא המספר בכלל. היום נקרא לו שיפוע: כמה מטפסים בכל צעד.', 130);
+          add('מה שמוסיפים בכל צעד הוא השיפוע.');
         }
         K.list(D, { label: L, title: 'מטרות השיעור', items: ['למצוא גובה מדרגה בגרף ובטבלה', 'לכתוב כלל y = m·x מתוך גובה המדרגה', 'להבחין בין פונקציה עולה, יורדת וקבועה', 'להשוות: איזה גרף תלול יותר'], icons: null });
 
@@ -239,20 +239,20 @@
           S.next();
           S.line(g.X(0), g.Y(0), g.X(1), g.Y(0), { color: C.x, width: 7 });
           S.txt(g.X(0.5) - 60, g.Y(0) - 60, 120, 50, '1', { size: 28, bold: true, color: C.x, align: 'center', rtl: false, anim: 'fade', delay: 400 });
-          add([['עושים צעד אחד ימינה: '], ['שעה אחת', C.x, true]]);
+          add([['צעד אחד ימינה: '], ['שעה', C.x, true]]);
           S.next();
           S.line(g.X(1), g.Y(0), g.X(1), g.Y(v), { color: C.y, width: 7 });
           S.txt(g.X(1) + 12, g.Y(v / 2) - 25, 120, 50, String(v), { size: 28, bold: true, color: C.y, rtl: false, align: 'left', anim: 'fade', delay: 400 });
-          add([['ומטפסים עד הקו: '], [v + ' ק״מ', C.y, true], ['. זה הגובה של מדרגה אחת.']]);
+          add([['מטפסים '], [v + ' ק״מ', C.y, true], ['. זו מדרגה.']]);
           S.next();
           for (let i = 1; i < 4; i++) {
             S.line(g.X(i), g.Y(i * v), g.X(i + 1), g.Y(i * v), { color: C.x, width: 7, delay: (i - 1) * 600 });
             S.line(g.X(i + 1), g.Y(i * v), g.X(i + 1), g.Y((i + 1) * v), { color: C.y, width: 7, delay: (i - 1) * 600 + 300 });
           }
-          add('כל המדרגות באותו גובה, ולכן הקו ישר כמו סרגל.');
+          add('כל המדרגות שוות, ולכן הקו ישר.');
           S.next();
           S.math(140, 800, 520, 100, [['y', C.y], [' = '], [String(v), C.line], ['·'], ['x', C.x]], { size: 50, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
-          add([['שיפוע = '], [String(v), C.line, true], ['. הוא המספר בכלל.']]);
+          add([['השיפוע הוא '], [String(v), C.line, true], [', המספר שליד x.']]);
         }
 
         // --- עולה, יורדת או קבועה: לפי המקדם של x (מהציור) ---
@@ -317,7 +317,7 @@
           add([['בודקים בכמה '], ['y', C.y, true], [' גדל כש־'], ['x', C.x, true], [' גדל ב־1: '], ['+' + d, C.line, true]]);
           S.next();
           S.math(780, 600, 460, 110, [['y', C.y], [' = '], [String(d), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
-          add('בכל צעד מוסיפים אותו מספר. זה השיפוע, והוא המספר בכלל.');
+          add('מה שמוסיפים בכל צעד הוא השיפוע.');
         }
 
         // --- ★★★ נימוק: עולה או יורדת? ---
@@ -334,7 +334,7 @@
           S.txt(760, 600, 480, 130, 'יורדת ↓', { size: 46, bold: true, color: C.bg, fill: C.bad, align: 'center', valign: 'middle', anim: 'zoom' });
           add([['הפונקציה יורדת, השיפוע '], [num(-d), C.bad, true], ['.']]);
           S.next();
-          add('שיפוע חיובי: מדרגות למעלה. שלילי: מגלשה למטה. אפס: הולכים על רצפה ישרה.', 130);
+          add('חיובי: מדרגות. שלילי: מגלשה. אפס: רצפה.');
         }
 
         // --- ★★★★ חשיבה: מכונית מול אופניים ---
@@ -352,7 +352,7 @@
           add([[`כמה זמן נוסעת המכונית ${v1 * t} ק״מ? `], [t + ' שעות', C.x, true]]);
           S.next();
           S.txt(900, 650, 860, 120, `המכונית תלולה יותר, כי ${v1} > ${v2}`, { size: 28, bold: true, color: C.bg, fill: C.gold, align: 'center', valign: 'middle', anim: 'zoom' });
-          add('מדרגה גבוהה יותר = הר תלול יותר. המכונית מטפסת מהר יותר.', 130);
+          add('מדרגה גבוהה: תלול ומהיר.');
         }
 
         K.textCard(D, { label: L, title: 'מה עושים היום בכיתה?', text: o.inClass || this.inClass });
@@ -371,8 +371,259 @@
       }
     };
 
+    // ================= הרעיון המזוקק: כל קו = התחלה + צעד =================
+    const IDEA = (S, y0) => S.txt(200, y0, 1600, 70, [['כל קו = '], ['התחלה', C.purple, true], [' + '], ['צעד', C.line, true], ['.  y = '], ['m', C.line, true], ['·x + '], ['b', C.purple, true]], { size: 30, bold: true, align: 'center', valign: 'middle', fill: C.panel, anim: 'fade' });
+    const RULE = (m, b) => [['y', C.y], [' = '], [String(m), C.line], ['·'], ['x', C.x]].concat(b ? [[b > 0 ? ' + ' : ' ' + MINUS + ' '], [String(Math.abs(b)), C.purple]] : []);
+
+    T.line = {
+      title: 'התחלה וצעד: y = m·x + b', short: 'התחלה וצעד',
+      inClass: 'לב השיעור: ספר, השיעור "הפונקציה הקווית y = mx + b". ואחר כך משימות 1 עד 10 בדף העבודה.',
+      atHome: 'משימות 11 עד 20 בדף העבודה.\n💻 משימת מודל (חובה) של השיעור.',
+      build(D, r, o) {
+        const L = 'התחלה וצעד · ח׳ א2';
+        const b = r.pick([6, 8, 10, 12]), m = r.pick([2, 3, 4]);
+        K.cover(D, { label: L, emoji: '🚕', title: 'התחלה וצעד', sub: 'הפונקציה הקווית · כיתה ח׳ א2',
+          why: 'כל קו בעולם בנוי משני דברים בלבד: איפה מתחילים, וכמה מטפסים בכל צעד. מי שמבין את שניהם פותר כל שאלה על קו.',
+          hook: `מונית: ${b} ₪ ברגע שנכנסים, ועוד ${m} ₪ על כל ק״מ. כמה משלמים על 5 ק״מ?` });
+        {
+          const S = D.slide({ label: L, trans: 'push' });
+          K.head(S, 'תזכורת: מה זה שיפוע?', 'חימום');
+          const add = K.panel(S);
+          const g = K.graph(S, { x: 1000, y: 220, w: 760, h: 600, xmax: 4, ymax: 8, ystep: 2 });
+          S.line(g.X(0), g.Y(0), g.X(4), g.Y(8), { color: C.line, width: 5, delay: 300 });
+          S.next(); S.line(g.X(1), g.Y(2), g.X(2), g.Y(2), { color: C.x, width: 7 }); S.line(g.X(2), g.Y(2), g.X(2), g.Y(4), { color: C.y, width: 7, delay: 400 });
+          add('צעד אחד ימינה, ומטפסים 2.');
+          S.next(); add([['השיפוע הוא '], ['2', C.line, true], ['. הכלל '], ['y = 2·x', C.gold, true]]);
+          add('היום: מה קורה כשלא מתחילים מ־0?');
+        }
+        K.list(D, { label: L, title: 'מטרות השיעור', items: ['להבין: כל קו = התחלה + צעד', 'למצוא בגרף את ההתחלה (b) ואת הצעד (m)', 'לתרגם סיפור לכלל y = m·x + b', 'לפתור שאלה מילולית עם הכלל'] });
+        // הרעיון: מונית
+        {
+          const S = D.slide({ label: L, trans: 'wipe' });
+          K.head(S, 'הרעיון: התחלה + צעד', 'הרעיון');
+          const add = K.panel(S);
+          const g = K.graph(S, { x: 1000, y: 220, w: 760, h: 600, xmax: 5, ymax: b + 5 * m + (10 - (b + 5 * m) % 10) % 10, ystep: 5, xl: 'ק״מ', yl: '₪' });
+          S.next(); S.dot(g.X(0), g.Y(b), 15, { fill: C.purple });
+          S.txt(g.X(0) + 20, g.Y(b) - 30, 260, 60, [['התחלה: ' + b, C.purple, true]], { size: 26, align: 'left', anim: 'zoom', delay: 300 });
+          add([['נכנסים למונית: '], [b + ' ₪', C.purple, true], [', עוד לפני שנסענו.']]);
+          S.next();
+          for (let i = 0; i < 5; i++) { S.line(g.X(i), g.Y(b + i * m), g.X(i + 1), g.Y(b + i * m), { color: C.x, width: 6, delay: i * 500 }); S.line(g.X(i + 1), g.Y(b + i * m), g.X(i + 1), g.Y(b + (i + 1) * m), { color: C.line, width: 6, delay: i * 500 + 250 }); }
+          add([['כל ק״מ: עוד '], [m + ' ₪', C.line, true], ['. זה הצעד.']]);
+          S.next(); S.line(g.X(0), g.Y(b), g.X(5), g.Y(b + 5 * m), { color: C.gold, width: 4, dash: true });
+          add([['5 ק״מ: '], [`${b} + 5·${m} = ${b + 5 * m}`, C.gold, true], [' ₪']]);
+          S.next(); S.math(140, 830, 520, 100, RULE(m, b), { size: 46, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+          add('הצעד ליד x, וההתחלה לבד בסוף.');
+        }
+        // ★ ידע: מוצאים b ו־m בגרף
+        {
+          const b2 = r.pick([2, 3, 4]), m2 = 2;
+          const S = D.slide({ label: L, trans: 'push' });
+          K.head(S, 'מה ההתחלה ומה הצעד?', '★ ידע');
+          const add = K.panel(S);
+          const g = K.graph(S, { x: 1000, y: 220, w: 760, h: 600, xmax: 4, ymax: 12, ystep: 2 });
+          S.line(g.X(0), g.Y(b2), g.X(4), g.Y(b2 + 4 * m2), { color: C.line, width: 5, delay: 300 });
+          S.next(); S.dot(g.X(0), g.Y(b2), 15, { fill: C.purple }); add([['איפה הקו פוגש את ציר y? ב־'], [String(b2), C.purple, true], ['. זו ההתחלה.']]);
+          S.next(); S.line(g.X(1), g.Y(b2 + m2), g.X(2), g.Y(b2 + m2), { color: C.x, width: 7 }); S.line(g.X(2), g.Y(b2 + m2), g.X(2), g.Y(b2 + 2 * m2), { color: C.line, width: 7, delay: 400 });
+          add([['צעד ימינה, ומטפסים '], [String(m2), C.line, true], ['. זה הצעד.']]);
+          S.next(); S.math(140, 830, 520, 100, RULE(m2, b2), { size: 46, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' }); add('בונים את הכלל: צעד ליד x, התחלה בסוף.');
+        }
+        // ★★ אוריינות: מסיפור לכלל
+        {
+          const [f, per, what, n] = r.pick([[50, 20, 'חודש', 6], [30, 15, 'שעה', 4], [40, 25, 'שיעור', 5]]);
+          const S = D.slide({ label: L, trans: 'push' });
+          K.head(S, `חדר כושר: ${f} ₪ הרשמה, ועוד ${per} ₪ לכל ${what}`, '★★ יישום');
+          const add = K.panel(S);
+          S.next(); S.txt(780, 250, 980, 90, [['הרשמה: פעם אחת ← '], ['התחלה: ' + f, C.purple, true]], { size: 32, fill: C.panel2, valign: 'middle', anim: 'rise' });
+          add([['"הרשמה", "פעם אחת": זו '], ['ההתחלה', C.purple, true]]);
+          S.next(); S.txt(780, 370, 980, 90, [[`"לכל ${what}" ← `], ['צעד: ' + per, C.line, true]], { size: 32, fill: C.panel2, valign: 'middle', anim: 'rise' });
+          add([['"לכל": זה '], ['הצעד', C.line, true]]);
+          S.next(); S.math(780, 500, 980, 100, RULE(per, f), { size: 46, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+          S.next(); S.math(780, 630, 980, 100, [[`${per}·${n} + ${f} = `], [String(per * n + f), C.y]], { size: 44, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
+          add([[`${n} ${what === 'חודש' ? 'חודשים' : what === 'שעה' ? 'שעות' : 'שיעורים'}: `], [`${per * n + f} ₪`, C.gold, true]]);
+        }
+        // ★★★ נימוק: צ׳יפ הפך
+        {
+          const f = r.pick([10, 15, 20]), per = r.pick([4, 5, 6]);
+          const S = D.slide({ label: L, trans: 'push' });
+          K.head(S, `השכרת אופניים: ${f} ₪ פיקדון, ועוד ${per} ₪ לשעה`, '★★★ נימוק');
+          const add = K.panel(S);
+          S.txt(1460, 250, 300, 100, '🤖 צ׳יפ כתב:', { size: 32, valign: 'middle', anim: 'fade', delay: 300 }); S.math(780, 250, 660, 100, [['y = ' + f + '·x + ' + per, C.bad]], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'fade', delay: 300 });
+          S.say(`צ׳יפ כתב: וַיי שווה ${f} כפול איקס ועוד ${per}. הוא צודק?`, 0);
+          S.next(); add([['ליד x צריך לבוא מה שקורה "לכל שעה": '], [String(per), C.line, true]], 130);
+          S.next(); add([['הפיקדון הוא פעם אחת, בהתחלה: '], [String(f), C.purple, true]]);
+          S.next(); S.math(780, 420, 980, 100, RULE(per, f), { size: 46, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+          S.txt(780, 560, 980, 120, `בודקים 2 שעות: נכון ${2 * per + f} ₪. אצל צ׳יפ יוצא ${2 * f + per} ₪, ככה הפיקדון היה נספר כל שעה.`, { size: 26, anim: 'rise', delay: 500 });
+          add('צ׳יפ הפך! הצעד תמיד ליד x.');
+        }
+        // ★★★★ חשיבה (מפמ״ר): מתי שתי תוכניות שוות?
+        {
+          const m1 = r.pick([10, 12]), m2 = m1 + r.pick([4, 5, 6]), t = r.pick([5, 6, 8]), b1 = (m2 - m1) * t;
+          const S = D.slide({ label: L, trans: 'push' });
+          K.head(S, `תוכנית א: ${b1} ₪ + ${m1} ₪ לחודש. תוכנית ב: ${m2} ₪ לחודש`, '★★★★ חשיבה');
+          const add = K.panel(S);
+          S.next(); S.math(780, 240, 980, 90, [['א:  '], ...RULE(m1, b1)], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
+          S.math(780, 345, 980, 90, [['ב:  '], ...RULE(m2, 0)], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom', delay: 300 });
+          add('כותבים כלל לכל תוכנית.');
+          S.next(); S.math(780, 460, 980, 90, [[`${m1}·x + ${b1} = ${m2}·x`]], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
+          add('מתי המחיר שווה? משווים את שני הכללים.');
+          S.next(); S.math(780, 570, 980, 90, [[`${b1} = ${m2 - m1}·x  →  x = `], [String(t), C.x]], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
+          add([['כל חודש ב׳ יקרה ב־' + (m2 - m1) + ' ₪. אחרי '], [t + ' חודשים', C.x, true], [' השתוו.']], 130);
+          S.next(); S.txt(780, 690, 980, 90, `עד ${t} חודשים ב׳ זולה, ואחר כך א׳.`, { size: 30, bold: true, color: C.bg, fill: C.gold, align: 'center', valign: 'middle', anim: 'zoom' });
+          add('זו נקודת המפגש של שני הקווים.');
+        }
+        K.textCard(D, { label: L, title: 'מה עושים היום בכיתה?', text: o.inClass || this.inClass });
+        {
+          const f = r.pick([20, 30]), per = r.pick([5, 8]);
+          const S = D.slide({ label: L, trans: 'circle' });
+          K.head(S, 'כרטיס יציאה', 'סיום'); S.say('ענו לבד במחברת, ואז לחצו לבדיקה עצמית.', 0);
+          S.rect(200, 220, 1600, 500, { fill: C.panel, r: 0.08, anim: 'fade', delay: 200 });
+          S.txt(260, 260, 1480, 90, `א. חוג: ${f} ₪ דמי רישום, ועוד ${per} ₪ לכל מפגש. מה ההתחלה ומה הצעד?`, { size: 32, anim: 'rise', delay: 400 });
+          S.txt(260, 400, 1480, 90, 'ב. כתבו את הכלל.', { size: 32, anim: 'rise', delay: 700 });
+          S.txt(260, 520, 1480, 90, 'ג. כמה עולים 10 מפגשים?', { size: 32, anim: 'rise', delay: 1000 });
+          exitAnswer(S, [`א. ${f} ו־${per}`, `ב. y = ${per}·x + ${f}`, `ג. ${per * 10 + f} ₪`]);
+        }
+        K.textCard(D, { label: L, title: 'שיעורי בית', text: o.atHome || this.atHome });
+      }
+    };
+
+    T.twopts = {
+      title: 'שיפוע משתי נקודות', short: 'שיפוע משתי נקודות',
+      inClass: 'לב השיעור: ספר, השיעור "חישוב השיפוע משתי נקודות". ואחר כך משימות 1 עד 10 בדף העבודה.',
+      atHome: 'משימות 11 עד 20 בדף העבודה.\n💻 משימת מודל (חובה) של השיעור.',
+      build(D, r, o) {
+        const L = 'שיפוע משתי נקודות · ח׳ א2';
+        K.cover(D, { label: L, emoji: '⛰️', title: 'שיפוע משתי נקודות', sub: 'כיתה ח׳ א2',
+          why: 'לפעמים אין לנו ציור, רק שתי נקודות. השיפוע הוא כמה טיפסנו בסך הכול, חלקי כמה צעדים עשינו.',
+          hook: 'מטפס עלה מגובה 2 לגובה 14 בשישה צעדים. כמה הוא טיפס בכל צעד?' });
+        K.list(D, { label: L, title: 'מטרות השיעור', items: ['שיפוע = כמה טיפסנו : כמה צעדים', 'למצוא שיפוע משתי נקודות בגרף', 'למצוא שיפוע משתי נקודות בלי גרף', 'לזהות שיפוע שלילי (יורדים)'] });
+        {
+          const x1 = 1, y1 = 2, x2 = 4, m = r.pick([2, 3]), y2 = y1 + m * (x2 - x1);
+          const S = D.slide({ label: L, trans: 'wipe' });
+          K.head(S, 'הרעיון: טיפוס : צעדים', 'הרעיון');
+          const add = K.panel(S);
+          const g = K.graph(S, { x: 1000, y: 220, w: 760, h: 600, xmax: 5, ymax: 12, ystep: 2 });
+          S.dot(g.X(x1), g.Y(y1), 14, { delay: 300 }); S.dot(g.X(x2), g.Y(y2), 14, { delay: 600 });
+          S.txt(g.X(x1) - 40, g.Y(y1) + 10, 200, 50, `(${x1}, ${y1})`, { size: 22, rtl: false, align: 'left', anim: 'fade', delay: 400 });
+          S.txt(g.X(x2) - 200, g.Y(y2) - 55, 200, 50, `(${x2}, ${y2})`, { size: 22, rtl: false, align: 'right', anim: 'fade', delay: 700 });
+          S.next(); S.line(g.X(x1), g.Y(y1), g.X(x2), g.Y(y1), { color: C.x, width: 7 });
+          S.txt(g.X(2) - 60, g.Y(y1) + 10, 200, 50, `${x2 - x1} צעדים`, { size: 24, bold: true, color: C.x, anim: 'fade', delay: 400 });
+          add([['כמה צעדים ימינה? '], [`${x2} − ${x1} = ${x2 - x1}`, C.x, true]]);
+          S.next(); S.line(g.X(x2), g.Y(y1), g.X(x2), g.Y(y2), { color: C.y, width: 7 });
+          S.txt(g.X(x2) + 12, g.Y((y1 + y2) / 2) - 25, 220, 50, `טיפסנו ${y2 - y1}`, { size: 24, bold: true, color: C.y, align: 'left', anim: 'fade', delay: 400 });
+          add([['כמה טיפסנו? '], [`${y2} − ${y1} = ${y2 - y1}`, C.y, true]]);
+          S.next(); for (let i = x1; i < x2; i++) { S.line(g.X(i), g.Y(y1 + (i - x1) * m), g.X(i + 1), g.Y(y1 + (i - x1) * m), { color: C.x, width: 4, delay: (i - x1) * 400 }); S.line(g.X(i + 1), g.Y(y1 + (i - x1) * m), g.X(i + 1), g.Y(y1 + (i + 1 - x1) * m), { color: C.line, width: 4, delay: (i - x1) * 400 + 200 }); }
+          add([['מחלקים את הטיפוס לצעדים: '], [`${y2 - y1} : ${x2 - x1} = ${m}`, C.line, true]]);
+          S.next(); S.math(140, 830, 520, 100, [['m = '], [`${y2 - y1}`, C.y], [' : '], [`${x2 - x1}`, C.x], [' = '], [String(m), C.line]], { size: 38, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+          add('השיפוע: טיפוס חלקי צעדים.');
+        }
+        const ex = (lvl, title, p1, p2, extra) => {
+          const S = D.slide({ label: L, trans: 'push' }), dx = p2[0] - p1[0], dy = p2[1] - p1[1], m = dy / dx;
+          K.head(S, title, lvl); const add = K.panel(S);
+          S.math(780, 240, 980, 90, [['A', C.x], [`(${p1[0]}, ${p1[1]})      `], ['B', C.y], [`(${p2[0]}, ${p2[1]})`]], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'fade', delay: 300 });
+          S.next(); S.txt(1500, 350, 260, 90, 'צעדים:', { size: 32, color: C.soft, valign: 'middle', anim: 'rise' }); S.math(780, 350, 700, 90, [[`${p2[0]} ${MINUS} ${p1[0]} = ${dx}`, C.x]], { size: 38, align: 'center', valign: 'middle', fill: C.panel2, anim: 'rise' });
+          add([['צעדים: x של B פחות x של A: '], [String(dx), C.x, true]]);
+          S.next(); S.txt(1500, 460, 260, 90, 'טיפוס:', { size: 32, color: C.soft, valign: 'middle', anim: 'rise' }); S.math(780, 460, 700, 90, [[`${p2[1]} ${MINUS} ${p1[1]} = `, C.y], [(dy < 0 ? MINUS : '') + Math.abs(dy), dy < 0 ? C.bad : C.y]], { size: 38, align: 'center', valign: 'middle', fill: C.panel2, anim: 'rise' });
+          add(dy < 0 ? [['טיפוס: '], [num(dy), C.bad, true], ['. מספר שלילי = ירדנו!']] : [['טיפוס: y של B פחות y של A: '], [String(dy), C.y, true]]);
+          S.next(); S.math(780, 570, 980, 100, [['m = '], [(dy < 0 ? MINUS : '') + Math.abs(dy), dy < 0 ? C.bad : C.y], [' : '], [String(dx), C.x], [' = '], [(m < 0 ? MINUS : '') + Math.abs(m), dy < 0 ? C.bad : C.line]], { size: 46, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+          add(dy < 0 ? 'שיפוע שלילי: הקו יורד, כמו מגלשה.' : 'טיפוס חלקי צעדים: זה השיפוע.');
+          if (extra) extra(S, add, m);
+        };
+        { const a = r.int(1, 2), m = r.pick([2, 3]), d = r.pick([2, 3]); ex('★ ידע', 'מה השיפוע בין שתי הנקודות?', [a, 1], [a + d, 1 + m * d]); }
+        { const a = r.int(2, 5), m = r.pick([4, 5]), d = r.pick([2, 3]), y0 = r.int(3, 9); ex('★★ יישום', 'שיפוע בלי ציור', [a, y0], [a + d, y0 + m * d]); }
+        { const m = r.pick([2, 3]), d = r.pick([2, 4]), y0 = m * d + r.int(2, 6); ex('★★★ נימוק', 'עולה או יורדת? בלי ציור', [1, y0], [1 + d, y0 - m * d]); }
+        { const m = r.pick([2, 3]), b0 = r.int(1, 5), xs = r.pick([3, 4]);
+          ex('★★★★ חשיבה', 'הנקודה C נמצאת על אותו ישר?', [0, b0], [2, b0 + 2 * m], (S, add, mm) => {
+            const xc = xs + 2, yc = b0 + xc * mm, wrongY = yc + 1, ok = r() < 0.5, yy = ok ? yc : wrongY;
+            S.next(); S.math(780, 690, 980, 90, [['C', C.purple], [`(${xc}, ${yy})  ?`]], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
+            add([['מ־A: '], [`${b0} + ${xc}·${mm} = ${yc}`, C.gold, true]]);
+            S.next(); S.txt(780, 800, 980, 80, ok ? 'כן! C על הישר ✓' : `לא. על הישר צריך ${yc}, ול־C יש ${yy}.`, { size: 30, bold: true, color: C.bg, fill: ok ? C.ok : C.bad, align: 'center', valign: 'middle', anim: 'zoom' });
+            add('בודקים אם מגיעים ל־C.');
+          }); }
+        K.textCard(D, { label: L, title: 'מה עושים היום בכיתה?', text: o.inClass || this.inClass });
+        { const a = r.int(1, 3), m = r.pick([3, 4]), d = 2;
+          const S = D.slide({ label: L, trans: 'circle' }); K.head(S, 'כרטיס יציאה', 'סיום'); S.say('ענו לבד במחברת, ואז לחצו לבדיקה עצמית.', 0);
+          S.rect(200, 220, 1600, 500, { fill: C.panel, r: 0.08, anim: 'fade', delay: 200 });
+          S.txt(260, 260, 1480, 90, [['א. מה השיפוע בין '], [`(${a}, 1)`, C.x], [' לבין '], [`(${a + d}, ${1 + m * d})`, C.y], ['?']], { size: 32, anim: 'rise', delay: 400 });
+          S.txt(260, 400, 1480, 90, 'ב. הקו עולה או יורד?', { size: 32, anim: 'rise', delay: 700 });
+          exitAnswer(S, [`א. ${m * d} : ${d} = ${m}`, 'ב. עולה (שיפוע חיובי)']); }
+        K.textCard(D, { label: L, title: 'שיעורי בית', text: o.atHome || this.atHome });
+      }
+    };
+
+    T.cross = {
+      title: 'נקודות חיתוך ושטח', short: 'נקודות חיתוך',
+      inClass: 'לב השיעור: ספר, השיעור "פונקציות קוויות ושטחים". ואחר כך משימות 1 עד 10 בדף העבודה.',
+      atHome: 'משימות 11 עד 20 בדף העבודה.\n💻 משימת מודל (חובה) של השיעור.',
+      build(D, r, o) {
+        const L = 'נקודות חיתוך · ח׳ א2';
+        const m = r.pick([2, 3]), k = r.pick([2, 3, 4]), b = m * k; // y = -m·x + b , פוגש את ציר x ב־k
+        K.cover(D, { label: L, emoji: '🎯', title: 'נקודות חיתוך', sub: 'עם הצירים · כיתה ח׳ א2',
+          why: 'איפה הקו מתחיל, ומתי הוא מגיע ל־0? למשל: כמה דלק יש בהתחלה, ומתי הוא נגמר.',
+          hook: `במכל יש ${b} ליטר. כל שעה יורדים ${m} ליטר. מתי המכל ריק?` });
+        K.list(D, { label: L, title: 'מטרות השיעור', items: ['חיתוך עם ציר y: ההתחלה (x = 0)', 'חיתוך עם ציר x: מתי מגיעים ל־0 (y = 0)', 'למצוא נקודות חיתוך מהכלל', 'לחשב שטח משולש בין הקו לצירים'] });
+        {
+          const S = D.slide({ label: L, trans: 'wipe' });
+          K.head(S, 'הרעיון: איפה מתחילים, ומתי נגמר?', 'הרעיון');
+          const add = K.panel(S);
+          const g = K.graph(S, { x: 1000, y: 220, w: 760, h: 600, xmax: k + 1, ymax: b + 2, ystep: 2, xl: 'שעות', yl: 'ליטר' });
+          S.line(g.X(0), g.Y(b), g.X(k), g.Y(0), { color: C.bad, width: 5, delay: 300 });
+          S.next(); S.dot(g.X(0), g.Y(b), 15, { fill: C.purple }); S.txt(g.X(0) + 20, g.Y(b) - 30, 300, 60, [[`(0, ${b})`, C.purple, true]], { size: 26, rtl: false, align: 'left', anim: 'zoom', delay: 300 });
+          add([['על ציר y תמיד '], ['x = 0', C.x, true], ['. ההתחלה: '], [String(b), C.purple, true]]);
+          S.next(); for (let i = 0; i < k; i++) { S.line(g.X(i), g.Y(b - i * m), g.X(i + 1), g.Y(b - i * m), { color: C.x, width: 5, delay: i * 500 }); S.line(g.X(i + 1), g.Y(b - i * m), g.X(i + 1), g.Y(b - (i + 1) * m), { color: C.bad, width: 5, delay: i * 500 + 250 }); }
+          add([['כל צעד יורדים '], [String(m), C.bad, true], ['. כמה צעדים עד 0?']]);
+          S.next(); S.dot(g.X(k), g.Y(0), 15, { fill: C.gold }); S.txt(g.X(k) - 40, g.Y(0) - 70, 200, 50, `(${k}, 0)`, { size: 26, bold: true, color: C.gold, rtl: false, anim: 'zoom', delay: 300 });
+          add([['על ציר x תמיד '], ['y = 0', C.y, true], ['. '], [`${b} : ${m} = ${k}`, C.gold, true], [' צעדים']]);
+          S.next(); S.math(140, 830, 520, 100, [[`${MINUS}${m}·x + ${b} = 0`]], { size: 40, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+          add([['בחשבון: שמים '], ['y = 0', C.y, true], [' ופותרים. '], ['x = ' + k, C.gold, true]]);
+        }
+        // ★ קוראים מהגרף
+        { const k2 = r.pick([3, 4]), b2 = r.pick([4, 6, 8]);
+          const S = D.slide({ label: L, trans: 'push' }); K.head(S, 'קוראים נקודות חיתוך מהגרף', '★ ידע'); const add = K.panel(S);
+          const g = K.graph(S, { x: 1000, y: 220, w: 760, h: 600, xmax: 5, ymax: 10, ystep: 2 });
+          S.line(g.X(0), g.Y(b2), g.X(k2), g.Y(0), { color: C.line, width: 5, delay: 300 });
+          S.next(); S.dot(g.X(0), g.Y(b2), 14, { fill: C.purple }); add([['פוגש את ציר y: '], [`(0, ${b2})`, C.purple, true]]);
+          S.next(); S.dot(g.X(k2), g.Y(0), 14, { fill: C.gold }); add([['פוגש את ציר x: '], [`(${k2}, 0)`, C.gold, true]]);
+          add('בנקודה על ציר, אחד המספרים תמיד 0.'); }
+        // ★★ מהכלל
+        { const mm = r.pick([2, 3, 4]), kk = r.pick([2, 3, 5]), bb = mm * kk;
+          const S = D.slide({ label: L, trans: 'push' }); K.head(S, 'נקודות חיתוך מהכלל', '★★ יישום'); const add = K.panel(S);
+          S.math(780, 240, 980, 100, [['y = ' + MINUS + mm + '·x + '], [String(bb), C.purple]], { size: 46, align: 'center', valign: 'middle', fill: C.panel2, anim: 'fade', delay: 300 });
+          S.next(); S.math(780, 370, 980, 90, [['x = 0  →  y = '], [String(bb), C.purple]], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'rise' }); add([['ציר y: שמים 0 במקום x. נקודה '], [`(0, ${bb})`, C.purple, true]]);
+          S.next(); S.math(780, 480, 980, 90, [[`${MINUS}${mm}·x + ${bb} = 0  →  x = `], [String(kk), C.gold]], { size: 40, align: 'center', valign: 'middle', fill: C.panel2, anim: 'rise' }); add([['ציר x: שמים 0 במקום y. נקודה '], [`(${kk}, 0)`, C.gold, true]]);
+          add('מה שעל הציר מקבל 0.'); }
+        // ★★★ אוריינות: סיפור
+        { const L0 = r.pick([600, 800, 1200]), per = r.pick([100, 200]);
+          const S = D.slide({ label: L, trans: 'push' }); K.head(S, `בכרטיס ${L0} ₪. כל שבוע מוציאים ${per} ₪`, '★★★ נימוק'); const add = K.panel(S);
+          S.next(); S.math(780, 250, 980, 100, [['y = ' + MINUS + per + '·x + '], [String(L0), C.purple]], { size: 44, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' }); add('בכל שבוע יורדים, לכן השיפוע שלילי.');
+          S.next(); add([['ציר y: '], [String(L0), C.purple, true], [' ₪, הכסף בהתחלה.']]);
+          S.next(); add([['ציר x: אחרי '], [`${L0} : ${per} = ${L0 / per}`, C.gold, true], [' שבועות הכסף נגמר.']]);
+          S.txt(780, 400, 980, 90, `נקודות החיתוך מספרות את הסיפור: מתחילים עם ${L0} ₪, ונגמר אחרי ${L0 / per} שבועות.`, { size: 28, anim: 'rise', delay: 300 }); }
+        // ★★★★ שטח משולש (מפמ״ר)
+        { const mm = r.pick([2, 3]), kk = r.pick([2, 4]), bb = mm * kk;
+          const S = D.slide({ label: L, trans: 'push' }); K.head(S, 'שטח המשולש בין הקו לצירים', '★★★★ חשיבה'); const add = K.panel(S);
+          const g = K.graph(S, { x: 1000, y: 220, w: 760, h: 600, xmax: kk + 1, ymax: bb + 2, ystep: 2 });
+          S.line(g.X(0), g.Y(bb), g.X(kk), g.Y(0), { color: C.line, width: 5, delay: 300 });
+          S.math(1000, 160, 760, 60, [['y = ' + MINUS + mm + '·x + ' + bb]], { size: 30, align: 'center', anim: 'fade', delay: 300 });
+          S.next(); S.dot(g.X(0), g.Y(bb), 13, { fill: C.purple }); S.dot(g.X(kk), g.Y(0), 13, { fill: C.gold, delay: 300 }); add([['חיתוכים: '], [`(0, ${bb})`, C.purple, true], [' ו־'], [`(${kk}, 0)`, C.gold, true]]);
+          S.next(); S.line(g.X(0), g.Y(0), g.X(kk), g.Y(0), { color: C.gold, width: 8 }); S.line(g.X(0), g.Y(0), g.X(0), g.Y(bb), { color: C.purple, width: 8, delay: 300 });
+          add([['בסיס על ציר x: '], [String(kk), C.gold, true], ['. גובה על ציר y: '], [String(bb), C.purple, true]]);
+          S.next(); S.math(140, 830, 520, 100, [[`${kk}·${bb} : 2 = `], [String(kk * bb / 2), C.line]], { size: 44, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+          add('שטח משולש: בסיס כפול גובה, חלקי 2.'); }
+        K.textCard(D, { label: L, title: 'מה עושים היום בכיתה?', text: o.inClass || this.inClass });
+        { const mm = r.pick([2, 4]), kk = 3, bb = mm * kk;
+          const S = D.slide({ label: L, trans: 'circle' }); K.head(S, 'כרטיס יציאה', 'סיום'); S.say('ענו לבד במחברת, ואז לחצו לבדיקה עצמית.', 0);
+          S.rect(200, 220, 1600, 500, { fill: C.panel, r: 0.08, anim: 'fade', delay: 200 });
+          S.math(260, 250, 1480, 90, [['y = ' + MINUS + mm + '·x + ' + bb]], { size: 38, align: 'right', anim: 'rise', delay: 300 });
+          S.txt(260, 360, 1480, 90, 'א. איפה הקו חותך את ציר y?', { size: 32, anim: 'rise', delay: 500 });
+          S.txt(260, 470, 1480, 90, 'ב. איפה הקו חותך את ציר x?', { size: 32, anim: 'rise', delay: 800 });
+          S.txt(260, 580, 1480, 90, 'ג. מה שטח המשולש בין הקו לצירים?', { size: 32, anim: 'rise', delay: 1100 });
+          exitAnswer(S, [`א. (0, ${bb})`, `ב. (${kk}, 0)`, `ג. ${kk * bb / 2}`]); }
+        K.textCard(D, { label: L, title: 'שיעורי בית', text: o.atHome || this.atHome });
+      }
+    };
+
     // שיעורים שיתווספו בשלבים הבאים (מופיעים במחולל כ"בקרוב")
-    T.soon = ['נקודות חיתוך עם הצירים', 'מציאת משוואת ישר', 'אנליטית: שטח משולש'];
+    T.soon = ['מציאת משוואת ישר מנקודה ושיפוע'];
 
     // בניית מצגת שבועית: שקופית שער לכל שיעור + השיעורים
     T.buildDeck = async function (E2, keys, o) {
