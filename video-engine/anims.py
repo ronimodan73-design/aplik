@@ -146,8 +146,8 @@ def think(p):
     secs = int(p.get("seconds", 10))
     css = """.q{position:absolute;top:150px;left:140px;right:140px;text-align:center;font-size:76px;font-weight:800;line-height:1.3}
 .h{position:absolute;top:50px;width:100%;text-align:center;font-size:58px;font-weight:800;color:#ffd166;letter-spacing:2px}
-.num{position:absolute;top:560px;width:100%;text-align:center;font-size:170px;font-weight:800;direction:ltr}"""
-    return head(css) + f"""<div class="h">✋ עצרו וחשבו</div><div class="q">{heb(p.get('question',''))}</div>
+.num{position:absolute;top:560px;left:660px;right:660px;text-align:center;font-size:170px;font-weight:800;direction:ltr}"""
+    return head(css) + _bg(p) + f"""<div class="h">✋ עצרו! מה אתם חושבים?</div><div class="q">{heb(p.get('question',''))}</div>
 <svg width="1920" height="1080" style="position:absolute;left:0;top:0">
 <circle cx="960" cy="680" r="190" fill="none" stroke="#2b3245" stroke-width="26"/>
 <circle id="ring" cx="960" cy="680" r="190" fill="none" stroke="#2a9d8f" stroke-width="26" stroke-linecap="round"
@@ -301,7 +301,7 @@ BUILDERS["proof_rearrange"] = proof_rearrange
 def _bg(p, dim=0.55, blur=6):
     f = p.get("bg")
     if not f: return ""
-    return (f"<img src='file://{f}' style='position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;"
+    return (f"<img src='file://{f}' style='position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;"
             f"filter:blur({blur}px) brightness({dim}) saturate(.7)'>"
             "<div style='position:absolute;inset:0;background:radial-gradient(circle at 60% 45%,rgba(255,209,102,.10),rgba(0,0,0,.35))'></div>")
 
@@ -428,6 +428,7 @@ def stats_bars(p):
 .nt{font-size:46px;font-weight:800;white-space:nowrap;background:rgba(8,10,16,.72);border:4px solid;border-radius:20px;padding:10px 28px;opacity:0}"""
     def _col(n):
         for k in ("ממוצע", "חציון", "שכיחות", "שכיח", "קיצוני"):
+            if k == "קיצוני" and "אין ערך קיצוני" in n: return "rgba(255,255,255,.35)"
             if k in n: return {"ממוצע": "#4cc9f0", "חציון": "#b388ff", "שכיחות": "#2ec4b6", "שכיח": "#2ec4b6", "קיצוני": "#ff6b6b"}[k]
         return "rgba(255,255,255,.35)"
     nts = "".join(f"<div class='nt' id='n{i}' style='border-color:{_col(n)}'>{heb(n)}</div>" for i, n in enumerate(notes))
@@ -436,7 +437,7 @@ def stats_bars(p):
 <script>{COMMON_JS}
 const D={json.dumps(data, ensure_ascii=False)};const S=document.getElementById('s'),NS='http://www.w3.org/2000/svg';
 function el(n,a,p=S){{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}}
-const V=D.vals,N=V.length,MX=Math.max(...V),X0=110,X1=980,BY=900,TOP=330,BW=Math.min(120,(X1-X0)/N*0.62);
+const V=D.vals,N=V.length,MX=Math.max(...V),X0=110,X1=920,BY=900,TOP=330,BW=Math.min(120,(X1-X0)/N*0.62);
 const sx=i=>X0+(i+0.5)*(X1-X0)/N, h=v=>(BY-TOP)*v/MX;
 const order=V.map((v,i)=>i).sort((a,b)=>V[a]-V[b]);const rank=[];order.forEach((o,r)=>rank[o]=r);
 const cnt={{}};V.forEach(v=>cnt[v]=(cnt[v]||0)+1);const MODE=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
@@ -444,15 +445,16 @@ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const med=a=>{{const s=[...a].sort((x,y)=>x-y),m=s.length;return m%2?s[(m-1)/2]:(s[m/2-1]+s[m/2])/2}};
 const big=V.indexOf(MX),rest=V.filter((v,i)=>i!=big);const OUT=MX>2*med(V)+5;  // אדום רק לערך קיצוני אמיתי
 el('line',{{x1:X0-30,y1:BY,x2:X1+30,y2:BY,stroke:'#f5f1e8','stroke-width':5}});
-const bars=V.map((v,i)=>{{const g=el('g',{{}});
- const r=el('rect',{{x:-BW/2,y:0,width:BW,height:0,rx:10,fill:'#d9dee8',stroke:'#fff','stroke-width':3}},g);
- const t=el('text',{{x:0,y:0,'text-anchor':'middle','font-size':54,'font-weight':800,fill:'#fff','font-family':'A'}},g);t.textContent=v;
- const c=el('circle',{{cx:0,cy:BY+52,r:30,fill:'#2b3245'}},g);
- const u=el('text',{{x:0,y:BY+68,'text-anchor':'middle','font-size':40,'font-weight':800,fill:'#b9c3d6','font-family':'A'}},g);u.textContent=i+1;
- return {{g,r,t,c,u}}}});
 const mline=el('line',{{x1:X0-30,x2:X1+30,stroke:'#4cc9f0','stroke-width':7,'stroke-dasharray':'22 14',opacity:0}});
 const mtxt=el('text',{{x:X1+40,'font-size':52,'font-weight':800,fill:'#4cc9f0',opacity:0,'font-family':'A'}});
 const dline=el('line',{{y1:TOP-40,y2:BY+10,stroke:'#b388ff','stroke-width':7,opacity:0}});
+const ghosts=V.map((v,i)=>el('rect',{{x:sx(i)-BW/2,y:BY-h(v),width:BW,height:h(v),rx:10,fill:'none',stroke:(i==V.indexOf(MX)&&MX>2*med(V)+5)?'#ff6b6b':'#d9dee8','stroke-width':4,'stroke-dasharray':'12 10',opacity:0}}));
+const bars=V.map((v,i)=>{{const g=el('g',{{}});
+ const r=el('rect',{{x:-BW/2,y:0,width:BW,height:0,rx:10,fill:'#d9dee8',stroke:'#fff','stroke-width':3}},g);
+ const t=el('text',{{x:0,y:0,'text-anchor':'middle','font-size':54,'font-weight':800,fill:'#fff','font-family':'A',stroke:'#0b0c10','stroke-width':16,'stroke-linejoin':'round','paint-order':'stroke'}},g);t.textContent=v;
+ const c=el('circle',{{cx:0,cy:BY+52,r:30,fill:'#2b3245'}},g);
+ const u=el('text',{{x:0,y:BY+68,'text-anchor':'middle','font-size':40,'font-weight':800,fill:'#b9c3d6','font-family':'A'}},g);u.textContent=i+1;
+ return {{g,r,t,c,u}}}});
 const T0=1.6,PH=3.0,NAT=T0+D.phases.length*PH+1.2;window.NATURAL=NAT;
 window.EVENTS=[[0.3,'whoosh']].concat(D.phases.map((p,k)=>[T0+k*PH,p=='remove'?'whoosh':(p=='note'?'pop':'ding')]));
 const at=name=>{{const k=D.phases.indexOf(name);return k<0?1e9:T0+k*PH}};
@@ -466,9 +468,10 @@ window.draw=function(t){{
  const mv=mean(V)+(mean(rest)-mean(V))*ur,my=BY-h(mv);
  mline.setAttribute('y1',my);mline.setAttribute('y2',my);mline.setAttribute('opacity',clamp((t-at('mean'))/0.5));
  mtxt.setAttribute('y',my+16);mtxt.textContent=(Math.round(mv*10)/10);mtxt.setAttribute('opacity',clamp((t-at('mean'))/0.5));
- const md=t>=at('remove')?null:null;
+ ghosts.forEach(r=>r.setAttribute('opacity',0.8*clamp((t-at('level')-1.0)/0.6)));
  const m=N%2?sx((N-1)/2):(sx(N/2-1)+sx(N/2))/2;
- dline.setAttribute('x1',m);dline.setAttribute('x2',m);dline.setAttribute('opacity',clamp((t-at('median'))/0.5)*(1-ur));
+ const n2=N-1,m2=n2%2?sx((n2-1)/2):(sx(n2/2-1)+sx(n2/2))/2,mm=m+(m2-m)*ur;
+ dline.setAttribute('x1',mm);dline.setAttribute('x2',mm);dline.setAttribute('opacity',clamp((t-at('median'))/0.5));
  D.phases.forEach((p,k)=>{{const e=document.getElementById('n'+k);if(e){{const u=clamp((t-T0-k*PH)/0.4);e.style.opacity=u;
   e.style.transform=`translateY(${{20*(1-ease(u))}}px)`}}}});
 }};</script></body></html>"""
@@ -483,8 +486,8 @@ def concept(p):
     """term: המושג. meaning: משפט אחד פשוט. example: דוגמה (ביטוי בין [[ ]]). icon: אימוג'י. color: אופציונלי (ברירת מחדל לפי המושג)."""
     col = p.get("color") or CONCEPT_COLORS.get(p["term"], "#ffd166")
     css = f""".k{{position:absolute;top:120px;width:100%;text-align:center;font-size:44px;font-weight:800;color:#b9c3d6;letter-spacing:2px}}
-.ic{{position:absolute;top:190px;width:100%;text-align:center;font-size:130px}}
-.t{{position:absolute;top:350px;width:100%;text-align:center;font-size:150px;font-weight:800;color:{col}}}
+.ic{{position:absolute;top:190px;left:300px;right:300px;text-align:center;font-size:130px}}
+.t{{position:absolute;top:350px;left:200px;right:200px;text-align:center;font-size:150px;font-weight:800;color:{col}}}
 .u{{position:absolute;top:540px;left:50%;height:12px;border-radius:8px;background:{col};transform:translateX(-50%)}}
 .mn{{position:absolute;top:600px;left:200px;right:200px;text-align:center;font-size:72px;font-weight:800;line-height:1.25}}
 .ex{{position:absolute;top:820px;left:200px;right:200px;text-align:center;font-size:58px;font-weight:800;color:{col}}}"""

@@ -27,9 +27,12 @@ def check(ep):
     why_at = None
     for s in S:
         d = s.get("min_sec", 5 if s["type"] != "ask" else 7)
-        txt = " ".join([s.get("term", ""), s.get("caption", ""), (s.get("bubble") or {}).get("text", ""), s.get("text", ""), s.get("meaning", "")])
+        txt = " ".join([s.get("term", ""), s.get("sub", ""), s.get("caption", ""), (s.get("bubble") or {}).get("text", ""), s.get("text", ""), s.get("meaning", "")])
         if why_at is None and "למה צריך" in txt: why_at = t
         if s["type"] == "concept": introduced.add(s["term"])
+        for line in [s.get("title", "")] + list(s.get("notes", [])):   # מושג שמוגדר בתוך הסיפור: "ממוצע = ..."
+            for term in TERMS:
+                if line.strip().startswith(term + " ="): introduced.add(term)
         for k in ("caption",):
             if words(s.get(k)) > 12: bad.append(f"{s['id']}: כתובית ארוכה ({words(s.get(k))} מילים)")
         if s.get("bubble") and words(s["bubble"]["text"]) > 12: bad.append(f"{s['id']}: בועה ארוכה")
