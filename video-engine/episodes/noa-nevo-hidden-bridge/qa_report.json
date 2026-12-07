@@ -1,0 +1,223 @@
+{
+ "video": {
+  "ok": true,
+  "size": "1920x1080",
+  "audio": true,
+  "seconds": 121.9,
+  "decode_errors": "",
+  "mean_volume_db": -19.7
+ },
+ "math": {
+  "ok": true,
+  "problems": []
+ },
+ "gif": {
+  "ok": true,
+  "frames": 138,
+  "size_mb": 3.28
+ },
+ "vertical": {
+  "ok": true,
+  "size": "1080x1920",
+  "audio": true,
+  "seconds": 121.9,
+  "decode_errors": "",
+  "mean_volume_db": -19.7
+ },
+ "voice": {
+  "ok": true,
+  "average_match": 0.93,
+  "scenes": [
+   {
+    "scene": "s01",
+    "source": "tts",
+    "match": 0.88,
+    "said": "העיר הטבועה. המים עולים, והשער האחרון מתחיל להיסגר.",
+    "heard": "העיר התבואה, המים עולים והשער האחרון מתחיל להיסגר."
+   },
+   {
+    "scene": "s02",
+    "source": "tts",
+    "match": 1.0,
+    "said": "לנועה ולנבו יש רק דרך אחת החוצה: גשר אל הקשת המוארת.",
+    "heard": "לנועה ולנבו יש רק דרך אחת החוצה גשר אל הקשת המוארת."
+   },
+   {
+    "scene": "s03",
+    "source": "tts",
+    "match": 0.83,
+    "said": "הסף של הקשת נמצא שמונה מטרים מעל הרציף, ושישה מטרים ממנו לרוחב.",
+    "heard": "הסף של הקשת נמצא 8 מטרים מעל הרציף ו-6 מטרים ממנו לרוחב."
+   },
+   {
+    "scene": "s04",
+    "source": "tts",
+    "match": 1.0,
+    "said": "הקורה צריכה לעלות באלכסון: מהרציף, ישר אל הסף.",
+    "heard": "הקורה צריכה לעלות באלכסון מהרציף ישר אל הסף."
+   },
+   {
+    "scene": "s05",
+    "source": "tts",
+    "match": 0.89,
+    "said": "על הרציף שלוש קורות: עשרה, שתים עשרה וארבע עשרה מטרים. יש להם כוח להרים רק אחת. נחשו בלב.",
+    "heard": "על הרציף שלוש קורות עשרה, 12 ו-14 מטרים. יש להם כוח להרים רק אחת. נחשו בלב."
+   },
+   {
+    "scene": "s06",
+    "source": "tts",
+    "match": 0.69,
+    "said": "נבו בטוח: שש ועוד שמונה, ארבע עשרה. הוא כבר מושיט יד לקורה הארוכה.",
+    "heard": "נבו בטוח 6 ועוד 8, 14. הוא כבר מושיט יד לקורה הארוכה."
+   },
+   {
+    "scene": "s07",
+    "source": "tts",
+    "match": 1.0,
+    "said": "רגע. זו בדיוק הטעות שרוב האנשים עושים.",
+    "heard": "רגע, זו בדיוק הטעות שרוב האנשים עושים."
+   },
+   {
+    "scene": "s09",
+    "source": "tts",
+    "match": 0.85,
+    "said": "נועה עוצרת. ללכת לאורך הרציף, ואז לטפס למעלה. זה באמת ארבע עשרה מטרים.",
+    "heard": "נועה עוצרת. ללכת לאורך הרציף, ואז לטפס למעלה. זה באמת 14 מטרים?"
+   },
+   {
+    "scene": "s10",
+    "source": "tts",
+    "match": 1.0,
+    "said": "אבל הקורה לא עושה עיקוף. היא הולכת ישר, בקיצור דרך. וקיצור דרך תמיד קצר מהעיקוף.",
+    "heard": "אבל הקורה לא עושה עיקוף, היא הולכת ישר בקיצור דרך, וקיצור דרך תמיד קצר מהעיקוף."
+   },
+   {
+    "scene": "s11",
+    "source": "tts",
+    "match": 1.0,
+    "said": "על המכשיר העתיק יש ריבוע על כל צלע. נועה מבינה למה.",
+    "heard": "על המכשיר העתיק יש ריבוע על כל צלע. נועה מבינה למה."
+   },
+   {
+    "scene": "s12",
+    "source": "tts",
+    "match": 1.0,
+    "said": "ריבוע על השש: שלושים ושש משבצות. על השמונה: שישים וארבע. ביחד מאה. הריבוע על הקורה מכיל בדיוק מאה.",
+    "heard": "ריבוע על השש שלושים ושש משבצות, על השמונה שישים וארבע, ביחד מאה. הריבוע על הקורה מכיל בדיוק מאה."
+   },
+   {
+    "scene": "s13",
+    "source": "tts",
+    "match": 0.82,
+    "said": "איזה מספר כפול עצמו נותן מאה? עשר. הקורה באורך עשרה מטרים.",
+    "heard": "איזה מספר כפול עצמו נותן 100? 10, הקורה באורך עשרה מטרים."
+   },
+   {
+    "scene": "s14",
+    "source": "tts",
+    "match": 1.0,
+    "said": "נועה ונבו מרימים את קורת העשרה, והיא ננעלת בדיוק בסף.",
+    "heard": "נועה ונבו מרימים את קורת העשרה, והיא ננעלת בדיוק בסף."
+   },
+   {
+    "scene": "s15",
+    "source": "tts",
+    "match": 1.0,
+    "said": "מכל זווית שמסתכלים, הקורה היא הצלע הארוכה, מול הזווית הישרה. קוראים לה יתר.",
+    "heard": "מכל זווית שמסתכלים, הקורה היא הצלע הארוכה מול הזווית הישרה. קוראים לה יתר."
+   },
+   {
+    "scene": "s16",
+    "source": "tts",
+    "match": 1.0,
+    "said": "הגשר פתוח. הם עוברים, רגע לפני שהשער נסגר.",
+    "heard": "הגשר פתוח. הם עוברים רגע לפני שהשער נסגר."
+   },
+   {
+    "scene": "s17",
+    "source": "tts",
+    "match": 0.8,
+    "said": "ארבע עשרה היה ארוך מדי. קיצור הדרך תמיד קצר מהעיקוף.",
+    "heard": "14 היה ארוך מדי. קיצור הדרך תמיד קצר מהעיקוף."
+   },
+   {
+    "scene": "s18",
+    "source": "tts",
+    "match": 1.0,
+    "said": "במשולש ישר זווית: בונים ריבוע על כל ניצב, מחברים, ומחפשים איזה מספר כפול עצמו נותן את הסכום.",
+    "heard": "במשולש ישר זווית בונים ריבוע על כל ניצב, מחברים, ומחפשים איזה מספר כפול עצמו נותן את הסכום."
+   }
+  ]
+ },
+ "player": {
+  "ok": true,
+  "phone": {
+   "errors": [],
+   "rtl": "rtl",
+   "canPlay": "probably",
+   "film_playing": true,
+   "film_no_stop_at_decision": true,
+   "practice_after_film": true,
+   "practice": [
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    }
+   ],
+   "end_score": "סיימתם! 0 / 4 בניסיון ראשון.",
+   "story_paused_at_choice": true,
+   "branch_playing": true,
+   "back_to_choice_with_hint": true,
+   "story_resumed": true,
+   "log_rows": 10,
+   "teacher_table": 4,
+   "passed": true
+  },
+  "desktop": {
+   "errors": [],
+   "rtl": "rtl",
+   "canPlay": "probably",
+   "film_playing": true,
+   "film_no_stop_at_decision": true,
+   "practice_after_film": true,
+   "practice": [
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    },
+    {
+     "wrong_hint_specific": true,
+     "next_after_correct": true
+    }
+   ],
+   "end_score": "סיימתם! 0 / 4 בניסיון ראשון.",
+   "story_paused_at_choice": true,
+   "branch_playing": true,
+   "back_to_choice_with_hint": true,
+   "story_resumed": true,
+   "log_rows": 10,
+   "teacher_table": 4,
+   "passed": true
+  }
+ }
+}
