@@ -26,6 +26,7 @@ html,body{height:100%;background:#0A1322;color:#F5F1E8;font-family:Arial,"Segoe 
 </style>
 </head>
 <body>
+<div id="go" style="position:fixed;inset:0;z-index:9;background:rgba(10,19,34,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer"><div style="font-size:90px">🔊</div><div style="font-size:30px;font-weight:800;color:#FFD166">לחצו כאן כדי להתחיל עם קול</div><div style="font-size:18px;color:#B9C3D6">המצגת מסבירה כל שלב בקול. כדאי להגביר את הווליום.</div></div>
 <div id="rot" hidden>📱 סובבו את הטלפון לרוחב כדי לראות גדול</div>
 <div id="wrap"><div id="stage" aria-live="polite"></div></div>
 <div id="bar">
@@ -36,8 +37,8 @@ html,body{height:100%;background:#0A1322;color:#F5F1E8;font-family:Arial,"Segoe 
   <button id="auto" aria-label="ניגון אוטומטי">⏯️</button>
   <button id="fs" aria-label="מסך מלא">⛶</button>
 </div>
-<script src="engine.js?v=1796629262"></script>
-<script src="topics/linear.js?v=1796629262"></script>
+<script src="engine.js?v=1796629578"></script>
+<script src="topics/linear.js?v=1796629578"></script>
 <script>
 const T = window.RoniTopicsLinear, E = window.RoniPPT;
 const P = new URLSearchParams(location.search);
@@ -117,8 +118,9 @@ addEventListener('resize', fit);
 (async () => {
   D = await T.buildDeck(E, keys.length ? keys : ['function'], { seed: +(P.get('s') || 1) });
   maxSt = D.slides.map(S => S.anims.reduce((m, a) => Math.max(m, a.step), 0));
-  fit(); draw(true);
+  fit(); draw(false);
 })();
+document.getElementById('go').onclick = () => { document.getElementById('go').remove(); st = 0; draw(true); };
 stage.onclick = next; $('next').onclick = next; $('prev').onclick = prev;
 $('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn && SS) SS.cancel(); };
 $('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); if (auto) next(); else clearTimeout(timer); };

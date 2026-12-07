@@ -38,6 +38,13 @@
   <h1>מחולל מצגות מונפשות</h1>
   <p class="sub">כיתה ח׳ א2 · פונקציה קווית · פאוורפוינט עם אנימציות אמיתיות</p>
 
+  <div class="card" style="border:3px solid #4CC9F0">
+    <h2>🔊 מצגת עם קול</h2>
+    <p style="margin:0 0 10px">בוחרים שיעורים למטה, ואז:</p>
+    <div class="row"><button id="watch" style="background:#4CC9F0;color:#0F1B2D;flex:1;min-width:200px">▶ לצפות ולשמוע עכשיו</button>
+    <button id="talk" style="background:#22344F;color:#F5F1E8">📤 לשלוח לתלמידים</button></div>
+  </div>
+
   <div class="card">
     <h2>1. בוחרים שיעורים</h2>
     <div id="topics"></div>
@@ -49,13 +56,10 @@
   </div>
 
   <div class="card">
-    <h2>3. יוצרים את המצגת</h2>
+    <h2>3. קובץ פאוורפוינט להקרנה בכיתה (בלי קול)</h2>
     <div class="row">
       <button id="go">✨ צרי מצגת</button>
       <button id="dice" title="אותו שיעור עם מספרים אחרים">🎲 מספרים חדשים</button>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <button id="talk" style="background:#4CC9F0;color:#0F1B2D;flex:1;min-width:230px">🔊 מצגת מדברת לתלמידים (קישור)</button>
     </div>
     <div class="row" id="after" hidden style="margin-top:12px">
       <button id="share" style="background:#25D366;color:#0F1B2D;flex:1;min-width:230px">📤 שליחה לוואטסאפ / שמירה בדרייב</button>
@@ -78,10 +82,10 @@
   <footer>ערכה: רוני מודן · שחקים</footer>
 </main>
 
-<script src="lib/jszip.min.js?v=1796629262"></script>
-<script src="lib/pptxgen.bundle.js?v=1796629262"></script>
-<script src="engine.js?v=1796629262"></script>
-<script src="topics/linear.js?v=1796629262"></script>
+<script src="lib/jszip.min.js?v=1796629578"></script>
+<script src="lib/pptxgen.bundle.js?v=1796629578"></script>
+<script src="engine.js?v=1796629578"></script>
+<script src="topics/linear.js?v=1796629578"></script>
 <script>
 (function () {
   const T = window.RoniTopicsLinear, E = window.RoniPPT;
@@ -140,6 +144,11 @@
     $('msg').className = 'ok'; $('msg').textContent = '✓ הקובץ נשמר בתיקיית ההורדות.';
   };
   // קישור למצגת המדברת: אותם שיעורים ואותם מספרים, נפתח בכל טלפון בלי התקנה
+  $('watch').onclick = () => {
+    const keys = [...box.querySelectorAll('input:checked')].map(i => i.value);
+    if (!keys.length) { $('msg').className = 'bad'; $('msg').textContent = 'צריך לבחור לפחות שיעור אחד.'; return; }
+    location.href = 'play.html?k=' + keys.join(',') + '&s=' + seed;
+  };
   $('talk').onclick = async () => {
     const keys = [...box.querySelectorAll('input:checked')].map(i => i.value);
     if (!keys.length) { $('msg').className = 'bad'; $('msg').textContent = 'צריך לבחור לפחות שיעור אחד.'; return; }
