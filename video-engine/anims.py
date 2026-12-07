@@ -13,13 +13,24 @@ def head(extra_css=""):
 html,body{{width:1920px;height:1080px;overflow:hidden}}
 body{{font-family:A,sans-serif;direction:rtl;background:radial-gradient(circle at 50% 35%,#1b2233,#07090d);color:#f5f1e8}}
 .m{{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800}}
+.fr{{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.05;margin:0 .12em}}
+.fr .nu{{padding:0 .15em .04em;border-bottom:.08em solid currentColor}}
+.fr .de{{padding:.04em .15em 0}}
 .title{{position:absolute;top:70px;width:100%;text-align:center;font-size:64px;font-weight:800}}
 {extra_css}</style></head><body>"""
 
+import re as _re
+_FR = _re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)(?![\d.])")
+
+def math_span(m):
+    """תוכן [[ ]]: שבר a/b נכתב תמיד כשבר אמיתי – מונה מעל קו השבר, מכנה מתחתיו."""
+    m = _FR.sub(r'<span class="fr"><span class="nu">\1</span><span class="de">\2</span></span>', m)
+    return '<span class="m">' + m + '</span>'
+
 def heb(text):
-    """טקסט עברי; ביטויים בין [[ ]] נכתבים משמאל לימין."""
+    """טקסט עברי; ביטויים בין [[ ]] נכתבים משמאל לימין, ושברים a/b נכתבים כשבר אמיתי."""
     t = html.escape(text or "").replace("\n", "<br>")
-    return t.replace("[[", '<span class="m">').replace("]]", "</span>")
+    return _re.sub(r"\[\[(.*?)\]\]", lambda x: math_span(x.group(1)), t, flags=_re.S)
 
 COMMON_JS = """
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -185,7 +196,7 @@ window.draw=function(t){{const g=clamp(t/0.5);
 def karaoke_state(words, active):
     spans = "".join(f"<span style='color:{'#ffd166' if i == active else '#fff'}'>{w}</span> "
                     for i, w in enumerate(words))
-    spans = spans.replace("[[", '<span class="m">').replace("]]", "</span>")
+    spans = _re.sub(r"\[\[(.*?)\]\]", lambda x: math_span(x.group(1)), spans, flags=_re.S)
     return head().replace("background:radial-gradient(circle at 50% 35%,#1b2233,#07090d)", "background:transparent") + \
         f"""<div style="position:absolute;bottom:60px;width:100%;text-align:center">
 <span style="display:inline-block;font-size:58px;font-weight:800;background:rgba(8,10,16,.72);border:2px solid rgba(255,209,102,.55);box-shadow:0 0 30px rgba(255,209,102,.25);padding:14px 46px;border-radius:22px;max-width:1700px">{spans}</span></div></body></html>"""
