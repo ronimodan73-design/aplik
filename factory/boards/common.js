@@ -29,8 +29,9 @@ function xLeft(lines){ const k=lines.findIndex(l=>!l.div && l.R && _hasV(l.R) &&
 function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-weight":700,direction:"ltr","text-anchor":anchor,opacity:op});
   for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); sp.textContent=s; } return t; }
 function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
-function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.55;
-  el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"var(--muted)",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"var(--muted)",opacity:.5}); }
+function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
+  const g=el("g",{transform:`translate(${x} ${y}) rotate(32)`}); el("path",{d:"M-3,-7 L3,-7 L1.5,0 L-1.5,0 Z",fill:"#1F2A44"},g);
+  el("rect",{x:-7,y:-50,width:14,height:44,rx:4,fill:"#2F6FD6"},g); el("rect",{x:-7,y:-60,width:14,height:12,rx:4,fill:"#1F2A44"},g); el("rect",{x:-7,y:-30,width:14,height:4,fill:"#fff",opacity:.6},g); }
 function solve(t,lines,o){ XSH=0; if(X_LEFT) lines=xLeft(lines); if(XL_PROBE) return; const _sv=[FS,DY,Y1]; if(o){ FS=o.fs||FS; DY=o.dy||DY; Y1=o.y0||Y1; } if(XSH) DY=Math.round(DY*0.86); try{ solve0(t,lines); } finally { FS=_sv[0]; DY=_sv[1]; Y1=_sv[2]; } }
 function solve0(t,lines){ let card=null;
   const YS=[]; lines.reduce((y,ln,i)=>{ if(ln.div) y+=FS*0.5; YS.push(y); return y+(ln.under?DY+FS*(ln.marks?0.95:0.75):ln.div?DY+FS*0.9:DY); },Y1-(lines.some(l=>l.under)?5:0));
@@ -63,6 +64,7 @@ function solve0(t,lines){ let card=null;
   HC(800,88,"מה עשינו?",{"font-size":25,"font-weight":700,fill:XC});
   el("line",{x1:690,y1:258,x2:910,y2:258,stroke:"var(--grid)","stroke-width":2});
   HC(800,296,"למה?",{"font-size":25,"font-weight":700,fill:OK});
+  if(card) (window.__say=window.__say||[]).push(card[0].concat(card[2]||[]).join(". "));
   if(card){ let tt=card[1]; const all=[...card[0].map((l,k)=>[l,132+k*38,22,k===0?700:400]),...(card[2]||[]).map((l,k)=>[l,340+k*38,21,400])];
     all.forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+.4); tt+=.45; if(u<=0) return; const rtl=/[א-ת]/.test(l);
       const e=wr(HC(800,y,l,{"font-size":fs,"font-weight":fw}),u,rtl); chalk(e,u,rtl); }); } }

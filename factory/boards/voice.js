@@ -1,0 +1,21 @@
+<script>
+/* 🔊 הקראה בעברית (חינם, קול של המכשיר) — מסונכרן לכרטיס "מה עשינו / למה" ולמוקש */
+(function(){
+  var ON=false,last="",wait=false,was=false,heVoice=null;
+  function pick(){ var v=speechSynthesis.getVoices().filter(function(x){return /^he|^iw/i.test(x.lang);}); heVoice=v[0]||null; }
+  if(window.speechSynthesis){ pick(); speechSynthesis.onvoiceschanged=pick; }
+  function heb(s){ return s.replace(/(\d)\s*:\s*(\d)/g,"$1 חלקי $2").replace(/:/g,",").replace(/[−-]/g," מינוס ").replace(/\+/g," פלוס ")
+     .replace(/=/g," שווה ").replace(/·/g," כפול ").replace(/½/g," וחצי").replace(/¼/g," ורבע").replace(/⅔/g," שני שלישים")
+     .replace(/x/g," איקס ").replace(/b(?![a-z])/g," בי ").replace(/[✓⇐()⚠—]/g," ").replace(/\s+/g," "); }
+  var btn=document.createElement("button"); btn.id="voice"; btn.type="button"; btn.textContent="🔊 הקראה";
+  var pl=document.querySelector(".player"); pl.insertBefore(btn,pl.firstChild);
+  btn.onclick=function(){ if(!window.speechSynthesis){ btn.textContent="אין הקראה במכשיר"; return; }
+    ON=!ON; btn.classList.toggle("on",ON); btn.textContent=ON?"🔊 הקראה פועלת":"🔊 הקראה"; last=""; if(!ON){ speechSynthesis.cancel(); if(wait){wait=false; if(was) playing=true;} } else { var u=new SpeechSynthesisUtterance(" "); speechSynthesis.speak(u); } };
+  function say(txt){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(heb(txt)); u.lang="he-IL"; if(heVoice) u.voice=heVoice; u.rate=0.95;
+    u.onend=function(){ if(wait){ wait=false; if(was) playing=true; } };
+    speechSynthesis.speak(u);
+    setTimeout(function(){ if(ON && speechSynthesis.speaking && playing){ was=true; wait=true; playing=false; } },2600); }
+  var _r=render; render=function(){ window.__say=[]; _r(); if(!ON) return; var a=window.__say, k=a.join("|"); if(a.length && k!==last){ var nw=a[a.length-1]; last=k; say(nw); } };
+  var _g=go; go=function(i){ if(window.speechSynthesis) speechSynthesis.cancel(); wait=false; last=""; _g(i); };
+})();
+</script>

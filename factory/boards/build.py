@@ -26,6 +26,10 @@ s=s.replace('$("title").textContent=s.title;','$("title").innerHTML=wrapMath(s.t
 s=s.replace('</body>','<script>if(typeof XL_PROBE!=="undefined"&&X_LEFT){XL_PROBE=true;STEPS.forEach(st=>{XSH=0;try{st.draw(0)}catch(e){} st.dur+=XSH;});XL_PROBE=false;go(cur);}</script></body>',1)
 s=s.replace('</body>','<script>document.getElementById("svg").addEventListener("click",()=>{ if(document.body.classList.contains("editing")) return; if(t<STEPS[cur].dur-1e-3){ t=STEPS[cur].dur; playing=false; render(); } else if(cur<STEPS.length-1) go(cur+1); });</script></body>',1)
 s=s.replace('step="0.1" value="2"','step="0.1" value="1.2"').replace('>2.0×</span>','>1.2×</span>')
+FONTCSS="@font-face{font-family:'Caveat';font-weight:100 900;src:url(data:font/woff2;base64,%s) format('woff2')}@font-face{font-family:'Gveret Levin';font-weight:100 900;src:url(data:font/woff2;base64,%s) format('woff2')}#svg text{font-family:'Caveat','Gveret Levin','Assistant',sans-serif!important;font-size-adjust:0.56}#svg{border:12px solid #C9D1DC!important;border-radius:14px!important;box-shadow:inset 0 0 0 2px #E6EBF1,0 6px 0 #AEB8C5!important;background:#FDFEFF!important}#voice{font:inherit;font-size:15px;border:1px solid var(--grid);border-radius:10px;background:#fff;padding:6px 12px;cursor:pointer}#voice.on{background:#E7F6EC;border-color:#178A4C}" % (__import__('base64').b64encode(open('fonts/caveat-latin-700-normal.woff2','rb').read()).decode(),__import__('base64').b64encode(open('fonts/gveret-levin-hebrew-400-normal.woff2','rb').read()).decode())
+s=s.replace('</style>',FONTCSS+'</style>',1)
+s=s.replace(':not(#prev):not(#next):not(#fs)',':not(#prev):not(#next):not(#fs):not(#voice)')
+s=s.replace('</body>',open('voice.js').read()+'</body>',1)
 OUT=TT[3]
 if os.path.exists(OUT):
     m=re.search(r'<script id="edits" type="application/json">.*?</script>',open(OUT,encoding='utf-8').read(),re.S)
