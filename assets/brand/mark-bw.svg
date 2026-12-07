@@ -1,11 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="סמל רוני מודן">
-<polygon points="120,20 207,70 207,170 120,220 33,170 33,70" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
-<circle cx="120" cy="120" r="70" fill="#FFF" stroke="#000" stroke-width="5"/>
-<path d="M50 120 C 73 70, 97 70, 120 120 S 167 170, 190 120 A 70 70 0 0 1 50 120 Z" fill="#000"/>
-<circle cx="85" cy="102" r="10" fill="#FFF"/>
-<circle cx="155" cy="138" r="10" fill="#000"/>
-<g font-family="Heebo, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#000">
-<text x="120" y="15">π</text><text x="221" y="64">√</text><text x="221" y="190">∑</text>
-<text x="120" y="239">∞</text><text x="19" y="190">=</text><text x="19" y="64">%</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" role="img" aria-label="סמל רוני מודן">
+<defs>
+</defs>
+<polygon points="140.0,40.0 226.6,90.0 226.6,190.0 140.0,240.0 53.4,190.0 53.4,90.0" fill="none" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+<polygon points="140.0,54.0 214.5,97.0 214.5,183.0 140.0,226.0 65.5,183.0 65.5,97.0" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="140" cy="140" r="64" fill="#FFF" stroke="#000" stroke-width="5"/>
+<path d="M76 140 C 97.0 94.3, 119.0 94.3, 140 140 S 183.0 185.7, 204 140 A 64 64 0 0 1 76 140 Z" fill="#000"/>
+<circle cx="108.0" cy="123.5" r="9" fill="#FFF"/><circle cx="172.0" cy="156.5" r="9" fill="#000"/>
+<circle cx="140.0" cy="40.0" r="27" fill="#FFF" stroke="#000" stroke-width="4"/>
+<text x="140.0" y="51.0" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="32" font-weight="800" fill="#000">π</text>
+<circle cx="226.6" cy="90.0" r="27" fill="#FFF" stroke="#000" stroke-width="4"/>
+<text x="226.6" y="101.0" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="32" font-weight="800" fill="#000">√</text>
+<circle cx="226.6" cy="190.0" r="27" fill="#FFF" stroke="#000" stroke-width="4"/>
+<text x="226.6" y="201.0" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="32" font-weight="800" fill="#000">∑</text>
+<circle cx="140.0" cy="240.0" r="27" fill="#FFF" stroke="#000" stroke-width="4"/>
+<text x="140.0" y="251.0" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="32" font-weight="800" fill="#000">∞</text>
+<circle cx="53.4" cy="190.0" r="27" fill="#FFF" stroke="#000" stroke-width="4"/>
+<text x="53.4" y="201.0" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="32" font-weight="800" fill="#000">=</text>
+<circle cx="53.4" cy="90.0" r="27" fill="#FFF" stroke="#000" stroke-width="4"/>
+<text x="53.4" y="101.0" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="32" font-weight="800" fill="#000">%</text>
 </svg>
