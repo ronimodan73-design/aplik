@@ -1,6 +1,6 @@
 /* ---- עזרים ---- */
 const XC="var(--ele)", OPC="var(--bad)", OK="var(--good)", INK="var(--ink)", MU="var(--muted)", MUL="var(--det)";
-const SVGM=/[+\-−]?[0-9xyma-zA-Z²₁₂½√(][0-9xyma-zA-Z²₁₂½√\s+\-−·:=(),/.°]*[0-9xyma-zA-Z²₁₂½)°]/g;
+const SVGM=/[+\-−]?[0-9xyma-zA-Z²₁₂½¼√(](?:[0-9xyma-zA-Z²₁₂½¼√\s+\-−·:=(),/.°]*[0-9xyma-zA-Z²₁₂½¼)°])?/g;
 function heb(s){ s=String(s); return /[א-ת]/.test(s)?s.replace(SVGM,m=>/[+\-−·:=]/.test(m)?"\u202A"+m+"\u202C":m):s; }
 function HC(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{})); }
 function HR(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{})); }
@@ -15,7 +15,8 @@ function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl
 function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.55;
   el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"var(--muted)",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"var(--muted)",opacity:.5}); }
 function solve(t,lines){ let card=null;
-  lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=Y1+i*DY;
+  const YS=[]; lines.reduce((y,ln)=>{ YS.push(y); return y+(ln.under?96:DY); },Y1-(lines.some(l=>l.under)?5:0));
+  lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=YS[i];
     const uL=seg(t,ln.t,ln.t+.7), uE=seg(t,ln.t+.7,ln.t+.85), uR=seg(t,ln.t+.85,ln.t+1.4);
     const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
     if(uE>0) wr(tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK}),uE);
@@ -24,7 +25,10 @@ function solve(t,lines){ let card=null;
       el("ellipse",{cx:b.x+lead+(b.width-lead)/2,cy:b.y+b.height/2+2,rx:(b.width-lead)/2+7,ry:b.height/2+4,fill:"none",stroke:OPC,"stroke-width":3.5,pathLength:1,"stroke-dasharray":`${E(t,ln.t+1.5,ln.t+2.3)} 1`,opacity:o}); } }
     if(ln.fin && t>ln.t+1.5) el("rect",{x:EQX-120,y:y-44,width:240,height:60,rx:12,fill:"none",stroke:OK,"stroke-width":4,opacity:pop(t,ln.t+1.5)});
     if(ln.arcs && t>ln.t+1.5) ln.arcs(Lt,t-ln.t-1.5);
-    if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const ot=wr(tx(590,y,"/ "+ln.op,{"text-anchor":"middle","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
+    if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const rb=Rt?Rt.getBBox():null, ox=rb?Math.min(600,rb.x+rb.width+34):560; const ot=wr(tx(ox,y,"\u202D/ "+ln.op+"\u202C",{"text-anchor":"start","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
+    if(ln.under && ln.op && t>=ln.opt+.5){ const uu=seg(t,ln.opt+.5,ln.opt+1.1), ua=wr(side(EQX-22,y+44,[[ln.op,OPC]],"end",1),uu); ua.setAttribute("font-size",28); chalk(ua,uu);
+      const ub=wr(side(EQX+22,y+44,[[ln.op,OPC]],"start",1),seg(t,ln.opt+1.1,ln.opt+1.7)); ub.setAttribute("font-size",28); if(t<ln.opt+1.1) ub.setAttribute("opacity",0); else chalk(ub,seg(t,ln.opt+1.1,ln.opt+1.7));
+      el("line",{x1:EQX-200,y1:y+56,x2:EQX+200,y2:y+56,stroke:"var(--grid)","stroke-width":2,opacity:pop(t,ln.opt+1.7)}); }
     if(ln.ex && t>=(ln.opt??ln.t)) card=[ln.ex,(ln.opt??ln.t)+.5,ln.why]; });
   el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
   HC(800,88,"מה עשינו?",{"font-size":25,"font-weight":700,fill:XC});
