@@ -172,9 +172,16 @@ details.more{padding:0 26px 14px}
 .stage.is-fs .fshint.on{opacity:1}
 .fshint .kbd{color:var(--ink);margin:0 4px}
 .stage.is-fs #edit{display:none}
+details.more{display:none!important}
 .player,.sfoot,#svg{direction:ltr}.player{flex-direction:row-reverse}
 #caption,.shead,header{direction:rtl;text-align:right}
-#svg{background:radial-gradient(ellipse at 50% 40%,#2B4D39,#1B3426);border:14px solid #8A5A33;border-radius:12px;box-shadow:inset 0 0 50px rgba(0,0,0,.45);--ink:#F5F2EA;--muted:#B5C7BA;--soft:rgba(255,255,255,.07);--grid:rgba(255,255,255,.25);--ele:#FFC861;--bad:#FF8C82;--good:#A6EBA9;--det:#D7BBFF;--opt:#93C9FF;--panel:#24432F}
+#svg{background:#FFFFFF;--ink:#1F2A44;--muted:#5B6B82;--soft:#EEF3FA;--grid:#D3DBE6;--ele:#C77A00;--bad:#D93B30;--good:#178A4C;--det:#7B4FD1;--opt:#2563C9;--panel:#FFFFFF}
+header,.sfoot,.shead .key{display:none!important}
+.wrap,main,body>div{max-width:none!important}
+.shead h2{font-size:20px;margin:0}
+svg#svg{min-width:0!important;width:100%;height:calc(100vh - 350px);min-height:260px}
+@media (max-width:700px){svg#svg{height:auto;min-height:0}}
+.scroll{overflow:hidden}
 </style>
 </head>
 <body>
@@ -270,13 +277,15 @@ function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-
   for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); sp.textContent=s; } return t; }
 function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
 function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.55;
-  el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"#FBF8EE",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"#FBF8EE",opacity:.7}); }
+  el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"var(--muted)",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"var(--muted)",opacity:.5}); }
 function solve(t,lines){ let card=null;
   lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=Y1+i*DY;
     const uL=seg(t,ln.t,ln.t+.7), uE=seg(t,ln.t+.7,ln.t+.85), uR=seg(t,ln.t+.85,ln.t+1.4);
     const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
     if(uE>0) wr(tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK}),uE);
-    if(uR>0){ const Rt=wr(side(EQX+22,y,ln.R,"start",1),uR); chalk(Rt,uR); }
+    let Rt=null; if(uR>0){ Rt=wr(side(EQX+22,y,ln.R,"start",1),uR); chalk(Rt,uR); }
+    if(ln.ring && t>ln.t+1.5){ const T=(ln.ring[0]==="L"?Lt:Rt); const sp=T&&T.children[ln.ring[1]]; if(sp){ const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, end=ln.ringEnd??ln.opt??99, o=pop(t,ln.t+1.5)*(t>end+.6?0.35:1);
+      el("ellipse",{cx:b.x+lead+(b.width-lead)/2,cy:b.y+b.height/2+2,rx:(b.width-lead)/2+7,ry:b.height/2+4,fill:"none",stroke:OPC,"stroke-width":3.5,pathLength:1,"stroke-dasharray":`${E(t,ln.t+1.5,ln.t+2.3)} 1`,opacity:o}); } }
     if(ln.fin && t>ln.t+1.5) el("rect",{x:EQX-120,y:y-44,width:240,height:60,rx:12,fill:"none",stroke:OK,"stroke-width":4,opacity:pop(t,ln.t+1.5)});
     if(ln.arcs && t>ln.t+1.5) ln.arcs(Lt,t-ln.t-1.5);
     if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const ot=wr(tx(590,y,"/ "+ln.op,{"text-anchor":"middle","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
@@ -394,6 +403,9 @@ function ERRC(){ return "var(--bad)"; }
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½(][0-9xyma-zA-Z²₁₂½\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²₁₂½)✓]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });
 
+/* דף לתלמיד: בלי כרטיס יציאה ובלי הערות מורה (אלה במערך השיעור) */
+STEPS.splice(0,STEPS.length,...STEPS.filter(x=>!/כרטיס יציאה/.test(x.nm)));STEPS.forEach(x=>x.note="");
+
 
 /* ---------- ניגון器 ---------- */
 const svg=document.getElementById("svg");
@@ -406,7 +418,7 @@ const $=id=>document.getElementById(id);
 function buildStepper(){ flow.innerHTML=""; btns.length=0; const groups=[];
   STEPS.forEach((s,i)=>{ let g=groups.find(x=>x.n===s.g); if(!g){ g={n:s.g,items:[]}; groups.push(g);} g.items.push(i); });
   groups.forEach(g=>{ const d=document.createElement("div"); d.className="grp"; d.innerHTML=`<span class="gl">${g.n}</span>`; const row=document.createElement("div"); row.className="row";
-    g.items.forEach(i=>{ const b=document.createElement("button"); b.className="st"+(STEPS[i].hidden?" hid":""); b.innerHTML=`<span class="bar"><i></i></span><span class="nm">${STEPS[i].nm}</span>`; b.onclick=()=>go(i); row.appendChild(b); btns[i]=b; });
+    g.items.forEach(i=>{ const b=document.createElement("button"); b.className="st"+(STEPS[i].hidden?" hid":""); b.innerHTML=`<span class="bar"><i></i></span><span class="nm">${wrapMath(STEPS[i].nm)}</span>`; b.onclick=()=>go(i); row.appendChild(b); btns[i]=b; });
     d.appendChild(row); flow.appendChild(d); }); }
 edInit(); buildStepper();
 function caption(s,t){ let c=s.cap[0][1]; for(const [ts,txt] of s.cap) if(t>=ts) c=txt; return c; }

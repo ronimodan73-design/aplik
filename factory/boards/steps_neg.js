@@ -10,7 +10,7 @@ function hop(X,oy,v0,v1,t,t0,col,lab){ const u=E(t,t0,t0+.9); if(u<=0) return; c
   el("path",{d:`M${x0},${oy-4} Q${(x0+x1)/2},${oy-4-2*h} ${x1},${oy-4}`,fill:"none",stroke:col,"stroke-width":3.5,pathLength:1,"stroke-dasharray":`${u} 1`,"marker-end":u>=1?"url(#ah)":null});
   if(lab&&u>=1) tx((x0+x1)/2,oy-h-14,lab,{"text-anchor":"middle","font-size":20,"font-weight":700,fill:col,direction:"ltr"}); }
 function ball(X,oy,t,path,col){ let v=path[0][1]; for(const [t0,v1] of path.slice(1)){ const u=E(t,t0,t0+.9); if(u>0) v=v+(v1-v)*u; }
-  el("circle",{cx:X(v),cy:oy-4,r:11,fill:col||XC,stroke:"#1B3426","stroke-width":2}); }
+  el("circle",{cx:X(v),cy:oy-4,r:11,fill:col||XC,stroke:"var(--panel)","stroke-width":2}); }
 function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
@@ -39,7 +39,7 @@ const STEPS = [
    note(t,9,[["(−7)",NEG],[" + ",INK],["(−7)",NEG],[" + ",INK],["(−7)",NEG]],262);
    const X=nline(600,335,25,-23,1,pop(t,.2));
    hop(X,335,-7,-14,t,2.2,NEG); hop(X,335,-14,-21,t,5.7,NEG); ball(X,335,t,[[0,-7],[2.2,-14],[5.7,-21]]);
-   if(t>=13){ el("rect",{x:0,y:220,width:650,height:140,fill:"#1B3426",opacity:.85*pop(t,13)}); mine(t,13,"−7 − 7 = +14","אין כאן מינוס של מינוס. יורדים, לא עולים!"); } }},
+   if(t>=13){ el("rect",{x:0,y:220,width:650,height:140,fill:"var(--panel)",opacity:.9*pop(t,13)}); mine(t,13,"−7 − 7 = +14","אין כאן מינוס של מינוס. יורדים, לא עולים!"); } }},
 
 {g:"המוקש", nm:"מינוס מינוס?", title:"מתי \"מינוס מינוס\" באמת נהיה פלוס?", key:"רק כשמחסרים מספר שלילי: 7 − (−7) = 14. ב־−7 − 7 אין מינוס של מינוס", dur:17,
  cap:[[0,"למעלה: <b>−7 − 7</b>. שני מספרים, ולכל אחד המינוס שלו. יורדים פעמיים ⇐ <b>−14</b>"],[5,"למטה: <b>7 − (−7)</b>. כאן מחסרים <b>מספר שלילי</b>: מורידים חוב"],[9,"להוריד חוב = <b>להרוויח</b>. עולים ימינה ⇐ <b>14</b>"],[13,"הכלל \"מינוס מינוס = פלוס\" עובד <b>רק כשהמינוסים צמודים</b>: −(−7)"]],

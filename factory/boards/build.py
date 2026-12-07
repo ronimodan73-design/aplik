@@ -4,6 +4,7 @@ s=open('template.html').read(); import sys
 MODE=sys.argv[1] if len(sys.argv)>1 else 'eq'
 steps=open('steps.js').read() if MODE=='eq' else open('common.js').read()+open({'ratio':'steps_ratio.js','pyth':'steps_pyth.js','slope':'steps_slope.js','neg':'steps_neg.js','stat':'steps_stat.js','eqas':'steps_eqas.js'}[MODE]).read()
 a=s.index('const STEPS = ['); b=s.index('/* ---------- 参考表')
+steps+='\n/* דף לתלמיד: בלי כרטיס יציאה ובלי הערות מורה (אלה במערך השיעור) */\nSTEPS.splice(0,STEPS.length,...STEPS.filter(x=>!/כרטיס יציאה/.test(x.nm)));STEPS.forEach(x=>x.note="");\n'
 s=s[:a]+steps+'\n\n'+s[b:]
 # remove reference table block
 a=s.index('/* ---------- 参考表'); b=s.index('/* ---------- 播放器')
@@ -15,9 +16,10 @@ s=s.replace('__LEAD__',TT[2])
 s=s.replace('<html lang="zh-CN">','<html lang="he" dir="rtl">')
 s=re.sub(r'<link rel="preconnect"[^>]*>\s*<link rel="stylesheet"[^>]*>','',s)
 s=s.replace('--sans:"Noto Sans SC",system-ui','--sans:"Assistant","Rubik","Segoe UI",Arial,system-ui')
-s=s.replace('</style>','.player,.sfoot,#svg{direction:ltr}.player{flex-direction:row-reverse}\n#caption,.shead,header{direction:rtl;text-align:right}\n#svg{background:radial-gradient(ellipse at 50% 40%,#2B4D39,#1B3426);border:14px solid #8A5A33;border-radius:12px;box-shadow:inset 0 0 50px rgba(0,0,0,.45);--ink:#F5F2EA;--muted:#B5C7BA;--soft:rgba(255,255,255,.07);--grid:rgba(255,255,255,.25);--ele:#FFC861;--bad:#FF8C82;--good:#A6EBA9;--det:#D7BBFF;--opt:#93C9FF;--panel:#24432F}\n</style>',1)
+s=s.replace('</style>','details.more{display:none!important}\n.player,.sfoot,#svg{direction:ltr}.player{flex-direction:row-reverse}\n#caption,.shead,header{direction:rtl;text-align:right}\n#svg{background:#FFFFFF;--ink:#1F2A44;--muted:#5B6B82;--soft:#EEF3FA;--grid:#D3DBE6;--ele:#C77A00;--bad:#D93B30;--good:#178A4C;--det:#7B4FD1;--opt:#2563C9;--panel:#FFFFFF}\nheader,.sfoot,.shead .key{display:none!important}\n.wrap,main,body>div{max-width:none!important}\n.shead h2{font-size:20px;margin:0}\nsvg#svg{min-width:0!important;width:100%;height:calc(100vh - 350px);min-height:260px}\n@media (max-width:700px){svg#svg{height:auto;min-height:0}}\n.scroll{overflow:hidden}\n</style>',1)
 for k in sorted(T,key=len,reverse=True): s=s.replace(k,T[k])
 assert '$("key").textContent=s.key;' in s
+s=s.replace('<span class="nm">${STEPS[i].nm}</span>','<span class="nm">${wrapMath(STEPS[i].nm)}</span>')
 s=s.replace('$("key").textContent=s.key;','$("key").innerHTML=s.keyH||s.key;')
 assert '$("title").textContent=s.title;' in s
 s=s.replace('$("title").textContent=s.title;','$("title").innerHTML=wrapMath(s.title);')

@@ -172,9 +172,16 @@ details.more{padding:0 26px 14px}
 .stage.is-fs .fshint.on{opacity:1}
 .fshint .kbd{color:var(--ink);margin:0 4px}
 .stage.is-fs #edit{display:none}
+details.more{display:none!important}
 .player,.sfoot,#svg{direction:ltr}.player{flex-direction:row-reverse}
 #caption,.shead,header{direction:rtl;text-align:right}
-#svg{background:radial-gradient(ellipse at 50% 40%,#2B4D39,#1B3426);border:14px solid #8A5A33;border-radius:12px;box-shadow:inset 0 0 50px rgba(0,0,0,.45);--ink:#F5F2EA;--muted:#B5C7BA;--soft:rgba(255,255,255,.07);--grid:rgba(255,255,255,.25);--ele:#FFC861;--bad:#FF8C82;--good:#A6EBA9;--det:#D7BBFF;--opt:#93C9FF;--panel:#24432F}
+#svg{background:#FFFFFF;--ink:#1F2A44;--muted:#5B6B82;--soft:#EEF3FA;--grid:#D3DBE6;--ele:#C77A00;--bad:#D93B30;--good:#178A4C;--det:#7B4FD1;--opt:#2563C9;--panel:#FFFFFF}
+header,.sfoot,.shead .key{display:none!important}
+.wrap,main,body>div{max-width:none!important}
+.shead h2{font-size:20px;margin:0}
+svg#svg{min-width:0!important;width:100%;height:calc(100vh - 350px);min-height:260px}
+@media (max-width:700px){svg#svg{height:auto;min-height:0}}
+.scroll{overflow:hidden}
 </style>
 </head>
 <body>
@@ -393,6 +400,9 @@ const STEPS = [
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-z²(][0-9xa-z²\s+\-−·:=()✓/]*[0-9xa-z²)✓]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });
 
+/* דף לתלמיד: בלי כרטיס יציאה ובלי הערות מורה (אלה במערך השיעור) */
+STEPS.splice(0,STEPS.length,...STEPS.filter(x=>!/כרטיס יציאה/.test(x.nm)));STEPS.forEach(x=>x.note="");
+
 
 /* ---------- ניגון器 ---------- */
 const svg=document.getElementById("svg");
@@ -405,7 +415,7 @@ const $=id=>document.getElementById(id);
 function buildStepper(){ flow.innerHTML=""; btns.length=0; const groups=[];
   STEPS.forEach((s,i)=>{ let g=groups.find(x=>x.n===s.g); if(!g){ g={n:s.g,items:[]}; groups.push(g);} g.items.push(i); });
   groups.forEach(g=>{ const d=document.createElement("div"); d.className="grp"; d.innerHTML=`<span class="gl">${g.n}</span>`; const row=document.createElement("div"); row.className="row";
-    g.items.forEach(i=>{ const b=document.createElement("button"); b.className="st"+(STEPS[i].hidden?" hid":""); b.innerHTML=`<span class="bar"><i></i></span><span class="nm">${STEPS[i].nm}</span>`; b.onclick=()=>go(i); row.appendChild(b); btns[i]=b; });
+    g.items.forEach(i=>{ const b=document.createElement("button"); b.className="st"+(STEPS[i].hidden?" hid":""); b.innerHTML=`<span class="bar"><i></i></span><span class="nm">${wrapMath(STEPS[i].nm)}</span>`; b.onclick=()=>go(i); row.appendChild(b); btns[i]=b; });
     d.appendChild(row); flow.appendChild(d); }); }
 edInit(); buildStepper();
 function caption(s,t){ let c=s.cap[0][1]; for(const [ts,txt] of s.cap) if(t>=ts) c=txt; return c; }
