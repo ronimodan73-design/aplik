@@ -104,3 +104,13 @@ def make_player(video, cover, questions, title, out):
                 .replace("__VIDEO_B64__", vb))
     Path(out).write_text(page, encoding="utf-8")
     return out
+
+
+# ---------- 2.0: GIF מונפש (פלטה מותאמת, בלי פסים) ----------
+def make_gif(src, out, width=720, fps=12, start=0, seconds=None):
+    """GIF מתוך סצנה מוכנה. palettegen + paletteuse = צבעים נקיים וקובץ קטן."""
+    t = ["-t", str(seconds)] if seconds else []
+    vf = f"fps={fps},scale={width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(start), *t, "-i", str(src), "-vf", vf, "-loop", "0", str(out)],
+                   check=True)
+    return out

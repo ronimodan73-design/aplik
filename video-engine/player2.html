@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#07090d;--card:#141a26;--tx:#f5f1e8;--mut:#b9c3d6;--gold:#ffd166;--ok:#2ec4b6;--bad:#ff6b6b}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100%}
+body{display:flex;flex-direction:column;align-items:center;padding:12px 12px 28px}
+h1{font-size:clamp(20px,4.6vw,30px);margin:6px 0 12px;text-align:center}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800}
+.hl{color:var(--gold);font-weight:800}
+.screen{display:none;width:100%;max-width:1100px}.screen.on{display:block}
+.big{font-size:clamp(19px,4vw,30px);line-height:1.45;text-align:center;font-weight:700}
+.btn{display:block;width:100%;min-height:64px;border-radius:18px;border:3px solid var(--gold);background:rgba(255,209,102,.12);color:var(--tx);
+ font:inherit;font-size:clamp(19px,4.2vw,28px);font-weight:800;cursor:pointer;margin:12px 0;padding:12px}
+.btn.alt{border-color:#4cc9f0;background:rgba(76,201,240,.12)}
+.btn.small{display:inline-block;width:auto;min-height:48px;font-size:18px;padding:8px 18px;margin:6px}
+#wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+#bvid{position:absolute;inset:0;display:none}
+#choice{display:none;position:absolute;inset:0;background:rgba(7,9,13,.9);flex-direction:column;justify-content:center;gap:2vw;padding:3vw}
+#choice.on{display:flex}
+#choice .q{font-size:clamp(18px,3.6vw,38px);font-weight:800;text-align:center}
+#copts{display:flex;gap:2vw;justify-content:center;flex-wrap:wrap}
+.copt{min-width:22%;min-height:56px;border-radius:18px;border:4px solid;font:inherit;font-size:clamp(22px,5vw,56px);font-weight:800;color:var(--tx);background:rgba(255,255,255,.05);cursor:pointer;padding:1vw 2vw}
+#cfb{min-height:2.6em;text-align:center;font-size:clamp(15px,2.8vw,28px);font-weight:700}
+#bar{height:8px;background:#2b3245;border-radius:4px;margin-top:8px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--gold)}
+.card{background:var(--card);border-radius:18px;padding:clamp(14px,3.5vw,34px);margin-top:10px}
+.lvl{display:inline-block;background:#24304a;color:var(--gold);border-radius:999px;padding:4px 16px;font-weight:800;font-size:clamp(14px,3vw,20px);margin-bottom:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;border:3px solid #3a4660;border-radius:16px;padding:14px;margin:10px 0;
+ background:rgba(255,255,255,.04);color:var(--tx);font:inherit;font-size:clamp(19px,4.2vw,30px);font-weight:800;cursor:pointer;text-align:right;min-height:60px}
+.opt b{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#3a4660}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,107,.15)}.opt.ok{border-color:var(--ok);background:rgba(46,196,182,.2)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;font-size:clamp(18px,3.8vw,26px);line-height:1.45;font-weight:700;min-height:1.5em}
+.say{border:0;background:#24304a;color:var(--tx);border-radius:50%;width:52px;height:52px;font-size:24px;cursor:pointer;flex:none}
+.qrow{display:flex;gap:12px;align-items:flex-start}.qrow .big{text-align:right;flex:1}
+input{font:inherit;font-size:22px;padding:12px;border-radius:12px;border:2px solid #3a4660;background:#0d1320;color:var(--tx);width:100%}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}td,th{border-bottom:1px solid #2b3245;padding:8px;text-align:right}
+.note{color:var(--mut);font-size:15px;text-align:center;margin-top:8px}
+</style></head><body>
+<h1>__TITLE__</h1>
+
+<!-- מסך פתיחה: שם (רשות) + בחירת מצב -->
+<section class="screen on" id="sHome">
+ <div class="card">
+  <p class="big">איך רוצים לצפות?</p>
+  <button class="btn" id="goFilm">▶️ סרט רציף, ואחריו תרגול קצר</button>
+  <button class="btn alt" id="goStory">🔀 הסיפור שלך: אתם מחליטים מה קורה</button>
+  <p class="note">שם (לא חובה, נשמר רק במכשיר הזה):</p>
+  <input id="name" placeholder="שם פרטי">
+  <p class="note"><button class="btn small" id="goTeacher">👩‍🏫 למורה: מפת טעויות</button></p>
+ </div>
+</section>
+
+<!-- הנגן -->
+<section class="screen" id="sPlay">
+ <div id="wrap"><video id="vid" playsinline controls preload="auto"></video><video id="bvid" playsinline preload="auto"></video>
+  <div id="choice"><div class="q" id="cq"></div><div id="copts"></div><div id="cfb"></div></div></div>
+ <div id="bar"><i></i></div>
+ <p class="note" id="modeNote"></p>
+</section>
+
+<!-- תרגול אחרי הסרט: שאלה אחת בכל מסך -->
+<section class="screen" id="sPractice">
+ <div class="card">
+  <div class="lvl" id="plvl"></div>
+  <div class="qrow"><button class="say" id="psay" aria-label="הקראה">🔊</button><p class="big" id="pq"></p></div>
+  <div id="popts"></div><div class="fb" id="pfb"></div>
+  <button class="btn" id="pnext" style="display:none">הבא ←</button>
+ </div>
+</section>
+
+<section class="screen" id="sEnd"><div class="card"><p class="big" id="endTxt"></p>
+ <button class="btn" id="again">🔁 שוב מההתחלה</button></div></section>
+
+<section class="screen" id="sTeacher"><div class="card">
+ <p class="big">מפת טעויות (מהמכשיר הזה בלבד)</p>
+ <div id="tsum"></div><div id="ttab"></div>
+ <button class="btn small" id="tcsv">⬇️ הורדה לאקסל (CSV)</button>
+ <button class="btn small" id="tclear">🗑️ מחיקה</button>
+ <button class="btn small" id="tback">→ חזרה</button>
+ <p class="note">הנתונים נשמרים רק בדפדפן של המכשיר. שום דבר לא נשלח לאינטרנט.</p>
+</div></section>
+
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const fmt=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[\[(.*?)\]\]/g,'<span class="m">$1</span>').replace(/\{\{(.*?)\}\}/g,'<span class="hl">$1</span>');
+const LETTERS=['א','ב','ג','ד'],COLS=['#4cc9f0','#f4a261','#b388ff','#2ec4b6'];
+const LKEY='rms_log_'+D.id;
+function log(rec){try{const a=JSON.parse(localStorage.getItem(LKEY)||'[]');a.push(Object.assign({name:$('name').value.trim()||'—',at:new Date().toISOString()},rec));localStorage.setItem(LKEY,JSON.stringify(a))}catch(e){}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==id));window.scrollTo(0,0)}
+const vid=$('vid'),bvid=$('bvid');vid.src=D.video;if(D.poster)vid.poster=D.poster;
+let mode='film',pending=[...D.decisions],busy=false;window.__state={mode:()=>mode,events:[]};
+function ev(x){window.__state.events.push(x)}
+vid.addEventListener('timeupdate',()=>{$('bar').firstChild.style.width=(100*vid.currentTime/(vid.duration||1))+'%';
+ if(mode!='story'||busy)return;const d=pending[0];if(d&&vid.currentTime>=d.t-0.05){vid.pause();vid.currentTime=d.t;openChoice(d)}});
+vid.addEventListener('seeking',()=>{if(mode=='story'&&pending[0]&&vid.currentTime>pending[0].t+0.2){vid.currentTime=pending[0].t}});
+vid.addEventListener('ended',()=>{ev('ended');if(mode=='film')startPractice();else{show('sEnd');$('endTxt').innerHTML=fmt(D.story_end||'כל הכבוד! עכשיו נתרגל.');setTimeout(startPractice,1800)}});
+$('goFilm').onclick=()=>{mode='film';$('modeNote').textContent='צופים עד הסוף. התרגול מגיע אחרי הסרט.';show('sPlay');vid.currentTime=0;vid.play();ev('film')};
+$('goStory').onclick=()=>{mode='story';pending=[...D.decisions];$('modeNote').textContent='בנקודות ההחלטה הסרט מחכה לבחירה שלכם.';show('sPlay');vid.currentTime=0;vid.play();ev('story')};
+let firstTry={};
+function openChoice(d){busy=true;ev('choice:'+d.id);$('choice').classList.add('on');$('cq').innerHTML=fmt(d.question);$('cfb').innerHTML='';const box=$('copts');box.innerHTML='';
+ d.options.forEach((o,i)=>{const b=document.createElement('button');b.className='copt';b.style.borderColor=COLS[i];b.innerHTML=fmt(o);b.onclick=()=>pick(d,i,b);box.appendChild(b)})}
+function pick(d,i,b){const ok=i==d.correct;const first=!(d.id in firstTry);if(first)firstTry[d.id]=ok;
+ log({mode:'story',q:d.id,level:'החלטה בסיפור',choice:d.options[i],correct:ok,tag:(d.tags||[])[i]||'',first});ev('pick:'+i);
+ $('choice').classList.remove('on');const br=d.branch_videos[i];
+ if(br){bvid.src=br;bvid.style.display='block';bvid.currentTime=0;bvid.play();ev('branch:'+i);
+  bvid.onended=()=>{bvid.style.display='none';ev('branch_end:'+i);if(ok){continueMain(d)}else{openChoice(d);$('cfb').innerHTML=fmt(d.hints[i]||'נסו שוב.');
+   [...$('copts').children][i].disabled=true;[...$('copts').children][i].style.opacity=.35}}}
+ else if(ok)continueMain(d);else{openChoice(d);$('cfb').innerHTML=fmt(d.hints[i]||'נסו שוב.')}}
+function continueMain(d){pending.shift();busy=false;vid.currentTime=d.t+0.06;vid.play();ev('resume:'+d.id)}
+// ---------- תרגול: זיהוי → יישום → נימוק → חשיבה הפוכה/העברה ----------
+const LV={identify:'שלב 1 · זיהוי',apply:'שלב 2 · יישום',reason:'שלב 3 · נימוק',inverse_transfer:'שלב 4 · חשיבה הפוכה'};
+let qi=0,score=0,tries=0;const audio=new Audio();
+function startPractice(){qi=0;score=0;show('sPractice');renderQ();ev('practice')}
+function renderQ(){const q=D.practice[qi];tries=0;$('plvl').textContent=(LV[q.level]||q.level)+'  ('+(qi+1)+'/'+D.practice.length+')';
+ $('pq').innerHTML=fmt(q.question);$('pfb').innerHTML='';$('pnext').style.display='none';const box=$('popts');box.innerHTML='';
+ $('psay').style.display=q.audio?'':'none';
+ q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<b style="background:${COLS[i]}">${LETTERS[i]}</b><span>${fmt(o)}</span>`;
+  b.onclick=()=>answer(i,b);box.appendChild(b)})}
+$('psay').onclick=()=>{const q=D.practice[qi];if(q.audio){audio.src=q.audio;audio.play()}};
+function answer(i,b){const q=D.practice[qi];const ok=i==q.answer;tries++;
+ log({mode:'practice',q:'p'+(qi+1),level:LV[q.level]||q.level,choice:q.options[i],correct:ok,tag:(q.tags||[])[i]||'',first:tries==1});ev('ans:'+qi+':'+i);
+ if(ok){b.classList.add('ok');if(tries==1)score++;[...$('popts').children].forEach(x=>x.disabled=true);
+  $('pfb').innerHTML='✅ '+fmt(q.why||'נכון!');$('pnext').style.display='block'}
+ else{b.classList.add('bad');b.disabled=true;$('pfb').innerHTML='💡 '+fmt((q.hints||[])[i]||'עוד ניסיון.')}}
+$('pnext').onclick=()=>{qi++;if(qi<D.practice.length)renderQ();else{show('sEnd');$('endTxt').innerHTML=`סיימתם! <span class="m">${score} / ${D.practice.length}</span> בניסיון ראשון.`;ev('done:'+score)}};
+$('again').onclick=()=>show('sHome');
+// ---------- מפת טעויות למורה ----------
+$('goTeacher').onclick=()=>{show('sTeacher');renderTeacher()};$('tback').onclick=()=>show('sHome');
+$('tclear').onclick=()=>{if(confirm('למחוק את כל הנתונים במכשיר?')){localStorage.removeItem(LKEY);renderTeacher()}};
+function rows(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}}
+function renderTeacher(){const r=rows(),tags={};r.filter(x=>!x.correct&&x.tag).forEach(x=>{tags[x.tag]=(tags[x.tag]||0)+1});
+ const names=Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<tr><td>${fmt(D.tag_names[t]||t)}</td><td class="m">${n}</td></tr>`).join('');
+ $('tsum').innerHTML=r.length?`<table><tr><th>הטעות</th><th>כמה פעמים</th></tr>${names||'<tr><td>אין טעויות 🎉</td><td></td></tr>'}</table>`:'<p class="note">עוד אין נתונים.</p>';
+ $('ttab').innerHTML=r.length?`<table><tr><th>שם</th><th>שאלה</th><th>בחירה</th><th></th></tr>${r.slice(-60).reverse().map(x=>`<tr><td>${fmt(x.name)}</td><td>${fmt(x.level)}</td><td>${fmt(x.choice)}</td><td>${x.correct?'✅':'❌'}</td></tr>`).join('')}</table>`:''}
+$('tcsv').onclick=()=>{const r=rows();const h='name,at,mode,question,level,choice,correct,first_try,error\n';
+ const esc=s=>'"'+String(s).replace(/"/g,'""')+'"';const body=r.map(x=>[x.name,x.at,x.mode,x.q,x.level,x.choice,x.correct,x.first,D.tag_names[x.tag]||x.tag].map(esc).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+h+body],{type:'text/csv'}));a.download=D.id+'-errors.csv';a.click()};
+</script></body></html>

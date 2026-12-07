@@ -1,2 +1,15 @@
 __pycache__/
 factory/sheets/build_exam_h8dec.py
+# RONI MATH STUDIO: נכסים ופלטים כבדים/פרטיים נשמרים בדרייב, לא במאגר הציבורי
+video-engine/episodes/*/images/
+video-engine/episodes/*/voice/
+video-engine/episodes/*/voice_tts/
+video-engine/episodes/*/_build/
+video-engine/episodes/*/*.mp4
+video-engine/episodes/*/*.gif
+video-engine/episodes/*/*.jpg
+video-engine/episodes/*/*.png
+video-engine/episodes/*/*_studio.html
+video-engine/episodes/*/*_recording.html
+video-engine/games/*/*.html
+video-engine/games/*/*.png

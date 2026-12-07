@@ -1,0 +1,9 @@
+{"id":"pythagoras-gates","title":"שערי העיר הטבועה · פיתגורס","tagline":"המים עולים. כל שער שתפתחו מוריד אותם — ומקרב את נועה ונבו הביתה.",
+ "portrait":"../../episodes/noa-nevo-hidden-bridge/images/ref.jpg","need":2,
+ "gates":[
+  {"name":"שער היתר","level":"זיהוי","kinds":["tap_hyp"]},
+  {"name":"שער הריבועים","level":"יישום ראשון","kinds":["squares"]},
+  {"name":"גשר הקורה","level":"יישום","kinds":["hyp"]},
+  {"name":"מגדל הבדיקה","level":"נימוק","kinds":["is_right"]},
+  {"name":"שער ההפוך","level":"חשיבה הפוכה","kinds":["leg"]},
+  {"name":"ארמון הכתר","level":"העברה לעולם","kinds":["ladder","hyp","leg","is_right"]}]}

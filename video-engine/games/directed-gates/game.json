@@ -1,0 +1,9 @@
+{"id":"directed-gates","title":"שערי העיר הטבועה · מספרים מכוונים","tagline":"פלוס ומינוס שומרים על השערים. מי מכיר את הכללים?",
+ "portrait":"../../episodes/noa-nevo-hidden-bridge/images/gate.jpg","need":2,
+ "gates":[
+  {"name":"שער הסימנים","level":"זיהוי","kinds":["sign"]},
+  {"name":"גשר הכפל","level":"יישום","kinds":["mult"]},
+  {"name":"תעלת החילוק","level":"יישום","kinds":["divide"]},
+  {"name":"שער החסר","level":"חשיבה הפוכה","kinds":["missing"]},
+  {"name":"מגדל המינוסים","level":"נימוק","kinds":["many"]},
+  {"name":"ארמון הכתר","level":"הכול ביחד","kinds":["mult","divide","missing","many"]}]}
