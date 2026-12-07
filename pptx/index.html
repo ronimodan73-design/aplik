@@ -7,6 +7,7 @@
 <style>
   :root { --bg:#0F1B2D; --card:#18263C; --ink:#F5F1E8; --soft:#B9C3D6; --gold:#FFD166; --x:#4CC9F0; --ok:#2EC4B6; }
   * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; line-height:1.5; }
   main { max-width:760px; margin:0 auto; padding:20px 16px 40px; }
   h1 { color:var(--gold); font-size:clamp(24px,6vw,34px); margin:6px 0 4px; }
@@ -49,8 +50,12 @@
   <div class="card">
     <h2>3. יוצרים את המצגת</h2>
     <div class="row">
-      <button id="go">⬇️ צרי והורידי מצגת</button>
+      <button id="go">✨ צרי מצגת</button>
       <button id="dice" title="אותו שיעור עם מספרים אחרים">🎲 מספרים חדשים</button>
+    </div>
+    <div class="row" id="after" hidden style="margin-top:12px">
+      <button id="share" style="background:#25D366;color:#0F1B2D;flex:1;min-width:230px">📤 שליחה לוואטסאפ / שמירה בדרייב</button>
+      <button id="dl" style="background:#22344F;color:#F5F1E8">⬇️ הורדה</button>
     </div>
     <p id="ver"></p>
     <div id="msg" role="status"></div>
@@ -59,6 +64,7 @@
   <div class="card">
     <h2>איך מציגים בכיתה</h2>
     <ol>
+      <li>בטלפון: שולחים את המצגת לעצמך בוואטסאפ ופותחים אותה במחשב של הכיתה.</li>
       <li>פותחים את הקובץ בפאוורפוינט ולוחצים על "הצגת שקופיות".</li>
       <li>הכותרת מופיעה לבד. כל לחיצה מראה את השלב הבא בדוגמה, ובלוח "מה עשינו?" מופיע ההסבר שלו.</li>
       <li>אפשר לשנות כל מילה בקובץ, כמו בכל מצגת רגילה.</li>
@@ -111,6 +117,18 @@
   $('dice').onclick = () => { seed = Math.floor(Math.random() * 90000) + 10000; store.set('seed', seed); showVer();
     $('msg').className = 'ok'; $('msg').textContent = 'נבחרו מספרים חדשים. לחצי "צרי והורידי מצגת".'; };
 
+  let file = null;
+  $('share').onclick = async () => {
+    try { await navigator.share({ files: [file], title: file.name }); }
+    catch (e) { if (e.name !== 'AbortError') { $('msg').className = 'bad'; $('msg').textContent = 'השיתוף לא עבד. נסי "הורדה".'; } }
+  };
+  $('dl').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = 'h8a2-' + Date.now() + '.pptx';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    $('msg').className = 'ok'; $('msg').textContent = '✓ הקובץ נשמר בתיקיית ההורדות.';
+  };
   $('go').onclick = async () => {
     const keys = [...box.querySelectorAll('input:checked')].map(i => i.value);
     if (!keys.length) { $('msg').className = 'bad'; $('msg').textContent = 'צריך לבחור לפחות שיעור אחד.'; return; }
@@ -118,11 +136,13 @@
     try {
       const D = await T.buildDeck(E, keys, { seed, texts: readTexts() });
       const blob = await D.build('blob');
-      const name = 'ח א2 - ' + keys.map(k => T[k].short).join(', ') + '.pptx';
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-      $('msg').className = 'ok'; $('msg').textContent = `✓ המצגת מוכנה (${D.slides.length} שקופיות). היא נשמרה בתיקיית ההורדות.`;
+      const name = 'ח א2 - ' + keys.map(k => T[k].short).join(' ו') + '.pptx';
+      file = new File([blob], name, { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+      $('after').hidden = false;
+      const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+      $('share').hidden = !canShare;
+      $('msg').className = 'ok';
+      $('msg').textContent = `✓ המצגת מוכנה (${D.slides.length} שקופיות). ` + (canShare ? 'לחצי על הכפתור הירוק כדי לשלוח אותה לעצמך בוואטסאפ או לשמור בדרייב.' : 'לחצי "הורדה".');
     } catch (e) {
       console.error(e); $('msg').className = 'bad'; $('msg').textContent = 'משהו השתבש. נסי שוב, ואם זה חוזר, ספרי ל־Claude.';
     }
