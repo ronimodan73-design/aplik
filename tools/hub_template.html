@@ -96,6 +96,32 @@ a.card.cls .tag{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(0,0
 .path a.card{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .path .ics{font-size:20px;letter-spacing:2px}
 .lead{color:var(--mute);font-size:18px;margin:4px 0 0}
+
+/* תוכנית שנתית/חודשית */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.tabs a{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--txt);text-decoration:none;font-weight:800}
+.tabs a.on{background:linear-gradient(90deg,var(--a2),#ffe3a3);color:#3a2600;border-color:transparent}
+.mon{font-size:14px;color:var(--mute);margin-left:6px}.nowtag{white-space:nowrap;display:inline-block;font-size:13px;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:2px 10px;margin-right:6px;vertical-align:middle}
+.path li.now a.card{box-shadow:0 0 0 2px #f59e0b,0 10px 30px rgba(245,158,11,.35)}
+details.month{border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin:10px 0;background:var(--glass)}
+details.month summary{cursor:pointer;font-size:21px;font-weight:800;padding:8px 0}details.month summary small{color:var(--mute);font-weight:400;font-size:14px}
+details.month.cur{box-shadow:0 0 0 2px #f59e0b}
+/* ☀️ עיצוב בוקר מואר וזוהר (רוני, 7.12.2026) */
+:root{--bg:#fffaf0;--glass:rgba(255,255,255,.78);--line:rgba(217,160,50,.35);--txt:#22264a;--mute:#5e6385;--a1:#8b5cf6;--a2:#f5b544;--a3:#22d3ee}
+html{background:var(--bg)}
+body::before{background:radial-gradient(700px 500px at 85% 0%,rgba(255,214,120,.55),transparent 60%),radial-gradient(600px 450px at 5% 25%,rgba(125,211,252,.45),transparent 60%),radial-gradient(800px 520px at 50% 105%,rgba(244,170,210,.35),transparent 60%)!important}
+body::after{background-image:linear-gradient(rgba(34,38,74,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(34,38,74,.04) 1px,transparent 1px)!important}
+.tools{background:linear-gradient(var(--bg) 70%,transparent)!important}
+.stat,.card,details.month,.why div,.world figure{box-shadow:0 8px 28px rgba(217,160,50,.16)}
+a.card:hover{border-color:#f5b544;box-shadow:0 12px 36px rgba(245,181,68,.35)}
+.spark{background:#f5b544;box-shadow:0 0 10px #ffd27a}
+h1 span{background-image:linear-gradient(90deg,#e8960c,#f5b544 45%,#8b5cf6)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+.frame{box-shadow:0 30px 80px rgba(245,181,68,.45),0 0 60px rgba(255,214,120,.5)}
+.path .st{box-shadow:0 0 0 6px rgba(245,181,68,.22),0 0 22px rgba(255,200,90,.6)}
+.path li.dim .st{background:#e8e2d4;color:#9a96a8}
+.chip{color:var(--txt)}.box{background:#fff}
+input{background:#fff;color:var(--txt)}
+a.card.cls{box-shadow:0 14px 40px rgba(99,102,241,.25)}
+footer{color:var(--mute)}
 /* בלי כניסת מורים בשלב זה (רוני, 7.12.2026) */
 #enterTop,#modal{display:none!important}
 </style></head><body>
@@ -181,11 +207,15 @@ function show(D){$("modal").classList.remove("on");$("app").style.display="block
       h=`<h2><span class="ico">📚</span>תוכן עניינים</h2><p class="lead">בוחרים כיתה, ואחר כך נושא מתוכנית הלימודים. בכל נושא מחכים סרטונים, אפליקציות, לוחות, מצגות ודפים.</p><div class="toc">`+CL.map((c,j)=>{const n=D.items.filter(it=>it.c.some(x=>x[0]===c)).length;const tp=D.curr[c].filter(t=>!t.includes("תוכנית")).slice(0,4).join(" · ");return `<a class="card cls g${j%4}" style="animation-delay:${j*.08}s" href="#/${encodeURIComponent(c)}"><span class="em">${EM[c]||"✨"}</span><b>כיתה ${esc(c)}</b><p>${esc(tp)}</p><span class="tag">${D.curr[c].length} נושאים · ${n} חומרים</span></a>`}).join("")+
         `<a class="card cls g4" href="#/${encodeURIComponent("כלים")}"><span class="em">🛠️</span><b>כלים ומחוללים</b><p>מחולל מבחנים ודפי עבודה, יישומונים למורים, ספריית אנימציות</p><span class="tag">${D.items.filter(it=>it.t==="tool").length} כלים</span></a>`+`</div>`;
     } else if(p[0]==="כלים"||p[0]==="אחר"){const k=p[0]==="כלים"?"tool":"other";h=crumb([[TI[k].n]])+`<div class="grid">${D.items.filter(it=>it.t===k).map(card).join("")}</div>`;
-    } else if(p.length===1&&D.curr[p[0]]){const c=p[0];
-      h=crumb([["כיתה "+c]])+`<h2 class="tt">🗺️ המסע של כיתה ${esc(c)}</h2><p class="lead">הנושאים לפי הסדר של תוכנית הלימודים. לוחצים על תחנה ורואים כל מה שיש בה.</p><ol class="path">`+
-        D.curr[c].map((tn,i)=>{const L=inT(c,i);return `<li class="${L.length?"":"dim"}" style="animation-delay:${i*.06}s"><span class="st">${i+1}</span><a class="card" href="#/${encodeURIComponent(c)}/${i}"><b>${esc(tn)}</b><span><span class="ics">${icons(L)}</span> <span class="tag">${L.length?L.length+" חומרים":"בקרוב"}</span></span></a></li>`}).join("")+`</ol>`;
-      const R=inT(c,-1);if(R.length)h+=`<h2><span class="ico">➕</span>עוד חומרים לכיתה ${esc(c)} <small>${R.length}</small></h2><div class="grid">${R.map(card).join("")}</div>`;
-    } else if(p.length===2&&D.curr[p[0]]){const c=p[0],i=+p[1],tn=D.curr[c][i];const L=inT(c,i);
+    } else if(p.length>=1&&D.curr[p[0]]&&(p.length===1||p[1]==="חודשי")){const c=p[0],mon=p[1]==="חודשי";
+      const MN={};D.months.forEach(([n,s])=>MN[n]=s);const now=new Date().getMonth()+1;
+      const mtxt=ms=>ms.length?ms.map(m=>MN[m]).join("–"):"";
+      const tabs=`<div class="tabs"><a class="${mon?"":"on"}" href="#/${encodeURIComponent(c)}">🗺️ התוכנית השנתית</a><a class="${mon?"on":""}" href="#/${encodeURIComponent(c)}/חודשי">📅 התוכנית החודשית</a></div>`;
+      const st=(i,tn)=>{const L=inT(c,i),ms=D.curr[c]&&D.cmon[c][i]||[];const cur=ms.includes(now);return `<li class="${L.length?"":"dim"}${cur?" now":""}" style="animation-delay:${Math.min(i,12)*.05}s"><span class="st">${i+1}</span><a class="card" href="#/${encodeURIComponent(c)}/${i}"><b>${esc(tn)}${cur?' <span class="nowtag">✦ עכשיו</span>':""}</b><span>${ms.length?`<span class="mon">${mtxt(ms)}</span> `:""}<span class="ics">${icons(L)}</span> <span class="tag">${L.length?L.length+" חומרים":"בקרוב"}</span></span></a></li>`};
+      h=crumb([["כיתה "+c]])+`<h2 class="tt">🗺️ המסע של כיתה ${esc(c)}</h2>`+tabs;
+      if(!mon){h+=`<p class="lead">כל נושאי השנה לפי הסדר של תוכנית הלימודים. הנושא של החודש מסומן ב"עכשיו".</p><ol class="path">`+D.curr[c].map((tn,i)=>st(i,tn)).join("")+`</ol>`;const R=inT(c,-1);if(R.length)h+=`<h2><span class="ico">➕</span>עוד חומרים לכיתה ${esc(c)} <small>${R.length}</small></h2><div class="grid">${R.map(card).join("")}</div>`;}
+      else{h+=`<p class="lead">מה לומדים בכל חודש. החודש הנוכחי פתוח ומסומן.</p>`+D.months.map(([m,ms])=>{const I=D.curr[c].map((tn,i)=>i).filter(i=>(D.cmon[c][i]||[]).includes(m));if(!I.length)return"";return `<details class="month${m===now?" cur":""}" ${m===now?"open":""}><summary>📅 ${ms}${m===now?' <span class="nowtag">✦ החודש</span>':""} <small>${I.length} נושאים</small></summary><ol class="path">${I.map(i=>st(i,D.curr[c][i])).join("")}</ol></details>`}).join("");}
+      } else if(p.length===2&&D.curr[p[0]]){const c=p[0],i=+p[1],tn=D.curr[c][i];const L=inT(c,i);
       h=crumb([["כיתה "+c,"#/"+encodeURIComponent(c)],[(i+1)+". "+tn]])+`<h2 class="tt">${esc(tn)}</h2>`+(L.length?byType(L):'<div class="empty">עוד אין חומרים בנושא הזה.</div>');
     } else {location.hash="";return}
     $("main").innerHTML=h;window.scrollTo(0,0)}
