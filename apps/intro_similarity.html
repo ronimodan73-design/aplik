@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<script id="roni-expire">(function(){var E="2027-03-08";try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(new Date()<=new Date(E+"T23:59:59"))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";document.documentElement.style.visibility="visible";});})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתיחה מונפשת · דמיון משולשים</title>
+<style>
+:root{--cream:#FFFAF0;--navy:#22264A;--gold:#F3C96B;--gold2:#C9881A;--noa:#DB2777;--nevo:#0891B2;--mute:#6B6F8F}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--cream)}
+body{font-family:Heebo,Rubik,"Open Sans",Arial,sans-serif;color:var(--navy);display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100%;display:flex;flex-direction:column;padding:14px 16px 18px;gap:10px}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:38px;height:38px}.top b{font-size:17px}.top span{font-size:13px;color:var(--mute);display:block}
+.skip{margin-inline-start:auto;border:1px solid #E9C77A;background:transparent;border-radius:12px;font:inherit;font-size:14px;padding:8px 12px;color:var(--navy);cursor:pointer;min-height:40px}
+.stage{position:relative;border-radius:22px;background:linear-gradient(#FFF3D6,#FFFAF0 70%);border:2px solid #EBDDBA;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.fade{opacity:0;transition:opacity .9s ease}.fade.in{opacity:1}
+.draw{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s ease}.draw.in{stroke-dashoffset:0}
+#tri{transition:transform 2.4s ease-in-out;transform-origin:90px 250px}
+.cap{min-height:64px;background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;font-size:17px;line-height:1.45;transition:opacity .5s}
+.bub{display:flex;gap:10px;align-items:flex-start;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s;min-height:0}
+.bub.in{opacity:1;transform:none}
+.av{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.av.nevo{background:#E0F2F7;border:3px solid var(--nevo);color:var(--nevo)}.av.noa{background:#FCE7F3;border:3px solid var(--noa);color:var(--noa)}
+.say{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:16px;line-height:1.45}
+.say.nevo{border:2px solid var(--nevo)}.say.noa{border:2px solid var(--noa)}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 2px}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.go{margin-top:auto;min-height:54px;border-radius:16px;border:0;background:var(--navy);color:var(--gold);font:inherit;font-size:19px;font-weight:900;cursor:pointer;opacity:.35;transition:opacity .6s}
+.go.on{opacity:1}
+.row{display:flex;gap:8px}.row button{flex:1}
+.ghost{min-height:46px;border-radius:14px;border:1px solid #E9C77A;background:transparent;font:inherit;font-size:15px;color:var(--navy);cursor:pointer}
+.credit{text-align:center;font-size:12px;color:var(--mute)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <img src="../assets/brand/mark.svg" alt="">
+    <div><b>דמיון משולשים</b><span>פתיחה · תחנה 1</span></div>
+    <button class="skip" id="skip">דלג ←</button>
+  </div>
+
+  <div class="stage">
+    <svg viewBox="0 0 360 290" role="img" aria-label="מגדל שעון, מקל, השמש והצללים שלהם">
+      <defs><radialGradient id="sun"><stop offset="0" stop-color="#FFF6C9"/><stop offset=".6" stop-color="#F3C96B"/><stop offset="1" stop-color="#F3C96B" stop-opacity="0"/></radialGradient></defs>
+      <circle id="sunG" class="fade" cx="335" cy="40" r="34" fill="url(#sun)"/>
+      <line x1="10" y1="250" x2="350" y2="250" stroke="#C9B48A" stroke-width="3"/>
+      <!-- המגדל -->
+      <g id="tower" class="fade">
+        <rect x="292" y="130" width="16" height="120" fill="#22264A" rx="2"/>
+        <path d="M288 130h24l-12-16z" fill="#22264A"/>
+        <circle cx="300" cy="150" r="6" fill="#F3C96B"/>
+      </g>
+      <!-- המקל -->
+      <g id="stick" class="fade">
+        <rect x="88" y="226" width="4" height="24" fill="#22264A"/>
+      </g>
+      <!-- צללים -->
+      <line id="shT" class="draw" x1="300" y1="252" x2="120" y2="252" stroke="#6B6F8F" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+      <line id="shS" class="draw" x1="90" y1="252" x2="54" y2="252" stroke="#6B6F8F" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+      <!-- קרני שמש -->
+      <line id="rayT" class="draw" x1="300" y1="130" x2="120" y2="250" stroke="#F3C96B" stroke-width="2.5" stroke-dasharray="4 4"/>
+      <line id="rayS" class="draw" x1="90" y1="226" x2="54" y2="250" stroke="#F3C96B" stroke-width="2.5"/>
+      <!-- תוויות -->
+      <g id="labS" class="fade" font-size="14" font-weight="700" text-anchor="middle">
+        <text x="72" y="272" fill="#6B6F8F">3 מ׳</text>
+        <text x="110" y="242" fill="#0891B2">2 מ׳</text>
+      </g>
+      <g id="labT" class="fade" font-size="15" font-weight="700" text-anchor="middle">
+        <text x="210" y="274" fill="#6B6F8F">15 מ׳</text>
+        <text id="hT" x="330" y="196" fill="#B91C1C">?</text>
+      </g>
+      <!-- זוויות השמש -->
+      <g id="ang" class="fade" fill="none" stroke="#C9881A" stroke-width="3">
+        <path d="M70 250 A16 16 0 0 0 67.3 241.1"/>
+        <path d="M144 250 A24 24 0 0 0 140 236.7"/>
+      </g>
+      <!-- המשולש הקטן שעף ומתנפח -->
+      <polygon id="tri" class="fade" points="54,250 90,250 90,226" fill="#F3C96B" fill-opacity=".45" stroke="#C9881A" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <text id="x5" class="fade" x="185" y="182" font-size="22" font-weight="900" fill="#C9881A" text-anchor="middle">פי 5</text>
+    </svg>
+  </div>
+
+  <div class="cap" id="cap">&nbsp;</div>
+  <div class="bub" id="bNevo"><div class="av nevo">נבו</div><div class="say nevo" id="sNevo"></div></div>
+  <div class="bub" id="bNoa"><div class="av noa">נועה</div><div class="say noa" id="sNoa"></div></div>
+
+  <div class="row">
+    <button class="ghost" id="again">שוב מההתחלה</button>
+  </div>
+  <button class="go" id="go">מתחילים לחקור</button>
+  <div class="credit">ערכה: רוני מודן · שחקים</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const on=id=>$(id).classList.add('in');
+const cap=h=>$('cap').innerHTML=h;
+function say(who,h){const b=$(who==='nevo'?'bNevo':'bNoa');$(who==='nevo'?'sNevo':'sNoa').innerHTML=h;b.classList.add('in');}
+// תסריט: [שנייה, פעולה] — נושא חדש = תסריט חדש
+const SCRIPT=[
+ [0.3,()=>{cap('בשכונה יש מגדל שעון ישן. כמה הוא גבוה? <b>אי אפשר לטפס עליו.</b>');on('tower');on('sunG');}],
+ [3.6,()=>{say('noa','יש שמש. בואו נמדוד את <b>הצל</b> שלו!');on('shT');}],
+ [6.4,()=>{cap('נבו מעמיד מקל באורך <b style="color:#7DD3FC">2 מ׳</b>. הצל שלו: <b>3 מ׳</b>. הצל של המגדל: <b>15 מ׳</b>.');on('stick');on('shS');on('labS');on('labT');}],
+ [10.2,()=>{say('nevo','קל! הצל של המגדל ארוך ב־12 מ׳, אז גם המגדל גבוה ב־12 מ׳ יותר: <b style="color:#B91C1C">14 מ׳</b>.');}],
+ [14.2,()=>{say('noa','רגע. השמש פוגעת בשניהם <b>באותה זווית</b>. בדמיון <b>כופלים</b>, לא מוסיפים.');on('rayS');on('rayT');on('ang');cap('הקרניים מקבילות, ולכן הזוויות שוות. שני משולשים עם אותן זוויות.');}],
+ [18.6,()=>{on('tri');setTimeout(()=>{$('tri').style.transform='translate(210px,0) scale(5)';},300);cap('המשולש הגדול הוא <b>הגדלה</b> של הקטן. פי כמה?');}],
+ [22.2,()=>{on('x5');cap('<span class="m"><span class="fr"><span>15</span><span>3</span></span> = 5</span> ← הצל גדל פי 5, אז גם הגובה: <span class="m">2 · 5 = <b style="color:#F3C96B">10</b></span> מ׳');$('hT').textContent='10 מ׳';$('hT').setAttribute('fill','#22264A');$('hT').setAttribute('x','336');}],
+ [26.4,()=>{say('nevo','אז לא 14 אלא <b>10 מ׳</b>. הבנתי: אותן זוויות → יחס קבוע בין הצלעות.');cap('<b style="color:#F3C96B">זה דמיון משולשים.</b> לפי המסורת, כך מדד תאלס את גובה הפירמידה לפני כ־2,600 שנה.');$('go').classList.add('on');}]
+];
+let timers=[];
+function play(){timers.forEach(clearTimeout);timers=SCRIPT.map(([t,f])=>setTimeout(f,t*1000));}
+function reset(){timers.forEach(clearTimeout);document.querySelectorAll('.in').forEach(e=>e.classList.remove('in'));$('tri').style.transform='';$('hT').textContent='?';$('hT').setAttribute('fill','#B91C1C');$('hT').setAttribute('x','330');$('go').classList.remove('on');cap('&nbsp;');}
+function skip(){timers.forEach(clearTimeout);SCRIPT.forEach(([t,f])=>f());$('tri').style.transition='none';}
+$('skip').onclick=skip;$('again').onclick=()=>{$('tri').style.transition='';reset();setTimeout(play,200);};
+$('go').onclick=()=>{ /* באפליקציה: עובר לתחנה הראשונה */ };
+play();
+</script>
+</body>
+</html>
