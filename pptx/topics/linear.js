@@ -52,10 +52,35 @@
         const KG = 'כמות (ק״ג)', NIS = 'מחיר (₪)';
 
         K.cover(D, { label: L, emoji: emo, title: 'מהי פונקציה?', sub: 'פונקציות · כיתה ח׳ א2',
-          why: 'כדי לדעת מראש כמה נשלם על כל כמות, בלי לחשב כל פעם מחדש.',
+          why: 'פונקציה היא כמו מכונה: מכניסים מספר, ויוצא מספר. מי שמכיר את המכונה יודע מראש מה ייצא, בלי לחשב כל פעם מחדש.',
           hook: `כל ק״ג ${prod} עולה ${p} ₪. איך נדע מה המחיר של כל כמות? גרף אחד עונה על הכול.` });
         recapJumps(D, r, L, ys);
         K.list(D, { label: L, title: 'מטרות השיעור', items: ['לקרוא ציר שהשנתות בו בקפיצות', 'לקרוא מתוך גרף מחיר של כמות, וכמות של מחיר', 'לכתוב כלל y = m·x מתוך המחיר של 1 ק״ג', 'להסביר מתי טבלה מתארת פונקציה'], icons: null });
+
+        // --- מכונת הפונקציה: מכניסים x, יוצא y ---
+        {
+          const S = D.slide({ label: L, trans: 'circle' });
+          K.head(S, 'פונקציה = מכונה', 'הרעיון');
+          S.txt(200, 160, 1600, 60, 'מכניסים מספר מימין, המכונה עושה פעולה אחת, ויוצא מספר משמאל.', { size: 26, color: C.soft, align: 'center', anim: 'fade', delay: 400 });
+          S.say('פונקציה היא כמו מכונה. מכניסים מספר, המכונה עושה תמיד את אותה פעולה, ויוצא מספר.', 0);
+          S.rect(760, 330, 400, 300, { fill: C.panel2, line: C.gold, lw: 4, r: 0.15, anim: 'zoom', delay: 600 });
+          S.txt(760, 380, 400, 80, '⚙️ המכונה', { size: 32, bold: true, color: C.gold, align: 'center', anim: 'fade', delay: 800 });
+          S.math(760, 470, 400, 110, [['·', C.ink], [String(p), C.line]], { size: 72, align: 'center', valign: 'middle', anim: 'zoom', delay: 1000 });
+          S.txt(1300, 260, 420, 60, [['נכנס: ', C.ink], ['x', C.x, true], [' (ק״ג)', C.soft]], { size: 28, align: 'center', anim: 'fade', delay: 600 });
+          S.txt(200, 260, 420, 60, [['יוצא: ', C.ink], ['y', C.y, true], [' (₪)', C.soft]], { size: 28, align: 'center', anim: 'fade', delay: 600 });
+          [1, 2, 5].forEach((v, i) => {
+            S.next(); const yy = 340 + i * 110;
+            S.math(1400, yy, 220, 90, [[String(v), C.x]], { size: 56, align: 'center', valign: 'middle', fill: C.panel, anim: 'left' });
+            S.line(1380, yy + 45, 1180, yy + 45, { color: C.x, width: 5, arrow: true, delay: 400 });
+            S.line(740, yy + 45, 640, yy + 45, { color: C.y, width: 5, arrow: true, delay: 900 });
+            S.math(400, yy, 220, 90, [[String(v * p), C.y]], { size: 56, align: 'center', valign: 'middle', fill: C.panel, anim: 'zoom', delay: 1200 });
+            S.say(i === 0 ? `מכניסים 1, המכונה כופלת ב־${p}, ויוצא ${p}.` : `מכניסים ${v}, ויוצא ${v * p}.`);
+          });
+          S.next();
+          S.math(700, 700, 520, 110, [['y', C.y], [' = '], [String(p), C.line], ['·'], ['x', C.x]], { size: 60, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
+          S.txt(200, 840, 1600, 120, 'זה הכלל של המכונה. לכל מספר שנכניס יש תשובה אחת בלבד, ולכן זו פונקציה.', { size: 30, align: 'center', anim: 'rise', delay: 500 });
+          S.say(`זה הכלל של המכונה: וַיי שווה ${p} כפול איקס. לכל מספר שנכניס יש תשובה אחת בלבד, ולכן זו פונקציה.`);
+        }
 
         // --- הרעיון ---
         {
@@ -66,13 +91,13 @@
           S.next();
           const rows = [1, 2, 3, 4].map(v => [v, v * p]);
           K.table(S, { x: 770, y: 230, rows, xl: 'ק״ג', yl: '₪', cw: 150, rh: 68, rowDelay: 350 });
-          add([['כל ק״ג עולה '], [p + ' ₪', C.y, true], ['. כתבנו בטבלה: לכל כמות, המחיר שלה.']]);
+          add([['כל ק״ג עולה '], [p + ' ₪', C.y, true], ['. בטבלה: כמה קנינו, וכמה שילמנו.']]);
           S.next();
           rows.forEach(([a, b], i) => S.dot(g.X(a), g.Y(b), 13, { delay: i * 300 }));
-          add('כל שורה בטבלה היא נקודה אחת בגרף.');
+          add('כל שורה בטבלה היא נקודה אחת בגרף. כמו לתלות תמונה על הקיר: כמה ימינה, כמה למעלה.');
           S.next();
           S.line(g.X(0), g.Y(0), g.X(6), g.Y(6 * p), { color: C.line, width: 5, dur: 1200 });
-          add('הנקודות על קו ישר אחד: זה הגרף של הפונקציה.');
+          add('כל הנקודות על קו אחד, כמו חרוזים על חוט. זה הגרף של הפונקציה.');
           S.next();
           S.math(770, 830, 420, 110, [['y', C.y], [' = '], [String(p), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
           add([['הכלל: מכפילים את מספר הק״ג ב־'], [String(p), C.line, true], ['. לכל '], ['x', C.x, true], [' יש '], ['y', C.y, true], [' אחד בלבד: זו פונקציה!']], 150);
@@ -88,15 +113,15 @@
           S.line(g.X(0), g.Y(0), g.X(6), g.Y(6 * p), { color: C.line, width: 5, delay: 400, dur: 900 });
           S.next();
           S.dot(g.X(a), g.Y(0), 14, { fill: C.x });
-          add([['מתחילים בציר האופקי (כמות): '], [a + ' ק״ג', C.x, true]]);
+          add([['מתחילים למטה, בשורה של הכמות: '], [a + ' ק״ג', C.x, true]]);
           S.next();
           S.line(g.X(a), g.Y(0), g.X(a), g.Y(a * p), { color: C.x, width: 3, dash: true, dur: 700 });
           S.dot(g.X(a), g.Y(a * p), 14, { delay: 700 });
-          add('עולים ישר למעלה עד הקו.');
+          add('עולים ישר למעלה, כמו מעלית, עד שפוגשים את הקו.');
           S.next();
           S.line(g.X(a), g.Y(a * p), g.X(0), g.Y(a * p), { color: C.y, width: 3, dash: true, dur: 700 });
           S.txt(g.X(0) - 190, g.Y(a * p) - 32, 170, 64, `${a * p} ₪`, { size: 28, bold: true, color: C.bg, fill: C.y, align: 'center', valign: 'middle', anim: 'zoom', delay: 700 });
-          add([['פונים שמאלה לציר המחיר וקוראים: '], [a * p + ' ₪', C.y, true]]);
+          add([['ומשם הולכים שמאלה אל המחיר: '], [a * p + ' ₪', C.y, true]]);
           S.next();
           add([['בודקים בחשבון: '], [`${a}·${p} = ${a * p}`, C.gold, true], [' ✓']]);
         }
@@ -111,7 +136,7 @@
           const add = K.panel(S);
           S.next();
           K.table(S, { x: 1300, y: 220, rows: [[1, c], [2, 2 * c], [3, 3 * c]], xl: 'כמות', yl: '₪', rowDelay: 350 });
-          add('בונים טבלה: כל פריט נוסף מוסיף ' + c + ' ₪.');
+          add('כל ' + 'פריט נוסף מוסיף עוד ' + c + ' ₪, כמו לשים עוד מטבעות בקופה.');
           S.next();
           S.math(780, 300, 460, 110, [[String(n), C.x], ['·'], [String(c), C.line], [' = '], [String(n * c), C.y]], { size: 50, align: 'center', valign: 'middle', fill: C.panel2, anim: 'zoom' });
           add([['מכפילים כמות במחיר של אחד: '], [`${n}·${c} = ${n * c}`, C.gold, true]]);
@@ -154,7 +179,7 @@
           add([['עכשיו כופלים: '], [`${n}·${q} = ${n * q} ₪`, C.gold, true]]);
           S.next();
           S.math(900, 590, 860, 110, [['y', C.y], [' = '], [String(q), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
-          add('הכלל מתאים לכל כמות. מצאנו את המחיר של 1, ואז הכול נהיה קל.', 130);
+          add('הסוד: קודם מוצאים כמה עולה אחד. אחרי זה כל כמות קלה.', 130);
         }
 
         K.textCard(D, { label: L, title: 'מה עושים היום בכיתה?', text: o.inClass || this.inClass });
@@ -184,7 +209,7 @@
         const HR = 'זמן (שעות)', KM = 'דרך (ק״מ)';
 
         K.cover(D, { label: L, emoji: '🚗', title: 'שיפוע: גובה המדרגה', sub: 'פונקציות · כיתה ח׳ א2',
-          why: 'כדי לדעת כמה מהר משהו גדל: מחיר, מרחק, חיסכון.',
+          why: 'שיפוע הוא כמה מטפסים בכל צעד. מדרגות גבוהות = מטפסים מהר. ככה יודעים מה גדל מהר יותר: מחיר, מרחק או חיסכון.',
           hook: 'מכונית נוסעת שעה אחרי שעה. איך רואים בגרף כמה מהר היא נוסעת? התשובה מסתתרת ב"מדרגה" אחת קטנה.' });
 
         // תזכורת מהשיעור הקודם
@@ -200,7 +225,7 @@
           add(`כל ק״ג נוסף מוסיף ${p} ₪.`);
           S.next();
           S.math(780, 500, 460, 110, [['y', C.y], [' = '], [String(p), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
-          add('המספר שמוסיפים כל פעם הוא המספר בכלל. היום ניתן לו שם: שיפוע.', 130);
+          add('המספר שמוסיפים בכל צעד הוא המספר בכלל. היום נקרא לו שיפוע: כמה מטפסים בכל צעד.', 130);
         }
         K.list(D, { label: L, title: 'מטרות השיעור', items: ['למצוא גובה מדרגה בגרף ובטבלה', 'לכתוב כלל y = m·x מתוך גובה המדרגה', 'להבחין בין פונקציה עולה, יורדת וקבועה', 'להשוות: איזה גרף תלול יותר'], icons: null });
 
@@ -214,17 +239,17 @@
           S.next();
           S.line(g.X(0), g.Y(0), g.X(1), g.Y(0), { color: C.x, width: 7 });
           S.txt(g.X(0.5) - 60, g.Y(0) - 60, 120, 50, '1', { size: 28, bold: true, color: C.x, align: 'center', rtl: false, anim: 'fade', delay: 400 });
-          add([['צעד אחד ימינה: '], ['שעה אחת', C.x, true]]);
+          add([['עושים צעד אחד ימינה: '], ['שעה אחת', C.x, true]]);
           S.next();
           S.line(g.X(1), g.Y(0), g.X(1), g.Y(v), { color: C.y, width: 7 });
           S.txt(g.X(1) + 12, g.Y(v / 2) - 25, 120, 50, String(v), { size: 28, bold: true, color: C.y, rtl: false, align: 'left', anim: 'fade', delay: 400 });
-          add([['עולים עד הקו: '], [v + ' ק״מ', C.y, true], ['. זה גובה המדרגה.']]);
+          add([['ומטפסים עד הקו: '], [v + ' ק״מ', C.y, true], ['. זה הגובה של מדרגה אחת.']]);
           S.next();
           for (let i = 1; i < 4; i++) {
             S.line(g.X(i), g.Y(i * v), g.X(i + 1), g.Y(i * v), { color: C.x, width: 7, delay: (i - 1) * 600 });
             S.line(g.X(i + 1), g.Y(i * v), g.X(i + 1), g.Y((i + 1) * v), { color: C.y, width: 7, delay: (i - 1) * 600 + 300 });
           }
-          add('כל המדרגות באותו גובה: הקו ישר.');
+          add('כל המדרגות באותו גובה, ולכן הקו ישר כמו סרגל.');
           S.next();
           S.math(140, 800, 520, 100, [['y', C.y], [' = '], [String(v), C.line], ['·'], ['x', C.x]], { size: 50, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
           add([['שיפוע = '], [String(v), C.line, true], ['. הוא המספר בכלל.']]);
@@ -235,9 +260,9 @@
           const S = D.slide({ label: L, trans: 'wipe' });
           K.head(S, 'עולה, יורדת או קבועה?', 'הרעיון');
           const G3 = [
-            { x: 1330, f: v => 2 * v, rule: [['y', C.y], [' = '], ['2', C.line], ['·'], ['x', C.x]], m: '2', word: 'עולה', col: C.ok, say: 'הקו עולה. המקדם של x הוא 2, מספר חיובי. מקדם חיובי: הפונקציה עולה.' },
-            { x: 730, f: v => 8 - 2 * v, rule: [['y', C.y], [' = '], [MINUS + '2', C.bad], ['·'], ['x', C.x], [' + 8']], m: MINUS + '2', word: 'יורדת', col: C.bad, say: 'הקו יורד. המקדם של x הוא מינוס 2, מספר שלילי. מקדם שלילי: הפונקציה יורדת.' },
-            { x: 130, f: () => 4, rule: [['y', C.y], [' = 4']], m: '0', word: 'קבועה', col: C.gold, say: 'הקו שטוח. אין x בכלל, המקדם הוא 0. מקדם 0: הפונקציה קבועה.' }];
+            { x: 1330, f: v => 2 * v, rule: [['y', C.y], [' = '], ['2', C.line], ['·'], ['x', C.x]], m: '2', word: 'עולה · מדרגות', col: C.ok, say: 'כמו לעלות במדרגות. המקדם של x הוא 2, מספר חיובי, ולכן הפונקציה עולה.' },
+            { x: 730, f: v => 8 - 2 * v, rule: [['y', C.y], [' = '], [MINUS + '2', C.bad], ['·'], ['x', C.x], [' + 8']], m: MINUS + '2', word: 'יורדת · מגלשה', col: C.bad, say: 'כמו מגלשה. המקדם של x הוא מינוס 2, מספר שלילי, ולכן הפונקציה יורדת.' },
+            { x: 130, f: () => 4, rule: [['y', C.y], [' = 4']], m: '0', word: 'קבועה · רצפה', col: C.gold, say: 'כמו ללכת על רצפה ישרה. אין x בכלל, המקדם הוא אפס, ולכן הפונקציה קבועה.' }];
           const gs = G3.map(o => K.graph(S, { x: o.x + 40, y: 230, w: 400, h: 360, xmax: 4, ymax: 8, ystep: 2 }));
           S.txt(200, 160, 1600, 50, 'בגרף תמיד הולכים משמאל לימין, כמו ש־x גדל ➜', { size: 24, color: C.x, bold: true, align: 'center', anim: 'fade', delay: 600 });
           S.say('בגרף תמיד הולכים משמאל לימין, כמו ש איקס גדל.', 0);
@@ -245,7 +270,7 @@
             S.next(); const g = gs[i];
             S.line(g.X(0), g.Y(o.f(0)), g.X(4), g.Y(o.f(4)), { color: o.col, width: 6, dur: 1000 });
             S.math(o.x + 40, 652, 420, 62, o.rule, { size: 34, align: 'center', valign: 'middle', fill: C.panel2, anim: 'rise', delay: 800 });
-            S.txt(o.x + 40, 718, 420, 60, [[o.word, o.col, true]], { size: 34, align: 'center', valign: 'middle', anim: 'zoom', delay: 1200 });
+            S.txt(o.x + 40, 718, 420, 60, [[o.word, o.col, true]], { size: 28, align: 'center', valign: 'middle', anim: 'zoom', delay: 1200 });
             S.txt(o.x + 250, 778, 200, 50, 'המקדם:', { size: 24, align: 'right', anim: 'fade', delay: 1500 });
             S.math(o.x + 40, 778, 200, 50, [[o.m, o.col]], { size: 26, align: 'right', anim: 'fade', delay: 1500 });
             S.say(o.say);
@@ -292,7 +317,7 @@
           add([['בודקים בכמה '], ['y', C.y, true], [' גדל כש־'], ['x', C.x, true], [' גדל ב־1: '], ['+' + d, C.line, true]]);
           S.next();
           S.math(780, 600, 460, 110, [['y', C.y], [' = '], [String(d), C.line], ['·'], ['x', C.x]], { size: 54, align: 'center', valign: 'middle', fill: C.gold, color: C.bg, anim: 'zoom' });
-          add('ההפרש הקבוע הוא השיפוע, והוא המספר בכלל.');
+          add('בכל צעד מוסיפים אותו מספר. זה השיפוע, והוא המספר בכלל.');
         }
 
         // --- ★★★ נימוק: עולה או יורדת? ---
@@ -309,7 +334,7 @@
           S.txt(760, 600, 480, 130, 'יורדת ↓', { size: 46, bold: true, color: C.bg, fill: C.bad, align: 'center', valign: 'middle', anim: 'zoom' });
           add([['הפונקציה יורדת, השיפוע '], [num(-d), C.bad, true], ['.']]);
           S.next();
-          add('שיפוע חיובי: עולה. שיפוע שלילי: יורדת. שיפוע 0: קבועה.', 130);
+          add('שיפוע חיובי: מדרגות למעלה. שלילי: מגלשה למטה. אפס: הולכים על רצפה ישרה.', 130);
         }
 
         // --- ★★★★ חשיבה: מכונית מול אופניים ---
@@ -327,7 +352,7 @@
           add([[`כמה זמן נוסעת המכונית ${v1 * t} ק״מ? `], [t + ' שעות', C.x, true]]);
           S.next();
           S.txt(900, 650, 860, 120, `המכונית תלולה יותר, כי ${v1} > ${v2}`, { size: 28, bold: true, color: C.bg, fill: C.gold, align: 'center', valign: 'middle', anim: 'zoom' });
-          add('השווינו את גובה המדרגה: מדרגה גבוהה יותר = גרף תלול יותר.', 130);
+          add('מדרגה גבוהה יותר = הר תלול יותר. המכונית מטפסת מהר יותר.', 130);
         }
 
         K.textCard(D, { label: L, title: 'מה עושים היום בכיתה?', text: o.inClass || this.inClass });
