@@ -90,7 +90,8 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px
  <button class="btn" id="tCsv">⬇️ הורדה לאקסל (CSV)</button><button class="btn" id="tBack">→ חזרה</button>
  <p class="small">הנתונים נשמרים רק בדפדפן של המכשיר הזה. שום דבר לא נשלח לאינטרנט.</p></div></section>
 
-<script>
+<script>var LS=(function(){try{var s=window.localStorage;s.setItem('_rms','1');s.removeItem('_rms');return s}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
+
 const CFG=__CFG__;
 const $=id=>document.getElementById(id);
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -236,8 +237,8 @@ const TAGS={sum_of_legs:'חיבור אורכים במקום ריבועים',no_r
  PC1:'חיבור/השמטת שינוי באחוזים',PC2:'עלייה וירידה באותו אחוז מתקזזות',PC3:'מחיר מקורי: הוסיפו אחוז למחיר הסופי',PC5:'אחוז כאילו הוא שקלים / לא מתוך 100',PC6:'עצרו בגובה ההנחה',
  complement:'בחרו את החלק שנשאר',pct_vs_amount:'בלבול בין אחוז לכמות',direction:'הוסיפו במקום להוריד (או להפך)',subtracted:'חיסור במקום חלק מתוך שלם',mult_instead:'כפל במקום חילוק (מציאת שלם)',stopped:'עצרו באמצע',inverted:'שבר הפוך (השלם במונה)',part_over_rest:'חלק חלקי מה שנשאר',one_unit:'עצרו בחלק אחד',div_den:'חילוק במכנה בלבד',div_instead:'חילוק במקום כפל (חלק מכמות)',no_num:'כפלו במכנה בלי לחלק במונה',crack_whole:'לא זיהו מה חסר (השלם)',crack_part:'לא זיהו מה חסר (חלק מכמות)',crack_frac:'לא זיהו מה חסר (איזה חלק)'};
 // ================= מצב השחקן (במכשיר בלבד) =================
-const KEY='rms_game_'+CFG.id;let DB=JSON.parse(localStorage.getItem(KEY)||'{"players":{},"log":[]}');let P=null,avatar='noa';
-function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
+const KEY='rms_game_'+CFG.id;let DB=JSON.parse(LS.getItem(KEY)||'{"players":{},"log":[]}');let P=null,avatar='noa';
+function save(){LS.setItem(KEY,JSON.stringify(DB))}
 const G=CFG.gates;const NEED=CFG.need||2;
 // ================= מפה: תעלות, גשרים ושערים =================
 const NODES=G.map((g,i)=>[i%2?205:95,360-i*(320/(G.length-1||1))]);
