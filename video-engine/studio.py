@@ -185,7 +185,8 @@ def card_html(text, style, sub="", bg=None):
     t = anims.heb(text)
     if style == "math": t = f'<span class="m">{t}</span>'
     size = 150 if style == "math" else 96
-    s = f"<div style='font-size:58px;opacity:.92;margin-top:40px'>{html.escape(sub)}</div>" if sub else ""
+    s = (f"<div style='font-size:60px;font-weight:700;color:#fff;text-shadow:0 3px 10px #000;margin-top:40px;line-height:1.35'>"
+         f"{anims.heb(sub)}</div>") if sub else ""
     cs = CARD_STYLE[style] if not bg else "color:#ffd166;text-shadow:0 0 30px rgba(255,209,102,.6),0 4px 12px #000;"
     return anims.head() + (anims._bg({"bg": bg}, dim=0.5, blur=5) if bg else "") + (f"<div style='position:absolute;inset:0;{cs}display:flex;flex-direction:column;"
                            f"align-items:center;justify-content:center;text-align:center;padding:120px'>"

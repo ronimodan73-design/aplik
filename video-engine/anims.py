@@ -501,7 +501,7 @@ def concept(p):
 .t{{position:absolute;top:350px;left:200px;right:200px;text-align:center;font-size:150px;font-weight:800;color:{col}}}
 .u{{position:absolute;top:540px;left:50%;height:12px;border-radius:8px;background:{col};transform:translateX(-50%)}}
 .mn{{position:absolute;top:600px;left:200px;right:200px;text-align:center;font-size:72px;font-weight:800;line-height:1.25}}
-.ex{{position:absolute;top:820px;left:200px;right:200px;text-align:center;font-size:58px;font-weight:800;color:{col}}}"""
+.ex{{position:absolute;top:800px;left:120px;right:120px;text-align:center;font-size:76px;font-weight:800;color:{col}}}"""
     return head(css) + _bg(p, dim=0.35, blur=10) + f"""<div class="k" id="k">{heb(p.get("kicker", "מושג חדש"))}</div><div class="ic" id="ic">{html.escape(p.get('icon',''))}</div>
 <div class="t" id="t">{heb(p['term'])}</div><div class="u" id="u"></div><div class="mn" id="mn">{heb(p.get('meaning',''))}</div>
 <div class="ex" id="ex">{heb(p.get('example',''))}</div>
