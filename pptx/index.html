@@ -29,6 +29,7 @@
   #msg { min-height:28px; margin-top:12px; font-weight:700; }
   .ok { color:var(--ok); } .bad { color:#FF6B6B; }
   ol { padding-inline-start:22px; margin:6px 0; } li { margin:4px 0; }
+  a.pk { background:#22344F; color:var(--gold); text-decoration:none; padding:10px 14px; border-radius:12px; font-weight:700; }
   footer { text-align:center; color:var(--soft); font-size:14px; margin-top:24px; }
 </style>
 </head>
@@ -43,7 +44,7 @@
   </div>
 
   <div class="card">
-    <h2>2. מה עושים בכיתה ובבית (אפשר לשנות)</h2>
+    <h2>2. חבילת השיעור: מערך, דף משימות ומה עושים בכיתה ובבית</h2>
     <div id="texts"></div>
   </div>
 
@@ -96,11 +97,16 @@
 
   // טקסטים
   const tb = $('texts');
+  const PKG = { function: 'L01', slope: 'L02' }, H = '../share/h8/dec/';
   KEYS.forEach(k => {
-    const s = saved[k] || {};
-    tb.insertAdjacentHTML('beforeend', `<details data-k="${k}"><summary>${T[k].title}</summary>
-      <div>בכיתה:</div><textarea data-f="inClass">${s.inClass || T[k].inClass}</textarea>
-      <div>שיעורי בית:</div><textarea data-f="atHome">${s.atHome || T[k].atHome}</textarea></details>`);
+    const s = saved[k] || {}, L = PKG[k];
+    tb.insertAdjacentHTML('beforeend', `<details data-k="${k}" open><summary>${T[k].title}</summary>
+      <div class="row" style="margin:6px 0 10px">
+        <a class="pk" href="${H}${L}.html" target="_blank">📋 מערך שיעור</a>
+        <a class="pk" href="${H}sheet_${L}.html" target="_blank">📄 דף משימות לכיתה ולבית</a>
+        <a class="pk" href="${H}sheet_${L}_teacher.html" target="_blank">🔑 דף עם תשובות למורה</a></div>
+      <div>בכיתה (מופיע במצגת, אפשר לשנות):</div><textarea data-f="inClass">${s.inClass || T[k].inClass}</textarea>
+      <div>שיעורי בית (מופיע במצגת, אפשר לשנות):</div><textarea data-f="atHome">${s.atHome || T[k].atHome}</textarea></details>`);
   });
   tb.addEventListener('input', () => { store.set('texts', readTexts()); });
 

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1530">
+<title>תלמד את צ׳יפ · יחס</title>
+<style>
+:root{--bg:#0E1530;--card:#18224A;--card2:#22305F;--ink:#F4F1FF;--soft:#AFB8E0;--gold:#FFD166;--red:#FF5D73;--blue:#4CC9F0;--ok:#2EE59D;--bad:#FF6B6B;--pur:#B388FF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden}
+#app{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:14px;color:var(--soft)}
+.top b{color:var(--ink);font-size:15px}.top .sp{flex:1}
+.ib{background:var(--card2);color:var(--ink);border:0;border-radius:12px;font-size:20px;width:44px;height:44px;cursor:pointer}
+.bar{height:6px;background:var(--card2);margin:0 14px;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+#stage{flex:1;position:relative;overflow:hidden}
+.card{position:absolute;inset:10px 12px 12px;background:var(--card);border-radius:22px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;animation:up .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.chip{display:flex;gap:10px;align-items:flex-start}
+.bub{background:var(--card2);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:19px;line-height:1.45;flex:1}
+.bub .who{display:block;font-size:13px;color:var(--pur);font-weight:700;margin-bottom:2px}
+svg.bot{flex:none;width:64px;height:72px}
+.talk .mouth{animation:mo .22s infinite alternate}@keyframes mo{to{transform:scaleY(.25)}}
+.mouth{transform-origin:32px 44px}
+.h{font-size:22px;font-weight:800;color:var(--gold);margin:0}
+.q{font-size:20px;line-height:1.5}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800;white-space:nowrap}
+.r{color:var(--red);font-weight:800}.b{color:var(--blue);font-weight:800}.g{color:var(--gold);font-weight:800}
+.scene{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0}
+.grp{display:flex;gap:3px;padding:6px;border:2px dashed #3A4A85;border-radius:10px;animation:pop .4s backwards}
+.box{width:20px;height:20px;border-radius:5px}.box.r{background:var(--red)}.box.b{background:var(--blue)}
+@keyframes pop{from{transform:scale(0)}}
+.steps{display:flex;flex-direction:column;gap:8px}
+.st{background:var(--card2);border:2px solid transparent;border-radius:14px;padding:12px 14px;font-size:19px;text-align:right;color:var(--ink);font:inherit;font-size:19px;cursor:pointer}
+.st.bad{border-color:var(--bad);background:#3A1F35}.st.ok{border-color:#3A4A85;opacity:.7}
+.tbl{display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:14px;overflow:hidden;text-align:center;font-size:17px}
+.tbl div{padding:8px 4px;background:var(--card2)}.tbl .hd{background:#2D3D78;color:var(--soft);font-size:14px;font-weight:700}
+.tbl .v{font-size:22px;font-weight:800}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle;font-weight:800;direction:ltr}
+.fr span:first-child{border-bottom:3px solid currentColor;padding:0 4px}
+.ans{display:flex;gap:8px;align-items:center}
+.ans input{flex:1;min-width:0;font:inherit;font-size:26px;font-weight:800;text-align:center;padding:10px;border-radius:14px;border:3px solid #3A4A85;background:#0E1530;color:var(--ink)}
+.ans input:focus{outline:none;border-color:var(--gold)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--card2);border:3px solid #3A4A85;border-radius:16px;padding:12px;font:inherit;font-size:22px;color:var(--ink);cursor:pointer;min-height:64px}
+.opt.bad{border-color:var(--bad);background:#3A1F35;animation:sh .35s}.opt.ok{border-color:var(--ok);background:#173D3A}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{border-radius:14px;padding:12px 14px;font-size:18px;line-height:1.5;display:none}
+.fb.on{display:block}.fb.bad{background:#3A1F35;border-right:5px solid var(--bad)}.fb.ok{background:#173D3A;border-right:5px solid var(--ok)}
+.go{margin-top:auto;border:0;border-radius:18px;background:var(--gold);color:#2A1E00;font:inherit;font-size:21px;font-weight:800;padding:15px;cursor:pointer}
+.go.sec{background:var(--card2);color:var(--ink)}
+.go:disabled{opacity:.35}
+.hint{font-size:13px;color:var(--soft);text-align:center}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.door{background:var(--card2);border:3px solid #3A4A85;border-radius:18px;padding:14px 10px;text-align:center;color:var(--ink);font:inherit;cursor:pointer}
+.door .n{font-size:30px}.door .t{font-size:15px;font-weight:700;margin-top:4px}.door.done{border-color:var(--ok)}.door.lock{opacity:.4;cursor:default}
+.door.boss{grid-column:1/-1;border-color:var(--pur)}
+.big{font-size:64px;text-align:center;animation:pop .6s}
+.code{font-size:44px;font-weight:900;letter-spacing:8px;text-align:center;color:var(--ok);direction:ltr}
+input.nm{font:inherit;font-size:22px;padding:12px;border-radius:14px;border:3px solid #3A4A85;background:#0E1530;color:var(--ink);text-align:center}
+.cr{text-align:center;font-size:12px;color:var(--soft);padding:4px 0 8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><b>🤖 תלמד את צ׳יפ</b><span id="where"></span><span class="sp"></span>
+    <button class="ib" id="snd" aria-label="הפעלה או השתקה של הקול">🔊</button><button class="ib" id="home" aria-label="מפת הדלתות">🚪</button></div>
+  <div class="bar"><i id="barI" style="width:0"></i></div>
+  <div id="stage"></div>
+  <div class="cr">ערכה: רוני מודן · שחקים</div>
+</div>
+<script>
+/* ===== כלים ===== */
+const $=s=>document.querySelector(s),stage=$('#stage');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const M=t=>`<span class="m">${t}</span>`,FR=(n,d,c='')=>`<span class="fr ${c}"><span>${n}</span><span>${d}</span></span>`;
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('chip:'+k));return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('chip:'+k,JSON.stringify(v))}catch(e){}}};
+let ST=store.get('st',{name:'',done:{},log:[]});const save=()=>store.set('st',ST);
+
+/* ===== קול: הקראה + דיבור (חינם, של הדפדפן) ===== */
+const SS=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;let soundOn=store.get('snd',true),heV=null;
+const pickV=()=>{const vs=SS?SS.getVoices():[];heV=vs.find(v=>/^he|^iw/i.test(v.lang))||null};if(SS){pickV();SS.onvoiceschanged=pickV}
+const spoken=t=>t.replace(/<span class="fr[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,' $1 חלקי $2 ').replace(/<[^>]+>/g,' ').replace(/(\d)\s*·\s*(\d)/g,'$1 כפול $2').replace(/(\d)\s*:\s*(\d)/g,'$1 ל־$2').replace(/=/g,' שווה ').replace(/\+/g,' ועוד ').replace(/\s+/g,' ');
+function say(t){if(!SS||!soundOn)return;SS.cancel();const u=new SpeechSynthesisUtterance(spoken(t));u.lang='he-IL';if(heV)u.voice=heV;u.rate=.95;
+ const bot=document.querySelector('.card svg.bot');u.onstart=()=>bot&&bot.classList.add('talk');u.onend=u.onerror=()=>bot&&bot.classList.remove('talk');SS.speak(u)}
+$('#snd').textContent=soundOn?'🔊':'🔇';$('#snd').onclick=()=>{soundOn=!soundOn;store.set('snd',soundOn);$('#snd').textContent=soundOn?'🔊':'🔇';if(!soundOn&&SS)SS.cancel()};
+const W={'אפס':0,'אחת':1,'אחד':1,'שתיים':2,'שניים':2,'שתי':2,'שני':2,'שתים':2,'שלוש':3,'שלושה':3,'ארבע':4,'ארבעה':4,'חמש':5,'חמישה':5,'שש':6,'שישה':6,'שבע':7,'שבעה':7,'שמונה':8,'תשע':9,'תשעה':9,'עשר':10,'עשרה':10,'עשרים':20,'שלושים':30,'ארבעים':40,'חמישים':50,'שישים':60,'שבעים':70,'שמונים':80,'תשעים':90,'מאה':100,'מאתיים':200};
+const toNum=s=>{const d=s.match(/\d+/);if(d)return d[0];let t=0,a=false;s.split(/\s+/).forEach(w=>{w=w.replace(/^ו/,'');if(W[w]!==undefined){t+=W[w];a=true}});return a?String(t):null};
+function mic(inp,btn){if(!SR){btn.hidden=true;return}btn.onclick=()=>{const r=new SR();r.lang='he-IL';r.maxAlternatives=3;btn.textContent='⏺️';
+ r.onresult=e=>{let v=null;for(const a of e.results[0]){v=toNum(a.transcript);if(v)break}if(v){inp.value=v;inp.dispatchEvent(new Event('input'))}};
+ r.onend=r.onerror=()=>{btn.textContent='🎤'};try{r.start()}catch(e){btn.textContent='🎤'}}}
+
+/* ===== הדמות ===== */
+const BOT=`<svg class="bot" viewBox="0 0 64 72" aria-hidden="true"><line x1="32" y1="2" x2="32" y2="12" stroke="#B388FF" stroke-width="3"/><circle cx="32" cy="4" r="4" fill="#FFD166"/>
+<rect x="6" y="12" width="52" height="44" rx="14" fill="#B388FF"/><rect x="12" y="20" width="40" height="18" rx="8" fill="#0E1530"/>
+<circle cx="24" cy="29" r="5" fill="#4CC9F0"/><circle cx="40" cy="29" r="5" fill="#4CC9F0"/><rect class="mouth" x="24" y="42" width="16" height="5" rx="2.5" fill="#0E1530"/>
+<rect x="18" y="58" width="28" height="12" rx="5" fill="#7C5CD6"/></svg>`;
+const chipSays=(t,who='צ׳יפ')=>`<div class="chip">${BOT}<div class="bub"><span class="who">${who}</span>${t}</div></div>`;
+const groups=(a,b,g)=>`<div class="scene">${Array.from({length:g},(_,i)=>`<div class="grp" style="animation-delay:${i*.15}s">${'<i class="box r"></i>'.repeat(a)}${'<i class="box b"></i>'.repeat(b)}</div>`).join('')}</div>`;
+const table=(w,fr,p)=>`<div class="tbl"><div class="hd">השלם</div><div class="hd">החלק היחסי (שבר)</div><div class="hd">החלק המבוקש</div><div class="v">${w}</div><div class="v">${fr}</div><div class="v">${p}</div></div>`;
+
+/* ===== הדלתות: בכל דלת צ׳יפ עושה את הטעות הקלאסית ===== */
+const RATIOS=[[2,3],[3,4],[2,5],[3,5],[4,5]];
+const ROOMS=[
+ {t:'מה זה יחס?',e:'📦',gen(){const[a,b]=pick(RATIOS),g=R(3,4);return{
+   story:`בחללית יש קופסאות אנרגיה. על כל ${a} <span class="r">אדומות</span> יש ${b} <span class="b">כחולות</span>. היחס הוא ${M(a+':'+b)}.`,scene:groups(a,b,g),
+   steps:[`היחס הוא ${M(a+':'+b)}`,`לכן יש בחללית בדיוק ${a} קופסאות אדומות`],wrong:1,
+   why:`היחס אומר כמה יש <b>בכל קבוצה</b>, לא כמה יש בסך הכול. יש ${g} קבוצות!`,
+   fix:{q:`כמה קופסאות <span class="r">אדומות</span> יש באמת? ספרו בציור.`,ans:a*g,hint:`ספרו את הקבוצות: יש ${g} קבוצות, ובכל אחת ${a} אדומות.`,show:groups(a,b,g)},
+   more:()=>{const[c,d]=pick(RATIOS),h=R(2,5);return[{q:`על כל ${c} <span class="r">אדומות</span> יש ${d} <span class="b">כחולות</span>. כמה קבוצות יש בציור?`,show:groups(c,d,h),ans:h,hint:'כל קבוצה מסומנת במסגרת. ספרו מסגרות.'},
+     {q:`ובאותו ציור: כמה קופסאות <span class="b">כחולות</span> יש?`,show:groups(c,d,h),ans:d*h,hint:`בכל קבוצה ${d} כחולות, ויש ${h} קבוצות: ${M(h+'·'+d)}.`}]}}}},
+ {t:'השלם והשבר',e:'🧩',gen(){const[a,b]=pick(RATIOS);const s=a+b;return{
+   story:`בקבוצה אחת יש ${a} <span class="r">אדומות</span> ו־${b} <span class="b">כחולות</span>. איזה חלק מהקבוצה <span class="r">אדום</span>?`,scene:groups(a,b,1),
+   steps:[`היחס הוא ${M(a+':'+b)}`,`אז החלק האדום הוא ${FR(a,b)}`],wrong:1,
+   why:`במכנה כותבים את <b>כל הקבוצה</b>: ${M(a+'+'+b+'='+s)}. השלם הוא כל הקופסאות, לא רק הכחולות.`,
+   fix:{q:`איזה חלק מהקבוצה <span class="r">אדום</span>?`,choices:[[FR(a,s,'r'),1],[FR(a,b),0],[FR(b,s,'b'),0],[FR(s,a),0]],hint:'במכנה: כמה קופסאות יש בקבוצה כולה? ספרו את כולן.',show:groups(a,b,1)},
+   more:()=>{const[c,d]=pick(RATIOS);const t=c+d;return[{q:`יחס ${M(c+':'+d)}. כמה קופסאות יש בקבוצה שלמה?`,show:groups(c,d,1),ans:t,hint:`מחברים: ${M(c+'+'+d)}.`},
+     {q:`ואיזה חלק מהקבוצה <span class="b">כחול</span>?`,choices:[[FR(d,t,'b'),1],[FR(d,c),0],[FR(c,t,'r'),0],[FR(t,d),0]],show:groups(c,d,1),hint:'במונה הכחולות, במכנה כל הקבוצה.'}]}}}},
+ {t:'גורם ההרחבה',e:'🔁',gen(){const[a,b]=pick(RATIOS),k=R(3,5);return{
+   story:`היחס הוא ${M(a+':'+b)}. מגדילים את המשלוח <span class="g">פי ${k}</span>: הקבוצה חוזרת ${k} פעמים.`,scene:groups(a,b,k),
+   steps:[`היחס הוא ${M(a+':'+b)}`,`מוסיפים ${k} לכל צד`,`יוצא ${M((a+k)+':'+(b+k))}`],wrong:1,
+   why:`ביחס <b>כופלים</b>, לא מוסיפים. הקבוצה חוזרת ${k} פעמים, אז כל צד כפול ${k}. זה גורם ההרחבה.`,
+   fix:{q:`כמה <span class="r">אדומות</span> יהיו אחרי ההגדלה פי ${k}?`,ans:a*k,hint:`${M(a+'·'+k)}: כל צד של היחס כפול גורם ההרחבה.`,show:groups(a,b,k)},
+   more:()=>{const[c,d]=pick(RATIOS),m=R(3,6);return[{q:`יחס ${M(c+':'+d)}. יש ${c*m} <span class="r">אדומות</span>. מה גורם ההרחבה?`,ans:m,hint:`בכמה כפלנו את ${c} כדי לקבל ${c*m}? ${M(c*m+':'+c)}.`},
+     {q:`אז כמה <span class="b">כחולות</span> יש?`,ans:d*m,hint:`גם הכחולות כפול ${m}: ${M(d+'·'+m)}.`}]}}}},
+ {t:'השלם ידוע: כופלים',e:'✖️',gen(){const[a,b]=pick(RATIOS.filter(x=>x[0]>1)),s=a+b,m=R(3,6),Wt=s*m;return{
+   story:`בחללית ${Wt} נוסעים. היחס בין <span class="r">רובוטים</span> ל<span class="b">אנשים</span> הוא ${M(a+':'+b)}. כמה רובוטים?`,scene:table(Wt,'?','?'),
+   steps:[`יש ${Wt} נוסעים`,`מחלקים ב־${a}: ${M(Wt+':'+a)}`,`יש ${(Wt/a).toFixed(Wt%a?1:0)} רובוטים`],wrong:1,
+   why:`קודם מוצאים את השבר של הרובוטים: ${FR(a,s,'r')} (כי כל קבוצה היא ${s}). אחר כך <b>שלם · שבר</b>.`,
+   fix:{q:`כמה <span class="r">רובוטים</span> יש?`,show:table(Wt,FR(a,s,'r'),'?'),ans:a*m,hint:`${M(Wt+':'+s+'='+m)} קבוצות, ובכל קבוצה ${a} רובוטים.`},
+   more:()=>{const[c,d]=pick(RATIOS),t=c+d,n=R(3,6);return[{q:`ובאותה חללית: כמה <span class="b">אנשים</span>?`,show:table(Wt,FR(b,s,'b'),'?'),ans:b*m,hint:`${M(Wt+'·')}${FR(b,s,'b')}, או: ${m} קבוצות כפול ${b}.`},
+     {q:`בכיתה ${t*n} תלמידים. היחס בנים לבנות ${M(c+':'+d)}. כמה <span class="r">בנים</span>?`,show:table(t*n,FR(c,t,'r'),'?'),ans:c*n,hint:`${M(t*n+':'+t+'='+n)} קבוצות, ובכל אחת ${c} בנים.`}]}}}},
+ {t:'החלק ידוע: מחלקים',e:'➗',gen(){const[a,b]=pick(RATIOS.filter(x=>x[1]-x[0]>0)),m=R(3,6),P=a*m;return{
+   story:`יש ${P} <span class="r">רובוטים</span>. היחס בין רובוטים ל<span class="b">אנשים</span> הוא ${M(a+':'+b)}. כמה אנשים?`,scene:table('?',FR(a,a+b,'r'),P),
+   steps:[`יש ${P} רובוטים`,`${b} גדול מ־${a} ב־${b-a}, אז מוסיפים ${b-a}`,`יש ${P+b-a} אנשים`],wrong:1,
+   why:`ביחס לא מוסיפים הפרש. ${M(P+':'+a+'='+m)}: יש ${m} קבוצות, ובכל קבוצה ${b} אנשים.`,
+   fix:{q:`כמה <span class="b">אנשים</span> יש?`,ans:b*m,hint:`קודם: כמה קבוצות? ${M(P+':'+a)}. אחר כך כפול ${b}.`},
+   more:()=>{const s=a+b;return[{q:`וכמה נוסעים יש בסך הכול? (זה השלם)`,show:table('?',FR(a,s,'r'),P),ans:s*m,hint:`${m} קבוצות, ובכל קבוצה ${s} נוסעים. או: ${M(P+':')}${FR(a,s,'r')}.`},
+     (()=>{const[c,d]=pick(RATIOS),n=R(3,6);return{q:`יחס מיץ למים ${M(c+':'+d)}. שמו ${d*n} כוסות <span class="b">מים</span>. כמה כוסות <span class="r">מיץ</span>?`,ans:c*n,hint:`${M(d*n+':'+d+'='+n)} קבוצות, ובכל אחת ${c} מיץ.`}})()]}}}}
+];
+const BOSS={t:'דלת הבוס',e:'👾'};
+
+/* ===== מסכים ===== */
+let room=-1,cards=[],ci=0,data=null,mist=0;
+function show(html,onReady){stage.innerHTML=`<div class="card">${html}</div>`;onReady&&onReady(stage.firstElementChild)}
+function bar(){const n=Object.keys(ST.done).length;$('#barI').style.width=(n/(ROOMS.length+1)*100)+'%'}
+function start(){bar();$('#where').textContent='';if(!ST.name)return hello();mapScreen()}
+function hello(){show(`${chipSays('היי! אני צ׳יפ 🤖. נתקעתי בחללית, והדלתות ננעלות רק עם מתמטיקה. אני כל הזמן טועה ביחס... תלמד אותי?')}
+ <p class="q">איך קוראים לך?</p><input class="nm" id="nm" aria-label="השם שלי" autocomplete="off"><button class="go" id="ok">יאללה, מתחילים</button>`,c=>{
+ const go=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();return}ST.name=v;save();mapScreen()};$('#ok').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()}})}
+function mapScreen(){room=-1;$('#where').textContent='';const all=ROOMS.every((r,i)=>ST.done[i]);
+ show(`${chipSays(`${ST.name}, יש ${ROOMS.length} דלתות ואז דלת הבוס. כל דלת שאת/ה מלמד/ת אותי, נפתחת!`)}
+ <div class="doors">${ROOMS.map((r,i)=>{const lock=i>0&&!ST.done[i-1];return`<button class="door${ST.done[i]?' done':''}${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''}><div class="n">${ST.done[i]?'🔓':lock?'🔒':r.e}</div><div class="t">דלת ${i+1}: ${r.t}</div></button>`}).join('')}
+ <button class="door boss${ST.done.boss?' done':''}${all?'':' lock'}" data-i="boss"><div class="n">${ST.done.boss?'🏆':all?'👾':'🔒'}</div><div class="t">דלת הבוס: הכול ביחד</div></button></div>
+ <button class="go sec" id="rep">📨 הדוח שלי למורה</button>`,c=>{
+ c.querySelectorAll('.door').forEach(d=>d.onclick=()=>{if(d.classList.contains('lock'))return;d.dataset.i==='boss'?boss():openRoom(+d.dataset.i)});$('#rep').onclick=report;
+ say(`${ST.name}, בחר דלת`)})}
+function openRoom(i){room=i;mist=0;data=ROOMS[i].gen();$('#where').textContent=`· דלת ${i+1}`;
+ const more=data.more();cards=[cStory,cFind,()=>cAsk(data.fix,'תקנו את צ׳יפ',true),...more.map((q,k)=>()=>cAsk(q,`עכשיו צ׳יפ בוחן אותך (${k+1}/${more.length})`)),cDoor];ci=0;cards[0]()}
+const next=()=>{ci++;cards[ci]()};
+function cStory(){const r=ROOMS[room];show(`<p class="h">${r.e} דלת ${room+1}: ${r.t}</p>${chipSays(data.story)}${data.scene}<button class="go" id="n">מה צ׳יפ עושה? ⬆️</button>`,()=>{$('#n').onclick=next;say(data.story)})}
+function cFind(){show(`${chipSays('אני כבר יודע! ככה פותחים את הדלת:')}<p class="q"><b>איפה צ׳יפ טעה?</b> לחצו על השורה הלא נכונה.</p>
+ <div class="steps">${data.steps.map((s,k)=>`<button class="st" data-k="${k}">${s}</button>`).join('')}</div><div class="fb" id="fb"></div><button class="go" id="n" hidden>עכשיו נתקן אותו ⬆️</button>`,()=>{
+ say('אני כבר יודע! ככה פותחים את הדלת. '+data.steps.join('. '));
+ document.querySelectorAll('.st').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,fb=$('#fb');
+  if(k===data.wrong){b.classList.add('bad');fb.className='fb on ok';fb.innerHTML='✓ מצאת! '+data.why;$('#n').hidden=false;
+   document.querySelectorAll('.st').forEach(x=>x.disabled=true);say('אה! עכשיו אני מבין. '+data.why)}
+  else{b.classList.add('ok');mist++;fb.className='fb on bad';fb.textContent='השורה הזו דווקא נכונה. חפשו שורה אחרת 🙂';log('לא זיהה את הטעות')}});$('#n').onclick=next})}
+function cAsk(q,title,fixing){let tries=0;
+ show(`<p class="h">${title}</p>${q.show||''}<p class="q">${q.q}</p>
+ ${q.choices?`<div class="opts">${shuffle(q.choices).map(([t,ok])=>`<button class="opt" data-ok="${ok}">${t}</button>`).join('')}</div>`
+ :`<div class="ans"><input id="in" inputmode="numeric" aria-label="התשובה שלי" autocomplete="off"><button class="ib" id="mic" aria-label="תשובה בדיבור">🎤</button></div><button class="go" id="chk">בדיקה</button>`}
+ <div class="fb" id="fb"></div><button class="go" id="n" hidden>הלאה ⬆️</button>`,()=>{
+ say(q.q);const fb=$('#fb');
+ const right=()=>{fb.className='fb on ok';fb.innerHTML=fixing?`✓ נכון! ${chipSays('תודה! עכשיו הבנתי 🙏')}`:'✓ נכון! צ׳יפ מתרשם 🤩';$('#n').hidden=false;$('#chk')&&($('#chk').hidden=true);say(fixing?'נכון! תודה, עכשיו הבנתי':'נכון!')};
+ const wrong=()=>{tries++;mist++;log(ROOMS[room]?ROOMS[room].t:'בוס');fb.className='fb on bad';
+  fb.innerHTML=(tries>=2&&q.ans!==undefined?`התשובה היא <span class="g">${q.ans}</span>. `:'עוד לא 🙂 ')+'💡 '+q.hint;say((tries>=2&&q.ans!==undefined?'התשובה היא '+q.ans+'. ':'עוד לא. ')+q.hint);
+  if(tries>=2&&q.ans!==undefined){$('#n').hidden=false;$('#chk').hidden=true}};
+ if(q.choices)document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.ok==='1'){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);right()}else{b.classList.add('bad');b.disabled=true;wrong()}});
+ else{const inp=$('#in');mic(inp,$('#mic'));const chk=()=>{const v=inp.value.trim();if(!v){fb.className='fb on bad';fb.textContent='כתבו או אמרו תשובה קודם 🙂';return}
+   if(+v===q.ans){inp.style.borderColor='var(--ok)';inp.disabled=true;right()}else{inp.style.borderColor='var(--bad)';wrong()}};$('#chk').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()}}
+ $('#n').onclick=next})}
+function cDoor(){const code=String(R(100,999));ST.done[room]=true;save();bar();
+ show(`<div class="big">🔓</div><p class="h" style="text-align:center">דלת ${room+1} נפתחה!</p><div class="code">${code}</div>
+ ${chipSays(mist===0?`וואו ${ST.name}, בלי אף טעות! את/ה מורה מעולה 🏆`:`הצלחנו ביחד! כל טעות לימדה אותי משהו 💪`)}
+ <button class="go" id="n">למפת הדלתות 🚪</button>`,()=>{say(`דלת ${room+1} נפתחה!`);$('#n').onclick=mapScreen})}
+function boss(){room='boss';mist=0;$('#where').textContent='· דלת הבוס';const qs=[];
+ [3,4,2].forEach(i=>{const d=ROOMS[i].gen();qs.push(d.fix)});
+ cards=[()=>show(`<p class="h">👾 דלת הבוס</p>${chipSays('שלוש שאלות, בלי שאני אטעה קודם. עכשיו את/ה לבד. אני סומך עליך!')}<button class="go" id="n">קדימה ⬆️</button>`,()=>{say('דלת הבוס. שלוש שאלות, עכשיו את או אתה לבד');$('#n').onclick=next}),
+  ...qs.map((q,k)=>()=>cAsk(q,`שאלת בוס ${k+1}/3`)),
+  ()=>{ST.done.boss=true;save();bar();show(`<div class="big">🏆</div><p class="h" style="text-align:center">ניצחת את הבוס!</p>${chipSays(`${ST.name}, יצאנו מהחללית! עכשיו את/ה יודע/ת יחס מההתחלה ועד הסוף.`)}<button class="go" id="r">📨 שליחת הדוח למורה</button><button class="go sec" id="m">למפה</button>`,()=>{say('ניצחת את הבוס!');$('#r').onclick=report;$('#m').onclick=mapScreen})}];ci=0;cards[0]()}
+function log(t){ST.log.push(t);ST.log=ST.log.slice(-60);save()}
+function report(){const cnt={};ST.log.forEach(t=>cnt[t]=(cnt[t]||0)+1);
+ const doneN=ROOMS.filter((r,i)=>ST.done[i]).length;
+ const lines=[`דוח "תלמד את צ׳יפ" (יחס) · ${ST.name}`,`דלתות שנפתחו: ${doneN} מתוך ${ROOMS.length}${ST.done.boss?' + דלת הבוס 🏆':''}`,
+  ...(Object.keys(cnt).length?['איפה היה קשה:',...Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`• ${t}: ${n} טעויות`)]:['בלי טעויות בכלל!'])];
+ const txt=lines.join('\n');
+ show(`<p class="h">📨 הדוח למורה</p><div class="bub" style="white-space:pre-line">${txt}</div>
+ <button class="go" id="wa">שליחה בוואטסאפ</button><button class="go sec" id="m">למפה</button>`,()=>{
+ $('#wa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(txt)};$('#m').onclick=mapScreen})}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+$('#home').onclick=()=>{if(SS)SS.cancel();ST.name?mapScreen():hello()};
+// החלקה למעלה = הלאה (רק כשהכפתור פתוח)
+let y0=null;stage.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{if(y0===null)return;const dy=y0-e.changedTouches[0].clientY;y0=null;const n=$('#n');if(dy>70&&n&&!n.hidden&&!n.disabled)n.click()},{passive:true});
+start();
+</script>
+</body>
+</html>
