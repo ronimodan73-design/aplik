@@ -357,7 +357,7 @@ function gStory(){const s=pick(STORIES),m=pick(s.m),b=pick(s.b),ask=pick(['b','m
  return {kind:'בעיה מילולית',rc:2,text:head+`מה המשמעות של המספר ${M(C(num,col))}?`,...c,
   crack:[{lab:'איפה המספר?',choice:['צמוד ל־x','עומד לבד (בלי x)'],correct:ask==='m'?0:1,why:'מסתכלים במשוואה: האם המספר כתוב ליד x?'}],
   lines:[`${C(b,OR)} = b ← עומד לבד ← ההתחלה, כש־${M('x = 0')}: ${s.bm}.`,`${C(m,BL)} = m ← צמוד ל־x ← ${s.mm}.`],rule:'בסיפור: b = ההתחלה (כש־<span class="m">x = 0</span>). m = כמה מוסיפים בכל יחידה.'};}
-function gErr(){const nm=pick(['נועה','דניאל','איתי','מאיה','יואב']);
+function gErr(){const nm=pick(['נועה','דניאל','נבו','מאיה','יואב']);
  if(Math.random()<.5){let m,b;do{m=nz(-4,4);b=nz(-8,8);}while(m===b||m===-b);
   const c=CH([{t:`הסדר הפוך. הנקודה היא ${M(Pt(0,b))}`,ok:1},{t:`הנקודה היא ${M(Pt(0,m))}`,msg:`${M(N(m))} זה m, השיפוע. החיתוך עם ציר y הוא b.`},{t:`הנקודה היא ${M(Pt(m,0))}`,msg:'על ציר y ה־x תמיד 0.'},{t:'אין טעות',msg:`בנקודה ${M(Pt(b,0))} ה־y הוא 0 ← היא על ציר <b>x</b>, לא על ציר y.`}]);
   return {kind:'מוצאים את הטעות',rc:9,text:`${nm} כתב/ה: «הישר ${EQ(m,b)} חותך את ציר y בנקודה ${M(Pt(b,0))}». מה הטעות?`,...c,
