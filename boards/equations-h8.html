@@ -283,20 +283,24 @@ function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b
   el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"var(--muted)",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"var(--muted)",opacity:.5}); }
 function solve(t,lines,o){ const _sv=[FS,DY,Y1]; if(o){ FS=o.fs||FS; DY=o.dy||DY; Y1=o.y0||Y1; } try{ solve0(t,lines); } finally { FS=_sv[0]; DY=_sv[1]; Y1=_sv[2]; } }
 function solve0(t,lines){ let card=null;
-  const YS=[]; lines.reduce((y,ln)=>{ YS.push(y); return y+(ln.under?DY+FS*0.75:DY); },Y1-(lines.some(l=>l.under)?5:0));
+  const YS=[]; lines.reduce((y,ln,i)=>{ if(ln.div) y+=FS*0.5; YS.push(y); return y+(ln.under?DY+FS*(ln.marks?0.95:0.75):ln.div?DY+FS*0.9:DY); },Y1-(lines.some(l=>l.under)?5:0));
   lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=YS[i];
+    if(ln.div){ drawDiv(t,ln,y); if(ln.ex) card=[ln.ex,ln.t+1.2,ln.why]; return; }
     const uL=seg(t,ln.t,ln.t+.7), uE=seg(t,ln.t+.7,ln.t+.85), uR=seg(t,ln.t+.85,ln.t+1.4);
     const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
     if(uE>0) wr(tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK}),uE);
     let Rt=null; if(uR>0){ Rt=wr(side(EQX+22,y,ln.R,"start",1),uR); chalk(Rt,uR); }
+    if(ln.marks && t>ln.t+1.5) ln.marks.forEach(([sd,k,sh],j)=>{ const T=sd==="L"?Lt:Rt, sp=T&&T.children[k]; if(!sp) return; const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, x1=b.x+lead, x2=b.x+b.width, yy=b.y+b.height+3, w=E(t,ln.t+1.5+j*.25,ln.t+1.9+j*.25); if(w<=0) return;
+      const c=sh==="x"?XC:"var(--opt)"; el("line",{x1,y1:yy,x2:x1+(x2-x1)*w,y2:yy,stroke:c,"stroke-width":3.5,"stroke-linecap":"round"}); if(sh!=="x") el("line",{x1,y1:yy+6,x2:x1+(x2-x1)*w,y2:yy+6,stroke:c,"stroke-width":3.5,"stroke-linecap":"round"}); });
     if(ln.ring && t>ln.t+1.5){ const T=(ln.ring[0]==="L"?Lt:Rt); const sp=T&&T.children[ln.ring[1]]; if(sp){ const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, end=ln.ringEnd??ln.opt??99, o=pop(t,ln.t+1.5)*(t>end+.6?0.35:1);
       el("ellipse",{cx:b.x+lead+(b.width-lead)/2,cy:b.y+b.height/2+2,rx:(b.width-lead)/2+7,ry:b.height/2+4,fill:"none",stroke:OPC,"stroke-width":3.5,pathLength:1,"stroke-dasharray":`${E(t,ln.t+1.5,ln.t+2.3)} 1`,opacity:o}); } }
     if(ln.fin && t>ln.t+1.5) el("rect",{x:EQX-120,y:y-FS*1.05,width:240,height:FS*1.45,rx:12,fill:"none",stroke:OK,"stroke-width":4,opacity:pop(t,ln.t+1.5)});
     if(ln.arcs && t>ln.t+1.5) ln.arcs(Lt,t-ln.t-1.5);
     if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const rb=Rt?Rt.getBBox():null, ox=rb?Math.min(600,rb.x+rb.width+34):560; const ot=wr(tx(ox,y,"\u202D/ "+ln.op+"\u202C",{"text-anchor":"start","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
-    if(ln.under && ln.op && t>=ln.opt+.5){ const uu=seg(t,ln.opt+.5,ln.opt+1.1), ua=wr(side(EQX-22,y+FS*1.1,[[ln.op,OPC]],"end",1),uu); ua.setAttribute("font-size",Math.round(FS*.7)); chalk(ua,uu);
-      const ub=wr(side(EQX+22,y+FS*1.1,[[ln.op,OPC]],"start",1),seg(t,ln.opt+1.1,ln.opt+1.7)); ub.setAttribute("font-size",Math.round(FS*.7)); if(t<ln.opt+1.1) ub.setAttribute("opacity",0); else chalk(ub,seg(t,ln.opt+1.1,ln.opt+1.7));
-      el("line",{x1:EQX-200,y1:y+FS*1.4,x2:EQX+200,y2:y+FS*1.4,stroke:"var(--grid)","stroke-width":2,opacity:pop(t,ln.opt+1.7)}); }
+    if(ln.under && ln.op && t>=ln.opt+.5){ const uu=seg(t,ln.opt+.5,ln.opt+1.1), ua=wr(side(EQX-22,y+FS*(ln.marks?1.3:1.1),[[ln.op,OPC]],"end",1),uu); ua.setAttribute("font-size",Math.round(FS*.7)); chalk(ua,uu);
+      const ub=wr(side(EQX+22,y+FS*(ln.marks?1.3:1.1),[[ln.op,OPC]],"start",1),seg(t,ln.opt+1.1,ln.opt+1.7)); ub.setAttribute("font-size",Math.round(FS*.7)); if(t<ln.opt+1.1) ub.setAttribute("opacity",0); else chalk(ub,seg(t,ln.opt+1.1,ln.opt+1.7));
+      el("line",{x1:EQX-200,y1:y+FS*(ln.marks?1.6:1.4),x2:EQX+200,y2:y+FS*(ln.marks?1.6:1.4),stroke:"var(--grid)","stroke-width":2,opacity:pop(t,ln.opt+1.7)}); }
+    if(ln.ex0 && t>=ln.t && (ln.opt==null||t<ln.opt)) card=[ln.ex0,ln.t+.5,ln.why0];
     if(ln.ex && t>=(ln.opt??ln.t)) card=[ln.ex,(ln.opt??ln.t)+.5,ln.why]; });
   el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
   HC(800,88,"מה עשינו?",{"font-size":25,"font-weight":700,fill:XC});
@@ -315,8 +319,23 @@ function goal(t,v){ v=v||"x"; const o=pop(t,.1);
   el("rect",{x:40,y:2,width:600,height:36,rx:10,fill:"rgba(199,122,0,.10)",stroke:XC,"stroke-width":2,opacity:o});
   const g=el("text",{x:620,y:28,"font-size":21,"font-weight":700,direction:"rtl","text-anchor":"start",fill:INK,opacity:o});
   [["🎯 המטרה: לבודד את ",INK],[v,XC],[" — ש־",INK],[v,XC],[" יישאר לבד באגף",INK]].forEach(([a,c])=>{ const sp=el("tspan",{fill:c},g); sp.textContent=a; }); }
+
+/* חילוק כשבר + קו צמצום: div:{num:[parts], den:"3", rn:"15", cut:0} */
+function fracSide(x,yc,num,den,anchor,u,fs){ const n=side(x,yc-fs*0.18,num,anchor,1); n.setAttribute("font-size",fs); wr(n,u);
+  const b=n.getBBox(); const bx=b.x-6, bw=b.width+12;
+  el("line",{x1:bx,y1:yc,x2:bx+bw*u,y2:yc,stroke:INK,"stroke-width":3});
+  const d=tx(bx+bw/2,yc+fs*0.95,den,{"text-anchor":"middle","font-size":fs,"font-weight":700,fill:OPC,direction:"ltr",opacity:u>=1?1:0}); return [n,d]; }
+function cut(e,t0,t){ if(!e||t<t0) return; const b=e.getBBox(), u=E(t,t0,t0+.5);
+  el("line",{x1:b.x-4,y1:b.y+b.height+2,x2:b.x-4+(b.width+8)*u,y2:b.y+b.height+2-(b.height+4)*u,stroke:OPC,"stroke-width":3.5,"stroke-linecap":"round"}); }
+function drawDiv(t,ln,y){ const d=ln.div, fs=FS*0.85, yc=y-FS*0.32, u=seg(t,ln.t,ln.t+.8);
+  const [nL,dL]=fracSide(EQX-30,yc,d.num,d.den,"end",u,fs);
+  if(t>ln.t+.8) tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK});
+  let nR=null, dR=null; if(t>ln.t+.9) [nR,dR]=fracSide(EQX+30,yc,Array.isArray(d.rn)?d.rn:[[d.rn,INK]],d.den,"start",seg(t,ln.t+.9,ln.t+1.5),fs);
+  const R=d.cutSide==="R", sp=(R?nR:nL)&&(R?nR:nL).children[d.cut??0]; if(!sp) return; cut(sp,ln.t+1.7,t); cut(R?dR:dL,ln.t+2.1,t);
+  if(t>ln.t+2.6){ const b=sp.getBBox(); tx(b.x+b.width/2,b.y-4,"1",{"text-anchor":"middle","font-size":fs*.55,"font-weight":700,fill:OK,direction:"ltr",opacity:pop(t,ln.t+2.6)}); } }
 /* ---- משוואות כיתה ח׳: משימות מדפי "משימות לכיתה ולבית" (שיעור 6 ושיעור 21) ---- */
 function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
+  el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
@@ -324,48 +343,53 @@ function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
 const C34={fs:34,dy:62,y0:112};
 
 const STEPS = [
-{g:"★ קלה", nm:"★ 3x + 5 = 20", title:"★ קלה (שיעור 6, משימה 1): פתרו 3x + 5 = 20", key:"3x + 5 = 20 / −5 ⇐ 3x = 15 / :3 ⇐ x = 5", dur:16,
+{g:"★ קלה", nm:"★ 3x + 5 = 20", title:"★ קלה (שיעור 6, משימה 1): פתרו 3x + 5 = 20", key:"3x + 5 = 20 / −5 ⇐ 3x = 15 / :3 ⇐ x = 5", dur:20,
  cap:[[0,""]], note:"",
  draw(t){ goal(t); solve(t,[
    {L:[["3",INK],["x",XC],[" + 5",OPC]],R:[["20",INK]],t:0,ring:["L",2],under:true,op:"−5",opt:2,ex:["מחסרים 5","משני האגפים"],why:["הפעולה ההפוכה","לחיבור היא חיסור","3x + 5 − 5 = 3x"]},
-   {L:[["3",OPC],["x",XC]],R:[["15",INK]],t:5,ring:["L",0],under:true,op:":3",opt:6.5,ex:["מחלקים ב־3","את שני האגפים"],why:["הפעולה ההפוכה","לכפל היא חילוק","3x : 3 = x"]},
-   {L:[["x",XC]],R:[["5",OK]],t:9.5,fin:true,ex:["15 : 3 = 5"],why:["בדיקה:","3 · 5 + 5 = 20 ✓"]}]);
-   mine(t,12.5,"3x = 20 + 5 = 25","את החיבור מבטלים בחיסור, לא בחיבור"); }},
+   {L:[["3",OPC],["x",XC]],R:[["15",INK]],t:5,ring:["L",0],op:":3",opt:6.5,ex:["מחלקים ב־3","את שני האגפים"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
+   {div:{num:[["3",OPC],["x",XC]],den:"3",rn:"15",cut:0},t:8.5,ex:["חילוק = שבר","מצמצמים","3 : 3 = 1"],why:["מספר חלקי עצמו = 1,","לכן נשאר רק x"]},
+   {L:[["x",XC]],R:[["5",OK]],t:12.5,fin:true,ex:["15 : 3 = 5"],why:["בדיקה:","3 · 5 + 5 = 20 ✓"]}],C34);
+   mine(t,16,"3x = 20 + 5 = 25","את החיבור מבטלים בחיסור, לא בחיבור"); }},
 
-{g:"★ קלה", nm:"★ 4x − 3 = 17", title:"★ קלה (שיעור 6, משימה 11): פתרו 4x − 3 = 17", key:"4x − 3 = 17 / +3 ⇐ 4x = 20 / :4 ⇐ x = 5", dur:16,
+{g:"★ קלה", nm:"★ 4x − 3 = 17", title:"★ קלה (שיעור 6, משימה 11): פתרו 4x − 3 = 17", key:"4x − 3 = 17 / +3 ⇐ 4x = 20 / :4 ⇐ x = 5", dur:20,
  cap:[[0,""]], note:"",
  draw(t){ goal(t); solve(t,[
    {L:[["4",INK],["x",XC],[" − 3",OPC]],R:[["17",INK]],t:0,ring:["L",2],under:true,op:"+3",opt:2,ex:["מוסיפים 3","לשני האגפים"],why:["הפעולה ההפוכה","לחיסור היא חיבור","4x − 3 + 3 = 4x"]},
-   {L:[["4",OPC],["x",XC]],R:[["20",INK]],t:5,ring:["L",0],under:true,op:":4",opt:6.5,ex:["מחלקים ב־4","את שני האגפים"],why:["הפעולה ההפוכה","לכפל היא חילוק","4x : 4 = x"]},
-   {L:[["x",XC]],R:[["5",OK]],t:9.5,fin:true,ex:["20 : 4 = 5"],why:["בדיקה:","4 · 5 − 3 = 17 ✓"]}]);
-   mine(t,12.5,"4x = 17 − 3 = 14","את החיסור מבטלים בחיבור, לא בחיסור"); }},
+   {L:[["4",OPC],["x",XC]],R:[["20",INK]],t:5,ring:["L",0],op:":4",opt:6.5,ex:["מחלקים ב־4","את שני האגפים"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
+   {div:{num:[["4",OPC],["x",XC]],den:"4",rn:"20",cut:0},t:8.5,ex:["חילוק = שבר","מצמצמים","4 : 4 = 1"],why:["מספר חלקי עצמו = 1,","לכן נשאר רק x"]},
+   {L:[["x",XC]],R:[["5",OK]],t:12.5,fin:true,ex:["20 : 4 = 5"],why:["בדיקה:","4 · 5 − 3 = 17 ✓"]}],C34);
+   mine(t,16,"4x = 17 − 3 = 14","את החיסור מבטלים בחיבור, לא בחיסור"); }},
 
-{g:"★★ בינונית", nm:"★★ 3(x + 2) = 21", title:"★★ בינונית (שיעור 21, משימה 2): פתרו 3(x + 2) = 21", key:"3(x + 2) = 21 ⇐ 3x + 6 = 21 / −6 ⇐ 3x = 15 / :3 ⇐ x = 5", dur:19,
+{g:"★★ בינונית", nm:"★★ 3(x + 2) = 21", title:"★★ בינונית (שיעור 21, משימה 2): פתרו 3(x + 2) = 21", key:"3(x + 2) = 21 ⇐ 3x + 6 = 21 / −6 ⇐ 3x = 15 / :3 ⇐ x = 5", dur:23,
  cap:[[0,""]], note:"",
  draw(t){ goal(t); solve(t,[
    {L:[["3",MUL],["(x + 2)",INK]],R:[["21",INK]],t:0,arcs:(Lt,u)=>arcs(Lt,u,0,[2,6]),ex:["פותחים סוגריים","3 · x + 3 · 2"],why:["חוק הפילוג:","כופלים את 3","בכל איבר בסוגריים"]},
    {L:[["3",INK],["x",XC],[" + 6",OPC]],R:[["21",INK]],t:4.5,ring:["L",2],under:true,op:"−6",opt:6,ex:["מחסרים 6","משני האגפים"],why:["הפעולה ההפוכה","לחיבור היא חיסור"]},
-   {L:[["3",OPC],["x",XC]],R:[["15",INK]],t:9,ring:["L",0],under:true,op:":3",opt:10,ex:["מחלקים ב־3","את שני האגפים"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
-   {L:[["x",XC]],R:[["5",OK]],t:12.5,fin:true,ex:["15 : 3 = 5"],why:["בדיקה:","3(5 + 2) = 21 ✓"]}],C34);
-   mine(t,15,"3x + 2 = 21","גם את 2 כופלים ב־3: מקבלים 6"); }},
+   {L:[["3",OPC],["x",XC]],R:[["15",INK]],t:9,ring:["L",0],op:":3",opt:10,ex:["מחלקים ב־3","את שני האגפים"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
+   {div:{num:[["3",OPC],["x",XC]],den:"3",rn:"15",cut:0},t:12,ex:["חילוק = שבר","מצמצמים","3 : 3 = 1"],why:["מספר חלקי עצמו = 1,","לכן נשאר רק x"]},
+   {L:[["x",XC]],R:[["5",OK]],t:16,fin:true,ex:["15 : 3 = 5"],why:["בדיקה:","3(5 + 2) = 21 ✓"]}],C34);
+   mine(t,19,"3x + 2 = 21","גם את 2 כופלים ב־3: מקבלים 6"); }},
 
-{g:"★★ בינונית", nm:"★★ 2(x + 3) = 4x − 2", title:"★★ בינונית (שיעור 6, משימה 4): פתרו 2(x + 3) = 4x − 2", key:"2x + 6 = 4x − 2 / −2x +2 ⇐ 8 = 2x / :2 ⇐ x = 4", dur:20,
+{g:"★★ בינונית", nm:"★★ 2(x + 3) = 4x − 2", title:"★★ בינונית (שיעור 6, משימה 4): פתרו 2(x + 3) = 4x − 2", key:"2x + 6 = 4x − 2 / −2x +2 ⇐ 8 = 2x / :2 ⇐ x = 4", dur:24,
  cap:[[0,""]], note:"",
  draw(t){ goal(t); solve(t,[
    {L:[["2",MUL],["(x + 3)",INK]],R:[["4x − 2",INK]],t:0,arcs:(Lt,u)=>arcs(Lt,u,0,[2,6]),ex:["פותחים סוגריים","2 · x + 2 · 3"],why:["חוק הפילוג:","כופלים את 2","בכל איבר בסוגריים"]},
    {L:[["2x",OPC],[" + 6",INK]],R:[["4x",XC],[" − 2",OPC]],t:4.5,ring:["L",0],under:true,op:"−2x +2",opt:6,ex:["מחסרים 2x ומוסיפים 2","בשני האגפים"],why:["כך כל ה־x באגף אחד","וכל המספרים בשני"]},
-   {L:[["8",INK]],R:[["2",OPC],["x",XC]],t:9.5,ring:["R",0],under:true,op:":2",opt:10.5,ex:["מחלקים ב־2","את שני האגפים"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
-   {L:[["4",OK]],R:[["x",XC]],t:13,fin:true,ex:["8 : 2 = 4"],why:["בדיקה: 2(4 + 3) = 14","4 · 4 − 2 = 14 ✓"]}],C34);
-   mine(t,15.5,"2x + 3 = 4x − 2","את 3 שבסוגריים כופלים גם ב־2"); }},
+   {L:[["8",INK]],R:[["2",OPC],["x",XC]],t:9.5,ring:["R",0],op:":2",opt:10.5,ex:["מחלקים ב־2","את שני האגפים"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
+   {div:{num:[["8",INK]],den:"2",rn:[["2",OPC],["x",XC]],cut:0,cutSide:"R"},t:12.5,ex:["חילוק = שבר","מצמצמים","2 : 2 = 1"],why:["מספר חלקי עצמו = 1,","לכן נשאר רק x"]},
+   {L:[["4",OK]],R:[["x",XC]],t:16.5,fin:true,ex:["8 : 2 = 4"],why:["בדיקה: 2(4 + 3) = 14","4 · 4 − 2 = 14 ✓"]}],C34);
+   mine(t,19.5,"2x + 3 = 4x − 2","את 3 שבסוגריים כופלים גם ב־2"); }},
 
-{g:"★★★ קשה", nm:"★★★ הטעות של מאיה", title:"★★★ קשה (שיעור 21, משימה 7) — הטעות של מאיה: 2 מבוגרים ו־3 ילדים, ילד זול ב־10 ₪, יחד 130 ₪", key:"2x + 3(x − 10) = 130 ⇐ 5x − 30 = 130 ⇐ x = 32", dur:21,
+{g:"★★★ קשה", nm:"★★★ הטעות של מאיה", title:"★★★ קשה (שיעור 21, משימה 7) — הטעות של מאיה: 2 מבוגרים ו־3 ילדים, ילד זול ב־10 ₪, יחד 130 ₪", key:"2x + 3(x − 10) = 130 ⇐ 5x − 30 = 130 ⇐ x = 32", dur:25,
  cap:[[0,""]], note:"",
  draw(t){ goal(t); solve(t,[
    {L:[["2x + ",INK],["3",MUL],["(x − 10)",INK]],R:[["130",INK]],t:0,arcs:(Lt,u)=>arcs(Lt,u,5,[7,[11,12]]),ex:["x = מחיר מבוגר","x − 10 = מחיר ילד"],why:["3 ילדים: 3(x − 10)","כופלים את 3","בשני האיברים"]},
    {L:[["5",INK],["x",XC],[" − 30",OPC]],R:[["130",INK]],t:4.5,ring:["L",2],under:true,op:"+30",opt:6.5,ex:["2x + 3x = 5x","3 · 10 = 30"],why:["מוסיפים 30: הפעולה","ההפוכה לחיסור"]},
-   {L:[["5",OPC],["x",XC]],R:[["160",INK]],t:9.5,ring:["L",0],under:true,op:":5",opt:10.5,ex:["130 + 30 = 160","מחלקים ב־5"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
-   {L:[["x",XC]],R:[["32",OK]],t:13.5,fin:true,ex:["160 : 5 = 32","מבוגר 32, ילד 22"],why:["בדיקה:","2 · 32 + 3 · 22 = 130 ✓"]}],C34);
-   mine(t,16,"2x + 3x − 10 = 130","הטעות של מאיה: את 10 צריך לכפול ב־3"); }}
+   {L:[["5",OPC],["x",XC]],R:[["160",INK]],t:9.5,ring:["L",0],op:":5",opt:10.5,ex:["130 + 30 = 160","מחלקים ב־5"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
+   {div:{num:[["5",OPC],["x",XC]],den:"5",rn:"160",cut:0},t:12.5,ex:["חילוק = שבר","מצמצמים","5 : 5 = 1"],why:["מספר חלקי עצמו = 1,","לכן נשאר רק x"]},
+   {L:[["x",XC]],R:[["32",OK]],t:16.5,fin:true,ex:["160 : 5 = 32","מבוגר 32, ילד 22"],why:["בדיקה:","2 · 32 + 3 · 22 = 130 ✓"]}],C34);
+   mine(t,20,"2x + 3x − 10 = 130","הטעות של מאיה: את 10 צריך לכפול ב־3"); }}
 ];
 function ERRC(){ return "var(--bad)"; }
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½¼(][0-9xyma-zA-Z²₁₂½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²₁₂½¼)✓]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }

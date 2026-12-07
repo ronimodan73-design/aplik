@@ -283,20 +283,24 @@ function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b
   el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"var(--muted)",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"var(--muted)",opacity:.5}); }
 function solve(t,lines,o){ const _sv=[FS,DY,Y1]; if(o){ FS=o.fs||FS; DY=o.dy||DY; Y1=o.y0||Y1; } try{ solve0(t,lines); } finally { FS=_sv[0]; DY=_sv[1]; Y1=_sv[2]; } }
 function solve0(t,lines){ let card=null;
-  const YS=[]; lines.reduce((y,ln)=>{ YS.push(y); return y+(ln.under?DY+FS*0.75:DY); },Y1-(lines.some(l=>l.under)?5:0));
+  const YS=[]; lines.reduce((y,ln,i)=>{ if(ln.div) y+=FS*0.5; YS.push(y); return y+(ln.under?DY+FS*(ln.marks?0.95:0.75):ln.div?DY+FS*0.9:DY); },Y1-(lines.some(l=>l.under)?5:0));
   lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=YS[i];
+    if(ln.div){ drawDiv(t,ln,y); if(ln.ex) card=[ln.ex,ln.t+1.2,ln.why]; return; }
     const uL=seg(t,ln.t,ln.t+.7), uE=seg(t,ln.t+.7,ln.t+.85), uR=seg(t,ln.t+.85,ln.t+1.4);
     const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
     if(uE>0) wr(tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK}),uE);
     let Rt=null; if(uR>0){ Rt=wr(side(EQX+22,y,ln.R,"start",1),uR); chalk(Rt,uR); }
+    if(ln.marks && t>ln.t+1.5) ln.marks.forEach(([sd,k,sh],j)=>{ const T=sd==="L"?Lt:Rt, sp=T&&T.children[k]; if(!sp) return; const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, x1=b.x+lead, x2=b.x+b.width, yy=b.y+b.height+3, w=E(t,ln.t+1.5+j*.25,ln.t+1.9+j*.25); if(w<=0) return;
+      const c=sh==="x"?XC:"var(--opt)"; el("line",{x1,y1:yy,x2:x1+(x2-x1)*w,y2:yy,stroke:c,"stroke-width":3.5,"stroke-linecap":"round"}); if(sh!=="x") el("line",{x1,y1:yy+6,x2:x1+(x2-x1)*w,y2:yy+6,stroke:c,"stroke-width":3.5,"stroke-linecap":"round"}); });
     if(ln.ring && t>ln.t+1.5){ const T=(ln.ring[0]==="L"?Lt:Rt); const sp=T&&T.children[ln.ring[1]]; if(sp){ const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, end=ln.ringEnd??ln.opt??99, o=pop(t,ln.t+1.5)*(t>end+.6?0.35:1);
       el("ellipse",{cx:b.x+lead+(b.width-lead)/2,cy:b.y+b.height/2+2,rx:(b.width-lead)/2+7,ry:b.height/2+4,fill:"none",stroke:OPC,"stroke-width":3.5,pathLength:1,"stroke-dasharray":`${E(t,ln.t+1.5,ln.t+2.3)} 1`,opacity:o}); } }
     if(ln.fin && t>ln.t+1.5) el("rect",{x:EQX-120,y:y-FS*1.05,width:240,height:FS*1.45,rx:12,fill:"none",stroke:OK,"stroke-width":4,opacity:pop(t,ln.t+1.5)});
     if(ln.arcs && t>ln.t+1.5) ln.arcs(Lt,t-ln.t-1.5);
     if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const rb=Rt?Rt.getBBox():null, ox=rb?Math.min(600,rb.x+rb.width+34):560; const ot=wr(tx(ox,y,"\u202D/ "+ln.op+"\u202C",{"text-anchor":"start","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
-    if(ln.under && ln.op && t>=ln.opt+.5){ const uu=seg(t,ln.opt+.5,ln.opt+1.1), ua=wr(side(EQX-22,y+FS*1.1,[[ln.op,OPC]],"end",1),uu); ua.setAttribute("font-size",Math.round(FS*.7)); chalk(ua,uu);
-      const ub=wr(side(EQX+22,y+FS*1.1,[[ln.op,OPC]],"start",1),seg(t,ln.opt+1.1,ln.opt+1.7)); ub.setAttribute("font-size",Math.round(FS*.7)); if(t<ln.opt+1.1) ub.setAttribute("opacity",0); else chalk(ub,seg(t,ln.opt+1.1,ln.opt+1.7));
-      el("line",{x1:EQX-200,y1:y+FS*1.4,x2:EQX+200,y2:y+FS*1.4,stroke:"var(--grid)","stroke-width":2,opacity:pop(t,ln.opt+1.7)}); }
+    if(ln.under && ln.op && t>=ln.opt+.5){ const uu=seg(t,ln.opt+.5,ln.opt+1.1), ua=wr(side(EQX-22,y+FS*(ln.marks?1.3:1.1),[[ln.op,OPC]],"end",1),uu); ua.setAttribute("font-size",Math.round(FS*.7)); chalk(ua,uu);
+      const ub=wr(side(EQX+22,y+FS*(ln.marks?1.3:1.1),[[ln.op,OPC]],"start",1),seg(t,ln.opt+1.1,ln.opt+1.7)); ub.setAttribute("font-size",Math.round(FS*.7)); if(t<ln.opt+1.1) ub.setAttribute("opacity",0); else chalk(ub,seg(t,ln.opt+1.1,ln.opt+1.7));
+      el("line",{x1:EQX-200,y1:y+FS*(ln.marks?1.6:1.4),x2:EQX+200,y2:y+FS*(ln.marks?1.6:1.4),stroke:"var(--grid)","stroke-width":2,opacity:pop(t,ln.opt+1.7)}); }
+    if(ln.ex0 && t>=ln.t && (ln.opt==null||t<ln.opt)) card=[ln.ex0,ln.t+.5,ln.why0];
     if(ln.ex && t>=(ln.opt??ln.t)) card=[ln.ex,(ln.opt??ln.t)+.5,ln.why]; });
   el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
   HC(800,88,"מה עשינו?",{"font-size":25,"font-weight":700,fill:XC});
@@ -315,6 +319,20 @@ function goal(t,v){ v=v||"x"; const o=pop(t,.1);
   el("rect",{x:40,y:2,width:600,height:36,rx:10,fill:"rgba(199,122,0,.10)",stroke:XC,"stroke-width":2,opacity:o});
   const g=el("text",{x:620,y:28,"font-size":21,"font-weight":700,direction:"rtl","text-anchor":"start",fill:INK,opacity:o});
   [["🎯 המטרה: לבודד את ",INK],[v,XC],[" — ש־",INK],[v,XC],[" יישאר לבד באגף",INK]].forEach(([a,c])=>{ const sp=el("tspan",{fill:c},g); sp.textContent=a; }); }
+
+/* חילוק כשבר + קו צמצום: div:{num:[parts], den:"3", rn:"15", cut:0} */
+function fracSide(x,yc,num,den,anchor,u,fs){ const n=side(x,yc-fs*0.18,num,anchor,1); n.setAttribute("font-size",fs); wr(n,u);
+  const b=n.getBBox(); const bx=b.x-6, bw=b.width+12;
+  el("line",{x1:bx,y1:yc,x2:bx+bw*u,y2:yc,stroke:INK,"stroke-width":3});
+  const d=tx(bx+bw/2,yc+fs*0.95,den,{"text-anchor":"middle","font-size":fs,"font-weight":700,fill:OPC,direction:"ltr",opacity:u>=1?1:0}); return [n,d]; }
+function cut(e,t0,t){ if(!e||t<t0) return; const b=e.getBBox(), u=E(t,t0,t0+.5);
+  el("line",{x1:b.x-4,y1:b.y+b.height+2,x2:b.x-4+(b.width+8)*u,y2:b.y+b.height+2-(b.height+4)*u,stroke:OPC,"stroke-width":3.5,"stroke-linecap":"round"}); }
+function drawDiv(t,ln,y){ const d=ln.div, fs=FS*0.85, yc=y-FS*0.32, u=seg(t,ln.t,ln.t+.8);
+  const [nL,dL]=fracSide(EQX-30,yc,d.num,d.den,"end",u,fs);
+  if(t>ln.t+.8) tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK});
+  let nR=null, dR=null; if(t>ln.t+.9) [nR,dR]=fracSide(EQX+30,yc,Array.isArray(d.rn)?d.rn:[[d.rn,INK]],d.den,"start",seg(t,ln.t+.9,ln.t+1.5),fs);
+  const R=d.cutSide==="R", sp=(R?nR:nL)&&(R?nR:nL).children[d.cut??0]; if(!sp) return; cut(sp,ln.t+1.7,t); cut(R?dR:dL,ln.t+2.1,t);
+  if(t>ln.t+2.6){ const b=sp.getBBox(); tx(b.x+b.width/2,b.y-4,"1",{"text-anchor":"middle","font-size":fs*.55,"font-weight":700,fill:OK,direction:"ltr",opacity:pop(t,ln.t+2.6)}); } }
 /* ---- עזרים ליחס ---- */
 const BOY="var(--opt)", GIRL="#F7A8C8", PART="var(--ele)";
 function frac(x,y,n,d,cn,cd,size,op){ const fs=size||46, g=el("g",{opacity:op??1});
