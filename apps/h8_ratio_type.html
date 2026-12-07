@@ -856,4 +856,20 @@ $('#home').onclick=menu;menu();if(/quick/.test(location.hash)&&typeof QUICK!=='u
    try{rec.start();}catch(e){rec=null;mb.textContent='🎤';}};}
 })();
 </script>
+<script id="roni-install">(function(){
+if(!/^https?:/.test(location.protocol))return;
+var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa)return;
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),and=/Android/.test(navigator.userAgent);if(!ios&&!and)return;
+try{if(localStorage.getItem('roniInstNo'))return;}catch(e){}
+var dp=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('riGo');if(b)b.style.display='inline-block';});
+function show(){var d=document.createElement('div');d.id='roniInst';
+d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#14233b;color:#fff;border:2px solid #ffd166;border-radius:16px;padding:12px 14px;font:600 16px/1.45 Assistant,Arial,sans-serif;direction:rtl;box-shadow:0 8px 30px rgba(0,0,0,.45)';
+var t=ios?'📲 <b>הפכו אותי לאפליקציה!</b><br>לחצו על <b>שיתוף</b> <span style="font-size:20px">⬆️</span> בתחתית המסך ← <b>"הוספה למסך הבית"</b>':'📲 <b>הפכו אותי לאפליקציה!</b><br>אייקון במסך הבית, מסך מלא, עובד גם בלי אינטרנט.';
+d.innerHTML=t+'<div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-start"><button id="riGo" style="display:none;background:#ffd166;color:#14233b;border:0;border-radius:10px;padding:8px 16px;font:800 16px Assistant,Arial">התקנה</button><button id="riNo" style="background:transparent;color:#cfd8e3;border:1px solid #5b6b82;border-radius:10px;padding:8px 14px;font:600 15px Assistant,Arial">אחר כך</button></div>';
+document.body.appendChild(d);if(dp)document.getElementById('riGo').style.display='inline-block';
+document.getElementById('riGo').onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){d.remove();});};
+document.getElementById('riNo').onclick=function(){d.remove();try{localStorage.setItem('roniInstNo','1');}catch(e){}};}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',function(){setTimeout(show,2500)});else setTimeout(show,2500);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});
+})();</script>
 </body></html>

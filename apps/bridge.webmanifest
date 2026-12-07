@@ -1,0 +1,1 @@
+{"name": "מהנדסי הגשר", "short_name": "מהנדסי הגשר", "lang": "he", "dir": "rtl", "start_url": "bridge.html", "scope": "./", "display": "standalone", "background_color": "#0f1b2d", "theme_color": "#0f1b2d", "icons": [{"src": "icon-bridge-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-bridge-512.png", "sizes": "512x512", "type": "image/png"}]}
