@@ -416,3 +416,57 @@ window.draw=function(t){{
 def measure(p): return _diag(p, "measure")
 def ladder17(p): return _diag(p, "ladder17")
 BUILDERS["measure"] = measure; BUILDERS["ladder17"] = ladder17
+
+# ---------- סטטיסטיקה: עמודות, מיון, שכיח, חציון, ממוצע, הסרת ערך קיצוני (נוסף 7.12.2026) ----------
+def stats_bars(p):
+    """values: רשימת ערכים. phases: רשימת שלבים לפי הסדר מתוך
+    level (חלוקה שווה: כל העמודות מתיישרות לממוצע) / sort / mode / median / mean / remove (מסיר את הערך הגדול) / note.
+    notes: שורת הסבר לכל שלב (עברית, ביטוי בין [[ ]]). unit: יחידה מתחת לעמודה."""
+    vals = p["values"]; phases = p.get("phases", ["mean"]); notes = p.get("notes", [])
+    data = dict(vals=vals, phases=phases, unit=p.get("unit", ""))
+    css = """.panel{position:absolute;top:150px;right:50px;width:840px;display:flex;flex-direction:column;gap:18px}
+.nt{font-size:46px;font-weight:800;white-space:nowrap;background:rgba(8,10,16,.72);border:2px solid rgba(255,209,102,.5);border-radius:20px;padding:10px 28px;opacity:0}"""
+    nts = "".join(f"<div class='nt' id='n{i}'>{heb(n)}</div>" for i, n in enumerate(notes))
+    return head(css) + _bg(p) + f"""<div class="title">{heb(p.get('title',''))}</div><div class="panel">{nts}</div>
+<svg id="s" width="1920" height="1080" style="position:absolute;left:0;top:0;direction:ltr"></svg>
+<script>{COMMON_JS}
+const D={json.dumps(data, ensure_ascii=False)};const S=document.getElementById('s'),NS='http://www.w3.org/2000/svg';
+function el(n,a,p=S){{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}}
+const V=D.vals,N=V.length,MX=Math.max(...V),X0=110,X1=980,BY=900,TOP=330,BW=Math.min(120,(X1-X0)/N*0.62);
+const sx=i=>X0+(i+0.5)*(X1-X0)/N, h=v=>(BY-TOP)*v/MX;
+const order=V.map((v,i)=>i).sort((a,b)=>V[a]-V[b]);const rank=[];order.forEach((o,r)=>rank[o]=r);
+const cnt={{}};V.forEach(v=>cnt[v]=(cnt[v]||0)+1);const MODE=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const med=a=>{{const s=[...a].sort((x,y)=>x-y),m=s.length;return m%2?s[(m-1)/2]:(s[m/2-1]+s[m/2])/2}};
+const big=V.indexOf(MX),rest=V.filter((v,i)=>i!=big);
+el('line',{{x1:X0-30,y1:BY,x2:X1+30,y2:BY,stroke:'#f5f1e8','stroke-width':5}});
+const bars=V.map((v,i)=>{{const g=el('g',{{}});
+ const r=el('rect',{{x:-BW/2,y:0,width:BW,height:0,rx:10,fill:'#ffd166',stroke:'#fff','stroke-width':3}},g);
+ const t=el('text',{{x:0,y:0,'text-anchor':'middle','font-size':54,'font-weight':800,fill:'#fff','font-family':'A'}},g);t.textContent=v;
+ const c=el('circle',{{cx:0,cy:BY+52,r:30,fill:'#2b3245'}},g);
+ const u=el('text',{{x:0,y:BY+68,'text-anchor':'middle','font-size':40,'font-weight':800,fill:'#b9c3d6','font-family':'A'}},g);u.textContent=i+1;
+ return {{g,r,t,c,u}}}});
+const mline=el('line',{{x1:X0-30,x2:X1+30,stroke:'#4cc9f0','stroke-width':7,'stroke-dasharray':'22 14',opacity:0}});
+const mtxt=el('text',{{x:X1+40,'font-size':52,'font-weight':800,fill:'#4cc9f0',opacity:0,'font-family':'A'}});
+const dline=el('line',{{y1:TOP-40,y2:BY+10,stroke:'#b388ff','stroke-width':7,opacity:0}});
+const T0=1.6,PH=3.0,NAT=T0+D.phases.length*PH+1.2;window.NATURAL=NAT;
+window.EVENTS=[[0.3,'whoosh']].concat(D.phases.map((p,k)=>[T0+k*PH,p=='remove'?'whoosh':(p=='note'?'pop':'ding')]));
+const at=name=>{{const k=D.phases.indexOf(name);return k<0?1e9:T0+k*PH}};
+window.draw=function(t){{
+ const us=ease((t-at('sort'))/1.2),ur=ease((t-at('remove'))/1.2),grow=ease(t/1.2),ul=ease((t-at('level'))/1.6),MV=mean(V);
+ bars.forEach((b,i)=>{{const v=V[i],x=sx(i)+(sx(rank[i])-sx(i))*us,vv=v+(MV-v)*ul,hh=h(vv)*grow;
+  b.g.setAttribute('transform',`translate(${{x}},0)`);b.r.setAttribute('y',BY-hh);b.r.setAttribute('height',hh);
+  b.t.setAttribute('y',BY-hh-18);b.t.textContent=Math.round(vv);b.u.textContent=us>.5?rank[i]+1:i+1;
+  const isMode=v==MODE&&t>=at('mode');b.r.setAttribute('fill',isMode?'#2ec4b6':(i==big&&t>=at('mean')?'#ff6b6b':'#ffd166'));
+  const gone=i==big?ur:0;b.g.setAttribute('opacity',1-0.85*gone)}});
+ const mv=mean(V)+(mean(rest)-mean(V))*ur,my=BY-h(mv);
+ mline.setAttribute('y1',my);mline.setAttribute('y2',my);mline.setAttribute('opacity',clamp((t-at('mean'))/0.5));
+ mtxt.setAttribute('y',my+16);mtxt.textContent=(Math.round(mv*10)/10);mtxt.setAttribute('opacity',clamp((t-at('mean'))/0.5));
+ const md=t>=at('remove')?null:null;
+ const m=N%2?sx((N-1)/2):(sx(N/2-1)+sx(N/2))/2;
+ dline.setAttribute('x1',m);dline.setAttribute('x2',m);dline.setAttribute('opacity',clamp((t-at('median'))/0.5)*(1-ur));
+ D.phases.forEach((p,k)=>{{const e=document.getElementById('n'+k);if(e){{const u=clamp((t-T0-k*PH)/0.4);e.style.opacity=u;
+  e.style.transform=`translateY(${{20*(1-ease(u))}}px)`}}}});
+}};</script></body></html>"""
+
+BUILDERS["stats_bars"] = stats_bars
