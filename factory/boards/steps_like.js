@@ -1,7 +1,7 @@
-INTENT_COL=true;
+INTENT_COL=true; X_LEFT=true;
 /* ---- כינוס איברים דומים (דף "משוואות לכיתה", תרגילים 5–7) ---- */
 const NUM="var(--opt)";
-function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
+function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0);
   el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
