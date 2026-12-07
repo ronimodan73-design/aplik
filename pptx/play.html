@@ -37,8 +37,8 @@ html,body{height:100%;background:#0A1322;color:#F5F1E8;font-family:Arial,"Segoe 
   <button id="auto" aria-label="ניגון אוטומטי">⏯️</button>
   <button id="fs" aria-label="מסך מלא">⛶</button>
 </div>
-<script src="engine.js?v=1796629578"></script>
-<script src="topics/linear.js?v=1796629578"></script>
+<script src="engine.js?v=1796630077"></script>
+<script src="topics/linear.js?v=1796630077"></script>
 <script>
 const T = window.RoniTopicsLinear, E = window.RoniPPT;
 const P = new URLSearchParams(location.search);
@@ -60,6 +60,12 @@ function speak(t, done) {
   u.onend = () => { if (done) timer = setTimeout(done, 700); }; SS.speak(u);
 }
 
+// ---------- הקול של רוני (אם הוקלט) ----------
+const VOICE = {}; let curAudio = null;
+async function loadVoice(D, seed) { for (const p of (D.parts || [])) { try { const r = await fetch(`voice/${p.k}/s${seed}/manifest.json`, { cache: 'no-store' }); if (!r.ok) continue;
+  const m = await r.json(); for (const [k2, f] of Object.entries(m.files)) { const [ls, st] = k2.split('_').map(Number); VOICE[`${p.start + ls}_${st}`] = `voice/${p.k}/s${seed}/${f}`; } } catch (e) {} } }
+function playVoice(done) { const src = VOICE[`${si}_${st}`]; if (!src) return false; if (SS) SS.cancel(); if (curAudio) curAudio.pause();
+  curAudio = new Audio(src); curAudio.onended = () => { if (done) timer = setTimeout(done, 600); }; curAudio.play().catch(() => {}); return true; }
 // ---------- ציור שקופית ----------
 function draw(animStep) {
   const S = D.slides[si], A = {}; S.anims.forEach(a => { (A[a.name] = A[a.name] || []).push(a); });
@@ -105,7 +111,7 @@ function draw(animStep) {
   });
   stage.appendChild(svg); layers.forEach(l => stage.appendChild(l));
   $('cnt').textContent = `${si + 1} / ${D.slides.length}`;
-  if (animStep) { clearTimeout(timer); speak(S.narr[st] || '', auto ? next : null); }
+  if (animStep) { clearTimeout(timer); if (curAudio) curAudio.pause(); if (!(soundOn && playVoice(auto ? next : null))) speak(S.narr[st] || '', auto ? next : null); }
 }
 function next() { clearTimeout(timer); if (st < maxSt[si]) { st++; draw(true); } else if (si < D.slides.length - 1) { si++; st = 0; draw(true); } else { auto = false; $('auto').classList.remove('on'); } }
 function prev() { clearTimeout(timer); if (SS) SS.cancel(); if (st > 0) { st--; draw(false); } else if (si > 0) { si--; st = maxSt[si]; draw(false); } }
@@ -117,6 +123,7 @@ addEventListener('resize', fit);
 
 (async () => {
   D = await T.buildDeck(E, keys.length ? keys : ['function'], { seed: +(P.get('s') || 1) });
+  await loadVoice(D, +(P.get('s') || 1));
   maxSt = D.slides.map(S => S.anims.reduce((m, a) => Math.max(m, a.step), 0));
   fit(); draw(false);
 })();

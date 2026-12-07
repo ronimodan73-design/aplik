@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הקלטת הקול שלי · מצגת</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0F1B2D;color:#F5F1E8;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}h1{color:#FFD166;font-size:26px;margin:6px 0}
+.card{background:#18263C;border-radius:20px;padding:18px;margin:12px 0}
+#txt{font-size:24px;line-height:1.5;min-height:110px}
+#where{color:#B9C3D6;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;border:0;border-radius:18px;padding:16px 20px;font-size:20px;cursor:pointer;background:#22344F;color:#F5F1E8;flex:1}
+#rec{background:#FF5D73;color:#fff}#rec.on{background:#fff;color:#FF5D73}
+#ok{background:#2EC4B6;color:#0F1B2D}#save{background:#FFD166;color:#0F1B2D}
+.bar{height:10px;background:#22344F;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#2EC4B6}
+.note{color:#B9C3D6;font-size:15px}
+</style>
+</head>
+<body><main>
+<h1>🎙️ מקליטים את הקול שלי</h1>
+<p class="note">קוראים בקול את המשפט, לוחצים "סיום", שומעים, וממשיכים. אפשר להקליט שוב כמה שרוצים. בסוף לוחצים "שמירה" ושולחים את הקובץ ל־Claude.</p>
+<div class="card"><div id="where"></div><div id="txt">טוען…</div><div class="bar"><i id="bar" style="width:0"></i></div></div>
+<div class="row"><button id="rec">🔴 הקלטה</button><button id="play" disabled>▶ לשמוע</button></div>
+<div class="row" style="margin-top:10px"><button id="back">➡ הקודם</button><button id="ok">✓ הבא</button></div>
+<div class="row" style="margin-top:10px"><button id="save">💾 שמירה ושליחה ל־Claude</button></div>
+<p class="note" id="msg"></p>
+</main>
+<script src="lib/jszip.min.js?v=1796630077"></script>
+<script src="engine.js?v=1796630077"></script>
+<script src="topics/linear.js?v=1796630077"></script>
+<script>
+const T = window.RoniTopicsLinear, E = window.RoniPPT, $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search), K = P.get('k') || 'function', SEED = +(P.get('s') || 7);
+let items = [], i = 0, rec = null, chunks = [], clips = {};
+(async () => {
+  const D = await T.buildDeck(E, [K], { seed: SEED });
+  D.slides.forEach((S, si) => Object.keys(S.narr).sort((a, b) => a - b).forEach(st => items.push({ si, st: +st, text: S.narr[st] })));
+  show();
+})();
+const clean = t => String(t).replace(/[‎‏]/g, '');
+function show() { const it = items[i]; $('where').textContent = `משפט ${i + 1} מתוך ${items.length} · שקופית ${it.si + 1}`;
+  $('txt').textContent = clean(it.text); $('bar').style.width = (Object.keys(clips).length / items.length * 100) + '%';
+  $('play').disabled = !clips[key(it)]; $('ok').textContent = i === items.length - 1 ? '✓ סיימתי' : '✓ הבא'; }
+const key = it => `${it.si}_${it.st}`;
+$('rec').onclick = async () => {
+  if (rec) { rec.stop(); return; }
+  try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); chunks = [];
+    rec = new MediaRecorder(st); rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = () => { st.getTracks().forEach(t => t.stop()); const it = items[i]; clips[key(it)] = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }); rec = null;
+      $('rec').textContent = '🔴 הקלטה מחדש'; $('rec').classList.remove('on'); show(); new Audio(URL.createObjectURL(clips[key(it)])).play(); };
+    rec.start(); $('rec').textContent = '⏹ סיום'; $('rec').classList.add('on');
+  } catch (e) { $('msg').textContent = 'צריך לאשר לדפדפן להשתמש במיקרופון.'; } };
+$('play').onclick = () => { const b = clips[key(items[i])]; if (b) new Audio(URL.createObjectURL(b)).play(); };
+$('ok').onclick = () => { if (i < items.length - 1) { i++; $('rec').textContent = '🔴 הקלטה'; show(); } else $('save').click(); };
+$('back').onclick = () => { if (i > 0) { i--; show(); } };
+$('save').onclick = async () => {
+  const z = new JSZip(), man = { k: K, s: SEED, files: {} };
+  for (const [k2, b] of Object.entries(clips)) { const ext = /mp4|aac/.test(b.type) ? 'm4a' : (/ogg/.test(b.type) ? 'ogg' : 'webm'); z.file(`${k2}.${ext}`, b); man.files[k2] = `${k2}.${ext}`; }
+  z.file('manifest.json', JSON.stringify(man));
+  const blob = await z.generateAsync({ type: 'blob' }), name = `voice-${K}-${SEED}.zip`, f = new File([blob], name, { type: 'application/zip' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) {} }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  $('msg').textContent = `✓ נשמר הקובץ ${name}. צרפי אותו בצ׳אט עם Claude.`; };
+</script>
+</body></html>

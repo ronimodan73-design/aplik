@@ -627,10 +627,13 @@
 
     // בניית מצגת שבועית: שקופית שער לכל שיעור + השיעורים
     T.buildDeck = async function (E2, keys, o) {
-      const r = E.rng(o.seed || 1);
       const titles = keys.map(k => T[k].short).join(' · ');
       const D = new E.Deck('ח׳ א2 · ' + titles);
-      keys.forEach(k => T[k].build(D, r, (o.texts && o.texts[k]) || {}));
+      D.parts = [];
+      // לכל שיעור אקראיות משלו: אותו שיעור ואותו מספר = אותם מספרים תמיד (חשוב להקלטות הקול של רוני)
+      keys.forEach(k => { const h = [...k].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
+        const start = D.slides.length; T[k].build(D, E.rng(((o.seed || 1) * 1000003 + h) >>> 0), (o.texts && o.texts[k]) || {});
+        D.parts.push({ k, start, end: D.slides.length }); });
       return D;
     };
     return T;
