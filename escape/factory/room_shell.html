@@ -39,7 +39,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;border-radi
 .score button{background:#2a3a73;color:var(--ink);padding:.05em .5em;font-size:.85em}
 .sp{flex:1}
 .doors{display:flex;gap:.6em;justify-content:center;margin:1.2vh 0}
-.door{width:clamp(54px,7vw,110px);aspect-ratio:3/4;border-radius:50% 50% 8px 8px/30% 30% 8px 8px;background:linear-gradient(#5a3d22,#3a2614);border:3px solid #8a6a3a;display:flex;align-items:center;justify-content:center;font-size:1.6em;position:relative;transition:transform .6s}
+.door{width:clamp(54px,7vw,110px);aspect-ratio:3/4;border-radius:12px;background:linear-gradient(#101a38,#0a1124);border:3px solid #2f6fb0;display:flex;align-items:center;justify-content:center;font-size:1.6em;position:relative;transition:transform .6s}
 .door.cur{box-shadow:0 0 0 4px var(--gold);transform:translateY(-4px)}
 .door.open{background:linear-gradient(#1d6b52,#0f3f30);border-color:var(--ok)}
 .door .dg{font-weight:800;color:var(--gold);font-size:1.3em}
@@ -124,13 +124,13 @@ __CONTENT__
 
 <!-- פתיחה -->
 <section id="start" class="screen on">
-  <div style="font-size:3em">🗝️🏰</div>
+  <div style="font-size:3em" id="ico"></div>
   <h1 id="ttl"></h1>
   <div class="sub" id="subt"></div>
   <div class="story" id="intro"></div>
   <div class="teams">
-    <label>קבוצה 1: <input id="t1" value="קבוצת הדרקון"></label>
-    <label>קבוצה 2: <input id="t2" value="קבוצת הינשוף"></label>
+    <label>קבוצה 1: <input id="t1" value="קבוצה א"></label>
+    <label>קבוצה 2: <input id="t2" value="קבוצה ב"></label>
   </div>
   <div class="row">
     <button class="btn" id="go">▶ מתחילים</button>
@@ -162,9 +162,9 @@ __CONTENT__
 
 <!-- כספת -->
 <section id="vault" class="screen">
-  <h1 style="color:var(--gold);margin:.2em 0">הכספת של מר הפוך</h1>
+  <h1 style="color:var(--gold);margin:.2em 0" id="vt"></h1>
   <p>אספתם את כל הספרות! הקלידו את הקוד לפי סדר הדלתות:</p>
-  <div class="safe" id="safe"><div class="in">🕊️</div><div class="dr">🔒</div></div>
+  <div class="safe" id="safe"><div class="in">🎉</div><div class="dr">🔒</div></div>
   <div class="codebx" id="codebx"></div>
   <div class="vpad pad" id="vpad"></div>
   <div class="fb" id="vfb"></div>
@@ -186,7 +186,7 @@ function tx(s){ // {{...}} ביטוי משמאל לימין · [[a|b]] שבר
 }
 const L=ROOM.locks, N=L.length, ST={i:0,left:ROOM.minutes*60,run:false,over:false,hint:0,tries:0,solved:false,score:[0,0],entry:''};
 document.title='חדר בריחה · '+ROOM.title;
-$('#ttl').textContent=ROOM.title; $('#ttl2').textContent='🗝️ '+ROOM.title;
+$('#ttl').textContent=ROOM.title;$('#ico').textContent=ROOM.icon||'🗝️';$('#vt').textContent=ROOM.vaultTitle||'הכספת'; $('#ttl2').textContent='🗝️ '+ROOM.title;
 $('#subt').innerHTML='חדר בריחה · '+ROOM.topic+' · '+ROOM.klass+' · '+ROOM.minutes+' דקות · '+N+' מנעולים';
 $('#intro').innerHTML=ROOM.intro.map(p=>'<p>'+tx(p)+'</p>').join('');
 [...$('#intro').children].forEach((p,k)=>setTimeout(()=>p.classList.add('in'),400+k*1300));
@@ -200,7 +200,7 @@ function fmt(s){const a=Math.abs(s);return (s<0?'+':'')+String(Math.floor(a/60))
 function runTimer(on){ST.run=on;$('#pause').textContent=on?'⏸':'▶';clearInterval(tick);if(on)tick=setInterval(()=>{ST.left--;drawTimer();if(ST.left===0&&!ST.over){ST.over=true;timeUp();}},1000);}
 function drawTimer(){const t=$('#timer');t.textContent=fmt(ST.left);t.classList.toggle('low',ST.left<=180);}
 $('#pause').onclick=()=>runTimer(!ST.run);
-function timeUp(){runTimer(false);overlay('<div style="font-size:2.5em">⏳</div><h2>הזמן נגמר!</h2><p>מר הפוך כמעט ניצח… אבל לא מוותרים. ממשיכים לפתוח את המנעולים?</p><button class="btn" id="cont">ממשיכים ▶</button>');$('#cont').onclick=()=>{closeOver();runTimer(true);};}
+function timeUp(){runTimer(false);overlay('<div style="font-size:2.5em">⏳</div><h2>הזמן נגמר!</h2><p>'+ROOM.villain+' כמעט ניצח… אבל לא מוותרים. ממשיכים לפתוח את המנעולים?</p><button class="btn" id="cont">ממשיכים ▶</button>');$('#cont').onclick=()=>{closeOver();runTimer(true);};}
 function overlay(h){$('#overc').innerHTML=h;$('#over').classList.add('on');}
 function closeOver(){$('#over').classList.remove('on');}
 
@@ -229,7 +229,7 @@ function openLock(){
   $('#qcard').innerHTML=`<span class="lvl">דלת ${ST.i+1} מתוך ${N} · ${stars(l.level)} ${l.levelName}</span><h2>${l.title}</h2><div class="q">${tx(l.q)}</div><div id="tbl">${table(l.table,false)}</div>`;
   $('#side').innerHTML=`<div class="ansbox"><div id="disp"></div><span class="unit">${l.unit}</span></div>
    <div class="pad" id="pad"></div><div class="fb" id="fb"></div>
-   <div class="row" style="justify-content:flex-start;margin-top:.5em"><button class="btn ghost" id="hb">💡 רמז מארכימדס (3)</button></div><div class="hints" id="hints"></div>`;
+   <div class="row" style="justify-content:flex-start;margin-top:.5em"><button class="btn ghost" id="hb">💡 רמז מ${ROOM.sage} (3)</button></div><div class="hints" id="hints"></div>`;
   buildPad($('#pad'),k=>key(k));$('#hb').onclick=hint;drawDisp();
 }
 function buildPad(el,f){['7','8','9','⌫','4','5','6','0','1','2','3','.'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>f(k);el.appendChild(b);});
@@ -244,7 +244,7 @@ function key(k){
   else if(ST.entry.length<7)ST.entry+=k;
   drawDisp();
 }
-function hint(){const l=L[ST.i];if(ST.hint>=l.hints.length)return;$('#hints').insertAdjacentHTML('beforeend',`<div class="hint">💡 ${tx(l.hints[ST.hint])}</div>`);ST.hint++;$('#hb').textContent='💡 רמז מארכימדס ('+(l.hints.length-ST.hint)+')';if(ST.hint>=l.hints.length)$('#hb').disabled=true;}
+function hint(){const l=L[ST.i];if(ST.hint>=l.hints.length)return;$('#hints').insertAdjacentHTML('beforeend',`<div class="hint">💡 ${tx(l.hints[ST.hint])}</div>`);ST.hint++;$('#hb').textContent='💡 רמז מ'+ROOM.sage+' ('+(l.hints.length-ST.hint)+')';if(ST.hint>=l.hints.length)$('#hb').disabled=true;}
 function check(){
   const l=L[ST.i],v=parseFloat(ST.entry),fb=$('#fb');if(isNaN(v))return;
   if(Math.abs(v-l.ans)<1e-9)return solved();
@@ -262,7 +262,7 @@ function solved(){
     <div style="text-align:center;margin-top:.6em"><button class="btn" id="nx" style="visibility:hidden">${ST.i<N-1?'לדלת הבאה ←':'לכספת! 🔐'}</button></div>`;
   const s=l.solve;let h='<div class="steps"><div class="h">מה עשינו?</div><div class="h">למה?</div>';
   s.forEach(([a,b])=>h+=`<div class="s">${tx(a)}</div><div class="w">${tx(b)}</div>`);
-  $('#qcard').insertAdjacentHTML('beforeend','<h3 style="margin:.6em 0 0;color:var(--gold)">ארכימדס מראה איך פותרים</h3>'+bar(l)+h+'</div>');
+  $('#qcard').insertAdjacentHTML('beforeend','<h3 style="margin:.6em 0 0;color:var(--gold)">'+ROOM.sage+' מראה איך פותרים</h3>'+bar(l)+h+'</div>');
   const items=[...document.querySelectorAll('.steps .s,.steps .w')];
   items.forEach((e,k)=>setTimeout(()=>e.classList.add('in'),700+Math.floor(k/2)*1500+(k%2)*500));
   setTimeout(()=>{$('#nx').style.visibility='visible';},700+s.length*1500);

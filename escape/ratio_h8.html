@@ -5,7 +5,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>חדר בריחה · חדר בריחה: המגדל של מר הפוך</title>
+<title>חדר בריחה · הפריצה של רוורס</title>
 <style>
 :root{--bg:#0f1730;--bg2:#172347;--card:#1c2a55;--ink:#f3ecd8;--mut:#b9c0d8;--gold:#f2c14e;--ok:#3ecf8e;--bad:#ff7a7a;
 --c1:#5ad1ff;--c2:#ff9ed2;--c3:#f2c14e;--c4:#ff9a5a;--c5:#b9a2ff;--c6:#6fe08a;--c7:#ff6b6b}
@@ -41,7 +41,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;border-radi
 .score button{background:#2a3a73;color:var(--ink);padding:.05em .5em;font-size:.85em}
 .sp{flex:1}
 .doors{display:flex;gap:.6em;justify-content:center;margin:1.2vh 0}
-.door{width:clamp(54px,7vw,110px);aspect-ratio:3/4;border-radius:50% 50% 8px 8px/30% 30% 8px 8px;background:linear-gradient(#5a3d22,#3a2614);border:3px solid #8a6a3a;display:flex;align-items:center;justify-content:center;font-size:1.6em;position:relative;transition:transform .6s}
+.door{width:clamp(54px,7vw,110px);aspect-ratio:3/4;border-radius:12px;background:linear-gradient(#101a38,#0a1124);border:3px solid #2f6fb0;display:flex;align-items:center;justify-content:center;font-size:1.6em;position:relative;transition:transform .6s}
 .door.cur{box-shadow:0 0 0 4px var(--gold);transform:translateY(-4px)}
 .door.open{background:linear-gradient(#1d6b52,#0f3f30);border-color:var(--ok)}
 .door .dg{font-weight:800;color:var(--gold);font-size:1.3em}
@@ -121,82 +121,85 @@ table.org td:first-child{color:var(--mut);font-size:.9em}
 </head>
 <body>
 <script>
-/*META {"id":"ratio_h8","title":"חדר בריחה: המגדל של מר הפוך","topic":"יחס ויחס הפוך","klass":"ח׳ א2","icon":"🗝️"} */
-// חדר בריחה ליחס – ח׳ א2. כל מנעול: שאלה, טבלה מארגנת, 3 רמזים, טעויות צפויות, פתרון "מה עשינו? / למה?".
-// תא בטבלה: "2" = נתון · "?=20" = נעלם (מוצג ? ומתגלה בפתרון) · "~180" = נעלם מוסתר (שלם שלא כתוב בשאלה)
-// טעות צפויה: [ערך, הודעה] או [מ־, עד, הודעה]
+/*META {"id":"ratio_h8","title":"הפריצה של רוורס","topic":"יחס ויחס הפוך","klass":"ח׳ א2","icon":"🔐"} */
+// חדר בריחה ליחס – ח׳ א2. סיפור לנוער (לא ילדותי): האקר נעל את קופת הכיתה לפני המסיבה.
+// תא בטבלה: "2" = נתון · "?=20" = נעלם (מוצג ? ומתגלה בפתרון) · "~180°" = נעלם מוסתר (שלם שלא כתוב בשאלה)
+// טעות צפויה: [ערך, הודעה] או [מ־, עד, הודעה] · {{...}} ביטוי משמאל לימין · [[a|b]] שבר
 const ROOM = {
-  title: "המגדל של מר הפוך",
+  title: "הפריצה של רוורס",
+  icon: "💻🔐",
   topic: "יחס ויחס הפוך",
   klass: "ח׳ א2",
   minutes: 20,
   code: "31415",
+  villain: "רוורס",
   sage: "ארכימדס",
+  vaultTitle: "קופת הכיתה",
   intro: [
-    "מר הפוך, הקוסם השובב, נעל את נועה ואיתי בראש מגדל הקסמים.",
-    "הוא מתעקש לכתוב כל יחס הפוך, ולכן כל המנעולים במגדל משובשים.",
-    "יש לכם 20 דקות לפתוח 5 מנעולים. כל מנעול שנפתח נותן ספרה אחת לקוד של הכספת.",
-    "ארכימדס, המתמטיקאי החכם, ישאיר לכם רמזים בדרך. בהצלחה!"
+    "שעה לפני מסיבת סוף הרבעון, האקר שקורא לעצמו רוורס פרץ למערכת של בית הספר.",
+    "הוא נעל את קופת הכיתה הדיגיטלית, וכל הכסף למסיבה תקוע בפנים.",
+    "הטריק שלו: הוא הופך כל יחס, ולכן כל הסיסמאות משובשות.",
+    "יש לכם 20 דקות לפרוץ 5 מנעולים. כל מנעול שנפרץ חושף ספרה מהקוד. מישהו בשם הקוד \"ארכימדס\" ישלח לכם רמזים."
   ],
   outro: [
-    "הכספת נפתחה ונועה ואיתי חופשיים!",
-    "ארכימדס: \"תנו לי נקודת משען ואזיז את העולם.\" המנוף שלו עובד בדיוק ביחס הפוך: זרוע ארוכה פי 2 צריכה כוח קטן פי 2.",
-    "והקוד שפתח את הכספת? {{3.1415…}} זה π, המספר שארכימדס חישב בקירוב מדויק לפני יותר מ־2,200 שנה."
+    "הקופה נפתחה, והמסיבה מתקיימת!",
+    "שם הקוד \"ארכימדס\" נלקח מהמתמטיקאי היווני שאמר: \"תנו לי נקודת משען ואזיז את העולם.\" המנוף שלו עובד ביחס הפוך: זרוע ארוכה פי 2 צריכה כוח קטן פי 2.",
+    "והקוד שפתח את הקופה? {{3.1415…}} זה π, המספר שארכימדס חישב בקירוב מדויק לפני יותר מ־2,200 שנה."
   ],
   locks: [
-    { level: 1, levelName: "הבנה", title: "שיקוי האור",
-      q: "במתכון של שיקוי האור יש <b class='c1'>2 כפות אבקת כוכבים</b> לכל <b class='c2'>5 כפות מי מעיין</b>.<br>נועה שמה <b class='c1'>8 כפות אבקה</b>. כמה כפות מי מעיין היא צריכה?",
-      unit: "כפות מים", ans: 20,
-      table: { cols: ["", "אבקת כוכבים", "מי מעיין"], colors: ["", "c1", "c2"],
-               rows: [["מתכון", "2", "5"], ["אצל נועה", "8", "?=20"]] },
-      hints: ["מה ידוע? <b class='c1'>2</b> אבקה מול <b class='c2'>5</b> מים, ואצל נועה <b class='c1'>8</b> אבקה.",
+    { level: 1, levelName: "הבנה", title: "הפלייליסט",
+      q: "בפלייליסט של המסיבה יש <b class='c1'>2 שירי היפ־הופ</b> על כל <b class='c2'>5 שירי פופ</b>.<br>בפלייליסט יש <b class='c1'>8 שירי היפ־הופ</b>. כמה <b class='c2'>שירי פופ</b> יש בו?",
+      unit: "שירי פופ", ans: 20,
+      table: { cols: ["", "היפ־הופ", "פופ"], colors: ["", "c1", "c2"],
+               rows: [["היחס", "2", "5"], ["בפלייליסט", "8", "?=20"]] },
+      hints: ["מה ידוע? <b class='c1'>2</b> היפ־הופ מול <b class='c2'>5</b> פופ, ובפלייליסט <b class='c1'>8</b> היפ־הופ.",
               "פי כמה <b class='c1'>8</b> גדול מ־<b class='c1'>2</b>?",
               "את אותו גורם הרחבה כופלים גם ב־<b class='c2'>5</b>."],
-      wrong: [[11, "הוספת 6 גם למים? ביחס כופלים, לא מוסיפים. פי כמה גדלה האבקה?"],
+      wrong: [[11, "הוספת 6 גם לפופ? ביחס כופלים, לא מוסיפים. פי כמה גדל ההיפ־הופ?"],
               [4, "4 הוא גורם ההרחבה. נשאר עוד צעד אחד!"],
-              [3.1, 3.3, "מר הפוך הפך לך את היחס! 2 אבקה מול 5 מים, לא להפך."]],
-      solve: [["מסדרים בטבלה: <b class='c1'>2</b> אבקה מול <b class='c2'>5</b> מים.", "יחס הוא מתכון קבוע: בכל שורה האבקה והמים באותו יחס."],
-              ["גורם ההרחבה: {{[[8|2]] = 4}}", "בודקים פי כמה גדלה כמות האבקה: פי 4."],
-              ["מים: {{<b class='c2'>5</b> · 4 = <b class='c2'>20</b>}}", "כדי שהשיקוי לא יתקלקל, מגדילים גם את המים פי 4."]] },
+              [3.1, 3.3, "רוורס הפך לך את היחס! 2 היפ־הופ מול 5 פופ, לא להפך."]],
+      solve: [["מסדרים בטבלה: <b class='c1'>2</b> היפ־הופ מול <b class='c2'>5</b> פופ.", "היחס קבוע: בכל שורה השירים באותו יחס."],
+              ["גורם ההרחבה: {{[[8|2]] = 4}}", "בודקים פי כמה גדל מספר שירי ההיפ־הופ: פי 4."],
+              ["פופ: {{<b class='c2'>5</b> · 4 = <b class='c2'>20</b>}}", "כדי לשמור על אותו יחס, מגדילים גם את הפופ פי 4."]] },
 
-    { level: 2, levelName: "יישום", title: "כיתת הקסם",
-      q: "היחס בין <b class='c1'>הבנים</b> ל<b class='c2'>בנות</b> בכיתת הקסם הוא <span class='m'>3 : 4</span>.<br>בכיתה יש <b class='c3'>28 תלמידים</b>. כמה <b class='c2'>בנות</b> יש בכיתה?",
+    { level: 2, levelName: "יישום", title: "רשימת המוזמנים",
+      q: "ברשימת המוזמנים למסיבה, היחס בין <b class='c1'>הבנים</b> ל<b class='c2'>בנות</b> הוא <span class='m'>3 : 4</span>.<br>ברשימה יש <b class='c3'>28 תלמידים</b>. כמה <b class='c2'>בנות</b> מוזמנות?",
       unit: "בנות", ans: 16,
-      table: { cols: ["", "בנים", "בנות", "שלם (כל הכיתה)"], colors: ["", "c1", "c2", "c3"],
+      table: { cols: ["", "בנים", "בנות", "שלם (כל הרשימה)"], colors: ["", "c1", "c2", "c3"],
                rows: [["חלקים", "3", "4", "?=7"], ["תלמידים", "?=12", "?=16", "28"]] },
       bar: [["c1", 3, "בנים"], ["c2", 4, "בנות"]], barNote: "7 חלקים = 28 תלמידים · חלק אחד = 4",
-      hints: ["השלם הוא כל הכיתה: <b class='c3'>28</b>. מכמה חלקים הוא בנוי?",
+      hints: ["השלם הוא כל הרשימה: <b class='c3'>28</b>. מכמה חלקים הוא בנוי?",
               "{{<b class='c1'>3</b> + <b class='c2'>4</b> = <b class='c3'>7</b>}} חלקים. כמה תלמידים יש בכל חלק?",
               "{{[[28|7]] = 4}}. לבנות יש <b class='c2'>4</b> חלקים."],
       wrong: [[12, "חישבת את הבנים! השאלה שואלת על הבנות."],
               [4, "4 הוא גודל של חלק אחד. לבנות יש 4 חלקים."],
               [7, "7 הוא מספר החלקים בשלם, לא מספר התלמידים."],
-              [37.3, 37.4, "מר הפוך! 28 הם כל הכיתה, לא הבנים. קודם מחברים את החלקים."]],
-      solve: [["חלקים בשלם: {{<b class='c1'>3</b> + <b class='c2'>4</b> = <b class='c3'>7</b>}}", "השלם (כל הכיתה) בנוי מהחלקים של הבנים ועוד החלקים של הבנות."],
+              [37.3, 37.4, "רוורס! 28 הם כל הרשימה, לא הבנים. קודם מחברים את החלקים."]],
+      solve: [["חלקים בשלם: {{<b class='c1'>3</b> + <b class='c2'>4</b> = <b class='c3'>7</b>}}", "השלם (כל הרשימה) בנוי מהחלקים של הבנים ועוד החלקים של הבנות."],
               ["חלק אחד: {{[[28|7]] = 4}} תלמידים", "7 חלקים שווים הם 28 תלמידים, ולכן כל חלק הוא 4 תלמידים."],
               ["בנות: {{<b class='c2'>4</b> · 4 = <b class='c2'>16</b>}}", "לבנות יש 4 חלקים, וכל חלק הוא 4 תלמידים."],
               ["בדיקה: {{<b class='c1'>12</b> + <b class='c2'>16</b> = <b class='c3'>28</b>}} ✓", "תמיד בודקים שהחלקים מסתכמים לשלם."]] },
 
-    { level: 3, levelName: "הסקה", title: "עמק הדרקונים",
-      q: "בעמק יש <b class='c6'>דרקונים ירוקים</b> ו<b class='c7'>דרקונים אדומים</b> ביחס <span class='m'>5 : 2</span>.<br>יש <b class='c5'>15</b> דרקונים ירוקים יותר מאדומים. כמה <b class='c7'>דרקונים אדומים</b> יש?",
-      unit: "דרקונים אדומים", ans: 10,
-      table: { cols: ["", "ירוקים", "אדומים", "הפרש"], colors: ["", "c6", "c7", "c5"],
-               rows: [["חלקים", "5", "2", "?=3"], ["דרקונים", "?=25", "?=10", "15"]] },
-      bar: [["c6", 5, "ירוקים"], ["c7", 2, "אדומים"]], barDiff: 3, barNote: "3 חלקים = 15 דרקונים · חלק אחד = 5",
-      hints: ["ציירו פסים: 5 משבצות לירוקים ו־2 משבצות לאדומים.",
-              "כמה משבצות יש לירוקים יותר מלאדומים? אלה ה־<b class='c5'>15</b>.",
-              "3 משבצות הן 15 דרקונים, ולכן משבצת אחת היא 5. לאדומים יש 2 משבצות."],
-      wrong: [[25, "אלה הירוקים! השאלה שואלת על האדומים."],
-              [5, "5 הוא חלק אחד. לאדומים יש 2 חלקים."],
-              [6, "15 הוא ההפרש, לא כל הדרקונים. ההפרש שווה 3 חלקים."],
-              [3, "3 הוא מספר החלקים בהפרש, לא מספר הדרקונים."]],
-      solve: [["ההפרש בחלקים: {{<b class='c6'>5</b> − <b class='c7'>2</b> = <b class='c5'>3</b>}}", "15 הדרקונים העודפים הם בדיוק 3 החלקים שיש לירוקים ואין לאדומים."],
-              ["חלק אחד: {{[[15|3]] = 5}} דרקונים", "3 חלקים שווים הם 15 דרקונים, ולכן חלק אחד הוא 5."],
-              ["אדומים: {{<b class='c7'>2</b> · 5 = <b class='c7'>10</b>}}", "לאדומים יש 2 חלקים."],
+    { level: 3, levelName: "הסקה", title: "טורניר הגיימינג",
+      q: "בטורניר הגיימינג של השכבה, היחס בין <b class='c6'>הניצחונות</b> ל<b class='c7'>הפסדים</b> של הקבוצה של איתי הוא <span class='m'>5 : 2</span>.<br>יש לה <b class='c5'>15</b> ניצחונות יותר מהפסדים. כמה <b class='c7'>הפסדים</b> יש לה?",
+      unit: "הפסדים", ans: 10,
+      table: { cols: ["", "ניצחונות", "הפסדים", "הפרש"], colors: ["", "c6", "c7", "c5"],
+               rows: [["חלקים", "5", "2", "?=3"], ["משחקים", "?=25", "?=10", "15"]] },
+      bar: [["c6", 5, "ניצחונות"], ["c7", 2, "הפסדים"]], barDiff: 3, barNote: "3 חלקים = 15 משחקים · חלק אחד = 5",
+      hints: ["ציירו פסים: 5 משבצות לניצחונות ו־2 משבצות להפסדים.",
+              "כמה משבצות יש לניצחונות יותר מלהפסדים? אלה ה־<b class='c5'>15</b>.",
+              "3 משבצות הן 15 משחקים, ולכן משבצת אחת היא 5. להפסדים יש 2 משבצות."],
+      wrong: [[25, "אלה הניצחונות! השאלה שואלת על ההפסדים."],
+              [5, "5 הוא חלק אחד. להפסדים יש 2 חלקים."],
+              [6, "15 הוא ההפרש, לא כל המשחקים. ההפרש שווה 3 חלקים."],
+              [3, "3 הוא מספר החלקים בהפרש, לא מספר המשחקים."]],
+      solve: [["ההפרש בחלקים: {{<b class='c6'>5</b> − <b class='c7'>2</b> = <b class='c5'>3</b>}}", "15 הניצחונות העודפים הם בדיוק 3 החלקים שיש לניצחונות ואין להפסדים."],
+              ["חלק אחד: {{[[15|3]] = 5}} משחקים", "3 חלקים שווים הם 15 משחקים, ולכן חלק אחד הוא 5."],
+              ["הפסדים: {{<b class='c7'>2</b> · 5 = <b class='c7'>10</b>}}", "להפסדים יש 2 חלקים."],
               ["בדיקה: {{<b class='c6'>25</b> − <b class='c7'>10</b> = <b class='c5'>15</b>}} ✓", "ההפרש יצא 15, בדיוק כמו בשאלה."]] },
 
-    { level: 3, levelName: "הסקה · מוקש", title: "המשולש הקסום", printLines: 8,
-      q: "שלוש הזוויות במשולש הקסום הן ביחס <span class='m'>2 : 3 : 4</span>.<br>מה גודל <b class='c4'>הזווית הגדולה</b> (במעלות)?",
+    { level: 3, levelName: "הסקה · מוקש", title: "הלוגו של רוורס", printLines: 8,
+      q: "רוורס השאיר על המסך לוגו בצורת משולש. הזוויות במשולש הן ביחס <span class='m'>2 : 3 : 4</span>.<br>מה גודל <b class='c4'>הזווית הגדולה</b> (במעלות)?",
       unit: "מעלות", ans: 80,
       table: { cols: ["", "זווית א", "זווית ב", "זווית ג", "שלם"], colors: ["", "c1", "c2", "c4", "c3"],
                rows: [["חלקים", "2", "3", "4", "?=9"], ["מעלות", "?=40°", "?=60°", "?=80°", "~180°"]] },
@@ -215,22 +218,22 @@ const ROOM = {
               ["הזווית הגדולה: {{<b class='c4'>4</b> · 20° = <b class='c4'>80°</b>}}", "לזווית הגדולה יש 4 חלקים."],
               ["בדיקה: {{<b class='c1'>40°</b> + <b class='c2'>60°</b> + <b class='c4'>80°</b> = <b class='c3'>180°</b>}} ✓", "הזוויות מסתכמות ל־180°."]] },
 
-    { level: 4, levelName: "יחס הפוך", title: "הגמדים המנקים", printLines: 8,
-      q: "<b class='c1'>6 גמדים</b> מנקים את מגדל הקסמים ב־<b class='c2'>8 שעות</b>.<br>בכמה שעות ינקו את המגדל <b class='c1'>4 גמדים</b>? (כל הגמדים עובדים באותו קצב)",
+    { level: 4, levelName: "יחס הפוך", title: "קישוט האולם", printLines: 8,
+      q: "<b class='c1'>6 תלמידים</b> מקשטים את אולם המסיבה ב־<b class='c2'>8 שעות</b>.<br>בכמה שעות יקשטו את האולם <b class='c1'>4 תלמידים</b>? (כולם עובדים באותו קצב)",
       unit: "שעות", ans: 12,
-      table: { cols: ["", "גמדים", "שעות", "כל העבודה (גמדים · שעות)"], colors: ["", "c1", "c2", "c3"],
-               rows: [["עכשיו", "6", "8", "?=48"], ["אחר כך", "4", "?=12", "?=48"]] },
-      hints: ["פחות גמדים: יעבדו יותר זמן או פחות זמן?",
-              "כל העבודה במגדל: {{<b class='c1'>6</b>}} גמדים · {{<b class='c2'>8</b>}} שעות = {{<b class='c3'>48</b>}}.",
-              "את <b class='c3'>48</b> השעות מחלקים שווה בשווה בין <b class='c1'>4</b> גמדים."],
-      wrong: [[5.3, 5.34, "מר הפוך ניצח הפעם! פחות גמדים צריכים יותר זמן, לא פחות. זה יחס הפוך."],
+      table: { cols: ["", "תלמידים", "שעות", "כל העבודה (תלמידים · שעות)"], colors: ["", "c1", "c2", "c3"],
+               rows: [["תוכנית א", "6", "8", "?=48"], ["תוכנית ב", "4", "?=12", "?=48"]] },
+      hints: ["פחות תלמידים: יעבדו יותר זמן או פחות זמן?",
+              "כל העבודה: {{<b class='c1'>6</b>}} תלמידים · {{<b class='c2'>8</b>}} שעות = {{<b class='c3'>48</b>}}.",
+              "את <b class='c3'>48</b> השעות מחלקים שווה בשווה בין <b class='c1'>4</b> תלמידים."],
+      wrong: [[5.3, 5.34, "רוורס ניצח הפעם! פחות תלמידים צריכים יותר זמן, לא פחות. זה יחס הפוך."],
               [6, "חיסרת 2? ביחס לא מחסרים."],
               [10, "הוספת 2? ביחס הפוך כופלים ומחלקים."],
-              [48, "48 הן כל העבודה (שעות של גמד אחד). מחלקים אותה בין 4 גמדים."],
-              [2, "2 הוא כמה גמדים פחות. השאלה שואלת כמה שעות."]],
-      solve: [["פחות גמדים ⟸ יותר זמן", "כשגודל אחד קטן והשני גדל, זה יחס הפוך: לא מגדילים את שניהם."],
-              ["כל העבודה: {{<b class='c1'>6</b> · <b class='c2'>8</b> = <b class='c3'>48</b>}}", "העבודה במגדל קבועה: 48 שעות של גמד אחד. היא לא משתנה."],
-              ["4 גמדים: {{[[48|4]] = <b class='c2'>12</b>}} שעות", "מחלקים את אותה עבודה בין 4 גמדים."],
+              [48, "48 הן כל העבודה (שעות של תלמיד אחד). מחלקים אותה בין 4 תלמידים."],
+              [2, "2 הוא כמה תלמידים פחות. השאלה שואלת כמה שעות."]],
+      solve: [["פחות תלמידים ⟸ יותר זמן", "כשגודל אחד קטן והשני גדל, זה יחס הפוך: לא מגדילים את שניהם."],
+              ["כל העבודה: {{<b class='c1'>6</b> · <b class='c2'>8</b> = <b class='c3'>48</b>}}", "העבודה באולם קבועה: 48 שעות של תלמיד אחד. היא לא משתנה."],
+              ["4 תלמידים: {{[[48|4]] = <b class='c2'>12</b>}} שעות", "מחלקים את אותה עבודה בין 4 תלמידים."],
               ["בדיקה: {{<b class='c1'>4</b> · <b class='c2'>12</b> = <b class='c3'>48</b>}} ✓", "המכפלה נשארה 48, כמו קודם."]] }
   ]
 };
@@ -239,13 +242,13 @@ const ROOM = {
 
 <!-- פתיחה -->
 <section id="start" class="screen on">
-  <div style="font-size:3em">🗝️🏰</div>
+  <div style="font-size:3em" id="ico"></div>
   <h1 id="ttl"></h1>
   <div class="sub" id="subt"></div>
   <div class="story" id="intro"></div>
   <div class="teams">
-    <label>קבוצה 1: <input id="t1" value="קבוצת הדרקון"></label>
-    <label>קבוצה 2: <input id="t2" value="קבוצת הינשוף"></label>
+    <label>קבוצה 1: <input id="t1" value="קבוצה א"></label>
+    <label>קבוצה 2: <input id="t2" value="קבוצה ב"></label>
   </div>
   <div class="row">
     <button class="btn" id="go">▶ מתחילים</button>
@@ -277,9 +280,9 @@ const ROOM = {
 
 <!-- כספת -->
 <section id="vault" class="screen">
-  <h1 style="color:var(--gold);margin:.2em 0">הכספת של מר הפוך</h1>
+  <h1 style="color:var(--gold);margin:.2em 0" id="vt"></h1>
   <p>אספתם את כל הספרות! הקלידו את הקוד לפי סדר הדלתות:</p>
-  <div class="safe" id="safe"><div class="in">🕊️</div><div class="dr">🔒</div></div>
+  <div class="safe" id="safe"><div class="in">🎉</div><div class="dr">🔒</div></div>
   <div class="codebx" id="codebx"></div>
   <div class="vpad pad" id="vpad"></div>
   <div class="fb" id="vfb"></div>
@@ -301,7 +304,7 @@ function tx(s){ // {{...}} ביטוי משמאל לימין · [[a|b]] שבר
 }
 const L=ROOM.locks, N=L.length, ST={i:0,left:ROOM.minutes*60,run:false,over:false,hint:0,tries:0,solved:false,score:[0,0],entry:''};
 document.title='חדר בריחה · '+ROOM.title;
-$('#ttl').textContent=ROOM.title; $('#ttl2').textContent='🗝️ '+ROOM.title;
+$('#ttl').textContent=ROOM.title;$('#ico').textContent=ROOM.icon||'🗝️';$('#vt').textContent=ROOM.vaultTitle||'הכספת'; $('#ttl2').textContent='🗝️ '+ROOM.title;
 $('#subt').innerHTML='חדר בריחה · '+ROOM.topic+' · '+ROOM.klass+' · '+ROOM.minutes+' דקות · '+N+' מנעולים';
 $('#intro').innerHTML=ROOM.intro.map(p=>'<p>'+tx(p)+'</p>').join('');
 [...$('#intro').children].forEach((p,k)=>setTimeout(()=>p.classList.add('in'),400+k*1300));
@@ -315,7 +318,7 @@ function fmt(s){const a=Math.abs(s);return (s<0?'+':'')+String(Math.floor(a/60))
 function runTimer(on){ST.run=on;$('#pause').textContent=on?'⏸':'▶';clearInterval(tick);if(on)tick=setInterval(()=>{ST.left--;drawTimer();if(ST.left===0&&!ST.over){ST.over=true;timeUp();}},1000);}
 function drawTimer(){const t=$('#timer');t.textContent=fmt(ST.left);t.classList.toggle('low',ST.left<=180);}
 $('#pause').onclick=()=>runTimer(!ST.run);
-function timeUp(){runTimer(false);overlay('<div style="font-size:2.5em">⏳</div><h2>הזמן נגמר!</h2><p>מר הפוך כמעט ניצח… אבל לא מוותרים. ממשיכים לפתוח את המנעולים?</p><button class="btn" id="cont">ממשיכים ▶</button>');$('#cont').onclick=()=>{closeOver();runTimer(true);};}
+function timeUp(){runTimer(false);overlay('<div style="font-size:2.5em">⏳</div><h2>הזמן נגמר!</h2><p>'+ROOM.villain+' כמעט ניצח… אבל לא מוותרים. ממשיכים לפתוח את המנעולים?</p><button class="btn" id="cont">ממשיכים ▶</button>');$('#cont').onclick=()=>{closeOver();runTimer(true);};}
 function overlay(h){$('#overc').innerHTML=h;$('#over').classList.add('on');}
 function closeOver(){$('#over').classList.remove('on');}
 
@@ -344,7 +347,7 @@ function openLock(){
   $('#qcard').innerHTML=`<span class="lvl">דלת ${ST.i+1} מתוך ${N} · ${stars(l.level)} ${l.levelName}</span><h2>${l.title}</h2><div class="q">${tx(l.q)}</div><div id="tbl">${table(l.table,false)}</div>`;
   $('#side').innerHTML=`<div class="ansbox"><div id="disp"></div><span class="unit">${l.unit}</span></div>
    <div class="pad" id="pad"></div><div class="fb" id="fb"></div>
-   <div class="row" style="justify-content:flex-start;margin-top:.5em"><button class="btn ghost" id="hb">💡 רמז מארכימדס (3)</button></div><div class="hints" id="hints"></div>`;
+   <div class="row" style="justify-content:flex-start;margin-top:.5em"><button class="btn ghost" id="hb">💡 רמז מ${ROOM.sage} (3)</button></div><div class="hints" id="hints"></div>`;
   buildPad($('#pad'),k=>key(k));$('#hb').onclick=hint;drawDisp();
 }
 function buildPad(el,f){['7','8','9','⌫','4','5','6','0','1','2','3','.'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>f(k);el.appendChild(b);});
@@ -359,7 +362,7 @@ function key(k){
   else if(ST.entry.length<7)ST.entry+=k;
   drawDisp();
 }
-function hint(){const l=L[ST.i];if(ST.hint>=l.hints.length)return;$('#hints').insertAdjacentHTML('beforeend',`<div class="hint">💡 ${tx(l.hints[ST.hint])}</div>`);ST.hint++;$('#hb').textContent='💡 רמז מארכימדס ('+(l.hints.length-ST.hint)+')';if(ST.hint>=l.hints.length)$('#hb').disabled=true;}
+function hint(){const l=L[ST.i];if(ST.hint>=l.hints.length)return;$('#hints').insertAdjacentHTML('beforeend',`<div class="hint">💡 ${tx(l.hints[ST.hint])}</div>`);ST.hint++;$('#hb').textContent='💡 רמז מ'+ROOM.sage+' ('+(l.hints.length-ST.hint)+')';if(ST.hint>=l.hints.length)$('#hb').disabled=true;}
 function check(){
   const l=L[ST.i],v=parseFloat(ST.entry),fb=$('#fb');if(isNaN(v))return;
   if(Math.abs(v-l.ans)<1e-9)return solved();
@@ -377,7 +380,7 @@ function solved(){
     <div style="text-align:center;margin-top:.6em"><button class="btn" id="nx" style="visibility:hidden">${ST.i<N-1?'לדלת הבאה ←':'לכספת! 🔐'}</button></div>`;
   const s=l.solve;let h='<div class="steps"><div class="h">מה עשינו?</div><div class="h">למה?</div>';
   s.forEach(([a,b])=>h+=`<div class="s">${tx(a)}</div><div class="w">${tx(b)}</div>`);
-  $('#qcard').insertAdjacentHTML('beforeend','<h3 style="margin:.6em 0 0;color:var(--gold)">ארכימדס מראה איך פותרים</h3>'+bar(l)+h+'</div>');
+  $('#qcard').insertAdjacentHTML('beforeend','<h3 style="margin:.6em 0 0;color:var(--gold)">'+ROOM.sage+' מראה איך פותרים</h3>'+bar(l)+h+'</div>');
   const items=[...document.querySelectorAll('.steps .s,.steps .w')];
   items.forEach((e,k)=>setTimeout(()=>e.classList.add('in'),700+Math.floor(k/2)*1500+(k%2)*500));
   setTimeout(()=>{$('#nx').style.visibility='visible';},700+s.length*1500);
