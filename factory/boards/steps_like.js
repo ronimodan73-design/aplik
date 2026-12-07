@@ -1,14 +1,14 @@
 INTENT_COL=true; X_LEFT=true;
 /* ---- כינוס איברים דומים (דף "משוואות לכיתה", תרגילים 5–7) ---- */
 const NUM="var(--opt)";
-function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0);
+function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
   el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,450,why,{"font-size":21,opacity:pop(t,t0+1)}); }
 const C34={fs:34,dy:62,y0:112}, C30={fs:30,dy:54,y0:108};
-function card2(t,t0,ex,why){ el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
+function card2(t,t0,ex,why){ if(t>=t0) (window.__say=window.__say||[]).push(ex.concat(why).join(". ")); el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
   HC(800,88,"מה עשינו?",{"font-size":25,"font-weight":700,fill:XC}); el("line",{x1:690,y1:258,x2:910,y2:258,stroke:"var(--grid)","stroke-width":2}); HC(800,296,"למה?",{"font-size":25,"font-weight":700,fill:OK});
   [...ex.map((l,k)=>[l,132+k*38,22,k===0?700:400]),...why.map((l,k)=>[l,340+k*38,21,400])].forEach(([l,y,fs,fw],k)=>{ const u=seg(t,t0+k*.45,t0+k*.45+.4); if(u<=0) return; const rtl=/[א-ת]/.test(l); const e=wr(HC(800,y,l,{"font-size":fs,"font-weight":fw}),u,rtl); chalk(e,u,rtl); }); }
 function uline(e,k,c,t0,t,dbl){ const sp=e.children[k]; if(!sp||t<t0) return; const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, x1=b.x+lead, x2=b.x+b.width, y=b.y+b.height+3, w=E(t,t0,t0+.4);

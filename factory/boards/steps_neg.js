@@ -11,7 +11,7 @@ function hop(X,oy,v0,v1,t,t0,col,lab){ const u=E(t,t0,t0+.9); if(u<=0) return; c
   if(lab&&u>=1) tx((x0+x1)/2,oy-h-14,lab,{"text-anchor":"middle","font-size":20,"font-weight":700,fill:col,direction:"ltr"}); }
 function ball(X,oy,t,path,col){ let v=path[0][1]; for(const [t0,v1] of path.slice(1)){ const u=E(t,t0,t0+.9); if(u>0) v=v+(v1-v)*u; }
   el("circle",{cx:X(v),cy:oy-4,r:11,fill:col||XC,stroke:"var(--panel)","stroke-width":2}); }
-function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
+function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
