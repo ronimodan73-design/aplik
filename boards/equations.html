@@ -176,11 +176,14 @@ details.more{display:none!important}
 .player,.sfoot,#svg{direction:ltr}.player{flex-direction:row-reverse}
 #caption,.shead,header{direction:rtl;text-align:right}
 #svg{background:#FFFFFF;--ink:#1F2A44;--muted:#5B6B82;--soft:#EEF3FA;--grid:#D3DBE6;--ele:#C77A00;--bad:#D93B30;--good:#178A4C;--det:#7B4FD1;--opt:#2563C9;--panel:#FFFFFF}
-header,.sfoot,.shead .key{display:none!important}
-.wrap,main,body>div{max-width:none!important}
-.shead h2{font-size:20px;margin:0}
-svg#svg{min-width:0!important;width:100%;height:calc(100vh - 350px);min-height:260px}
-@media (max-width:700px){svg#svg{height:auto;min-height:0}}
+header,#flow,.sfoot,.shead .key,.shead .idx,#caption,.ref,.player>*:not(#prev):not(#next):not(#fs){display:none!important}
+.wrap{max-width:none!important;padding:6px 10px!important;gap:4px!important}
+.stage{border:none!important;box-shadow:none!important;background:#fff!important}
+.shead{padding:8px 16px 0 290px!important}.shead h2{font-size:26px!important;margin:0!important}
+svg#svg{min-width:0!important;width:100%;height:calc(100vh - 64px);cursor:pointer}
+.scroll{overflow:hidden}
+.player{position:fixed!important;top:6px;left:10px;background:transparent!important;border:none!important;padding:0!important;gap:8px;z-index:5}
+@media (max-width:760px) and (orientation:portrait){html,body{overflow:hidden;height:100%}.wrap{position:absolute!important;top:0;left:100vw;width:100vh!important;height:100vw;transform:rotate(90deg);transform-origin:top left;padding:4px 8px!important}svg#svg{height:calc(100vw - 52px)!important}.shead h2{font-size:18px!important}.player{position:absolute!important;top:2px;bottom:auto;left:6px}}
 .scroll{overflow:hidden}
 </style>
 </head>
@@ -799,5 +802,5 @@ function edPanelPage(){
   upd();
 })();
 </script>
-</body>
+<script>document.getElementById("svg").addEventListener("click",()=>{ if(document.body.classList.contains("editing")) return; if(t<STEPS[cur].dur-1e-3){ t=STEPS[cur].dur; playing=false; render(); } else if(cur<STEPS.length-1) go(cur+1); });</script></body>
 </html>

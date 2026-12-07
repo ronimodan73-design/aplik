@@ -176,11 +176,14 @@ details.more{display:none!important}
 .player,.sfoot,#svg{direction:ltr}.player{flex-direction:row-reverse}
 #caption,.shead,header{direction:rtl;text-align:right}
 #svg{background:#FFFFFF;--ink:#1F2A44;--muted:#5B6B82;--soft:#EEF3FA;--grid:#D3DBE6;--ele:#C77A00;--bad:#D93B30;--good:#178A4C;--det:#7B4FD1;--opt:#2563C9;--panel:#FFFFFF}
-header,.sfoot,.shead .key{display:none!important}
-.wrap,main,body>div{max-width:none!important}
-.shead h2{font-size:20px;margin:0}
-svg#svg{min-width:0!important;width:100%;height:calc(100vh - 350px);min-height:260px}
-@media (max-width:700px){svg#svg{height:auto;min-height:0}}
+header,#flow,.sfoot,.shead .key,.shead .idx,#caption,.ref,.player>*:not(#prev):not(#next):not(#fs){display:none!important}
+.wrap{max-width:none!important;padding:6px 10px!important;gap:4px!important}
+.stage{border:none!important;box-shadow:none!important;background:#fff!important}
+.shead{padding:8px 16px 0 290px!important}.shead h2{font-size:26px!important;margin:0!important}
+svg#svg{min-width:0!important;width:100%;height:calc(100vh - 64px);cursor:pointer}
+.scroll{overflow:hidden}
+.player{position:fixed!important;top:6px;left:10px;background:transparent!important;border:none!important;padding:0!important;gap:8px;z-index:5}
+@media (max-width:760px) and (orientation:portrait){html,body{overflow:hidden;height:100%}.wrap{position:absolute!important;top:0;left:100vw;width:100vh!important;height:100vw;transform:rotate(90deg);transform-origin:top left;padding:4px 8px!important}svg#svg{height:calc(100vw - 52px)!important}.shead h2{font-size:18px!important}.player{position:absolute!important;top:2px;bottom:auto;left:6px}}
 .scroll{overflow:hidden}
 </style>
 </head>
@@ -264,7 +267,7 @@ function label(x,y,s,a){ return tx(x,y,s,Object.assign({"font-size":14,"font-wei
    chip()/plate()/beam() 来自光学芯片的例子，主题ללא关时不要用。 */
 /* ---- עזרים ---- */
 const XC="var(--ele)", OPC="var(--bad)", OK="var(--good)", INK="var(--ink)", MU="var(--muted)", MUL="var(--det)";
-const SVGM=/[+\-−]?[0-9xyma-zA-Z²₁₂½√(][0-9xyma-zA-Z²₁₂½√\s+\-−·:=(),/.°]*[0-9xyma-zA-Z²₁₂½)°]/g;
+const SVGM=/[+\-−]?[0-9xyma-zA-Z²₁₂½¼√(](?:[0-9xyma-zA-Z²₁₂½¼√\s+\-−·:=(),/.°]*[0-9xyma-zA-Z²₁₂½¼)°])?/g;
 function heb(s){ s=String(s); return /[א-ת]/.test(s)?s.replace(SVGM,m=>/[+\-−·:=]/.test(m)?"\u202A"+m+"\u202C":m):s; }
 function HC(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{})); }
 function HR(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{})); }
@@ -279,7 +282,8 @@ function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl
 function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.55;
   el("rect",{x:x-4,y:y-26,width:9,height:34,rx:3,fill:"var(--muted)",transform:`rotate(28 ${x} ${y})`}); el("circle",{cx:x,cy:y+6,r:3,fill:"var(--muted)",opacity:.5}); }
 function solve(t,lines){ let card=null;
-  lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=Y1+i*DY;
+  const YS=[]; lines.reduce((y,ln)=>{ YS.push(y); return y+(ln.under?96:DY); },Y1-(lines.some(l=>l.under)?5:0));
+  lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=YS[i];
     const uL=seg(t,ln.t,ln.t+.7), uE=seg(t,ln.t+.7,ln.t+.85), uR=seg(t,ln.t+.85,ln.t+1.4);
     const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
     if(uE>0) wr(tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK}),uE);
@@ -288,7 +292,10 @@ function solve(t,lines){ let card=null;
       el("ellipse",{cx:b.x+lead+(b.width-lead)/2,cy:b.y+b.height/2+2,rx:(b.width-lead)/2+7,ry:b.height/2+4,fill:"none",stroke:OPC,"stroke-width":3.5,pathLength:1,"stroke-dasharray":`${E(t,ln.t+1.5,ln.t+2.3)} 1`,opacity:o}); } }
     if(ln.fin && t>ln.t+1.5) el("rect",{x:EQX-120,y:y-44,width:240,height:60,rx:12,fill:"none",stroke:OK,"stroke-width":4,opacity:pop(t,ln.t+1.5)});
     if(ln.arcs && t>ln.t+1.5) ln.arcs(Lt,t-ln.t-1.5);
-    if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const ot=wr(tx(590,y,"/ "+ln.op,{"text-anchor":"middle","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
+    if(ln.op && t>=ln.opt){ const uo=seg(t,ln.opt,ln.opt+.5); const rb=Rt?Rt.getBBox():null, ox=rb?Math.min(600,rb.x+rb.width+34):560; const ot=wr(tx(ox,y,"\u202D/ "+ln.op+"\u202C",{"text-anchor":"start","font-size":32,"font-weight":700,fill:OPC,direction:"ltr"}),uo); chalk(ot,uo); }
+    if(ln.under && ln.op && t>=ln.opt+.5){ const uu=seg(t,ln.opt+.5,ln.opt+1.1), ua=wr(side(EQX-22,y+44,[[ln.op,OPC]],"end",1),uu); ua.setAttribute("font-size",28); chalk(ua,uu);
+      const ub=wr(side(EQX+22,y+44,[[ln.op,OPC]],"start",1),seg(t,ln.opt+1.1,ln.opt+1.7)); ub.setAttribute("font-size",28); if(t<ln.opt+1.1) ub.setAttribute("opacity",0); else chalk(ub,seg(t,ln.opt+1.1,ln.opt+1.7));
+      el("line",{x1:EQX-200,y1:y+56,x2:EQX+200,y2:y+56,stroke:"var(--grid)","stroke-width":2,opacity:pop(t,ln.opt+1.7)}); }
     if(ln.ex && t>=(ln.opt??ln.t)) card=[ln.ex,(ln.opt??ln.t)+.5,ln.why]; });
   el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
   HC(800,88,"מה עשינו?",{"font-size":25,"font-weight":700,fill:XC});
@@ -307,8 +314,8 @@ function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,450,why,{"font-size":21,opacity:pop(t,t0+1)}); }
-function check(t,t0,parts,y){ if(t<t0) return; const o=pop(t,t0);
-  HR(620,y||330,"בדיקה:",{"font-size":22,"font-weight":700,fill:OK,opacity:o}); M(330,y||330,parts,30,{opacity:o}); }
+function check(t,t0,parts,y){ if(t<t0) return; const o=pop(t,t0); y=y||344;
+  HR(620,y,"בדיקה:",{"font-size":22,"font-weight":700,fill:OK,opacity:o}); M(330,y,parts,30,{opacity:o}); }
 /* מאזניים */
 function scale(t,L,R,tilt,op){ const cx=330, cy=230, a=(tilt||0)*Math.PI/180, dx=170*Math.cos(a), dy=170*Math.sin(a), g=el("g",{opacity:op??1});
   el("path",{d:`M${cx-40},380 L${cx+40},380 L${cx},${cy+10} Z`,fill:"#8A5A33"},g);
@@ -328,29 +335,29 @@ const STEPS = [
 {g:"★ קלה", nm:"★ x + 6 = 7", title:"★ קלה (1א): מצאו את x בתוך x + 6 = 7", key:"x + 6 = 7 / −6 ⇐ x = 1", dur:15,
  cap:[[0,"<b>מה מבקשים?</b> את <b>x</b>. מה מפריע לו? מקיפים את המספר שליד x <b>עם הסימן שלו: +6</b>."],[2,"הפעולה ההפוכה ל־+6 היא <b>−6</b>. עושים אותה <b>בשני הצדדים</b>."],[5,"7 − 6 = 1, ולכן <b>x = 1</b>."],[8,"<b>בדיקה:</b> מציבים 1 במקום x: 1 + 6 = 7 ✓"],[10.5,"<em>המוקש:</em> להוסיף 6 במקום להוריד ⇐ x = 13 ✗"]],
  note:"",
- draw(t){ solve(t,[{L:[["x",XC],[" + 6",OPC]],R:[["7",INK]],t:0,ring:["L",1],op:"−6",opt:2,ex:["מורידים 6","משני הצדדים"],why:["−6 מבטל את +6","ו־x נשאר לבד"]},
+ draw(t){ solve(t,[{L:[["x",XC],[" + 6",OPC]],R:[["7",INK]],t:0,ring:["L",1],under:true,op:"−6",opt:2,ex:["מורידים 6","משני הצדדים"],why:["−6 מבטל את +6","ו־x נשאר לבד"]},
                    {L:[["x",XC]],R:[["1",OK]],t:5,fin:true,ex:["7 − 6 = 1"],why:["זה המספר","שמאזן את המאזניים"]}]);
    check(t,8,[["1 + 6 = 7 ✓",OK]]); mine(t,10.5,"x = 7 + 6 = 13","הפעולה ההפוכה לחיבור היא חיסור"); }},
 
 {g:"★ קלה", nm:"★ x − 8 = 14", title:"★ קלה (1ו): מצאו את x בתוך x − 8 = 14", key:"x − 8 = 14 / +8 ⇐ x = 22", dur:15,
  cap:[[0,"<b>מה מפריע ל־x?</b> <b>−8</b>."],[2,"ההפוכה ל־−8 היא <b>+8</b>. מוסיפים 8 לשני הצדדים."],[5,"14 + 8 = 22, ולכן <b>x = 22</b>."],[8,"<b>בדיקה:</b> 22 − 8 = 14 ✓"],[10.5,"<em>המוקש:</em> להוריד 8 גם כאן ⇐ x = 6 ✗. <b>מינוס מבטלים בפלוס!</b>"]],
  note:"",
- draw(t){ solve(t,[{L:[["x",XC],[" − 8",OPC]],R:[["14",INK]],t:0,ring:["L",1],op:"+8",opt:2,ex:["מוסיפים 8","לשני הצדדים"],why:["+8 מבטל את −8"]},
+ draw(t){ solve(t,[{L:[["x",XC],[" − 8",OPC]],R:[["14",INK]],t:0,ring:["L",1],under:true,op:"+8",opt:2,ex:["מוסיפים 8","לשני הצדדים"],why:["+8 מבטל את −8"]},
                    {L:[["x",XC]],R:[["22",OK]],t:5,fin:true,ex:["14 + 8 = 22"],why:["x לבד —","יש תשובה"]}]);
    check(t,8,[["22 − 8 = 14 ✓",OK]]); mine(t,10.5,"x = 14 − 8 = 6","את החיסור מבטלים בחיבור"); }},
 
 {g:"★★ בינונית", nm:"★★ 6 − x = 3", title:"★★ בינונית (1ז): מצאו את x בתוך 6 − x = 3", key:"6 − x = 3 ⇐ 6 − 3 = x ⇐ x = 3", dur:18,
  cap:[[0,"זהירות! כאן <b>x מחוסר</b>. שואלים: <b>6 פחות כמה שווה 3?</b>"],[2.5,"מוסיפים x לשני הצדדים — כך x נהיה <b>חיובי</b>: 6 = 3 + x."],[6.5,"מורידים 3 משני הצדדים: <b>x = 3</b>."],[9.5,"<b>בדיקה:</b> 6 − 3 = 3 ✓"],[12,"<em>המוקש:</em> להוריד 6 ולכתוב x = −3. <b>לא שכחנו את המינוס שלפני x?</b>"]],
  note:"דרך קצרה לתלמידים חלשים: \"6 פחות משהו = 3. מה המשהו?\" — שאלת השלמה.",
- draw(t){ solve(t,[{L:[["6",INK],[" − x",XC]],R:[["3",INK]],t:0,ring:["L",1],op:"+x",opt:2.5,ex:["מוסיפים x","לשני הצדדים"],why:["כך x חיובי","ולא מחוסר"]},
-                   {L:[["6",INK]],R:[["3",OPC],[" + x",XC]],t:4,ring:["R",0],op:"−3",opt:6.5,ex:["מורידים 3","משני הצדדים"],why:["−3 מבטל את +3"]},
+ draw(t){ solve(t,[{L:[["6",INK],[" − x",XC]],R:[["3",INK]],t:0,ring:["L",1],under:true,op:"+x",opt:2.5,ex:["מוסיפים x","לשני הצדדים"],why:["כך x חיובי","ולא מחוסר"]},
+                   {L:[["6",INK]],R:[["3",OPC],[" + x",XC]],t:4,ring:["R",0],under:true,op:"−3",opt:6.5,ex:["מורידים 3","משני הצדדים"],why:["−3 מבטל את +3"]},
                    {L:[["3",OK]],R:[["x",XC]],t:8,fin:true,ex:["6 − 3 = 3"],why:["x = 3"]}]);
    check(t,9.5,[["6 − 3 = 3 ✓",OK]]); mine(t,12,"−x = −3 ⇐ x = −3","אם −x = −3 אז x = 3 (הפוכים)"); }},
 
 {g:"★★ בינונית", nm:"★★ x + 1½ = 4", title:"★★ בינונית (2א): מצאו את x בתוך x + 1½ = 4", key:"x + 1½ = 4 / −1½ ⇐ x = 2½", dur:17,
  cap:[[0,"אותו רעיון בדיוק, רק עם <b>שבר</b>. מה מפריע ל־x? <b>+1½</b>."],[2,"מורידים <b>1½</b> משני הצדדים."],[5,"4 − 1½: קודם 4 − 1 = 3, ואז 3 − ½ = <b>2½</b>."],[9,"<b>בדיקה:</b> 2½ + 1½ = 4 ✓ (שתי חצאיות = שלם)"],[11.5,"<em>המוקש:</em> 4 − 1½ = 3½ — <b>שכחו להוריד את החצי</b>."]],
  note:"טריק: מורידים קודם את השלמים, אחר כך את השבר.",
- draw(t){ solve(t,[{L:[["x",XC],[" + 1½",OPC]],R:[["4",INK]],t:0,ring:["L",1],op:"−1½",opt:2,ex:["מורידים 1½","משני הצדדים"],why:["−1½ מבטל","את +1½"]},
+ draw(t){ solve(t,[{L:[["x",XC],[" + 1½",OPC]],R:[["4",INK]],t:0,ring:["L",1],under:true,op:"−1½",opt:2,ex:["מורידים 1½","משני הצדדים"],why:["−1½ מבטל","את +1½"]},
                    {L:[["x",XC]],R:[["4 − 1½",INK]],t:4,ex:["4 − 1 = 3","3 − ½ = 2½"],why:["קודם שלמים,","אחר כך השבר"]},
                    {L:[["x",XC]],R:[["2½",OK]],t:7,fin:true,ex:["x = 2½"],why:["x לבד"]}]);
    check(t,9,[["2½ + 1½ = 4 ✓",OK]]); mine(t,11.5,"4 − 1½ = 3½","מורידים גם את השלם וגם את החצי"); }},
@@ -358,7 +365,7 @@ const STEPS = [
 {g:"★★★ קשה", nm:"★★★ −2 = b + 4½", title:"★★★ קשה (2ד): מצאו את b בתוך −2 = b + 4½", key:"−2 = b + 4½ / −4½ ⇐ b = −6½", dur:19,
  cap:[[0,"שלושה דברים שונים: הנעלם הוא <b>b</b> (לא x), הוא <b>בצד ימין</b>, ויש <b>מספר שלילי</b>. הרעיון לא משתנה!"],[3,"מה מפריע ל־b? <b>+4½</b>. מורידים 4½ משני הצדדים."],[6.5,"−2 − 4½: על הציר — מ־−2 יורדים עוד 4½ שמאלה ⇐ <b>−6½</b>."],[10,"<b>b = −6½</b>."],[12,"<b>בדיקה:</b> −6½ + 4½ = −2 ✓"],[14.5,"<em>המוקש:</em> −2 − 4½ = −2½ ✗. <b>יורדים שמאלה — המספר גדל במינוס.</b>"]],
  note:"אפשר לכתוב גם b = −6½ וגם −6½ = b. שתיהן נכונות — זה אותו מאזניים.",
- draw(t){ solve(t,[{L:[["−2",INK]],R:[["b",XC],[" + 4½",OPC]],t:0,ring:["R",1],op:"−4½",opt:3,ex:["מורידים 4½","משני הצדדים"],why:["−4½ מבטל","את +4½"]},
+ draw(t){ solve(t,[{L:[["−2",INK]],R:[["b",XC],[" + 4½",OPC]],t:0,ring:["R",1],under:true,op:"−4½",opt:3,ex:["מורידים 4½","משני הצדדים"],why:["−4½ מבטל","את +4½"]},
                    {L:[["−2 − 4½",INK]],R:[["b",XC]],t:5,ex:["−2 − 4½ = −6½"],why:["יורדים 4½","שמאלה על הציר"]},
                    {L:[["−6½",OK]],R:[["b",XC]],t:9,fin:true,ex:["b = −6½"],why:["b לבד"]}]);
    check(t,12,[["−6½ + 4½ = −2 ✓",OK]]); mine(t,14.5,"−2 − 4½ = −2½","על הציר יורדים עוד 4½ שמאלה"); }},
@@ -777,5 +784,5 @@ function edPanelPage(){
   upd();
 })();
 </script>
-</body>
+<script>document.getElementById("svg").addEventListener("click",()=>{ if(document.body.classList.contains("editing")) return; if(t<STEPS[cur].dur-1e-3){ t=STEPS[cur].dur; playing=false; render(); } else if(cur<STEPS.length-1) go(cur+1); });</script></body>
 </html>
