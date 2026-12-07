@@ -179,8 +179,7 @@ function show(D){$("modal").classList.remove("on");$("app").style.display="block
     if(!p.length){
       const EM={"ז׳":"🧭","ח׳":"⚖️","ט׳":"🔺","י׳":"📈"};
       h=`<h2><span class="ico">📚</span>תוכן עניינים</h2><p class="lead">בוחרים כיתה, ואחר כך נושא מתוכנית הלימודים. בכל נושא מחכים סרטונים, אפליקציות, לוחות, מצגות ודפים.</p><div class="toc">`+CL.map((c,j)=>{const n=D.items.filter(it=>it.c.some(x=>x[0]===c)).length;const tp=D.curr[c].filter(t=>!t.includes("תוכנית")).slice(0,4).join(" · ");return `<a class="card cls g${j%4}" style="animation-delay:${j*.08}s" href="#/${encodeURIComponent(c)}"><span class="em">${EM[c]||"✨"}</span><b>כיתה ${esc(c)}</b><p>${esc(tp)}</p><span class="tag">${D.curr[c].length} נושאים · ${n} חומרים</span></a>`}).join("")+
-        `<a class="card cls g4" href="#/${encodeURIComponent("כלים")}"><span class="em">🛠️</span><b>כלים ומחוללים</b><p>מחולל מבחנים ודפי עבודה, יישומונים למורים, ספריית אנימציות</p><span class="tag">${D.items.filter(it=>it.t==="tool").length} כלים</span></a>`+
-        `<a class="card cls g5" href="#/${encodeURIComponent("אחר")}"><span class="em">📚</span><b>מקצועות אחרים</b><p>הכנה למבחנים בכימיה, מדעים, היסטוריה וספרות</p><span class="tag">${D.items.filter(it=>it.t==="other").length} חומרים</span></a></div>`;
+        `<a class="card cls g4" href="#/${encodeURIComponent("כלים")}"><span class="em">🛠️</span><b>כלים ומחוללים</b><p>מחולל מבחנים ודפי עבודה, יישומונים למורים, ספריית אנימציות</p><span class="tag">${D.items.filter(it=>it.t==="tool").length} כלים</span></a>`+`</div>`;
     } else if(p[0]==="כלים"||p[0]==="אחר"){const k=p[0]==="כלים"?"tool":"other";h=crumb([[TI[k].n]])+`<div class="grid">${D.items.filter(it=>it.t===k).map(card).join("")}</div>`;
     } else if(p.length===1&&D.curr[p[0]]){const c=p[0];
       h=crumb([["כיתה "+c]])+`<h2 class="tt">🗺️ המסע של כיתה ${esc(c)}</h2><p class="lead">הנושאים לפי הסדר של תוכנית הלימודים. לוחצים על תחנה ורואים כל מה שיש בה.</p><ol class="path">`+

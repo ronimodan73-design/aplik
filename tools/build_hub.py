@@ -79,6 +79,7 @@ for it in items:
     elif it["u"] == "apps/studio.html": it["t"] = "tool"
     for k, rx in (("ח׳", r"apps/prep_(percent|ratio|angles|circle)\.html$"), ("ז׳", r"apps/prep_(signed|pilug)\.html$")):
         if re.search(rx, it["u"]): it["k"] = k
+items = [it for it in items if it["t"] != "other"]  # בלי מקצועות אחרים באתר (רוני, 7.12.2026)
 order = {k: i for i, (k, *_r) in enumerate(TYPES)}
 items.sort(key=lambda it: (order[it["t"]], ["ז׳", "ח׳", "ט׳", "י׳", "כל הכיתות"].index(it["k"]), it["n"]))
 
