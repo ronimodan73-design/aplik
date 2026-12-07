@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head>
+<script id="roni-expire">(function(){var E="2027-03-07";try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(new Date()<=new Date(E+"T23:59:59"))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";document.documentElement.style.visibility="visible";});})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שערי העיר הטבועה · שברים ואחוזים</title>
+<style>
+:root{--sea:#0b3b4f;--sea2:#0f5a6e;--gold:#ffd166;--ok:#2ec4b6;--bad:#ff6b6b;--tx:#fdf6e3;--card:rgba(10,22,34,.92)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;background:radial-gradient(ellipse at 50% 0%,#174a63,#06141f 70%);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+.crk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;margin:4px 0 8px}.ckh{text-align:center;font-weight:800;font-size:15px;line-height:1.1}
+.ckh small{display:block;font-size:11px;color:#9fb0c6;font-weight:400}.ck{border:3px solid;border-radius:12px;min-height:54px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;background:#0c2a3a}
+.ckop{border-color:#9fb0c6;font-size:16px;color:#ffd166}.ckm{color:#ffd166;box-shadow:0 0 14px rgba(255,209,102,.6);animation:ckp 1.4s infinite}@keyframes ckp{50%{box-shadow:0 0 4px rgba(255,209,102,.2)}}
+.vf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-weight:800;margin:0 4px;direction:ltr}.vf i{display:block;width:100%;min-width:1em;height:3px;background:currentColor;border-radius:2px;margin:2px 0}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800}.hl{color:var(--gold);font-weight:800}
+.screen{display:none;max-width:980px;margin:auto;padding:12px}.screen.on{display:block}
+h1{text-align:center;font-size:clamp(24px,6vw,40px);margin:10px 0 2px;text-shadow:0 0 24px rgba(255,209,102,.5)}
+.sub{text-align:center;color:#b9d3dd;font-size:clamp(15px,3.6vw,20px)}
+.card{background:var(--card);border:2px solid rgba(255,209,102,.25);border-radius:22px;padding:clamp(14px,3.6vw,28px);margin:12px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.btn{display:block;width:100%;min-height:62px;border-radius:18px;border:3px solid var(--gold);background:rgba(255,209,102,.14);color:var(--tx);font:inherit;
+ font-size:clamp(19px,4.4vw,26px);font-weight:800;cursor:pointer;margin:10px 0}
+.btn:active{transform:scale(.98)}
+input{font:inherit;font-size:22px;padding:14px;border-radius:14px;border:2px solid #2f5d70;background:#082231;color:var(--tx);width:100%;text-align:center}
+.avatars{display:flex;gap:12px;justify-content:center;margin:10px 0}
+.av{flex:1;max-width:220px;border:3px solid transparent;border-radius:18px;padding:10px;background:#0c2a3a;cursor:pointer;text-align:center;font-weight:800;font-size:20px}
+.av.sel{border-color:var(--gold)}.av span{display:block;font-size:44px}
+#portrait{width:100%;border-radius:16px;display:block;margin-bottom:8px}
+/* מפה */
+#mapWrap{position:relative;width:100%;aspect-ratio:3/4;max-height:70vh;margin:auto;border-radius:22px;overflow:hidden;
+ background:linear-gradient(#0d3447,#0a2433);box-shadow:inset 0 0 60px #000}
+#map{position:absolute;inset:0;width:100%;height:100%}
+#water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(rgba(40,150,180,.35),rgba(10,60,90,.65));transition:height 2s ease;pointer-events:none}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:clamp(16px,4vw,22px);margin:8px 2px}
+.pill{background:#0c2a3a;border-radius:999px;padding:6px 14px;border:2px solid rgba(255,209,102,.3)}
+/* שאלה */
+.gate-title{font-size:clamp(18px,4.2vw,26px);font-weight:800;color:var(--gold);text-align:center}
+.dots{display:flex;gap:8px;justify-content:center;margin:8px 0}.dots i{width:18px;height:18px;border-radius:50%;background:#24485a;display:block}.dots i.on{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.q{font-size:clamp(21px,5vw,32px);font-weight:800;line-height:1.45;text-align:center;margin:10px 0}
+.opt{display:block;width:100%;min-height:64px;margin:10px 0;border-radius:18px;border:3px solid #2f5d70;background:#0c2a3a;color:var(--tx);font:inherit;
+ font-size:clamp(20px,4.8vw,30px);font-weight:800;cursor:pointer;padding:10px}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,107,.16);animation:sh .35s}.opt.ok{border-color:var(--ok);background:rgba(46,196,182,.25)}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{min-height:1.6em;font-size:clamp(18px,4.3vw,25px);font-weight:700;line-height:1.5;text-align:center;margin-top:8px}
+.worked{background:#102f40;border-radius:16px;padding:14px;margin-top:10px;font-size:clamp(17px,4vw,23px);line-height:1.6}
+svg text{font-family:system-ui,Arial}
+.tri line{cursor:pointer}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:50}
+.reward{text-align:center;font-size:clamp(60px,18vw,120px);animation:pop .7s}
+@keyframes pop{0%{transform:scale(0) rotate(-20deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px solid #24485a;padding:8px;text-align:right}
+.small{font-size:15px;color:#b9d3dd;text-align:center;margin-top:6px}
+.say{border:0;background:#24485a;color:#fff;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer;vertical-align:middle}
+</style></head><body>
+<canvas id="burst"></canvas>
+
+<section class="screen on" id="sLogin">
+ <h1>שערי העיר הטבועה · שברים ואחוזים</h1><p class="sub" id="tagline"></p>
+ <div class="card"><img id="portrait" alt="">
+  <p class="q" style="font-size:22px">מי משחק?</p>
+  <input id="name" placeholder="השם שלך" autocomplete="off">
+  <p class="small">בוחרים שותף למסע:</p>
+  <div class="avatars"><div class="av sel" data-a="noa"><span>🧭</span>נועה</div><div class="av" data-a="nevo"><span>🗝️</span>נבו</div></div>
+  <button class="btn" id="start">⛵ יוצאים לדרך</button>
+  <button class="btn" id="teacherBtn" style="border-color:#4cc9f0;background:rgba(76,201,240,.12);font-size:18px;min-height:48px">👩‍🏫 מסך מורה</button>
+ </div>
+</section>
+
+<section class="screen" id="sMap">
+ <div class="hud"><span class="pill" id="hName"></span><span class="pill">🗝️ <span id="hKeys">0</span></span><span class="pill">🏮 <span id="hLan">0</span></span></div>
+ <div id="mapWrap"><svg id="map" viewBox="0 0 300 400"></svg><div id="water"></div></div>
+ <p class="sub" id="mapMsg" style="margin-top:8px"></p>
+ <button class="btn" id="enter">🚪 לשער הבא</button>
+</section>
+
+<section class="screen" id="sGate">
+ <div class="card">
+  <div class="gate-title" id="gTitle"></div><div class="dots" id="gDots"></div>
+  <div id="gFig"></div>
+  <p class="q"><button class="say" id="say" aria-label="הקראה">🔊</button> <span id="gQ"></span></p>
+  <div id="gOpts"></div><div class="fb" id="gFb"></div><div id="gWork"></div>
+  <button class="btn" id="gNext" style="display:none">המשך ←</button>
+ </div>
+ <button class="btn" id="toMap" style="min-height:46px;font-size:17px;border-color:#2f5d70">🗺️ למפה</button>
+</section>
+
+<section class="screen" id="sReward"><div class="card" style="text-align:center">
+ <div class="reward" id="rIcon">🗝️</div><p class="q" id="rTxt"></p>
+ <button class="btn" id="rNext">⛵ ממשיכים</button><p class="small" id="rRest"></p></div></section>
+
+<section class="screen" id="sTeacher"><div class="card">
+ <p class="q">מסך מורה: מי הגיע לאן</p><div id="tTab"></div><p class="q" style="font-size:20px">הטעויות הנפוצות</p><div id="tErr"></div>
+ <button class="btn" id="tCsv">⬇️ הורדה לאקסל (CSV)</button><button class="btn" id="tBack">→ חזרה</button>
+ <p class="small">הנתונים נשמרים רק בדפדפן של המכשיר הזה. שום דבר לא נשלח לאינטרנט.</p></div></section>
+
+<script>var LS=(function(){try{var s=window.localStorage;s.setItem('_rms','1');s.removeItem('_rms');return s}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
+
+const CFG={"id": "fractions-percent-gates", "title": "שערי העיר הטבועה · שברים ואחוזים", "tagline": "טבלת הפיצוח פותחת כל שער: השלם, איזה חלק, חלק מכמות.", "need": 2, "gates": [{"name": "שער הפיצוח", "level": "זיהוי", "kinds": ["frac_crack"]}, {"name": "גשר החלק", "level": "איזה חלק", "kinds": ["frac_which"]}, {"name": "תעלת הכפל", "level": "חלק מכמות", "kinds": ["frac_part"]}, {"name": "מגדל השלם", "level": "חשיבה הפוכה", "kinds": ["frac_whole"]}, {"name": "שער המאה", "level": "פיצוח באחוזים", "kinds": ["pct_crack", "pct_convert"]}, {"name": "שוק האחוזים", "level": "יישום", "kinds": ["pct_part", "pct_what"]}, {"name": "מגדל השלם באחוזים", "level": "חשיבה הפוכה", "kinds": ["pct_whole", "pct_original"]}, {"name": "ארמון הכתר", "level": "הכול ביחד", "kinds": ["frac_part", "frac_whole", "pct_part", "pct_whole", "pct_original", "pct_twice"]}], "portrait_data": ""};
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const M=s=>`<span class="m">${s}</span>`;const fmt=s=>String(s).replace(/\[\[(.*?)\]\]/g,'<span class="m">$1</span>').replace(/\{\{(.*?)\}\}/g,'<span class="hl">$1</span>');
+const neg=n=>n<0?'−'+Math.abs(n):''+n;const par=n=>n<0?'('+neg(n)+')':''+n;
+// ================= מחוללי שאלות (המספרים מחושבים, המסיחים = טעויות אמיתיות) =================
+const TRI=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]];
+function triple(max=40){const c=TRI.flatMap(t=>[1,2,3,4].map(k=>t.map(x=>x*k))).filter(t=>t[2]<=max);return pick(c)}
+function opts(list){/* list=[[text,tag|null,hint]]; ייחודיים */const seen=new Set(),o=[];for(const x of list){if(!seen.has(x[0])){seen.add(x[0]);o.push(x)}}return shuffle(o)}
+function triSvg(a,b,showC,tap){const k=Math.min(220/a,150/b);const rot=pick([0,1]);const W=a*k,H=b*k;
+ let P=[[260,190],[260-W,190],[260,190-H]];if(rot)P=P.map(([x,y])=>[300-x+20,y]);
+ const cols=['#4cc9f0','#f4a261','#b388ff'];const sides=[[0,1],[0,2],[1,2]];const lab=[a,b,showC?Math.round(Math.hypot(a,b)):'?'];
+ let s=`<svg viewBox="0 0 320 230" style="width:100%;max-height:34vh;direction:ltr"><polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="rgba(255,209,102,.08)"/>`;
+ sides.forEach(([i,j],n)=>{const [x1,y1]=P[i],[x2,y2]=P[j];s+=`<line class="sd" data-n="${n}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cols[n]}" stroke-width="${tap?16:9}" stroke-linecap="round"/>`;
+  if(!tap)s+=`<text x="${(x1+x2)/2+(n==1?(rot?-22:22):n==2?(rot?14:-16):0)}" y="${(y1+y2)/2+(n==0?26:n==2?-10:6)}" fill="#fff" font-size="22" font-weight="800" text-anchor="middle">${lab[n]}</text>`});
+ const [rx,ry]=P[0],d=rot?16:-16;s+=`<polyline points="${rx+d},${ry} ${rx+d},${ry-16} ${rx},${ry-16}" fill="none" stroke="#fff" stroke-width="3"/>`;
+ return s+'</svg>'}
+function barSvg(k){let s='<svg viewBox="0 0 320 70" style="width:100%;max-height:14vh;direction:ltr">';for(let j=0;j<10;j++){const x=310-(j+1)*30;
+ s+=`<rect x="${x}" y="14" width="28" height="44" rx="4" fill="${j<k?'#ff4d8d':'rgba(255,255,255,.12)'}" stroke="rgba(255,255,255,.5)"/><text x="${x+14}" y="10" fill="#b9c3d6" font-size="9" text-anchor="middle">10%</text>`}return s+'</svg>'}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+// שבר אנכי אמיתי (data-v = הערך, לבדיקה האוטומטית)
+const fr=(n,d)=>`<span class="vf" data-v="${n/d}"><span>${n}</span><i></i><span>${d}</span></span>`;
+// טבלת פיצוח: השלם (המכנה) | איזה חלק (השבר) | חלק מכמות (המונה). miss = 'whole'|'frac'|'part'
+function crackHtml(whole,frac,part,miss,hideOp){const OPN={whole:'÷ מחלקים',part:'× כופלים',frac:'כותבים שבר'};const c=(k,v,col)=>`<div class="ck${miss==k?' ckm':''}" style="border-color:${col}">${miss==k?'?':v}</div>`;
+ return `<div class="crk"><div class="ckh" style="color:#4ea3ff">השלם<small>המכנה</small></div><div class="ckh" style="color:#ffd166">איזה חלק?<small>השבר</small></div><div class="ckh" style="color:#ff4d8d">חלק מכמות<small>המונה</small></div><div class="ckh" style="color:#e9edf5">איזו פעולה?<small>&nbsp;</small></div>`+
+  c('whole',whole,'#4ea3ff')+c('frac',frac,'#ffd166')+c('part',part,'#ff4d8d')+`<div class="ck ckop${hideOp?' ckm':''}">${hideOp?'?':OPN[miss]}</div></div>`}
+const RULE={whole:'חסר השלם ← מחלקים ÷',part:'חסר חלק מכמות ← כופלים ×',frac:'איזה חלק? ← שבר: חלק מכמות חלקי השלם'};
+const CRACK_OPTS={whole:'חסר השלם ← מחלקים',part:'חסר חלק מכמות ← כופלים',frac:'שואלים איזה חלק ← כותבים שבר',bad:'חסר השלם ← כופלים'};
+function crackQ(useP){const t=pick(['whole','part','frac']);let n,d,k,W,a,F,txt;
+ if(useP){const p=pick([10,20,25,40,50,60,75]);do{W=10*R(2,12)}while(W*p%100);a=W*p/100;F=M(p+'%')}else{d=pick([3,4,5,6,8]);do{n=R(1,d-1)}while(gcd(n,d)>1);k=R(2,6);W=d*k;a=n*k;F=fr(n,d)}
+ const ctx=pick([['ילדים','בכיתה','בחוג'],['שקים','בעגלה','על הקיר'],['מקומות','בסירה','תפוסים']]);
+ if(t=='whole')txt=`${M(a)} ${ctx[0]} הם ${F} מה${ctx[0]} ${ctx[1]}. כמה ${ctx[0]} ${ctx[1]}?`;
+ if(t=='part')txt=`${ctx[1]} ${M(W)} ${ctx[0]}. ${F} מהם ${ctx[2]}. כמה ${ctx[2]}?`;
+ if(t=='frac')txt=`${ctx[1]} ${M(W)} ${ctx[0]}. ${M(a)} מהם ${ctx[2]}. איזה חלק ${ctx[2]}?`;
+ const H={whole:{part:'החלק מכמות {{כבר נתון}}. חסר השלם: כמה יש בסך הכול?',frac:'השבר {{כבר נתון}}. חסר השלם.',bad:'נכון שחסר השלם! אבל השלם {{גדול}} מהחלק: מחלקים בשבר.'},
+  part:{whole:'השלם {{כבר נתון}}. חסר החלק מכמות.',frac:'השבר {{כבר נתון}}. שואלים כמה, כלומר חלק מכמות: כופלים.',bad:'השלם {{כבר נתון}}. חסר החלק: כופלים.'},
+  frac:{whole:'השלם {{כבר נתון}}. שואלים {{איזה חלק}}.',part:'החלק מכמות {{כבר נתון}}. שואלים איזה חלק: שבר.',bad:'שואלים {{איזה חלק}}: חלק מכמות חלקי השלם.'}};
+ const o=[[CRACK_OPTS[t],null]];for(const k2 of ['whole','part','frac','bad'])if(k2!=t)o.push([CRACK_OPTS[k2],k2=='bad'?'mult_instead':'crack_'+k2,H[t][k2]]);
+ return{fig:crackHtml(t=='whole'?'?':M(W),t=='frac'?'?':F,t=='part'?'?':M(a),t,true),q:txt+' מה {{חסר}}, ומה עושים?',o:opts(o),
+  work:`השלם = ${t=='whole'?'?':M(W)} · איזה חלק = ${t=='frac'?'?':F} · חלק מכמות = ${t=='part'?'?':M(a)}<br>${RULE[t]}`,speak:'מה חסר, ומה עושים?'}}
+const GEN={
+ // ---------- משפט פיתגורס ----------
+ tap_hyp(){const [a,b]=triple(20);return{fig:triSvg(a,b,false,true),q:'הקישו על {{היתר}}.',tap:true,answer:2,
+  hints:{0:['leg_vs_hyp','זו {{ניצב}}: היא יוצאת מהזווית הישרה. היתר נמצא מולה.'],1:['leg_vs_hyp','זו {{ניצב}}: היא נוגעת בזווית הישרה. חפשו את הצלע שמולה.']},
+  work:'היתר הוא הצלע שמול הזווית הישרה, והוא תמיד הארוך ביותר.',speak:'הקישו על היתר.'}},
+ squares(){const [a,b]=triple(20);const s=a*a+b*b;return{fig:triSvg(a,b,false),q:`ניצבים ${M(a)} ו־${M(b)}. כמה זה ${M(a+'² + '+b+'²')}?`,
+  o:opts([[M(s),null],[M(a+b),'sum_of_legs','חיברתם {{אורכים}}. צריך ריבוע: מספר כפול עצמו.'],[M(2*a+2*b),'times_two',`${M(a+'²')} זה ${M(a+' · '+a)}, לא {{${M(a+' · 2')}}}.`],[M((a+b)*(a+b)),'square_sum','זה ריבוע של הסכום. צריך {{סכום של ריבועים}}.']]),
+  work:`${M(a+' · '+a+' = '+a*a)}, ${M(b+' · '+b+' = '+b*b)}, ${M(a*a+' + '+b*b+' = '+s)}`,speak:`הניצבים ${a} ו ${b}. כמה זה סכום הריבועים?`}},
+ hyp(){const [a,b,c]=triple(30);return{fig:triSvg(a,b,false),q:`ניצבים ${M(a)} ו־${M(b)}. מה אורך היתר?`,
+  o:opts([[M(c),null],[M(a+b),'sum_of_legs','חיברתם את הניצבים: זה {{העיקוף}}. היתר קצר יותר.'],[M(c*c),'no_root',`${M(a*a+' + '+b*b+' = '+c*c)} נכון! עכשיו: איזה מספר {{כפול עצמו}} נותן ${M(c*c)}?`],[M(Math.abs(b-a)),'subtract','חיסרתם אורכים. צריך {{ריבוע}} על כל ניצב ולחבר.']]),
+  work:`${M(a+'² + '+b+'² = '+a*a+' + '+b*b+' = '+c*c)}<br>${M(c+' · '+c+' = '+c*c)} ← היתר ${M(c)}`,speak:`הניצבים ${a} ו ${b}. מה אורך היתר?`}},
+ is_right(){const [a,b,c]=triple(30);const right=Math.random()<.5;const z=right?c:c+pick([-1,1]);const lhs=a*a+b*b,rhs=z*z;
+  return{q:`משולש עם צלעות ${M(a)}, ${M(b)}, ${M(z)}. האם הוא ישר זווית?`,
+  o:opts([[right?`כן: ${M(lhs+' = '+rhs)}`:`לא: ${M(lhs+' ≠ '+rhs)}`,null],
+   [right?`לא: ${M(a+' + '+b+' ≠ '+z)}`:`כן: ${M(a+' + '+b+' > '+z)}`,'sum_of_legs','בודקים {{ריבועים}}, לא סכום של אורכים.'],
+   [right?'אי אפשר לדעת בלי ציור':'אי אפשר לדעת בלי ציור','need_drawing','אפשר לדעת! בודקים אם סכום ריבועי הקצרות שווה ל{{ריבוע הארוכה}}.'],
+   [right?`לא: ${M(a+' · '+b+' ≠ '+z*z)}`:`כן: הצלע ${M(z)} הכי ארוכה`,right?'multiply':'longest_only',right?'כפל ניצבים לא קשור. בודקים {{סכום ריבועים}}.':'צלע ארוכה יש בכל משולש. צריך לבדוק {{ריבועים}}.']]),
+  work:`${M(a+'² + '+b+'² = '+lhs)}, ${M(z+'² = '+rhs)}`,speak:`משולש עם צלעות ${a}, ${b}, ${z}. האם הוא ישר זווית?`}},
+ leg(){const [a,b,c]=triple(30);return{q:`יתר ${M(c)}, ניצב ${M(a)}. מה הניצב השני?`,
+  o:opts([[M(b),null],[M(c-a),'subtract',`חיסרתם {{אורכים}}. צריך לחסר ריבועים: ${M(c*c+' − '+a*a)}.`],[M(c+a),'leg_longer','ניצב תמיד {{קצר}} מהיתר.'],[M(b*b),'no_root',`${M(c*c+' − '+a*a+' = '+b*b)} נכון! איזה מספר {{כפול עצמו}} נותן ${M(b*b)}?`]]),
+  work:`${M(c+'² − '+a+'² = '+c*c+' − '+a*a+' = '+b*b)}<br>${M(b+' · '+b+' = '+b*b)}`,speak:`היתר ${c}, ניצב אחד ${a}. מה הניצב השני?`}},
+ ladder(){const [a,b,c]=triple(30);const t=pick(['ladder','tv']);
+  if(t=='ladder')return{q:`סולם באורך ${M(c)} מ׳ נשען על קיר. הרגל שלו ${M(a)} מ׳ מהקיר. לאיזה גובה הוא מגיע?`,
+   o:opts([[M(b)+' מ׳',null],[M(c-a)+' מ׳','subtract','חיסרתם אורכים. הסולם הוא {{היתר}}: מחסרים ריבועים.'],[M(c+a)+' מ׳','leg_longer','הגובה הוא ניצב, והוא {{קצר}} מהסולם.'],[M(b*b)+' מ׳','no_root','כמעט! חסר הצעד האחרון: איזה מספר {{כפול עצמו}}?']]),
+   work:`${M(c*c+' − '+a*a+' = '+b*b)} → ${M(b)}`,speak:`סולם באורך ${c} מטר נשען על קיר. הרגל שלו ${a} מטר מהקיר. לאיזה גובה הוא מגיע?`};
+  return{q:`למסך יש רוחב ${M(b)} וגובה ${M(a)}. מה אורך האלכסון שלו?`,
+   o:opts([[M(c),null],[M(a+b),'sum_of_legs','האלכסון הוא {{קיצור דרך}}, קצר מרוחב ועוד גובה.'],[M(c*c),'no_root','איזה מספר {{כפול עצמו}} נותן את הסכום?'],[M(Math.abs(b-a)),'subtract','האלכסון הוא {{היתר}}: מחברים ריבועים.']]),
+   work:`${M(a*a+' + '+b*b+' = '+c*c)} → ${M(c)}`,speak:`למסך רוחב ${b} וגובה ${a}. מה אורך האלכסון?`}},
+ // ---------- כפל וחילוק מספרים מכוונים ----------
+ sign(){const a=R(2,9)*pick([-1,1]),b=R(2,9)*pick([-1,1]);const p=a*b;return{q:`מה הסימן של ${M(par(a)+' · '+par(b))}?`,
+  o:opts([[p>0?'חיובי':'שלילי',null],[p>0?'שלילי':'חיובי','sign_rule',a<0&&b<0?'{{מינוס כפול מינוס}} נותן פלוס.':(a>0&&b>0?'{{פלוס כפול פלוס}} נותן פלוס.':'שני מספרים {{שוני סימן}}: המכפלה שלילית.')],['אפס','zero','אפס מקבלים רק אם אחד הגורמים הוא {{אפס}}.']]),
+  work:a<0&&b<0?'שני מינוסים → פלוס':(p<0?'סימנים שונים → מינוס':'שני פלוסים → פלוס'),speak:`מה הסימן של המכפלה?`}},
+ mult(){const a=R(2,12)*pick([-1,1]),b=R(2,9)*pick([-1,-1,1]);const p=a*b;return{q:`${M(par(a)+' · '+par(b)+' = ?')}`,
+  o:opts([[M(neg(p)),null],[M(neg(-p)),'sign_rule','הגודל נכון! בדקו את {{הסימן}}: '+(p>0?'שני מינוסים נותנים פלוס.':'סימנים שונים נותנים מינוס.')],[M(neg(a+b)),'added','זה {{חיבור}}. כאן צריך לכפול.'],[M(neg(p>0?p+1:p-1)),'calc','הסימן נכון. בדקו שוב את {{לוח הכפל}}.']]),
+  work:`${M(Math.abs(a)+' · '+Math.abs(b)+' = '+Math.abs(p))}, ואז הסימן: ${p>0?'פלוס':'מינוס'}`,speak:'כמה זה?'}},
+ divide(){const b=R(2,9)*pick([-1,1]),q=R(2,9)*pick([-1,1]);const a=b*q;return{q:`${M(par(a)+' : '+par(b)+' = ?')}`,
+  o:opts([[M(neg(q)),null],[M(neg(-q)),'sign_rule','בחילוק אותו {{כלל סימנים}} כמו בכפל.'],[M(neg(a-b)),'added','זה {{חיסור}}. כאן צריך לחלק.']]),work:`${M(Math.abs(a)+' : '+Math.abs(b)+' = '+Math.abs(q))}, וסימן לפי הכלל`,speak:'כמה זה?'}},
+ missing(){const a=R(2,9)*pick([-1,1]),x=R(2,9)*pick([-1,1]);const p=a*x;return{q:`${M(par(a)+' · ( ? ) = '+neg(p))}`,
+  o:opts([[M(neg(x)),null],[M(neg(-x)),'sign_rule','בדקו: '+M(par(a)+' · '+par(-x)+' = '+neg(-p))+'. {{הסימן}} הפוך.'],[M(neg(p-a)),'added','חשבו {{איזה מספר כפול}} '+M(par(a))+' נותן '+M(neg(p))+'.']]),
+  work:`${M(neg(p)+' : '+par(a)+' = '+neg(x))}`,speak:'איזה מספר חסר?'}},
+ many(){const n=R(3,5);const f=[...Array(n)].map(()=>R(1,5)*pick([-1,1]));const negs=f.filter(x=>x<0).length;const p=f.reduce((s,x)=>s*x,1);
+  return{q:`מה הסימן של ${M(f.map(par).join(' · '))}?`,o:opts([[p>0?'חיובי':'שלילי',null],[p>0?'שלילי':'חיובי','count_negs',`ספרו את {{המינוסים}}: יש ${negs}. ${negs%2?'אי־זוגי → מינוס':'זוגי → פלוס'}.`]]),
+  work:`${negs} מינוסים → ${negs%2?'שלילי':'חיובי'}`,speak:'מה הסימן של המכפלה?'}},
+ // ---------- שברים: הבסיס (טבלת פיצוח) ----------
+ frac_crack(){return crackQ(false)},
+ pct_crack(){return crackQ(true)},
+ frac_which(){const d=pick([3,4,5,6,8,10]);let n;do{n=R(1,d-1)}while(gcd(n,d)>1);const k=R(2,6),W=d*k,a=n*k;
+  const rest=W-a,g2=gcd(rest,W),g3=gcd(a,rest);
+  return{fig:crackHtml(M(W),'?',M(a),'frac'),q:`${M(a)} מתוך ${M(W)}. איזה חלק? (מצמצמים)`,val:n/d,calc:`${a}/${W}`,
+  o:opts([[fr(n,d),null],[fr(W/gcd(a,W),a/gcd(a,W)),'inverted','הפכתם. {{השלם הוא המכנה}}: למטה.'],[fr(rest/g2,W/g2),'complement','זה החלק {{שנשאר}}. שואלים על '+M(a)+'.'],
+   [fr(a/g3,rest/g3),'part_over_rest','במכנה שמים את {{כל השלם}}, לא את מה שנשאר.']]),
+  work:`${fr(a,W)} ← מצמצמים ב־${M(k)} ← ${fr(n,d)}<br>${RULE.frac}`,speak:`${a} מתוך ${W}. איזה חלק?`}},
+ frac_part(){const d=pick([2,3,4,5,6,8,10]);let n;do{n=R(1,d-1)}while(gcd(n,d)>1);const k=R(2,9),W=d*k,a=n*k;
+  return{fig:crackHtml(M(W),fr(n,d),'?','part'),q:`כמה זה ${fr(n,d)} מ־${M(W)}?`,calc:`${W}*${n}/${d}`,
+  o:opts([[M(a),null],[M(k),n>1?'one_unit':'div_den',n>1?`${M(k)} זה {{חלק אחד}} (${fr(1,d)}). צריך ${M(n)} חלקים.`:'זה נכון רק לחלק אחד. בדקו שוב.'],
+   [M(W-a),'complement','זה מה {{שנשאר}}.'],[M(W*d/n%1?W+n:W*d/n),'div_instead','חילקתם. חסר {{חלק מכמות}}: כופלים.']].filter(x=>x[1]===null||+String(x[0]).replace(/<[^>]+>/g,'')>0)),
+  work:`${M(W+' : '+d+' = '+k)} ← חלק אחד · ${M(k+' · '+n+' = '+a)}<br>${RULE.part}`,speak:`כמה זה ${n} חלקי ${d} מ ${W}?`}},
+ frac_whole(){const d=pick([2,3,4,5,6,8,10]);let n;do{n=R(1,d-1)}while(gcd(n,d)>1);const k=R(2,9),W=d*k,a=n*k;
+  return{fig:crackHtml('?',fr(n,d),M(a),'whole'),q:`${M(a)} הם ${fr(n,d)} מהשלם. מה השלם?`,calc:`${a}*${d}/${n}`,
+  o:opts([[M(W),null],[M(a*n%d?a+d:a*n/d),a*n%d?'added':'mult_instead',a*n%d?'הוספתם את המכנה. {{חסר השלם}}: מחלקים בשבר.':`כפלתם. אבל ${M(a)} הוא {{החלק}}, והשלם גדול ממנו: מחלקים.`],
+   [M(k),'one_unit',`${M(k)} זה {{חלק אחד}} (${fr(1,d)}). בשלם יש ${M(d)} חלקים.`],[M(a*d),n>1?'no_num':'added',n>1?`כפלתם במכנה, אבל ${M(a)} הם ${M(n)} חלקים: קודם {{מחלקים ב־${n}}}.`:'בדקו שוב: חלק אחד כפול מספר החלקים.']].filter(x=>x[1]===null||+String(x[0]).replace(/<[^>]+>/g,'')>0)),
+  work:`${M(a+' : '+n+' = '+k)} ← חלק אחד · ${M(k+' · '+d+' = '+W)}<br>${RULE.whole}`,speak:`${a} הם ${n} חלקי ${d} מהשלם. מה השלם?`}},
+
+ // ---------- אחוזים: חלק, שלם ואחוז (מכווצים ל־10% ומותחים) ----------
+ pct_convert(){const p=pick([4,5,8,12,25,30,40,60,75,120,150]);const d=n=>String(+n.toFixed(4));return{fig:p<=100&&p%10==0?barSvg(p/10):'',
+  q:`איך כותבים ${M(p+'%')} כמספר עשרוני?`,calc:`${p}/100`,
+  o:opts([[M(d(p/100)),null],[M(d(p/10)),'PC5',`אחוז הוא חלק {{מתוך 100}}: ${M(p+'% = '+p+' : 100')}.`],[M(d(p/1000)),'PC5','זה חלק מתוך 1000. אחוז הוא {{מתוך 100}}.'],[M(d(p)),'pct_vs_amount',`${M(p)} זה ${M(p*100+'%')}. מחלקים {{ב־100}}.`]]),
+  work:`${M(p+'% = '+p+' : 100 = '+d(p/100))}`,speak:`איך כותבים ${p} אחוז כמספר עשרוני?`}},
+ pct_part(){let p,W;do{p=pick([10,20,30,40,50,60,70,80,90,25,75]);W=10*R(2,12)}while(W*p%100);const a=W*p/100;
+  return{fig:crackHtml(M(W),M(p+'%'),'?','part')+(p%10==0?barSvg(p/10):''),q:`כמה הם ${M(p+'%')} מ־${M(W)}?`,calc:`${W}*${p}/100`,
+  o:opts([[M(a),null],[M(W-a),'complement',`זה מה {{שנשאר}}: ${M((100-p)+'%')}. שואלים על ה־${M(p+'%')} עצמם.`],[M(p),'pct_vs_amount',`${M(p)} זה האחוז, לא הכמות. מכווצים: ${M('10% = '+W/10)}.`],
+   [M(W+a),'direction','חיברתם. {{חלק}} קטן מהשלם.']].filter(x=>x[1]===null||+String(x[0]).replace(/<[^>]+>/g,'')>0)),
+  work:p%10==0?`${M('100% = '+W)} → ${M('10% = '+W/10)} → ${M(p+'% = '+a)}`:`${M('100% = '+W)} → ${M('25% = '+W/4)} → ${M(p+'% = '+a)}`,
+  speak:`כמה הם ${p} אחוז מ ${W}?`}},
+ pct_what(){let p,W;do{p=pick([10,20,25,30,40,50,60,75,80]);W=pick([20,30,40,50,60,80,120,200])}while(W*p%100);const a=W*p/100;
+  return{fig:crackHtml(M(W),'?',M(a),'frac'),q:`${M(a)} מתוך ${M(W)} הם כמה אחוזים?`,calc:`${a}/${W}*100`,
+  o:opts([[M(p+'%'),null],[M(a+'%'),'pct_vs_amount',`${M(a)} זה {{מספר הפריטים}}, לא האחוז. מותחים את ${M(W)} ל־${M('100%')}.`],[M((100-p)+'%'),'complement','זה החלק {{שנשאר}}.'],
+   [M((W-a)+'%'),'subtracted',`חיסרתם. בודקים {{איזה חלק}}: ${M(a+' : '+W)}.`]]),
+  work:`${M(W+' = 100%')} → ${M(a+' : '+W+' = '+(+(a/W).toFixed(4)))} → ${M(p+'%')}`,speak:`${a} מתוך ${W} הם כמה אחוזים?`}},
+ pct_whole(){let p,W;do{p=pick([10,20,25,40,50,60,75,80]);W=10*R(2,15)}while(W*p%100||W*p/100<3);const a=W*p/100;const d=n=>String(+n.toFixed(2));
+  return{fig:crackHtml('?',M(p+'%'),M(a),'whole')+(p%10==0?barSvg(p/10):''),q:`${M(a)} הם ${M(p+'%')} מכמה?`,calc:`${a}*100/${p}`,
+  o:opts([[M(W),null],[M(d(a*p/100)),'mult_instead',`חישבתם ${M(p+'%')} מ־${M(a)}. אבל ${M(a)} הוא {{החלק}}, והשלם גדול ממנו.`],[M(a+p),'added','הוספתם מספר. {{מכווצים}} ל־10% ומותחים ל־100%.'],
+   [M(d(a+a*p/100)),'PC3',`הוספתם ${M(p+'%')} ל־${M(a)}. אבל ${M(a)} הם {{${p}%}} מהשלם, לא ${M('100%')}.`]]),
+  work:`${M(p+'% = '+a)} → ${M((p%10==0?'10% = '+a/(p/10):'1% = '+d(a/p)))} → ${M('100% = '+W)}`,speak:`${a} הם ${p} אחוז מכמה?`}},
+ pct_discount(){let p,W;do{p=pick([10,20,25,30,40,50]);W=10*R(4,30)}while(W*p%100);const off=W*p/100,a=W-off;
+  return{q:`מחיר ${M(W)} ₪. הנחה של ${M(p+'%')}. כמה משלמים?`,calc:`${W}*(100-${p})/100`,
+  o:opts([[M(a)+' ₪',null],[M(off)+' ₪','PC6',`${M(off)} ₪ זה {{גובה ההנחה}}. עכשיו מורידים אותו מ־${M(W)}.`],[M(W-p)+' ₪','PC5',`הורדתם ${M(p)} {{שקלים}}, לא ${M(p+'%')}.`],[M(W+off)+' ₪','direction','בהנחה המחיר {{יורד}}.']]),
+  work:`${M(p+'% = '+off)} → ${M(W+' − '+off+' = '+a)}`,speak:`מחיר ${W} שקלים. הנחה של ${p} אחוז. כמה משלמים?`}},
+ pct_original(){let p,W;do{p=pick([10,20,25,40,50]);W=10*R(4,30)}while(W*p%100||(W-W*p/100)*p%100);const F=W-W*p/100;
+  return{fig:crackHtml('?',M((100-p)+'%'),M(F),'whole'),q:`אחרי הנחה של ${M(p+'%')} שילמו ${M(F)} ₪. מה היה המחיר המקורי?`,calc:`${F}*100/(100-${p})`,
+  o:opts([[M(W)+' ₪',null],[M(F+F*p/100)+' ₪','PC3',`הוספתם ${M(p+'%')} מ־${M(F)}. אבל ${M(F)} הם {{${100-p}%}} מהמחיר המקורי.`],[M(F+p)+' ₪','PC5',`הוספתם ${M(p)} {{שקלים}}. ${M(F)} הם ${M((100-p)+'%')}.`],
+   [M(F-F*p/100)+' ₪','direction','הורדתם עוד הנחה. המחיר {{לפני}} ההנחה גדול יותר.']]),
+  work:`${M((100-p)+'% = '+F)} → ${M('10% = '+F/((100-p)/10))} → ${M('100% = '+W)}`,speak:`אחרי הנחה של ${p} אחוז שילמו ${F} שקלים. מה היה המחיר המקורי?`}},
+ pct_twice(){const W=pick([100,200,400]),p=pick([10,20,50]);const up=W+W*p/100,a=up-up*p/100;
+  return{q:`מחיר ${M(W)} ₪ עלה ב־${M(p+'%')}, ואחר כך ירד ב־${M(p+'%')}. מה המחיר עכשיו?`,calc:`${W}*(100+${p})/100*(100-${p})/100`,
+  o:opts([[M(a)+' ₪',null],[M(W)+' ₪','PC2',`הירידה נלקחה {{מ־${up}}}, לא מ־${M(W)}. לכן יורדים יותר.`],[M(up)+' ₪','stopped','עצרתם אחרי העלייה. חסרה {{הירידה}}.'],[M(W-W*p/100)+' ₪','PC1','חסרה {{העלייה}}: קודם עולים, ואז יורדים מהמחיר החדש.']]),
+  work:`${M(W+' → '+up)} → ${M(up+' − '+up*p/100+' = '+a)}`,speak:`מחיר ${W} שקלים עלה ב ${p} אחוז, ואחר כך ירד ב ${p} אחוז. מה המחיר עכשיו?`}},
+};
+const TAGS={sum_of_legs:'חיבור אורכים במקום ריבועים',no_root:'עצרו בסכום הריבועים',subtract:'חיסור אורכים במקום ריבועים',leg_vs_hyp:'בלבול ניצב/יתר',
+ times_two:'בריבוע = כפול 2',square_sum:'ריבוע הסכום במקום סכום הריבועים',leg_longer:'ניצב ארוך מהיתר',need_drawing:'חשבו שצריך ציור',multiply:'כפל ניצבים',
+ longest_only:'הצלע הארוכה מספיקה',sign_rule:'כלל הסימנים',added:'חיבור/חיסור במקום כפל/חילוק',zero:'אפס',calc:'טעות חישוב',count_negs:'ספירת מינוסים',
+ PC1:'חיבור/השמטת שינוי באחוזים',PC2:'עלייה וירידה באותו אחוז מתקזזות',PC3:'מחיר מקורי: הוסיפו אחוז למחיר הסופי',PC5:'אחוז כאילו הוא שקלים / לא מתוך 100',PC6:'עצרו בגובה ההנחה',
+ complement:'בחרו את החלק שנשאר',pct_vs_amount:'בלבול בין אחוז לכמות',direction:'הוסיפו במקום להוריד (או להפך)',subtracted:'חיסור במקום חלק מתוך שלם',mult_instead:'כפל במקום חילוק (מציאת שלם)',stopped:'עצרו באמצע',inverted:'שבר הפוך (השלם במונה)',part_over_rest:'חלק חלקי מה שנשאר',one_unit:'עצרו בחלק אחד',div_den:'חילוק במכנה בלבד',div_instead:'חילוק במקום כפל (חלק מכמות)',no_num:'כפלו במכנה בלי לחלק במונה',crack_whole:'לא זיהו מה חסר (השלם)',crack_part:'לא זיהו מה חסר (חלק מכמות)',crack_frac:'לא זיהו מה חסר (איזה חלק)'};
+// ================= מצב השחקן (במכשיר בלבד) =================
+const KEY='rms_game_'+CFG.id;let DB=JSON.parse(LS.getItem(KEY)||'{"players":{},"log":[]}');let P=null,avatar='noa';
+function save(){LS.setItem(KEY,JSON.stringify(DB))}
+const G=CFG.gates;const NEED=CFG.need||2;
+// ================= מפה: תעלות, גשרים ושערים =================
+const NODES=G.map((g,i)=>[i%2?205:95,360-i*(320/(G.length-1||1))]);
+function drawMap(){const s=$('map');let h=`<defs><linearGradient id="cn" x1="0" x2="1"><stop offset="0" stop-color="#1b6f8a"/><stop offset="1" stop-color="#2aa0b8"/></linearGradient>
+ <radialGradient id="lamp"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="rgba(255,209,102,0)"/></radialGradient></defs>`;
+ for(let i=0;i<14;i++)h+=`<rect x="${i%2?R(0,40):R(250,280)}" y="${i*30}" width="${R(18,30)}" height="${R(26,40)}" fill="#3b2a22" opacity=".85" rx="2"/><rect x="${i%2?R(4,20):R(255,270)}" y="${i*30+8}" width="5" height="7" fill="#ffd166" opacity="${Math.random()*.8}"/>`;
+ h+=`<path d="M${NODES.map(n=>n.join(' ')).join(' L')}" stroke="url(#cn)" stroke-width="38" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ h+=`<path d="M${NODES.map(n=>n.join(' ')).join(' L')}" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none" stroke-dasharray="6 9"><animate attributeName="stroke-dashoffset" from="0" to="-30" dur="2s" repeatCount="indefinite"/></path>`;
+ G.forEach((g,i)=>{const [x,y]=NODES[i];const open=i<P.gate,cur=i==P.gate;const last=i==G.length-1;
+  h+=`<circle cx="${x}" cy="${y}" r="26" fill="url(#lamp)" opacity="${open?1:cur?.6:.15}"/>`;
+  h+=`<path d="M${x-17} ${y+14} L${x-17} ${y-6} A17 17 0 0 1 ${x+17} ${y-6} L${x+17} ${y+14}" fill="${open?'#2ec4b6':cur?'#7a5a2a':'#3a3f48'}" stroke="${cur?'#ffd166':'#111'}" stroke-width="${cur?4:2}"/>`;
+  h+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="16">${open?'✓':last?'👑':cur?'🔒':'🔒'}</text>`;
+  h+=`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="11" fill="#fdf6e3" font-weight="800">${g.name}</text>`});
+ const [bx,by]=NODES[Math.min(P.gate,G.length-1)];h+=`<g transform="translate(${bx+(P.gate%2?-44:44)},${by-6})"><path d="M-22 6 Q0 18 22 6 L18 0 L-18 0Z" fill="#1d1d1d"/><text x="0" y="-2" text-anchor="middle" font-size="18">${avatar=='noa'?'🧭':'🗝️'}</text>
+  <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -3;0 0" dur="2.4s" repeatCount="indefinite"/></g>`;
+ s.innerHTML=h;$('water').style.height=Math.max(8,60-P.gate*(52/G.length))+'%';
+ $('hName').textContent=P.name;$('hKeys').textContent=P.keys;$('hLan').textContent=P.lanterns;
+ $('mapMsg').innerHTML=P.gate>=G.length?'👑 כל השערים פתוחים! המים ירדו והעיר ניצלה.':fmt(`השער הבא: {{${G[P.gate].name}}}. כל שער שנפתח מוריד את המים.`);
+ $('enter').style.display=P.gate>=G.length?'none':'block'}
+// ================= שער: שאלה, משוב, הסתגלות =================
+let Q=null,first=true,streak=0,wrongRun=0;
+function newQ(){const g=G[P.gate];Q=GEN[pick(g.kinds)]();first=true;$('gTitle').textContent=`${g.name} · ${g.level}`;
+ $('gDots').innerHTML=[...Array(NEED)].map((_,i)=>`<i class="${i<streak?'on':''}"></i>`).join('');
+ $('gFig').innerHTML=Q.fig||'';$('gQ').innerHTML=fmt(Q.q);$('gFb').innerHTML='';$('gWork').innerHTML='';$('gNext').style.display='none';
+ const box=$('gOpts');box.innerHTML='';
+ if(Q.tap){document.querySelectorAll('#gFig .sd').forEach(l=>l.addEventListener('click',()=>answer(+l.dataset.n==Q.answer,Q.hints[+l.dataset.n]||[],l)))}
+ else Q.o.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o[0];b.onclick=()=>answer(o[1]===null,[o[1],o[2]],b);box.appendChild(b)})}
+function answer(ok,[tag,hint],el){DB.log.push({name:P.name,at:new Date().toISOString(),gate:G[P.gate].name,ok,first,tag:ok?'':tag||''});save();
+ if(ok){if(el.classList)el.classList.add('ok');else el.setAttribute('stroke','#2ec4b6');chime(true);
+  if(first){streak++;wrongRun=0}document.querySelectorAll('#gOpts .opt').forEach(b=>b.disabled=true);
+  $('gFb').innerHTML=first?pick(['✨ מדויק!','🎯 בדיוק!','🌊 יפה מאוד!','💡 חשבתם נכון!']):'✅ נכון. ננסה עוד אחת בניסיון ראשון.';
+  $('gDots').innerHTML=[...Array(NEED)].map((_,i)=>`<i class="${i<streak?'on':''}"></i>`).join('');
+  if(streak>=NEED){setTimeout(openGate,900)}else{$('gNext').style.display='block'}}
+ else{if(el.classList){el.classList.add('bad');el.disabled=true}else el.setAttribute('stroke','#ff6b6b');chime(false);
+  if(first){streak=0;wrongRun++}first=false;$('gFb').innerHTML='💡 '+fmt(hint||'עוד ניסיון.');
+  if(wrongRun>=2){$('gWork').innerHTML=`<div class="worked">📜 ככה פותרים:<br>${Q.work}</div>`;wrongRun=0}}}
+$('gNext').onclick=newQ;
+function openGate(){P.gate++;P.keys++;if(P.gate>P.best)P.best=P.gate;streak=0;const bonus=Math.random()<.35;if(bonus)P.lanterns++;save();burst();
+ const done=P.gate>=G.length;$('rIcon').textContent=done?'👑':'🗝️';
+ $('rTxt').innerHTML=done?`${P.name}, פתחת את כל השערים! העיר ניצלה.`:`השער נפתח! קיבלת מפתח.${bonus?'<br>🏮 ומצאת פנס זהב נסתר!':''}`;
+ $('rRest').textContent=P.gate%3==0&&!done?'אפשר לעצור כאן ולהמשיך מחר — ההתקדמות שמורה.':'';show('sReward')}
+$('rNext').onclick=()=>{show('sMap');drawMap()};
+// ================= קול, אפקטים =================
+let AC=null;function chime(ok){try{AC=AC||new AudioContext();const t=AC.currentTime;(ok?[660,880,1320]:[300,220]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();
+ o.frequency.value=f;o.type=ok?'triangle':'sine';g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.18,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.35);
+ o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.4)})}catch(e){}}
+$('say').onclick=()=>{try{const u=new SpeechSynthesisUtterance(Q.speak||$('gQ').textContent);u.lang='he-IL';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+function burst(){const c=$('burst'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const ps=[...Array(90)].map(()=>({x:c.width/2,y:c.height/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-2,c:pick(['#ffd166','#2ec4b6','#4cc9f0','#fff'])}));
+ let n=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;x.fillStyle=p.c;x.fillRect(p.x,p.y,7,7)});if(++n<70)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+// ================= ניווט =================
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0)}
+document.querySelectorAll('.av').forEach(a=>a.onclick=()=>{document.querySelectorAll('.av').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');avatar=a.dataset.a});
+$('start').onclick=()=>{const n=$('name').value.trim()||'שחקן';P=DB.players[n]=DB.players[n]||{name:n,gate:0,keys:0,best:0,lanterns:0};save();show('sMap');drawMap()};
+$('enter').onclick=()=>{streak=0;wrongRun=0;show('sGate');newQ()};$('toMap').onclick=()=>{show('sMap');drawMap()};
+$('teacherBtn').onclick=()=>{show('sTeacher');const pl=Object.values(DB.players);
+ $('tTab').innerHTML=pl.length?`<table><tr><th>שם</th><th>שער הכי גבוה</th><th>דיוק בניסיון ראשון</th></tr>${pl.map(p=>{const L=DB.log.filter(x=>x.name==p.name&&x.first);
+  const acc=L.length?Math.round(100*L.filter(x=>x.ok).length/L.length):0;return`<tr><td>${p.name}</td><td>${p.best>=G.length?'👑 הכול':G[p.best]?.name||'—'} <span class="m">(${p.best}/${G.length})</span></td><td class="m">${acc}%</td></tr>`}).join('')}</table>`:'<p class="small">עוד אין שחקנים.</p>';
+ const t={};DB.log.filter(x=>!x.ok&&x.tag).forEach(x=>t[x.tag]=(t[x.tag]||0)+1);
+ $('tErr').innerHTML=`<table>${Object.entries(t).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${TAGS[k]||k}</td><td class="m">${v}</td></tr>`).join('')||'<tr><td>אין טעויות עדיין</td></tr>'}</table>`};
+$('tBack').onclick=()=>show('sLogin');
+$('tCsv').onclick=()=>{const h='name,at,gate,correct,first_try,error\n',e=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+h+DB.log.map(x=>[x.name,x.at,x.gate,x.ok,x.first,TAGS[x.tag]||x.tag].map(e).join(',')).join('\n')],{type:'text/csv'}));a.download=CFG.id+'-game.csv';a.click()};
+$('tagline').textContent=CFG.tagline||'';if(CFG.portrait_data)$('portrait').src=CFG.portrait_data;else $('portrait').style.display='none';
+window.__GEN=GEN;
+</script></body></html>
