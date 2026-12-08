@@ -96,7 +96,8 @@ for it in items:
             if re.search(rx, hay): it["c"].append([cls, i]); break
         else:
             if it["k"] == cls: it["c"].append([cls, -1])
-CURR = {cls: [tn for tn, _r, _m in topics] for cls, topics in CURRICULUM.items()}
+from curriculum import IDEAS  # הרעיון הגדול של כל נושא (רוני, 8.12.2026)
+CURR = {cls: [tn + (" · 💡 " + IDEAS[tn] if tn in IDEAS else "") for tn, _r, _m in topics] for cls, topics in CURRICULUM.items()}
 CMON = {cls: [m for _t, _r, m in topics] for cls, topics in CURRICULUM.items()}
 
 TYPES_JS = [{"k": k, "n": n, "i": i} for k, n, i, _ in TYPES]
