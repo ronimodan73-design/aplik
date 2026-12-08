@@ -14,3 +14,10 @@ video-engine/episodes/*/*_recording.html
 video-engine/games/*/*.html
 video-engine/games/*/*.png
 tools/.hub_pass
+# סרטון חנוכה לשכבה: תמונות, סרטונים ופלטים של תלמידים לא נכנסים למאגר
+shichva-hanukkah-video/photos/
+shichva-hanukkah-video/out/
+shichva-hanukkah-video/*.jpg
+shichva-hanukkah-video/*.png
+shichva-hanukkah-video/*.mp4
+shichva-hanukkah-video/*.wav
