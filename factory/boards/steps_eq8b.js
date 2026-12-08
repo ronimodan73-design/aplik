@@ -1,7 +1,7 @@
 INTENT_COL=true; X_LEFT=true;
 /* ---- משוואות כיתה ח׳ – עוד תרגילים (8 תרגילים, ★ עד ★★★) ---- */
-function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0);
-  el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
+function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; makeRoom(360); const o=pop(t,t0);
+  el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.45*o}); keepAnswer();
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"#FDF2F1",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }

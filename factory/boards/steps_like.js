@@ -1,8 +1,8 @@
 INTENT_COL=true; X_LEFT=true;
 /* ---- כינוס איברים דומים (דף "משוואות לכיתה", תרגילים 5–7) ---- */
 const NUM="var(--opt)";
-function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
-  el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
+function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; makeRoom(360); const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
+  el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.45*o}); keepAnswer();
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
@@ -21,7 +21,7 @@ const STEPS = [
    uline(r1,0,XC,1.6,t); uline(r1,2,XC,1.9,t); uline(r1,1,NUM,2.4,t,1); uline(r1,3,NUM,2.7,t,1);
    if(t>4.5){ const r2=wr(M(330,240,[["3x",XC],[" + 2x",XC],[" + 5",NUM],[" + 1",NUM]],40),seg(t,4.5,5.5)); uline(r2,0,XC,5.6,t); uline(r2,1,XC,5.8,t); uline(r2,2,NUM,6,t,1); uline(r2,3,NUM,6.2,t,1); }
    if(t>8.5){ wr(M(330,350,[["5x",XC],[" + 6",NUM]],46),seg(t,8.5,9.3)); if(t>9.6) el("rect",{x:240,y:310,width:180,height:58,rx:12,fill:"none",stroke:OK,"stroke-width":4,opacity:pop(t,9.6)}); }
-   card2(t,.8,["מסמנים איברים דומים:","x — קו אחד","מספר — שני קווים"],["האיבר עובר","עם הסימן שלפניו","3x + 2x = 5x","5 + 1 = 6"]);
+   card2(t,.8,["מסמנים איברים דומים:","x — קו אחד","מספר — שני קווים"],["האיבר עובר עם הסימן","3x + 2x = 5x","5 + 1 = 6"]);
    if(t>=12) mine(t,12,"3x + 5 = 8x","x ומספר הם לא איברים דומים — לא מחברים"); }},
 
 {g:"★ קלה", nm:"★ 3x + x = 20", title:"★ קלה (5א): פתרו 3x + x = 20", key:"3x + x = 4x ⇐ 4x = 20 ⇐ x = 5", dur:19,

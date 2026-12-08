@@ -4,8 +4,21 @@ const SVGM=/[+\-−]?[0-9xyma-zA-Z²₁₂½¼√(](?:[0-9xyma-zA-Z²₁₂½¼�
 function heb(s){ s=String(s); return /[א-ת]/.test(s)?s.replace(SVGM,m=>/[+\-−·:=½¼]/.test(m)?"\u202A"+m+"\u202C":m):s; }
 function HC(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{})); }
 function HR(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{})); }
+function fillT(sp,s){ const F={"½":["1","2"],"¼":["1","4"],"¾":["3","4"]}; const bits=String(s).split(/([½¼¾])/);
+  if(bits.length===1){ sp.textContent=s; return; }
+  bits.forEach(b=>{ if(!b) return; if(!F[b]){ const q=el("tspan",{},sp); q.textContent=b; return; }
+    const n=el("tspan",{"font-size":"56%",dy:"-0.55em",dx:"0.14em"},sp); n.textContent=F[b][0];
+    n.setAttribute("class","fn"); const d=el("tspan",{"font-size":"56%",dx:"-0.62em",dy:"1.02em",class:"fd"},sp); d.textContent=F[b][1];
+    const r=el("tspan",{dy:"-0.47em",dx:"0.06em"},sp); r.textContent="\u200A"; }); }
+function keepAnswer(){ const fg=document.getElementById("fg"); const R=[...fg.querySelectorAll("rect[stroke='var(--good)']")]; if(!R.length) return;
+  const box=R.map(r=>{ const b=r.getBoundingClientRect(); return [b.left,b.top,b.right,b.bottom]; });
+  [...fg.querySelectorAll("text,rect[stroke='var(--good)']")].forEach(e=>{ if(e.parentNode!==fg) return; const b=e.getBoundingClientRect(), cx=(b.left+b.right)/2, cy=(b.top+b.bottom)/2;
+    if(e.matches("rect")||box.some(q=>cx>=q[0]&&cx<=q[2]&&cy>=q[1]&&cy<=q[3])) fg.appendChild(e); }); }
+function makeRoom(top){ const fg=document.getElementById("fg"); const L=[...fg.querySelectorAll("text,line,rect,ellipse,path,circle,polyline,polygon,image")].filter(k=>{ if(k.closest("defs")) return false; try{ const b=k.getBBox(); return b.width+b.height>0 && b.x+b.width<=656 && b.y>56 && !(b.width>600 && b.height>300); }catch(e){ return false; } });
+  if(!L.length) return; let bot=0; L.forEach(k=>{ const b=k.getBBox(); bot=Math.max(bot,b.y+b.height); }); if(bot<=top) return;
+  const s=Math.max(0.55,(top-66)/(bot-66)), tr=`translate(330,66) scale(${s}) translate(-330,-66)`; L.forEach(k=>{ const o=k.getAttribute("transform"); k.setAttribute("transform",tr+(o?" "+o:"")); }); }
 function M(x,y,parts,size,a){ const t=el("text",Object.assign({x,y,"font-size":size||30,direction:"ltr","text-anchor":"middle","font-weight":700},a||{}));
-  for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); sp.textContent=s; } return t; }
+  for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); fillT(sp,s); } return t; }
 function pop(t,a){ return E(t,a,a+.6); }
 /* פותר: שורות משוואה עם "=" מיושר, פעולה בצד ("/ −7") וכרטיס "מה עשינו?" */
 const EQX=330; let Y1=95, DY=72, FS=40;
@@ -22,12 +35,12 @@ function xLeft(lines){ const k=lines.findIndex(l=>!l.div && l.R && _hasV(l.R) &&
   const a=lines[k], out=lines.slice(0,k), base={L:a.L,R:a.R,t:a.t,marks:a.marks,arcs:a.arcs,fin:a.fin};
   if(!a.op && a.ex) base.ex=a.ex, base.why=a.why;
   const s0=a.t+1.6, sw=_sw(a,s0-a.t); sw.t=s0; delete sw.fin; delete sw.ex0; delete sw.why0;
-  sw.ex0=["מחליפים בין האגפים","כדי ש־x יהיה משמאל"]; sw.why0=["שני האגפים שווים,","אז מותר להחליף ביניהם"];
+  sw.swapMark=true; sw.ex0=["מחליפים בין האגפים","כדי ש־x יהיה משמאל"]; sw.why0=["שני האגפים שווים,","אז מותר להחליף ביניהם"];
   if(a.op){ sw.opt=a.opt+XSWAP; sw.ex=a.ex; sw.why=a.why; } else { delete sw.ex; delete sw.why; delete sw.opt; sw.ex=sw.ex0; sw.why=sw.why0; delete sw.ex0; delete sw.why0; }
   if(a.fin){ sw.fin=true; }
   delete base.fin; out.push(base,sw); lines.slice(k+1).forEach(l=>out.push(_sw(l,XSWAP))); XSH=XSWAP; return out; }
 function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-weight":700,direction:"ltr","text-anchor":anchor,opacity:op});
-  for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); sp.textContent=s; } return t; }
+  for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); fillT(sp,s); } return t; }
 function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
 function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
   const g=el("g",{transform:`translate(${x} ${y}) rotate(32)`}); el("path",{d:"M-3,-7 L3,-7 L1.5,0 L-1.5,0 Z",fill:"#1F2A44"},g);
@@ -43,6 +56,7 @@ function solve0(t,lines){ let card=null;
       el("line",{x1:COLX,y1:YS[opI]-FS*1.0,x2:COLX,y2:yb,stroke:OPC,"stroke-width":3,"stroke-linecap":"round",opacity:pop(t,lines[opI].opt)}); } }
   SOLVE_BOTTOM=YS[YS.length-1]+(lines[lines.length-1].div?FS*0.9:FS*0.45);
   lines.forEach((ln,i)=>{ if(t<ln.t) return; const y=YS[i];
+    if(ln.swapMark) HC(95,y-6,"⇄ מחליפים",{"font-size":19,fill:"var(--det)","font-weight":700,opacity:pop(t,ln.t)});
     if(ln.div){ drawDiv(t,ln,y); if(ln.ex) card=[ln.ex,ln.t+1.2,ln.why]; return; }
     const uL=seg(t,ln.t,ln.t+.7), uE=seg(t,ln.t+.7,ln.t+.85), uR=seg(t,ln.t+.85,ln.t+1.4);
     const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
@@ -68,9 +82,9 @@ function solve0(t,lines){ let card=null;
   if(card){ let tt=card[1]; const all=[...card[0].map((l,k)=>[l,132+k*38,22,k===0?700:400]),...(card[2]||[]).map((l,k)=>[l,340+k*38,21,400])];
     all.forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+.4); tt+=.45; if(u<=0) return; const rtl=/[א-ת]/.test(l);
       const e=wr(HC(800,y,l,{"font-size":fs,"font-weight":fw}),u,rtl); chalk(e,u,rtl); }); } }
-function arcs(Lt,u,from,targets){ const P0=i=>(Lt.getStartPositionOfChar(i).x+Lt.getEndPositionOfChar(i).x)/2, P=i=>Array.isArray(i)?(P0(i[0])+P0(i[1]))/2:P0(i), y=Lt.getAttribute("y")-38;
+function arcs(Lt,u,from,targets){ const n=Lt.getNumberOfChars(), s0=Lt.getStartPositionOfChar(0).x, s1=Lt.getEndPositionOfChar(n-1).x, bb=Lt.getBBox(), K=(s1-s0)?bb.width/(s1-s0):1, Q=x=>bb.x+(x-s0)*K, P0=i=>(Q(Lt.getStartPositionOfChar(i).x)+Q(Lt.getEndPositionOfChar(i).x))/2, P=i=>Array.isArray(i)?(P0(i[0])+P0(i[1]))/2:P0(i), y=Lt.getAttribute("y")-34;
   targets.forEach((j,k)=>{ const x1=P(from), x2=P(j), w=E(u,k*.7,k*.7+.7); if(w<=0) return;
-    el("path",{d:`M${x1},${y} Q${(x1+x2)/2},${y-40-k*16} ${x2},${y}`,fill:"none",stroke:MUL,"stroke-width":3,pathLength:1,"stroke-dasharray":`${w} 1`}); }); }
+    el("path",{d:`M${x1},${y} Q${(x1+x2)/2},${y-24-k*12} ${x2},${y}`,fill:"none",stroke:MUL,"stroke-width":3,pathLength:1,"stroke-dasharray":`${w} 1`}); }); }
 
 
 /* המטרה: לבודד את הנעלם */

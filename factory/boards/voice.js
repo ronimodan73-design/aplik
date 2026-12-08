@@ -9,8 +9,9 @@
      .replace(/x/g," איקס ").replace(/b(?![a-z])/g," בי ").replace(/[✓⇐()⚠—]/g," ").replace(/\s+/g," "); }
   var btn=document.createElement("button"); btn.id="voice"; btn.type="button"; btn.textContent="🔊 הקראה";
   var pl=document.querySelector(".player"); pl.insertBefore(btn,pl.firstChild);
-  var ava=document.getElementById("ava"), sub=document.getElementById("sub"); if(ava) ava.onclick=function(){ ava.classList.toggle("mini"); };
-  function showSub(t){ if(!sub) return; sub.innerHTML=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/[A-Za-z0-9][A-Za-z0-9+\-−=×÷·:().,\/ ]*[A-Za-z0-9)]|[A-Za-z0-9]/g,function(m){return "<bdi>"+m+"</bdi>";}); }
+  var ava=document.getElementById("ava"), sub=document.getElementById("sub");
+  function showSub(t){ if(!sub) return; t=String(t).replace(/:\s*\./g,":").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+    sub.innerHTML="<span>"+t.replace(/[−\-(]?[A-Za-z0-9(][A-Za-z0-9+\-−=×÷·:()., \/⇐⇒→✓½¼¾]*[A-Za-z0-9)✓½¼¾]|[A-Za-z0-9]/g,function(m){ m=m.replace(/⇐/g,"⇒"); return '<bdi dir="ltr">'+m.replace(/[½¼¾]/g,function(c){var F={"½":[1,2],"¼":[1,4],"¾":[3,4]}[c];return '<span class="hfr"><span>'+F[0]+"</span><span>"+F[1]+"</span></span>";})+"</bdi>"; })+"</span>"; }
   function talk(on){ if(ava) ava.classList.toggle("talking",!!on); }
   btn.onclick=function(){ if(!window.speechSynthesis && !Object.keys(MY).length){ btn.textContent="אין הקראה במכשיר"; return; }
     ON=!ON; btn.classList.toggle("on",ON); document.body.classList.toggle("subs",ON); if(sub) sub.textContent=""; btn.textContent=ON?"🔊 הקראה פועלת":"🔊 הקראה"; last=""; if(!ON){ speechSynthesis.cancel(); if(wait){wait=false; if(was) playing=true;} } else { var u=new SpeechSynthesisUtterance(" "); speechSynthesis.speak(u); } };

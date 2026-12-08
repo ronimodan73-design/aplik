@@ -1,7 +1,7 @@
 INTENT_COL=true; X_LEFT=true;
 /* ---- משוואות כיתה ח׳: משימות מדפי "משימות לכיתה ולבית" (שיעור 6 ושיעור 21) ---- */
-function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
-  el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
+function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; makeRoom(360); const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
+  el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.45*o}); keepAnswer();
   el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"#FDF2F1",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
@@ -47,14 +47,14 @@ const STEPS = [
    {L:[["4",OK]],R:[["x",XC]],t:16.5,fin:true,ex:["8 : 2 = 4"],why:["בדיקה: 2(4 + 3) = 14","4 · 4 − 2 = 14 ✓"]}],C34);
    mine(t,19.5,"2x + 3 = 4x − 2","את 3 שבסוגריים כופלים גם ב־2"); }},
 
-{g:"★★★ קשה", nm:"★★★ הטעות של מאיה", title:"★★★ קשה (שיעור 21, משימה 7) — הטעות של מאיה: 2 מבוגרים ו־3 ילדים, ילד זול ב־10 ₪, יחד 130 ₪", key:"2x + 3(x − 10) = 130 ⇐ 5x − 30 = 130 ⇐ x = 32", dur:25,
+{g:"★★★ קשה", nm:"★★★ הטעות של מאיה", title:"★★★ הטעות של מאיה: כרטיסים ל־2 מבוגרים ו־3 ילדים, ילד זול ב־10 ₪, יחד 130 ₪", key:"2x + 3(x − 10) = 130 ⇐ 5x − 30 = 130 ⇐ x = 32", dur:25,
  cap:[[0,""]], note:"",
  draw(t){ goal(t); solve(t,[
-   {L:[["2x + ",INK],["3",MUL],["(x − 10)",INK]],R:[["130",INK]],t:0,arcs:(Lt,u)=>arcs(Lt,u,5,[7,[11,12]]),ex:["x = מחיר מבוגר","x − 10 = מחיר ילד"],why:["3 ילדים: 3(x − 10)","כופלים את 3","בשני האיברים"]},
+   {L:[["2x + ",INK],["3",MUL],["(x − 10)",INK]],R:[["130",INK]],t:0,arcs:(Lt,u)=>arcs(Lt,u,5,[7,[11,12]]),ex:["x = מחיר מבוגר","x − 10 = מחיר ילד"],why:["3 ילדים: 3(x − 10)","= 3x − 30","ולכן: 2x + 3x − 30"]},
    {L:[["5",INK],["x",XC],[" − 30",OPC]],R:[["130",INK]],t:4.5,ring:["L",2],under:true,op:"+30",opt:6.5,ex:["2x + 3x = 5x","3 · 10 = 30"],why:["מוסיפים 30: הפעולה","ההפוכה לחיסור"]},
    {L:[["5",OPC],["x",XC]],R:[["160",INK]],t:9.5,ring:["L",0],op:":5",opt:10.5,ex:["130 + 30 = 160","מחלקים ב־5"],why:["הפעולה ההפוכה","לכפל היא חילוק"]},
    {div:{num:[["5",OPC],["x",XC]],den:"5",rn:"160",cut:0},t:12.5,ex:["חילוק = שבר","מצמצמים","5 : 5 = 1"],why:["מספר חלקי עצמו = 1,","לכן נשאר רק x"]},
-   {L:[["x",XC]],R:[["32",OK]],t:16.5,fin:true,ex:["160 : 5 = 32","מבוגר 32, ילד 22"],why:["בדיקה:","2 · 32 + 3 · 22 = 130 ✓"]}],C34);
+   {L:[["x",XC]],R:[["32",OK]],t:16.5,fin:true,ex:["160 : 5 = 32","x = מחיר מבוגר = 32 ₪","ילד: 32 − 10 = 22 ₪"],why:["בדיקה:","2 · 32 + 3 · 22 = 130 ✓"]}],C34);
    mine(t,20,"2x + 3x − 10 = 130","הטעות של מאיה: את 10 צריך לכפול ב־3"); }}
 ];
 function ERRC(){ return "var(--bad)"; }
