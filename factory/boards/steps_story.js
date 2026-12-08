@@ -105,8 +105,8 @@ const STEPS = [
    [[8,41,40,6],[9,45,45,8],[10,49,50,10]].forEach(([k,a,b,tk],j)=>{ if(t<tk) return; const oj=pop(t,tk), y=y0+40+j*44, eq=a===b;
      [[String(k),INK],[String(a),a<b?OK:INK],[String(b),b<a?OK:INK]].forEach(([v,c],i)=>{ const x=x0-W.slice(0,i).reduce((p,q)=>p+q,0); el("rect",{x:x-W[i],y,width:W[i],height:44,fill:eq?"rgba(23,138,76,.14)":"#fff",stroke:eq?OK:"var(--grid)","stroke-width":eq?3:1,opacity:oj}); M(x-W[i]/2,y+31,[[v,c]],26,{opacity:oj}); }); });
    if(t>8) HR(140,y0+40+44+30,"⬅ אותו מחיר!",{"font-size":20,"font-weight":700,fill:OK,opacity:pop(t,8.5)});
-   if(t>14){ HR(600,300,"עד 9 ק״מ ⇐ חברה ב׳ זולה",{"font-size":22,"font-weight":700,fill:"var(--opt)",opacity:pop(t,14)}); HR(600,338,"יותר מ־9 ק״מ ⇐ חברה א׳ זולה",{"font-size":22,"font-weight":700,fill:XC,opacity:pop(t,15)}); }
-   talk(t,18,"עד 9 ק״מ חברה ב׳, אחרי 9 ק״מ חברה א׳");
+   if(t>14){ HR(600,300,"פחות מ־9 ק״מ ⇐ חברה ב׳ זולה",{"font-size":22,"font-weight":700,fill:"var(--opt)",opacity:pop(t,14)}); HR(600,338,"יותר מ־9 ק״מ ⇐ חברה א׳ זולה",{"font-size":22,"font-weight":700,fill:XC,opacity:pop(t,15)}); }
+   talk(t,18,"פחות מ־9 ק״מ: ב׳. ב־9: אותו מחיר. יותר: א׳");
    card(t,[[0,["טבלה אחת","לשתי החברות"],["כך רואים את שתיהן","באותה שורה"]],[8,["ב־9 ק״מ:","45 = 45"],["זו נקודת המפגש:","אותו ק״מ, אותו מחיר"]],[14,["הסקנו מסקנה"],["המתמטיקה עוזרת","להחליט מה כדאי"]]]); }},
 
 {g:"סיכום", nm:"מה למדנו", title:"מה עשינו בראש? 4 שאלות לכל בעיה", key:"מה אני יודעת? · מה אני מחפשת? · קדימה או אחורה? · בודקת", dur:12,
@@ -117,5 +117,5 @@ const STEPS = [
    card(t,[[0,["4 שאלות קבועות"],["כשיודעים מה לשאול,","יודעים מה לעשות"]]]); }}
 ];
 function ERRC(){ return "var(--bad)"; }
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²³½¼)✓]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²³½¼)✓]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

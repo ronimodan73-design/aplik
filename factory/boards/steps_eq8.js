@@ -2,7 +2,7 @@ INTENT_COL=true; X_LEFT=true;
 /* ---- משוואות כיתה ח׳: משימות מדפי "משימות לכיתה ולבית" (שיעור 6 ושיעור 21) ---- */
 function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
   el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
-  el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
+  el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,450,why,{"font-size":21,opacity:pop(t,t0+1)}); }
@@ -58,5 +58,5 @@ const STEPS = [
    mine(t,20,"2x + 3x − 10 = 130","הטעות של מאיה: את 10 צריך לכפול ב־3"); }}
 ];
 function ERRC(){ return "var(--bad)"; }
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½¼(][0-9xyma-zA-Z²₁₂½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²₁₂½¼)✓]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½¼(][0-9xyma-zA-Z²₁₂½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²₁₂½¼)✓]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

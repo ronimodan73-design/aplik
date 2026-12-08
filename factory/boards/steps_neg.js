@@ -12,7 +12,7 @@ function hop(X,oy,v0,v1,t,t0,col,lab){ const u=E(t,t0,t0+.9); if(u<=0) return; c
 function ball(X,oy,t,path,col){ let v=path[0][1]; for(const [t0,v1] of path.slice(1)){ const u=E(t,t0,t0+.9); if(u>0) v=v+(v1-v)*u; }
   el("circle",{cx:X(v),cy:oy-4,r:11,fill:col||XC,stroke:"var(--panel)","stroke-width":2}); }
 function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
-  el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
+  el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,450,why,{"font-size":21,opacity:pop(t,t0+1)}); }
@@ -37,8 +37,8 @@ const STEPS = [
  draw(t){ solve(t,[{L:[["−7 − 7",NEG],[" − 7",INK]],R:[["−14",NEG],[" − 7",INK]],t:2,ex:["−7 − 7 = −14","עוד 7 שמאלה"],why:["חוב 7 ועוד חוב 7","הם חוב 14"]},
                    {L:[["",INK]],R:[["−21",OK]],t:5.5,fin:true,ex:["−14 − 7 = −21","עוד 7 שמאלה"],why:["שלוש ירידות של 7","בסך הכול 21 למטה"]}]);
    note(t,9,[["(−7)",NEG],[" + ",INK],["(−7)",NEG],[" + ",INK],["(−7)",NEG]],262);
-   const X=nline(600,335,25,-23,1,pop(t,.2));
-   hop(X,335,-7,-14,t,2.2,NEG); hop(X,335,-14,-21,t,5.7,NEG); ball(X,335,t,[[0,-7],[2.2,-14],[5.7,-21]]);
+   const X=nline(600,320,25,-23,1,pop(t,.2));
+   hop(X,320,-7,-14,t,2.2,NEG); hop(X,320,-14,-21,t,5.7,NEG); ball(X,320,t,[[0,-7],[2.2,-14],[5.7,-21]]);
    if(t>=13){ el("rect",{x:0,y:220,width:650,height:140,fill:"var(--panel)",opacity:.9*pop(t,13)}); mine(t,13,"−7 − 7 = +14","אין כאן מינוס של מינוס. יורדים, לא עולים!"); } }},
 
 {g:"המוקש", nm:"מינוס מינוס?", title:"מתי \"מינוס מינוס\" באמת נהיה פלוס?", key:"רק כשמחסרים מספר שלילי: 7 − (−7) = 14. ב־−7 − 7 אין מינוס של מינוס", dur:17,
@@ -83,5 +83,5 @@ const STEPS = [
      el("rect",{x:200,y:400,width:560,height:60,rx:14,fill:"none",stroke:OK,"stroke-width":3,opacity:pop(t,13)}); HC(480,438,"✓ מינוס מתהפך רק כשהוא צמוד למינוס",{"font-size":24,"font-weight":700,fill:OK,opacity:pop(t,13)}); } }}
 ];
 function ERRC(){ return "var(--bad)"; }
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½(][0-9xyma-zA-Z²₁₂½\s+\-−·:=(),✓/.?]*[0-9xyma-zA-Z²₁₂½)✓?]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½(][0-9xyma-zA-Z²₁₂½\s+\-−·:=(),✓/.?]*[0-9xyma-zA-Z²₁₂½)✓?]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

@@ -133,5 +133,5 @@ const STEPS = [
 ];
 
 /* מתמטיקה בתוך עברית: עוטפים בכיוון שמאל־לימין */
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-z²(][0-9xa-z²\s+\-−·:=()✓/]*[0-9xa-z²)✓]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-z²(][0-9xa-z²\s+\-−·:=()✓/]*[0-9xa-z²)✓]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

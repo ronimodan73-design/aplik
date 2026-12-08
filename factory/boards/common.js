@@ -75,9 +75,9 @@ function arcs(Lt,u,from,targets){ const P0=i=>(Lt.getStartPositionOfChar(i).x+Lt
 
 /* המטרה: לבודד את הנעלם */
 function goal(t,v){ v=v||"x"; const o=pop(t,.1);
-  el("rect",{x:40,y:2,width:600,height:36,rx:10,fill:"rgba(199,122,0,.10)",stroke:XC,"stroke-width":2,opacity:o});
-  const g=el("text",{x:620,y:28,"font-size":21,"font-weight":700,direction:"rtl","text-anchor":"start",fill:INK,opacity:o});
-  [["🎯 המטרה: לבודד את ",INK],[v,XC],[" — ש־",INK],[v,XC],[" יישאר לבד באגף",INK]].forEach(([a,c])=>{ const sp=el("tspan",{fill:c},g); sp.textContent=a; }); }
+  el("rect",{x:40,y:2,width:600,height:36,rx:10,fill:"#F4F6F9",stroke:"rgba(31,42,68,.12)","stroke-width":1.5,opacity:o});
+  const g=el("text",{x:340,y:28,"font-size":21,"font-weight":600,direction:"rtl","text-anchor":"middle",fill:INK,opacity:o});
+  [["המטרה: לבודד את ",INK],[v,XC],[" — ש־",INK],[v,XC],[" יישאר לבד באגף",INK]].forEach(([a,c])=>{ const sp=el("tspan",{fill:c},g); sp.textContent=a; }); }
 
 /* חילוק כשבר + קו צמצום: div:{num:[parts], den:"3", rn:"15", cut:0} */
 function fracSide(x,yc,num,den,anchor,u,fs){ const n=side(x,yc-fs*0.18,num,anchor,1); n.setAttribute("font-size",fs); wr(n,u);

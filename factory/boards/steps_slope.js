@@ -12,11 +12,11 @@ function seg2(p,q,col,w,u){ if(u<=0) return; el("line",{x1:p[0],y1:p[1],x2:lerp(
 function stair(P,a,b,run,rise,t0,t,lab){ // מדרגה מנקודה a ימינה run ואז למעלה rise
   const A=P(a[0],a[1]), K=P(a[0]+run,a[1]), B=P(a[0]+run,a[1]+rise);
   seg2(A,K,RUN,6,E(t,t0,t0+.8)); seg2(K,B,RISE,6,E(t,t0+.9,t0+1.7));
-  if(lab&&t>t0+.8) tx((A[0]+K[0])/2,A[1]+(rise>=0?26:-12),"הולכים "+run,{"text-anchor":"middle","font-size":18,"font-weight":700,fill:RUN,direction:"rtl",opacity:pop(t,t0+.8)});
+  if(lab&&t>t0+.8) tx(Math.max((A[0]+K[0])/2,A[0]+44),A[1]+(rise>=0?26:-12),"הולכים "+run,{"text-anchor":"middle","font-size":18,"font-weight":700,fill:RUN,direction:"rtl",opacity:pop(t,t0+.8)});
   if(lab&&t>t0+1.7) tx(K[0]+10,(K[1]+B[1])/2+6,(rise>=0?"עולים ":"יורדים ")+Math.abs(rise),{"text-anchor":"end","font-size":18,"font-weight":700,fill:RISE,direction:"rtl",opacity:pop(t,t0+1.7)}); }
 function dot(p,l,o){ el("circle",{cx:p[0],cy:p[1],r:7,fill:INK,opacity:o??1}); if(l) tx(p[0]-10,p[1]-12,l,{"text-anchor":"end","font-size":18,"font-weight":700,fill:INK,direction:"ltr",opacity:o??1}); }
 function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
-  el("rect",{x:60,y:372,width:560,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
+  el("rect",{x:60,y:372,width:560,height:96,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(600,404,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,404,[[wrong,"var(--bad)"]],24,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,448,why,{"font-size":21,opacity:pop(t,t0+1)}); }
@@ -54,7 +54,7 @@ const STEPS = [
  draw(t){ const P=axes(110,350,40,0,7,0,7,pop(t,.1)); seg2(P(0,0),P(3.5,7),LINE,4,E(t,.3,1.2));
    dot(P(1,2),"A(1, 2)",pop(t,.5)); dot(P(3,6),"B(3, 6)",pop(t,.7)); stair(P,[1,2],0,2,4,3,t,true);
    if(t>=7.5){ M(560,140,[["m = ",INK],["4",RISE],[" : ",INK],["2",RUN],[" = ",INK],["2",OK]],44,{opacity:pop(t,7.5)}); }
-   if(t>=11){ el("rect",{x:420,y:200,width:500,height:110,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:pop(t,11)});
+   if(t>=11){ el("rect",{x:420,y:200,width:500,height:110,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:pop(t,11)});
      HC(670,236,"⚠ המוקש: להפוך את השבר",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:pop(t,11)});
      const w=M(670,284,[["2 : 4 = ½",ERRC()]],30,{opacity:pop(t,11.3)}); if(t>12){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,12,12.6),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
      HC(670,360,"עולים תמיד קודם: עולים : הולכים",{"font-size":24,"font-weight":700,fill:OK,opacity:pop(t,13)}); } }},
@@ -64,7 +64,7 @@ const STEPS = [
  note:"הנוסחה: m = (y₂ − y₁) : (x₂ − x₁). הסדר חייב להיות זהה למעלה ולמטה.",
  draw(t){ solve(t,[{L:[["m",LINE]],R:[["(11 − 3)",RISE],[" : ",INK],["(5 − 1)",RUN]],t:2.5,ex:["עולים = הפרש y","הולכים = הפרש x"],why:["כך מוצאים את","המדרגה בלי גרף."]},
                    {L:[["m",LINE]],R:[["8",RISE],[" : ",INK],["4",RUN]],t:6,ex:["11 − 3 = 8","5 − 1 = 4"],why:["עולים 8,","הולכים 4."]},
-                   {L:[["m",LINE]],R:[["2",OK]],t:8.5,fin:true,ex:["8 : 4 = 2"],why:["בכל צעד ימינה","עולים 2."]}]);
+                   {L:[["m",LINE]],R:[["2",OK]],t:8.5,fin:true,ex:["8 : 4 = 2"],why:["בכל צעד ימינה","עולים 2."]}],{fs:32,dy:64});
    mine(t,12.5,"(11 − 3) : (1 − 5) = −2","אותו סדר למעלה ולמטה!"); }},
 
 {g:"שאלות", nm:"★★★ יורד", title:"★★★ קשה: השיפוע בין A(−2, 5) ל־B(2, −3)", key:"m = (−3 − 5) : (2 − (−2)) = −8 : 4 = −2", dur:19,
@@ -81,7 +81,7 @@ const STEPS = [
  note:"אפשר להשתמש בצעד הזה ככרטיס יציאה: לכל מוקש התלמידים כותבים דוגמה משלהם.",
  draw(t){ const L=[["1","להפוך את השבר","2 : 4 ✗",0],["2","סדר שונה בחיסור","(11 − 3) : (1 − 5) ✗",4],["3","מינוס של מינוס","2 − (−2) = 0 ✗",8]];
    L.forEach(([n,h,m,t0],i)=>{ if(t<t0) return; const y=110+i*110, o=pop(t,t0);
-     el("rect",{x:60,y:y-50,width:840,height:90,rx:16,fill:"rgba(255,90,90,.10)",stroke:"var(--bad)","stroke-width":2,opacity:o});
+     el("rect",{x:60,y:y-50,width:840,height:90,rx:16,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,opacity:o});
      HR(880,y+4,"⚠ מוקש "+n+": "+h,{"font-size":26,"font-weight":700,opacity:o}); M(240,y+4,[[m,ERRC()]],24,{opacity:o}); });
    if(t>=11){ el("rect",{x:160,y:400,width:640,height:64,rx:14,fill:"none",stroke:OK,"stroke-width":3,opacity:pop(t,11)}); HC(480,442,"✓ בדיקה: קו יורד ⇐ שיפוע שלילי",{"font-size":24,"font-weight":700,fill:OK,opacity:pop(t,11)}); } }},
 
@@ -97,5 +97,5 @@ const STEPS = [
             {L:[["m",LINE]],R:[["2",OK]],t:9,fin:true,ex:["6 : 3 = 2","בונוס: y = 2x + 4"],why:["A על ציר y:","זו נקודת החיתוך."]}]); }}
 ];
 function ERRC(){ return "var(--bad)"; }
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½(][0-9xyma-zA-Z²₁₂½\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²₁₂½)✓]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½(][0-9xyma-zA-Z²₁₂½\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²₁₂½)✓]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

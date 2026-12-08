@@ -16,7 +16,7 @@ function col(X,oy,s,i,h,u,c,w,dx,dash,op){ if(u<=0||h<=0) return; const hh=h*s*u
 function ans(t,t0,lines,y0){ lines.forEach(([s,c,fs],k)=>{ const tt=t0+k*.7; if(t<tt) return; const rtl=/[א-ת]/.test(s), u=seg(t,tt,tt+.6);
   const e=wr(HR(930,(y0||110)+k*44,s,{"font-size":fs||24,"font-weight":k===0?700:400,fill:c||INK,"text-anchor":rtl?"start":"end"}),u,rtl); chalk(e,u,rtl); }); }
 function mineR(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
-  el("rect",{x:545,y:350,width:395,height:120,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
+  el("rect",{x:545,y:350,width:395,height:120,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(920,382,"⚠ המוקש:",{"font-size":21,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=HR(800,382,wrong,{"font-size":21,fill:"var(--bad)",opacity:o,"text-anchor":/[א-ת]/.test(wrong)?"start":"end"}); if(t>t0+.8){ const b=w.getBBox(), u=E(t,t0+.8,t0+1.4); el("line",{x1:b.x+b.width*(1-u),y1:b.y+b.height/2,x2:b.x+b.width,y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HR(920,420,why[0],{"font-size":20,opacity:pop(t,t0+1)}); if(why[1]) HR(920,452,why[1],{"font-size":20,opacity:pop(t,t0+1.4)}); }
@@ -109,9 +109,9 @@ const STEPS = [
  note:"כרטיס יציאה: לכל מוקש התלמידים כותבים שאלה קטנה משלהם על הדיאגרמה של שאלה 6.",
  draw(t){ const L=[["1","משתנה ≠ שכיחות","מספר העובדים ✗",0],["2","השכיח הוא ערך","השכיח 5 ✗",3.5],["3","מחברים גבהים","2 + 3 + 6 + 8 ✗",7],["4","שווה ≠ יותר","ז׳4 ✗",10.5]];
    L.forEach(([n,h,m,t0],i)=>{ if(t<t0) return; const y=95+i*100, o=pop(t,t0);
-     el("rect",{x:60,y:y-45,width:840,height:80,rx:16,fill:"rgba(255,90,90,.10)",stroke:"var(--bad)","stroke-width":2,opacity:o});
+     el("rect",{x:60,y:y-45,width:840,height:80,rx:16,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,opacity:o});
      HR(880,y+5,"⚠ מוקש "+n+": "+h,{"font-size":26,"font-weight":700,opacity:o}); HC(230,y+5,m,{"font-size":24,fill:"var(--bad)",opacity:o}); }); }}
 ];
 function ERRC(){ return "var(--bad)"; }
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½(][0-9xyma-zA-Z²₁₂½\s+\-−·:=(),✓/.<>]*[0-9xyma-zA-Z²₁₂½)✓]/g,m=>/[+\-−·:=<>]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²₁₂½(][0-9xyma-zA-Z²₁₂½\s+\-−·:=(),✓/.<>]*[0-9xyma-zA-Z²₁₂½)✓]/g,m=>/[+\-−·:=<>]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

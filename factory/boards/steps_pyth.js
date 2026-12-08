@@ -8,7 +8,7 @@ function tri(o,lab){ // משולש ישר זווית קטן לשאלה. o={x,y,w
   tx((C[0]+B[0])/2,C[1]+30,lab[1],{"text-anchor":"middle","font-size":24,"font-weight":700,fill:PA,direction:"ltr"});
   tx((A[0]+B[0])/2+18,(A[1]+B[1])/2-8,lab[2],{"text-anchor":"start","font-size":24,"font-weight":700,fill:PC,direction:"ltr"}); }
 function mine(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
-  el("rect",{x:60,y:372,width:560,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
+  el("rect",{x:60,y:372,width:560,height:96,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(600,404,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,404,[[wrong,"var(--bad)"]],24,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,448,why,{"font-size":21,opacity:pop(t,t0+1)}); }
@@ -86,7 +86,7 @@ const STEPS = [
    const u=E(t,1,2.5); el("line",{x1:A[0],y1:A[1],x2:lerp(A[0],B[0],u),y2:lerp(A[1],B[1],u),stroke:PC,"stroke-width":5});
    if(t>=6) M(220,100,[["4 − 1 = ",INK],["3",PA]],30,{opacity:pop(t,6)}); if(t>=6.5) M(220,150,[["6 − 2 = ",INK],["4",PB]],30,{opacity:pop(t,6.5)});
    if(t>=10){ M(220,220,[["AB² = ",PC],["3²",PA],[" + ",INK],["4²",PB],[" = 25",INK]],28,{opacity:pop(t,10)}); M(220,280,[["AB = √25 = ",PC],["5",OK]],32,{opacity:pop(t,11.5)}); }
-   if(t>=14){ el("rect",{x:40,y:330,width:380,height:120,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:pop(t,14)});
+   if(t>=14){ el("rect",{x:40,y:330,width:380,height:120,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:pop(t,14)});
      HC(230,368,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:pop(t,14)}); M(230,404,[["AB = 25 ✗",ERRC()]],26,{opacity:pop(t,14.3)}); HC(230,438,"שכחו להוציא שורש!",{"font-size":21,opacity:pop(t,14.8)}); } }},
 
 {g:"סיכום", nm:"3 המוקשים", title:"סיכום: שלושת המוקשים של פיתגורס", key:"מחברים ריבועים · מחסירים כשמחפשים ניצב · תמיד שורש בסוף", dur:14,
@@ -94,10 +94,10 @@ const STEPS = [
  note:"אפשר להשתמש בצעד הזה ככרטיס יציאה: לכל מוקש התלמידים כותבים דוגמה משלהם.",
  draw(t){ const L=[["1","לחבר צלעות במקום ריבועים","6 + 8 = 14 ✗",0],["2","לחבר כשמחפשים ניצב","169 + 25 ✗",4],["3","לשכוח להוציא שורש","AB = 25 ✗",8]];
    L.forEach(([n,h,m,t0],i)=>{ if(t<t0) return; const y=110+i*110, o=pop(t,t0);
-     el("rect",{x:60,y:y-50,width:840,height:90,rx:16,fill:"rgba(255,90,90,.10)",stroke:"var(--bad)","stroke-width":2,opacity:o});
+     el("rect",{x:60,y:y-50,width:840,height:90,rx:16,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,opacity:o});
      HR(880,y+4,"⚠ מוקש "+n+": "+h,{"font-size":26,"font-weight":700,opacity:o}); M(200,y+4,[[m,ERRC()]],26,{opacity:o}); });
    if(t>=11){ el("rect",{x:160,y:400,width:640,height:64,rx:14,fill:"none",stroke:OK,"stroke-width":3,opacity:pop(t,11)}); HC(480,442,"✓ בדיקה: היתר הוא תמיד הצלע הארוכה ביותר",{"font-size":24,"font-weight":700,fill:OK,opacity:pop(t,11)}); } }}
 ];
 function ERRC(){ return "var(--bad)"; }
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-zA-Z²√(][0-9xa-zA-Z²√\s+\-−·:=(),✓/.°]*[0-9xa-zA-Z²)✓°]/g,m=>/[+\-−·:=²√]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-zA-Z²√(][0-9xa-zA-Z²√\s+\-−·:=(),✓/.°]*[0-9xa-zA-Z²)✓°]/g,m=>/[+\-−·:=²√]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

@@ -64,7 +64,7 @@ const STEPS = [
    ang.forEach(([P,k,c,deg],i)=>{ const cx=(A[0]+B[0]+C[0])/3, cy=(A[1]+B[1]+C[1])/3, dx=cx-P[0], dy=cy-P[1], L=Math.hypot(dx,dy), lx=P[0]+dx/L*62, ly=P[1]+dy/L*62;
      el("circle",{cx:P[0],cy:P[1],r:34,fill:c,"fill-opacity":.25,stroke:c,"stroke-width":3,opacity:o});
      tx(lx,ly+10,t<11?k+"k":deg,{"text-anchor":"middle","font-size":26,"font-weight":700,fill:c,direction:"ltr",opacity:pop(t,t<11?.8:11+i*.4)}); });
-   if(t>=3) bar(640,120,9,32,PART,null,E(t,6.5,8)); if(t>=3) HC(780,100,"180° = 9 חלקים",{"font-size":22,"font-weight":700,fill:PART,opacity:pop(t,3)});
+   if(t>=3) bar(640,120,9,32,PART,null,E(t,6.5,8)); if(t>=3) HC(780,100,"9 חלקים הם 180°",{"font-size":22,"font-weight":700,fill:PART,opacity:pop(t,3)});
    if(t>=6.5) M(780,230,[["180 : 9 = ",INK],["20°",MUL]],32,{opacity:pop(t,7.5)});
    if(t>=11){ M(780,300,[["2 · 20 = ",INK],["40°",ERRC()]],28,{opacity:pop(t,11)}); M(780,345,[["3 · 20 = ",INK],["60°",OK]],28,{opacity:pop(t,11.4)}); M(780,390,[["4 · 20 = ",INK],["80°",BOY]],28,{opacity:pop(t,11.8)}); }
    if(t>=14.5) M(780,450,[["40 + 60 + 80 = 180 ✓",OK]],26,{opacity:pop(t,14.5)}); }},
@@ -110,5 +110,5 @@ const STEPS = [
 ];
 function ERRC(){ return "var(--bad)"; }
 /* מתמטיקה בתוך עברית: עוטפים בכיוון שמאל־לימין */
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-z²(₪][0-9xa-z²\s+\-−·:=()✓/.°₪]*[0-9xa-z²)✓°]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-z²(₪][0-9xa-z²\s+\-−·:=()✓/.°₪]*[0-9xa-z²)✓°]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

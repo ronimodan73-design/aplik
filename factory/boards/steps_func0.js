@@ -76,11 +76,11 @@ const STEPS = [
  note:"",
  draw(t){ const row=(y,t0,a,b,c)=>{ if(t<t0) return; const o=pop(t,t0); el("rect",{x:50,y:y-42,width:580,height:84,rx:16,fill:"var(--soft)",stroke:c,"stroke-width":3,opacity:o});
      HR(605,y-6,a,{"font-size":26,"font-weight":700,fill:c,opacity:o}); HR(605,y+28,b,{"font-size":22,opacity:o}); };
-   row(110,0,"➡ קדימה","יודעים מה נכנס ⇐ עושים מה שהמכונה עושה",XC);
-   row(220,3,"⬅ אחורה","יודעים מה יצא ⇐ עושים הפוך, מהסוף",OPC);
+   row(110,0,"⬅ קדימה","יודעים מה נכנס ⇐ עושים מה שהמכונה עושה",XC);
+   row(220,3,"➡ אחורה","יודעים מה יצא ⇐ עושים הפוך, מהסוף",OPC);
    row(330,6,"✓ בודקים","מכניסים את התשובה — יוצא נכון?",OK);
    card(t,[[0,["קדימה:","מכניסים ומחשבים"],["הכי קל —","עושים מה שכתוב"]],[3,["אחורה:","פלוס ⇐ מינוס","כפל ⇐ חילוק"],["כל פעולה","מתבטלת בהפוכה שלה"]],[6,["בודקים תמיד"],["כך אני יודעת","שצדקתי"]]]); }}
 ];
 function ERRC(){ return "var(--bad)"; }
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²³½¼)✓]/g,m=>/[+\-−·:=]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²³½¼)✓]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });

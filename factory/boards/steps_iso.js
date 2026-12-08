@@ -3,7 +3,7 @@ INTENT_COL=true; X_LEFT=true;
 const LEG="#E8590C", BAS="var(--opt)", ANG="var(--good)";
 function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
   el("rect",{x:0,y:40,width:650,height:460,fill:"var(--panel)",opacity:.88*o});
-  el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(255,90,90,.12)",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"10 6",opacity:o});
+  el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,450,why,{"font-size":21,opacity:pop(t,t0+1)}); }
@@ -113,9 +113,9 @@ const STEPS = [
  cap:[[0,""]], note:"",
  draw(t){ const L=[["1","לשכוח שיש שתי זוויות בסיס","x = 140 ✗",0],["2","לבלבל בין זווית בסיס לזווית הראש","(180 − 65) : 2 ✗",4],["3","לשים זווית קהה בבסיס","100 + 100 ✗",8]];
    L.forEach(([n,h,m,t0],i)=>{ if(t<t0) return; const y=110+i*110, o=pop(t,t0);
-     el("rect",{x:60,y:y-50,width:840,height:90,rx:16,fill:"rgba(255,90,90,.10)",stroke:"var(--bad)","stroke-width":2,opacity:o});
+     el("rect",{x:60,y:y-50,width:840,height:90,rx:16,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,opacity:o});
      HR(880,y+4,"⚠ מוקש "+n+": "+h,{"font-size":25,"font-weight":700,opacity:o}); M(200,y+4,[[m,"var(--bad)"]],26,{opacity:o}); });
    if(t>=11){ el("rect",{x:160,y:400,width:640,height:64,rx:14,fill:"none",stroke:OK,"stroke-width":3,opacity:pop(t,11)}); HC(480,442,"✓ בדיקה: סכום שלוש הזוויות תמיד 180 מעלות",{"font-size":24,"font-weight":700,fill:OK,opacity:pop(t,11)}); } }}
 ];
-function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-zA-Z²√(∠][0-9xa-zA-Z²√\s+\-−·:=(),✓/.°∠]*[0-9xa-zA-Z²)✓°]/g,m=>/[+\-−·:=²√°]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xa-zA-Z²√(∠][0-9xa-zA-Z²√\s+\-−·:=(),✓/.°∠]*[0-9xa-zA-Z²)✓°]/g,m=>/[+\-−·:=²√°]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });
