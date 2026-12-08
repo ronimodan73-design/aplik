@@ -2,24 +2,20 @@
  "title": "שלושת השומרים – שכיח, חציון, ממוצע ושכיחות יחסית",
  "sections": {
   "s1": {
-   "description": "פתיחה: סיפור שלושת השומרים",
+   "description": "פתיחה והמפה הספירלית",
    "start": "cover"
   },
   "s2": {
-   "description": "גילוי: שכיח, חציון, ממוצע",
+   "description": "מעגל 1: הכפר – מגלים את מדדי המרכז",
    "start": "recall"
   },
   "s3": {
-   "description": "האור שנדלק ושכיחות יחסית",
-   "start": "reveal"
+   "description": "מעגל 2: הממלכה – מתרגלים, חושבים הפוך",
+   "start": "levels12"
   },
   "s4": {
-   "description": "הרעיון הגדול והקשרים",
-   "start": "bigidea"
-  },
-  "s5": {
-   "description": "תרגול ב־4 רמות, מוקש, חשיבה ויציאה",
-   "start": "levels12"
+   "description": "מעגל 3: העולם שלנו – כתבה, דילמה, קשרים ויציאה",
+   "start": "article"
   }
  },
  "slides": [
@@ -40,6 +36,10 @@
   },
   {
    "id": "goals",
+   "kind": "raw"
+  },
+  {
+   "id": "spiral",
    "kind": "raw"
   },
   {
@@ -75,6 +75,14 @@
    "kind": "raw"
   },
   {
+   "id": "whatif1",
+   "kind": "raw"
+  },
+  {
+   "id": "whatif2",
+   "kind": "raw"
+  },
+  {
    "id": "relfreq",
    "kind": "raw"
   },
@@ -84,18 +92,6 @@
   },
   {
    "id": "bigidea",
-   "kind": "raw"
-  },
-  {
-   "id": "article",
-   "kind": "raw"
-  },
-  {
-   "id": "dilemma",
-   "kind": "raw"
-  },
-  {
-   "id": "connect",
    "kind": "raw"
   },
   {
@@ -120,6 +116,18 @@
   },
   {
    "id": "hot",
+   "kind": "raw"
+  },
+  {
+   "id": "article",
+   "kind": "raw"
+  },
+  {
+   "id": "dilemma",
+   "kind": "raw"
+  },
+  {
+   "id": "connect",
    "kind": "raw"
   },
   {
