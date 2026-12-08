@@ -34,8 +34,10 @@ s=s.replace('</body>','<script>document.getElementById("svg").addEventListener("
 s=s.replace('step="0.1" value="2"','step="0.1" value="1.2"').replace('>2.0×</span>','>1.2×</span>')
 FONTCSS="@font-face{font-family:'Caveat';font-weight:100 900;src:url(data:font/woff2;base64,%s) format('woff2')}@font-face{font-family:'Gveret Levin';font-weight:100 900;src:url(data:font/woff2;base64,%s) format('woff2')}#svg text{font-family:'Caveat','Gveret Levin','Assistant',sans-serif!important;font-size-adjust:0.56}#svg{border:6px solid #D5DBE3!important;border-radius:14px!important;box-shadow:none!important;background:#FDFEFF!important}#voice{font:inherit;font-size:15px;border:1px solid var(--grid);border-radius:10px;background:#fff;padding:6px 12px;cursor:pointer}#voice.on{background:#E7F6EC;border-color:#178A4C}" % (__import__('base64').b64encode(open('fonts/caveat-latin-700-normal.woff2','rb').read()).decode(),__import__('base64').b64encode(open('fonts/gveret-levin-hebrew-400-normal.woff2','rb').read()).decode())
 s=s.replace('</style>',FONTCSS+'</style>',1)
-s=s.replace(':not(#prev):not(#next):not(#fs)',':not(#prev):not(#next):not(#fs):not(#voice)')
-s=s.replace('</body>',open('voice.js').read()+'</body>',1)
+s=s.replace(':not(#prev):not(#next):not(#fs)',':not(#prev):not(#next):not(#fs):not(#voice):not(#ava)')
+AVA=__import__('base64').b64encode(open('noa_avatar.png','rb').read()).decode()  # נועה – המורה המדברת (מתחלפת בקובץ אחד)
+s=s.replace('</style>','#ava{width:46px;height:46px;border-radius:50%;border:3px solid #D5DBE3;transition:transform .2s}#ava.talking{border-color:#C77A00;animation:avaTalk .5s ease-in-out infinite alternate}@keyframes avaTalk{from{transform:scale(1)}to{transform:scale(1.12)}}</style>',1)
+s=s.replace('</body>','<img id="ava" alt="נועה" title="נועה מסבירה" src="data:image/png;base64,'+AVA+'">'+open('voice.js').read()+'</body>',1)
 s=s.replace('</body>','<script>(function(){const f=()=>{const h=document.querySelector(".shead");if(!h)return;const x=Math.max(0,h.getBoundingClientRect().height-40);document.documentElement.style.setProperty("--hx",x+"px");};new ResizeObserver(f).observe(document.querySelector(".shead"));f();})();</script></body>',1)
 OUT=TT[3]
 if os.path.exists(OUT):

@@ -9,11 +9,13 @@
      .replace(/x/g," איקס ").replace(/b(?![a-z])/g," בי ").replace(/[✓⇐()⚠—]/g," ").replace(/\s+/g," "); }
   var btn=document.createElement("button"); btn.id="voice"; btn.type="button"; btn.textContent="🔊 הקראה";
   var pl=document.querySelector(".player"); pl.insertBefore(btn,pl.firstChild);
+  var ava=document.getElementById("ava"); if(ava) pl.insertBefore(ava,btn);
+  function talk(on){ if(ava) ava.classList.toggle("talking",!!on); }
   btn.onclick=function(){ if(!window.speechSynthesis && !Object.keys(MY).length){ btn.textContent="אין הקראה במכשיר"; return; }
     ON=!ON; btn.classList.toggle("on",ON); btn.textContent=ON?"🔊 הקראה פועלת":"🔊 הקראה"; last=""; if(!ON){ speechSynthesis.cancel(); if(wait){wait=false; if(was) playing=true;} } else { var u=new SpeechSynthesisUtterance(" "); speechSynthesis.speak(u); } };
-  function say(txt){ if(MY[txt]){ if(window.__au) window.__au.pause(); var au=new Audio(MY[txt]); window.__au=au; au.onended=function(){ if(wait){ wait=false; if(was) playing=true; } }; au.play().catch(function(){}); setTimeout(function(){ if(ON && !au.ended && playing){ was=true; wait=true; playing=false; } },2600); return; }
+  function say(txt){ if(MY[txt]){ if(window.__au) window.__au.pause(); var au=new Audio(MY[txt]); window.__au=au; au.onplay=function(){talk(1)}; au.onended=function(){ talk(0); if(wait){ wait=false; if(was) playing=true; } }; au.play().catch(function(){}); setTimeout(function(){ if(ON && !au.ended && playing){ was=true; wait=true; playing=false; } },2600); return; }
     speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(heb(txt)); u.lang="he-IL"; if(heVoice) u.voice=heVoice; u.rate=0.95;
-    u.onend=function(){ if(wait){ wait=false; if(was) playing=true; } };
+    u.onstart=function(){talk(1)}; u.onend=function(){ talk(0); if(wait){ wait=false; if(was) playing=true; } };
     speechSynthesis.speak(u);
     setTimeout(function(){ if(ON && speechSynthesis.speaking && playing){ was=true; wait=true; playing=false; } },2600); }
   var MY={}, NAME=(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
