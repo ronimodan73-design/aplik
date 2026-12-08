@@ -62,6 +62,9 @@ function solve0(t,lines){ let card=null;
     const Lt=wr(side(EQX-22,y,ln.L,"end",1),uL); chalk(Lt,uL);
     if(uE>0) wr(tx(EQX,y,"=",{"text-anchor":"middle","font-size":FS,"font-weight":700,fill:INK}),uE);
     let Rt=null; if(uR>0){ Rt=wr(side(EQX+22,y,ln.R,"start",1),uR); chalk(Rt,uR); }
+    if(i===0 && t>=ln.t+1.4 && Rt){ const ol=pop(t,ln.t+1.4), lb=Lt.getBBox(), rb=Rt.getBBox(), ya=y-FS*0.92, A={"font-size":16,fill:"var(--muted)","font-weight":700,opacity:ol};
+      HC(rb.x+rb.width/2,ya,"אגף ימין",A);
+      if(!ln.arcs) HC(lb.x+lb.width/2,ya,"אגף שמאל",A); else if(lb.x>100) HC(lb.x-38,y-FS*0.3,"אגף שמאל",Object.assign({},A,{"font-size":15})); else HC(lb.x+34,ya,"אגף שמאל",A); }
     if(ln.marks && t>ln.t+1.5) ln.marks.forEach(([sd,k,sh],j)=>{ const T=sd==="L"?Lt:Rt, sp=T&&T.children[k]; if(!sp) return; const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, x1=b.x+lead, x2=b.x+b.width, yy=b.y+b.height+3, w=E(t,ln.t+1.5+j*.25,ln.t+1.9+j*.25); if(w<=0) return;
       const c=sh==="x"?XC:"var(--opt)"; el("line",{x1,y1:yy,x2:x1+(x2-x1)*w,y2:yy,stroke:c,"stroke-width":3.5,"stroke-linecap":"round"}); if(sh!=="x") el("line",{x1,y1:yy+6,x2:x1+(x2-x1)*w,y2:yy+6,stroke:c,"stroke-width":3.5,"stroke-linecap":"round"}); });
     if(ln.ring && t>ln.t+1.5){ const T=(ln.ring[0]==="L"?Lt:Rt); const sp=T&&T.children[ln.ring[1]]; if(sp){ const b=sp.getBBox(), lead=/^\s/.test(sp.textContent)?10:0, end=ln.ringEnd??ln.opt??99, o=pop(t,ln.t+1.5)*(t>end+.6?0.35:1);
