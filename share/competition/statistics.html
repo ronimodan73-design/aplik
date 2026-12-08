@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שלושת השומרים – שכיח, חציון, ממוצע ושכיחות יחסית</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{--paper:#fffaf0;--ink:#22264a;--soft:#4a4f75;--gold:#c9881a;--gold-soft:#f3c96b;--gold-ink:#8a5a0c;--line:#f4e4c1;--mode:#c2185b;--median:#1e7a45;--mean:#0b5fa5;--card:#fffdf8}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Heebo',Arial,sans-serif;direction:rtl;text-align:right}
+section.dark{background:var(--ink);color:var(--paper)}
+section.foot-pad{padding:128px 128px 160px}
+h1{font-family:'Rubik',Arial,sans-serif;font-weight:900;font-size:120px;line-height:1;margin:0}
+h2{font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:72px;line-height:1.1;margin:0}
+h3{font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:44px;line-height:1.15;margin:0}
+p{font-size:32px;line-height:1.45;margin:0;color:var(--soft)}
+.dark p{color:#f4e4c1}
+.eyebrow{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:28px;color:var(--gold-ink);margin:0 0 20px}
+.dark .eyebrow{color:var(--gold-soft)}
+.lead{font-size:44px;line-height:1.35;color:var(--ink)}
+.dark .lead{color:var(--paper)}
+.col{display:flex;flex-direction:column;gap:32px}
+.row{display:flex;gap:32px;align-items:stretch}
+.card{background:var(--card);border:3px solid var(--line);border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:16px;flex:1}
+.card.gold{background:var(--gold-soft);border-color:var(--gold-soft)}
+.card.gold p{color:var(--ink)}
+.chip{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:24px;border-radius:999px;padding:6px 22px;background:var(--gold-soft);color:var(--ink)}
+.nums{display:flex;gap:16px;direction:ltr;justify-content:flex-end}
+.num{width:132px;height:132px;border-radius:28px;background:var(--card);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:56px;color:var(--ink)}
+.num.hi-mode{background:var(--mode);border-color:var(--mode);color:#fffaf0}
+.num.hi-median{background:var(--median);border-color:var(--median);color:#fffaf0}
+.num.far{border:4px dashed var(--gold);color:var(--gold-ink)}
+.mode-t{color:var(--mode)}.median-t{color:var(--median)}.mean-t{color:var(--mean)}.gold-t{color:var(--gold-ink)}
+.dark .gold-t{color:var(--gold-soft)}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Rubik',Arial,sans-serif;font-weight:700}
+.big{font-family:'Rubik',Arial,sans-serif;font-weight:900;font-size:120px;line-height:1;margin:0}
+.lvl{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:24px;border:3px solid var(--ink);border-radius:12px;padding:4px 16px;align-self:flex-start}
+.foot{position:absolute;bottom:64px;right:128px;width:1664px;display:flex;justify-content:space-between;font-size:24px;color:var(--soft)}
+.dark .foot{color:#f4e4c1}
+.rise{animation:rise .7s ease-out both}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.fragment{opacity:0;transition:opacity .5s}
+.fragment.visible{opacity:1}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mini{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:24px 28px;display:flex;flex-direction:column;gap:8px}
+.mini .tiny{font-size:28px;line-height:1.3}
+.tag{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:24px;color:var(--gold-ink)}
+.tag.next{color:var(--mean)}
+.step{font-size:28px;line-height:1.4;color:var(--ink);margin:0}
+.why{font-size:28px;line-height:1.35;color:var(--soft);margin:0}
+.eq{display:flex;align-items:center;gap:14px;direction:ltr;justify-content:flex-end}
+.eq p{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:44px;line-height:1.1;color:var(--ink);margin:0}
+.fr{display:flex;flex-direction:column;align-items:center}
+.fr p:first-child{border-bottom:4px solid var(--ink);padding:0 10px}
+.eq.gold p{color:var(--gold-ink)}
+.eq.gold .fr p:first-child{border-bottom-color:var(--gold-ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.now{font-size:28px;line-height:1.35;color:var(--ink);background:var(--gold-soft);border-radius:16px;padding:8px 18px;margin:6px 0 0}
+.verdict{font-family:'Rubik',Arial,sans-serif;font-weight:800;color:var(--ink)}
+.hub{font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:40px;background:var(--ink);color:var(--paper);border-radius:999px;padding:14px 40px;align-self:center}
+
+html,body{margin:0;height:100%;background:#14182f;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;display:none;overflow:hidden}
+#deck>section.on{display:block}
+#deck>section aside{display:none}
+#bar{position:fixed;bottom:10px;left:10px;display:flex;gap:8px;z-index:9;direction:ltr}
+#bar button{font:600 16px Heebo,Arial,sans-serif;border:0;border-radius:10px;padding:10px 14px;background:#fffaf0;color:#22264a;cursor:pointer;opacity:.85}
+#count{font:600 16px Heebo,Arial;color:#fffaf0;align-self:center;opacity:.8}
+@media print{
+ @page{size:1920px 1080px;margin:0}
+ html,body{height:auto;overflow:visible;background:none}
+ #stage{position:static;display:block} #deck{transform:none!important;width:auto;height:auto}
+ #deck>section{display:block!important;position:relative;page-break-after:always}
+ #deck .fragment{opacity:1!important} .rise{animation:none!important} #bar{display:none}
+}
+</style></head><body>
+<div id="stage"><div id="deck">
+<section id="cover" class="dark foot-pad" data-transition="fade">
+<svg aria-label="גל זהב" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><path d="M-20 860 C 380 560, 700 560, 980 760 S 1560 1000, 1940 640" fill="none" stroke="#c9881a" stroke-width="10" stroke-linecap="round"/><path d="M-20 920 C 380 620, 700 620, 980 820 S 1560 1060, 1940 700" fill="none" stroke="#f3c96b" stroke-width="4" stroke-linecap="round" opacity=".45"/><circle cx="640" cy="642" r="18" fill="#f3c96b"/><circle cx="1500" cy="920" r="18" fill="#fffaf0"/></svg>
+<div class="col" style="width:1200px">
+<p class="eyebrow rise">סטטיסטיקה · פרק 1 · הכפר שעל הגבעה</p>
+<h1 class="rise d1">שלושת<br>השומרים</h1>
+<p class="lead rise d2">שלושה שומרים, שלושה מספרים, וכל אחד טוען: "אני מייצג את הכפר".</p>
+<p class="rise d3"><span class="mode-t" style="color:#ff7a8a">שכיח</span> · <span style="color:#4fd18b">חציון</span> · <span style="color:#5ec8ff">ממוצע</span> · <span class="gold-t">שכיחות יחסית</span></p>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>מתמטיקה באור אחר</span></div>
+<aside>פתיחה בסיפור: בכפר שעל הגבעה ילדים אוספים כוכבי קסם. מועצת הכפר צריכה לשלוח למלך מספר אחד שמספר איך מצליחים כל ילדי הכפר. שלושה שומרים מגיעים, ולכל אחד מספר אחר. לא מסבירים שום מושג עדיין, רק מעוררים סקרנות.</aside>
+</section>
+
+<section id="conflict" class="foot-pad" data-transition="fade">
+<p class="eyebrow">הבעיה</p>
+<h2>תשעה ילדים אספו כוכבי קסם. איזה מספר אחד יספר עליהם למלך?</h2>
+<div class="nums rise d1" style="margin-top:32px">
+<div class="num">4</div><div class="num">2</div><div class="num far">20</div><div class="num">1</div><div class="num">6</div><div class="num">2</div><div class="num">5</div><div class="num">3</div><div class="num">2</div>
+</div>
+<div class="row" style="margin-top:32px">
+<div class="card rise d2"><svg aria-label="מגן השומר" width="44" height="44" viewBox="0 0 44 44" style="flex:none"><path d="M22 3 L39 9 V21 C39 31 31 38 22 41 C13 38 5 31 5 21 V9 Z" fill="#c2185b"/></svg><h3 class="mode-t">שומר א׳: "2"</h3><p>"זה המספר שהכי הרבה ילדים קיבלו."</p></div>
+<div class="card rise d3"><svg aria-label="מגן השומר" width="44" height="44" viewBox="0 0 44 44" style="flex:none"><path d="M22 3 L39 9 V21 C39 31 31 38 22 41 C13 38 5 31 5 21 V9 Z" fill="#1e7a45"/></svg><h3 class="median-t">שומרת ב׳: "3"</h3><p>"זה מספר הכוכבים של הילד שבאמצע, כשמסדרים את כולם בשורה."</p></div>
+<div class="card rise d4"><svg aria-label="מגן השומר" width="44" height="44" viewBox="0 0 44 44" style="flex:none"><path d="M22 3 L39 9 V21 C39 31 31 38 22 41 C13 38 5 31 5 21 V9 Z" fill="#0b5fa5"/></svg><h3 class="mean-t">שומר ג׳: "5"</h3><p>"אם נחלק את כל הכוכבים שווה בשווה."</p></div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>2</span></div>
+<aside>שואלים: מי צודק? נותנים 30 שניות לחשוב בזוגות. לא מכריעים. הילד שאסף 20 כוכבים (מסומן בקו מקווקו) הוא המפתח לכל השיעור, אבל לא מזכירים את זה עכשיו.</aside>
+</section>
+
+<section id="goals" class="foot-pad">
+<p class="eyebrow">מטרות השיעור</p>
+<h2>בסוף השיעור תדעו:</h2>
+<div class="row" style="margin-top:56px">
+<div class="card rise d1"><span class="chip" style="align-self:flex-start">1</span><h3>למצוא את שלושת הנציגים</h3><p><span class="mode-t">שכיח</span>, <span class="median-t">חציון</span> ו<span class="mean-t">ממוצע</span> של קבוצת נתונים.</p></div>
+<div class="card rise d2"><span class="chip" style="align-self:flex-start">2</span><h3>לחשב שכיחות יחסית</h3><p>כשבר וכאחוז: איזה חלק מהקבוצה קיבל ערך מסוים.</p></div>
+<div class="card rise d3"><span class="chip" style="align-self:flex-start">3</span><h3>לבחור ולנמק</h3><p>איזה נציג מתאים לאיזו שאלה, ולמה.</p></div>
+</div>
+<p style="margin-top:48px">בכיתה: מנבאים, מגלים, מתרגלים ב־4 רמות. בסוף: כרטיס יציאה.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>3</span></div>
+<aside>מקריאים את המטרות בקצרה. מטרה 3 היא העיקר: לא רק לחשב, אלא להבין מה כל נציג אומר.</aside>
+</section>
+
+<section id="recall" class="foot-pad">
+<p class="eyebrow">נזכרים לפני שמתחילים</p>
+<h2>שלושה דברים שאנחנו כבר יודעים</h2>
+<div class="row" style="margin-top:56px">
+<div class="card rise d1"><h3>לסדר</h3><p>מהקטן לגדול:</p><p class="lead"><span class="math">9, 2, 7 → 2, 7, 9</span></p></div>
+<div class="card rise d2"><h3>שבר = חלק מהשלם</h3><p>3 ילדים מתוך 9:</p><div class="eq"><div class="fr"><p>3</p><p>9</p></div><p>=</p><div class="fr"><p>1</p><p>3</p></div></div></div>
+<div class="card rise d3"><h3>אחוז = חלק מ־100</h3><p>שליש הוא בערך:</p><div class="eq"><div class="fr"><p>1</p><p>3</p></div><p>≈ 33%</p></div></div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>4</span></div>
+<aside>תזכורת קצרה לחלשים. שואלים ילד אחד בכל כרטיס. אם יש קושי בשבר לאחוז, מזכירים: מחלקים את המונה במכנה ומכפילים ב־100.</aside>
+</section>
+
+<section id="predict" class="dark foot-pad">
+<p class="eyebrow">ניבוי</p>
+<h2>לילד "רגיל" בכפר יש בערך כמה כוכבים?</h2>
+<div class="row" style="margin-top:72px;direction:ltr;justify-content:flex-end;gap:48px">
+<div class="card rise d1" style="flex:0 0 360px;align-items:center;background:#2e3466;border-color:#2e3466"><p class="big" style="color:#ff7a8a">2</p><p>שומר א׳</p></div>
+<div class="card rise d2" style="flex:0 0 360px;align-items:center;background:#2e3466;border-color:#2e3466"><p class="big" style="color:#4fd18b">3</p><p>שומרת ב׳</p></div>
+<div class="card rise d3" style="flex:0 0 360px;align-items:center;background:#2e3466;border-color:#2e3466"><p class="big" style="color:#5ec8ff">5</p><p>שומר ג׳</p></div>
+</div>
+<p class="lead" style="margin-top:72px">הרימו אצבעות: 2, 3 או 5? כתבו במחברת למה.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>5</span></div>
+<aside>כל ילד מתחייב לניבוי בכתב. סופרים הצבעות ורושמים על הלוח. בסוף השיעור חוזרים לכאן ובודקים מי צדק.</aside>
+</section>
+
+<section id="mode" class="foot-pad">
+<div class="row" style="gap:12px;align-items:center;margin-bottom:20px"><svg aria-label="מגן השומר" width="44" height="44" viewBox="0 0 44 44" style="flex:none"><path d="M22 3 L39 9 V21 C39 31 31 38 22 41 C13 38 5 31 5 21 V9 Z" fill="#c2185b"/></svg><p class="eyebrow mode-t" style="margin:0">שומר א׳ · השכיח</p></div>
+<h2>איזה מספר הכי "פופולרי"?</h2>
+<div class="row" style="margin-top:48px;align-items:center">
+<div class="col" style="flex:1">
+<p class="lead">ציירנו נקודה לכל ילד, מעל מספר הכוכבים שלו.</p>
+<p class="lead fragment">הכי הרבה נקודות מעל <b class="mode-t">2</b>.<br><b class="mode-t">השכיח</b> = הערך שמופיע הכי הרבה פעמים = <b class="mode-t">2</b></p>
+<p class="fragment">ייתכן יותר משכיח אחד, ואם כל ערך מופיע פעם אחת, אין שכיח.</p>
+</div>
+<svg aria-label="דיאגרמת נקודות: ערך 1 נקודה אחת, ערך 2 שלוש נקודות, ערכים 3, 4, 5, 6 ו־20 נקודה אחת כל אחד" width="860" height="420" viewBox="0 0 860 420" style="width:860px;height:420px;flex:none">
+<line x1="40" y1="340" x2="820" y2="340" stroke="#22264a" stroke-width="4"/>
+<g font-family="Rubik" font-weight="700" font-size="32" fill="#22264a" text-anchor="middle">
+<text x="80" y="390">1</text><text x="180" y="390">2</text><text x="280" y="390">3</text><text x="380" y="390">4</text><text x="480" y="390">5</text><text x="580" y="390">6</text><text x="760" y="390">20</text><text x="670" y="390">…</text></g>
+<g fill="#4a4f75"><circle cx="80" cy="300" r="28"/><circle cx="280" cy="300" r="28"/><circle cx="380" cy="300" r="28"/><circle cx="480" cy="300" r="28"/><circle cx="580" cy="300" r="28"/><circle cx="760" cy="300" r="28"/></g>
+<g fill="#c2185b"><circle cx="180" cy="300" r="28"/><circle cx="180" cy="236" r="28"/><circle cx="180" cy="172" r="28"/></g>
+<text x="180" y="110" font-family="Rubik" font-weight="800" font-size="30" fill="#c2185b" text-anchor="middle">הכי הרבה</text>
+</svg>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>6</span></div>
+<aside>שאלה למחשבה: האם השכיח מושפע מהילד עם 20 הכוכבים? לא, כי 20 מופיע רק פעם אחת. השכיח הוא היחיד שאפשר למצוא גם בנתונים שאינם מספרים ואין להם סדר, למשל צבע אהוב.</aside>
+</section>
+
+<section id="median" class="foot-pad">
+<div class="row" style="gap:12px;align-items:center;margin-bottom:20px"><svg aria-label="מגן השומר" width="44" height="44" viewBox="0 0 44 44" style="flex:none"><path d="M22 3 L39 9 V21 C39 31 31 38 22 41 C13 38 5 31 5 21 V9 Z" fill="#1e7a45"/></svg><p class="eyebrow median-t" style="margin:0">שומרת ב׳ · החציון</p></div>
+<h2>מי עומד באמצע?</h2>
+<p class="lead" style="margin-top:32px">שלב 1: מסדרים מהקטן לגדול.</p>
+<div class="nums rise d1" style="margin-top:32px">
+<div class="num">1</div><div class="num">2</div><div class="num">2</div><div class="num">2</div><div class="num hi-median">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num far">20</div>
+</div>
+<div class="row" style="margin-top:40px">
+<div class="card fragment"><h3>שלב 2: מוצאים את האמצע</h3><p>4 ילדים משמאל, 4 ילדים מימין. <b class="median-t">החציון</b> = הערך שבאמצע הנתונים המסודרים = <b class="median-t">3</b></p></div>
+<div class="card fragment"><h3>ומה אם מספר הנתונים זוגי?</h3><p>יש שני נתונים אמצעיים, ולוקחים את הממוצע שלהם: <span class="math">3, 5 → 4</span></p></div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>7</span></div>
+<aside>הדגשה: בלי סידור אין חציון. שאלה: אם הילד עם 20 היה אוסף 100 כוכבים, האם החציון היה משתנה? לא, הוא עדיין 3. החציון "חסין" לקצוות.</aside>
+</section>
+
+<section id="mean" class="foot-pad">
+<div class="row" style="gap:12px;align-items:center;margin-bottom:20px"><svg aria-label="מגן השומר" width="44" height="44" viewBox="0 0 44 44" style="flex:none"><path d="M22 3 L39 9 V21 C39 31 31 38 22 41 C13 38 5 31 5 21 V9 Z" fill="#0b5fa5"/></svg><p class="eyebrow mean-t" style="margin:0">שומר ג׳ · הממוצע</p></div>
+<h2>חלוקה הוגנת: כמה יקבל כל ילד אם נחלק שווה בשווה?</h2>
+<div class="row" style="margin-top:40px;align-items:center">
+<svg aria-label="עמודות של 9 ילדים: 1, 2, 2, 2, 3, 4, 5, 6, 20 כוכבים, וקו ממוצע בגובה 5" width="820" height="470" viewBox="0 0 820 470" style="width:820px;height:470px;flex:none">
+<line x1="20" y1="440" x2="800" y2="440" stroke="#22264a" stroke-width="4"/>
+<g fill="#9fb3cf">
+<rect x="40" y="420" width="64" height="20" rx="6"/><rect x="124" y="400" width="64" height="40" rx="6"/><rect x="208" y="400" width="64" height="40" rx="6"/><rect x="292" y="400" width="64" height="40" rx="6"/><rect x="376" y="380" width="64" height="60" rx="6"/><rect x="460" y="360" width="64" height="80" rx="6"/><rect x="544" y="340" width="64" height="100" rx="6"/><rect x="628" y="320" width="64" height="120" rx="6"/></g>
+<rect x="712" y="40" width="64" height="400" rx="6" fill="#c9881a"/>
+<g font-family="Rubik" font-weight="700" font-size="26" fill="#22264a" text-anchor="middle"><text x="72" y="410">1</text><text x="156" y="390">2</text><text x="240" y="390">2</text><text x="324" y="390">2</text><text x="408" y="370">3</text><text x="492" y="350">4</text><text x="576" y="330">5</text><text x="660" y="310">6</text><text x="744" y="30">20</text></g>
+<g class="fragment"><line x1="20" y1="340" x2="800" y2="340" stroke="#0b5fa5" stroke-width="6" stroke-dasharray="16 10"/><text x="30" y="326" direction="rtl" text-anchor="end" font-family="Rubik" font-weight="800" font-size="30" fill="#0b5fa5">ממוצע = 5</text></g>
+</svg>
+<div class="col" style="flex:1">
+<p class="lead">מחברים את כל הכוכבים:</p>
+<p class="lead"><span class="math">1+2+2+2+3+4+5+6+20 = 45</span></p>
+<p class="lead fragment">ומחלקים ל־9 ילדים:<br><span class="math mean-t">45 : 9 = 5</span></p>
+</div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>8</span></div>
+<aside>הממוצע הוא "חלוקה הוגנת": אם כל הילדים היו שמים את הכוכבים בקופה אחת ומחלקים מחדש, כל אחד היה מקבל 5. העמודה הזהובה (20) היא זו שמושכת את הקו למעלה. לא מגלים את זה עדיין, נותנים לתלמידים לשים לב.</aside>
+</section>
+
+<section id="yourturn" class="foot-pad">
+<p class="eyebrow">תורכם · בזוגות, על הלוח הקטן</p>
+<h2>הכפר השכן שלח את הנתונים שלו:</h2>
+<div class="nums rise d1" style="margin-top:48px">
+<div class="num">5</div><div class="num">1</div><div class="num">8</div><div class="num">1</div><div class="num">10</div>
+</div>
+<div class="row" style="margin-top:48px">
+<div class="card"><h3 class="mode-t">שכיח = ?</h3><p class="lead fragment">1</p></div>
+<div class="card"><h3 class="median-t">חציון = ?</h3><p class="lead fragment">5</p></div>
+<div class="card"><h3 class="mean-t">ממוצע = ?</h3><p class="lead fragment">5</p></div>
+</div>
+<p style="margin-top:40px">2 דקות. מרימים לוחות, ורק אז חושפים.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>9</span></div>
+<aside>מפתח: מסודר 1, 1, 5, 8, 10. שכיח 1 (מופיע פעמיים), חציון 5 (האמצעי), ממוצע 25 : 5 = 5. מי שכתב חציון 8 לא סידר, ועוצרים לתקן לפני שממשיכים.</aside>
+</section>
+
+<section id="reveal" class="dark foot-pad" data-transition="fade">
+<p class="eyebrow">האור שנדלק</p>
+<h2>רגע… 6 מתוך 9 ילדים קיבלו <span class="gold-t">פחות</span> מהממוצע!</h2>
+<div class="nums rise d1" style="margin-top:48px">
+<div class="num" style="background:#2e3466;border-color:#5ec8ff;color:#fffaf0">1</div><div class="num" style="background:#2e3466;border-color:#5ec8ff;color:#fffaf0">2</div><div class="num" style="background:#2e3466;border-color:#5ec8ff;color:#fffaf0">2</div><div class="num" style="background:#2e3466;border-color:#5ec8ff;color:#fffaf0">2</div><div class="num" style="background:#2e3466;border-color:#5ec8ff;color:#fffaf0">3</div><div class="num" style="background:#2e3466;border-color:#5ec8ff;color:#fffaf0">4</div><div class="num" style="background:#2e3466;border-color:#2e3466;color:#9fb3cc">5</div><div class="num" style="background:#2e3466;border-color:#2e3466;color:#9fb3cc">6</div><div class="num" style="background:#f3c96b;border-color:#f3c96b;color:#22264a">20</div>
+</div>
+<p style="margin-top:20px;font-size:28px;color:#f4e4c1">שישה ילדים משמאל: פחות מ־5 · ילד אחד בדיוק 5 · שניים יותר, ואחד מהם עם 20</p>
+<p class="lead fragment" style="margin-top:40px">ילד אחד עם 20 כוכבים <b class="gold-t">משך את הממוצע למעלה</b>.</p>
+<p class="lead fragment" style="margin-top:24px">אז מי מתאר ילד "רגיל" כאן? <b style="color:#4fd18b">החציון, 3.</b> ערך קיצוני כמעט לא משפיע עליו.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>10</span></div>
+<aside>זה הרגע. חוזרים לניבויים מהשקופית "ניבוי": מי בחר 3? מי בחר 5 ולמה? המסקנה: אין נציג "נכון" תמיד. כל נציג עונה על שאלה אחרת, וכשיש ערך קיצוני, החציון מתאר טוב יותר את הילד הרגיל.</aside>
+</section>
+
+<section id="hinge" class="foot-pad">
+<p class="eyebrow">בדיקת הבנה · אצבעות למעלה</p>
+<h2>הילד עם 20 הכוכבים קיבל עוד 2. מי מהנציגים ישתנה?</h2>
+<div class="grid2" style="margin-top:56px">
+<div class="card"><h3><span class="mode-t">א.</span> השכיח</h3></div>
+<div class="card"><h3><span class="median-t">ב.</span> החציון</h3></div>
+<div class="card"><h3><span class="mean-t">ג.</span> הממוצע</h3></div>
+<div class="card"><h3>ד. אף אחד מהם</h3></div>
+</div>
+<p class="lead fragment" style="margin-top:48px">רק <b class="mean-t">הממוצע</b>: הסכום גדל ל־47, ו־<span class="math">47 : 9 ≈ 5.2</span>. השכיח והחציון לא זזים.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>11</span></div>
+<aside>שאלת ציר: כל ילד מרים אצבעות לפי האות. מי שבחר ב׳ עוד לא הבין שהחציון תלוי רק בסדר. מי שבחר ד׳ לא הבין שהממוצע תלוי בסכום. מקדישים דקה להסבר לפני שממשיכים.</aside>
+</section>
+
+<section id="relfreq" class="foot-pad">
+<p class="eyebrow gold-t">הכלי של השומרים · שכיחות יחסית</p>
+<h2>איזה חלק מהכפר קיבל 2 כוכבים?</h2>
+<div class="row" style="margin-top:48px;align-items:center">
+<svg aria-label="9 עיגולים, 3 מהם צבועים: 3 ילדים מתוך 9 קיבלו 2 כוכבים" width="700" height="260" viewBox="0 0 700 260" style="width:700px;height:260px;flex:none">
+<g fill="#c2185b"><circle cx="60" cy="70" r="46"/><circle cx="175" cy="70" r="46"/><circle cx="290" cy="70" r="46"/></g>
+<g fill="none" stroke="#9fb3cf" stroke-width="6"><circle cx="405" cy="70" r="43"/><circle cx="520" cy="70" r="43"/><circle cx="635" cy="70" r="43"/><circle cx="60" cy="190" r="43"/><circle cx="175" cy="190" r="43"/><circle cx="290" cy="190" r="43"/></g>
+</svg>
+<div class="col" style="flex:1">
+<p class="lead"><b class="mode-t">שכיחות</b> = כמה פעמים: <span class="math">3</span></p>
+<p class="lead fragment"><b class="gold-t">שכיחות יחסית</b> = איזה חלק מהשלם:</p>
+<div class="eq gold fragment"><div class="fr"><p>3</p><p>9</p></div><p>=</p><div class="fr"><p>1</p><p>3</p></div><p>≈ 33%</p></div>
+</div>
+</div>
+<div class="card gold fragment" style="margin-top:40px;flex:none"><p class="lead">סוד: כל השכיחויות היחסיות יחד = 1, כלומר 100%, כי כל ילד שייך לקבוצה אחת בדיוק.</p></div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>12</span></div>
+<aside>שכיחות יחסית היא בדיוק יחס של חלק לשלם, כמו שלמדנו ביחס ובאחוזים. שאלו: מה השכיחות היחסית של 20 כוכבים? אחד מתוך תשעה, בערך 11%.</aside>
+</section>
+
+<section id="bigidea" class="dark foot-pad" data-transition="fade">
+<p class="eyebrow">הרעיון הגדול</p>
+<h2 class="rise">מספר אחד יכול לספר סיפור של הרבה נתונים,<br><span class="gold-t">אבל לכל שאלה מתאים נציג אחר.</span></h2>
+<div class="row" style="margin-top:56px">
+<div class="card rise d1" style="background:#2e3466;border-color:#2e3466"><h3 style="color:#ff7a8a">שכיח</h3><p>מה הכי נפוץ?<br>מידת נעליים שכדאי להזמין לחנות.</p></div>
+<div class="card rise d2" style="background:#2e3466;border-color:#2e3466"><h3 style="color:#4fd18b">חציון</h3><p>מה באמצע?<br>מחיר דירה "רגילה", גם כשיש וילה אחת.</p></div>
+<div class="card rise d3" style="background:#2e3466;border-color:#2e3466"><h3 style="color:#5ec8ff">ממוצע</h3><p>מה כל אחד היה מקבל בחלוקה שווה?<br>ממוצע הציונים בתעודה.</p></div>
+</div>
+<p class="lead rise d4" style="margin-top:48px">למה הממוצע עובד? כי הסכום נשמר: <span class="math gold-t">5 · 9 = 45</span></p>
+<p class="fragment" style="margin-top:24px"><b class="gold-t">אז מה שולחים למלך?</b> את החציון, 3: ילד אחד עם 20 כוכבים לא משנה את התמונה של כל הכפר.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>13</span></div>
+<aside>זה המשפט שהילדים לוקחים איתם. מבקשים מכל ילד לנסח אותו במילים שלו במחברת. מה חשוב שהילד ייקח מכאן לשנים הבאות: נציג אחד מאבד מידע, ולכן צריך לבחור אותו לפי השאלה. העיקרון של הממוצע: ממוצע כפול מספר הנתונים שווה לסכום.</aside>
+</section>
+
+<section id="connect" class="foot-pad">
+<p class="eyebrow">איפה עוד פוגשים את הרעיון?</p>
+<div class="col" style="align-items:center;gap:0"><p class="hub">במרכז: נציג אחד לנתונים רבים</p></div>
+<div class="grid3" style="margin-top:40px">
+<div class="mini rise d1"><svg aria-label="חלק מתוך שלם" width="48" height="48" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#9fb3cf" stroke-width="6"/><path d="M32 32 L32 4 A28 28 0 0 1 56.2 46 Z" fill="#c9881a"/></svg><span class="tag">כבר למדנו</span><h3 style="font-size:32px">יחס ואחוזים</h3><p class="tiny">שכיחות יחסית היא חלק מתוך שלם, כמו שליש ≈ 33%.</p></div>
+<div class="mini rise d1"><svg aria-label="ציר מספרים עם נקודה באמצע" width="48" height="48" viewBox="0 0 64 64"><line x1="4" y1="40" x2="60" y2="40" stroke="#22264a" stroke-width="5"/><circle cx="12" cy="40" r="5" fill="#22264a"/><circle cx="32" cy="40" r="9" fill="#1e7a45"/><circle cx="52" cy="40" r="5" fill="#22264a"/></svg><span class="tag">כבר למדנו</span><h3 style="font-size:32px">ציר המספרים</h3><p class="tiny">החציון: חצי מהנתונים משמאלו וחצי מימינו.</p></div>
+<div class="mini rise d2"><svg aria-label="מאזניים" width="48" height="48" viewBox="0 0 64 64"><line x1="32" y1="12" x2="32" y2="56" stroke="#22264a" stroke-width="5"/><line x1="8" y1="20" x2="56" y2="20" stroke="#0b5fa5" stroke-width="5"/><path d="M8 20 L2 36 H14 Z M56 20 L50 36 H62 Z" fill="#0b5fa5"/></svg><span class="tag">כבר למדנו</span><h3 style="font-size:32px">משוואות</h3><p class="tiny">חסר ציון כדי להגיע לממוצע? פותרים <span class="math">320 + x = 410</span>.</p></div>
+<div class="mini rise d2"><svg aria-label="עמודות, אחת גבוהה" width="48" height="48" viewBox="0 0 64 64"><rect x="6" y="36" width="12" height="22" fill="#9fb3cf"/><rect x="26" y="10" width="12" height="48" fill="#c2185b"/><rect x="46" y="28" width="12" height="30" fill="#9fb3cf"/></svg><span class="tag">עוד היום</span><h3 style="font-size:32px">דיאגרמות</h3><p class="tiny">השכיח הוא הערך שמעליו הכי הרבה נקודות.</p></div>
+<div class="mini rise d3"><svg aria-label="קובייה" width="48" height="48" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="#22264a" stroke-width="5"/><circle cx="22" cy="22" r="5" fill="#22264a"/><circle cx="42" cy="42" r="5" fill="#22264a"/><circle cx="32" cy="32" r="5" fill="#c9881a"/></svg><span class="tag next">עוד יבוא · כיתה ט׳</span><h3 style="font-size:32px">הסתברות</h3><p class="tiny">שכיחות יחסית בהרבה ניסויים מתקרבת לסיכוי.</p></div>
+<div class="mini rise d3"><svg aria-label="קרש על נקודת איזון" width="48" height="48" viewBox="0 0 64 64"><line x1="4" y1="30" x2="60" y2="30" stroke="#22264a" stroke-width="5"/><path d="M32 32 L22 54 H42 Z" fill="#0b5fa5"/></svg><span class="tag next">עוד יבוא · פיזיקה</span><h3 style="font-size:32px">נקודת איזון</h3><p class="tiny">הממוצע הוא הנקודה שבה הנתונים "מתאזנים", כמו נדנדה.</p></div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>14</span></div>
+<aside>מציגים כמפה: אותו רעיון חוזר. "כבר למדנו" הוא גשר אחורה, "עוד יבוא" הוא הצצה קדימה. שאלו: איפה עוד פגשתם "חלק מתוך שלם" השנה?</aside>
+</section>
+
+<section id="levels12" class="foot-pad">
+<h2>פותרים יחד · רמות ★ ו־★★</h2>
+<div class="row" style="margin-top:40px">
+<div class="card" style="gap:6px"><span class="lvl">★ ידע</span><h3 style="font-size:32px">הנתונים: <span class="math">4, 7, 7, 9, 10</span></h3>
+<p class="step fragment"><b class="mode-t">שכיח = 7</b></p><p class="why fragment">מה עשינו? חיפשנו את המספר שחוזר הכי הרבה (פעמיים).</p>
+<p class="step fragment"><b class="median-t">חציון = 7</b></p><p class="why fragment">מה עשינו? הנתונים כבר מסודרים, ו־7 באמצע.</p>
+<p class="step fragment"><b class="mean-t">ממוצע:</b> <span class="math">37 : 5 = 7.4</span></p><p class="why fragment">מה עשינו? חיברנו הכול וחילקנו ב־5 נתונים.</p><p class="now">עכשיו אתם: <span class="math">3, 5, 5, 8, 9</span></p></div>
+<div class="card" style="gap:6px"><span class="lvl">★★ הבנה</span><h3 style="font-size:32px">מידות נעליים בכיתה</h3>
+<table style="font-size:26px;border-collapse:collapse;width:100%;text-align:center">
+<tr><th style="border:2px solid #22264a;padding:6px">מידה</th><th style="border:2px solid #22264a;padding:6px">38</th><th style="border:2px solid #22264a;padding:6px">39</th><th style="border:2px solid #22264a;padding:6px">40</th><th style="border:2px solid #22264a;padding:6px">41</th></tr>
+<tr><td style="border:2px solid #22264a;padding:6px">ילדים</td><td style="border:2px solid #22264a;padding:6px">2</td><td style="border:2px solid #22264a;padding:6px">5</td><td style="border:2px solid #22264a;padding:6px">8</td><td style="border:2px solid #22264a;padding:6px">5</td></tr>
+</table>
+<p class="step fragment"><b class="mode-t">שכיח = 40</b></p><p class="why fragment">מה עשינו? חיפשנו את המידה שיש בה הכי הרבה ילדים (8).</p>
+<p class="step fragment"><b class="gold-t">שכיחות יחסית של מידה 40:</b></p><div class="eq gold fragment"><div class="fr"><p>8</p><p>20</p></div><p>= 40%</p></div><p class="why fragment">מה עשינו? 8 ילדים מתוך 20 בסך הכול.</p><p class="now">עכשיו אתם: מה השכיחות היחסית של מידה 39?</p></div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>15</span></div>
+<aside>חושפים צעד אחר צעד בלחיצות. לפני כל חשיפה שואלים: מה הצעד הבא? ברמה ★★ שימו לב שהשכיח הוא המידה 40, לא המספר 8.</aside>
+</section>
+
+<section id="levels34" class="foot-pad">
+<h2>פותרים יחד · רמות ★★★ ו־★★★★</h2>
+<div class="row" style="margin-top:40px">
+<div class="card" style="gap:10px"><span class="lvl">★★★ יישום</span><h3 style="font-size:32px">מספר זוגי של נתונים: <span class="math">3, 10, 5, 8</span></h3>
+<p class="step fragment">מסדרים: <span class="math">3, 5, 8, 10</span></p><p class="why fragment">מה עשינו? בלי סידור אין אמצע.</p>
+<p class="step fragment">שני נתונים אמצעיים: <span class="math">5</span> ו־<span class="math">8</span></p><p class="why fragment">מה עשינו? 4 נתונים, אז האמצע נופל בין שני נתונים.</p>
+<p class="step fragment"><b class="median-t">חציון:</b> <span class="math">(5 + 8) : 2 = 6.5</span></p><p class="why fragment">מה עשינו? לקחנו את הממוצע של שני האמצעיים.</p><p class="now">עכשיו אתם: <span class="math">2, 9, 4, 7</span></p></div>
+<div class="card" style="gap:10px"><span class="lvl">★★★★ חשיבה מסדר גבוה</span><h3 style="font-size:32px">ממוצע 4 המבחנים של דנה הוא 80. איזה ציון היא צריכה לקבל במבחן החמישי כדי שהממוצע יעלה ל־82?</h3>
+<p class="step fragment">הסכום עכשיו: <span class="math">80 · 4 = 320</span></p><p class="why fragment">מה עשינו? ממוצע כפול מספר נתונים = סכום.</p>
+<p class="step fragment">הסכום שצריך: <span class="math">82 · 5 = 410</span></p><p class="why fragment">מה עשינו? אותו עיקרון, עם 5 מבחנים.</p>
+<p class="step fragment"><b class="mean-t">הציון:</b> <span class="math">410 − 320 = 90</span></p><p class="why fragment">מה עשינו? הציון החמישי משלים את ההפרש.</p></div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>16</span></div>
+<aside>ברמה ★★★★ לא מחשבים ממוצע אלא הולכים אחורה מהממוצע לסכום. זה העיקרון מהשקופית "הרעיון הגדול". שאלת המשך: האם ייתכן שהיא תצטרך יותר מ־100? כן. למשל, לממוצע 85 צריך 425 − 320 = 105, וזה בלתי אפשרי אם הציון המרבי הוא 100.</aside>
+</section>
+
+<section id="trap" class="foot-pad">
+<p class="eyebrow mode-t">מוקש!</p>
+<h2>שתי טעויות שכמעט כולם עושים</h2>
+<div class="row" style="margin-top:48px">
+<div class="card"><h3>"החציון של <span class="math">9, 2, 7</span> הוא 2"</h3><p class="fragment"><b class="verdict">✗ טעות:</b> לקחו את המספר האמצעי בלי לסדר.</p><p class="fragment"><b class="verdict">✓ נכון:</b> מסדרים <span class="math">2, 7, 9</span>, והחציון הוא 7.</p></div>
+<div class="card"><h3>"בטבלת הנעליים, השכיח הוא 8"</h3><p class="fragment"><b class="verdict">✗ טעות:</b> 8 הוא מספר הילדים, לא המידה.</p><p class="fragment"><b class="verdict">✓ נכון:</b> השכיח הוא <b>הערך</b> שחוזר הכי הרבה: מידה 40.</p></div>
+</div>
+<p class="lead" style="margin-top:48px">כלל זהב: השכיח הוא תמיד ערך מהנתונים. החציון הוא ערך מהנתונים או הממוצע של שני האמצעיים, ואף פעם לא מספר הפעמים.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>17</span></div>
+<aside>מציגים כל טעות ושואלים "מה לא בסדר כאן?" לפני החשיפה. דיוק: החציון של מספר זוגי של נתונים יכול לא להיות אחד מהערכים (כמו 6.5), אבל הוא תמיד בין הערכים ולא מספר פעמים.</aside>
+</section>
+
+<section id="hot" class="dark foot-pad">
+<p class="eyebrow">אתגר של חשיבה · בסגנון מפמ״ר</p>
+<h2>בנו 5 מספרים שבהם:</h2>
+<div class="row" style="margin-top:56px">
+<div class="card" style="background:#2e3466;border-color:#2e3466;align-items:center"><p class="big" style="color:#ff7a8a">4</p><h3>השכיח</h3></div>
+<div class="card" style="background:#2e3466;border-color:#2e3466;align-items:center"><p class="big" style="color:#4fd18b">5</p><h3>החציון</h3></div>
+<div class="card" style="background:#2e3466;border-color:#2e3466;align-items:center"><p class="big" style="color:#5ec8ff">6</p><h3>הממוצע</h3></div>
+</div>
+<p class="lead" style="margin-top:48px">רמז: מה צריך להיות סכום חמשת המספרים?</p>
+<p class="lead fragment" style="margin-top:16px">דוגמה אחת: <span class="math gold-t">4, 4, 5, 8, 9</span> · יש עוד!</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>18</span></div>
+<aside>עובדים בזוגות 5 דקות. הדרך: ממוצע 6 על 5 מספרים, אז הסכום 30. החציון 5 הוא האמצעי. השכיח 4 מופיע לפחות פעמיים, אז שני המספרים הקטנים הם 4 ו־4. נשאר: 30 − 4 − 4 − 5 = 17 לשני הגדולים, וכל אחד מהם גדול מ־5 ושונה מהשני: 8 ו־9, או 7 ו־10, או 6 ו־11. מי שמוצא יותר מפתרון אחד מקבל כוכב זהב.</aside>
+</section>
+
+<section id="exit" class="foot-pad">
+<p class="eyebrow">כרטיס יציאה · ★ חובה, ועוד שאלה אחת לבחירה</p>
+<h2>הנתונים: <span class="math">10, 2, 7, 2, 4</span></h2>
+<div class="grid2" style="margin-top:16px">
+<div class="card" style="gap:10px;padding:28px 32px"><span class="lvl">★</span><p class="lead">מצאו שכיח, חציון וממוצע.</p></div>
+<div class="card" style="gap:10px;padding:28px 32px"><span class="lvl">★★</span><p class="lead">מה השכיחות היחסית של 2? כתבו כשבר וכאחוז.</p></div>
+<div class="card" style="gap:10px;padding:28px 32px"><span class="lvl">★★★</span><p class="lead">הוסיפו מספר אחד כך שהחציון לא ישתנה.</p><p class="why">רמז: עם 6 נתונים, החציון = ממוצע השלישי והרביעי.</p></div>
+<div class="card" style="gap:10px;padding:28px 32px"><span class="lvl">★★★★ העברה</span><p>דקות מסך ביום של 7 ילדים: <span class="math">20, 25, 30, 30, 35, 40, 240</span></p><p class="lead">איזה נציג מתאר הכי טוב ילד "רגיל"? נמקו.</p></div>
+</div>
+<div class="foot"><span>שיעורי בית: דף "משימות לכיתה ולבית" · ערכה: רוני מודן · שחקים</span><span>19</span></div>
+<aside>תשובות: ★ מסודר 2, 2, 4, 7, 10: שכיח 2, חציון 4, ממוצע 25 : 5 = 5. מי שכתב חציון 7 לא סידר. ★★ שניים מתוך חמישה, 40%. ★★★ רק 4: הנתונים 2, 2, 4, 4, 7, 10 והחציון (4 + 4) : 2 = 4. ★★★★ הממוצע הוא 420 : 7 = 60, גבוה מכמעט כולם בגלל הילד עם 240. החציון (30) מתאר טוב יותר; כאן גם השכיח 30. שאלה זו בודקת העברה של הרעיון להקשר חדש. בסוף חוזרים לניבוי מתחילת השיעור: מי צדק ולמה?</aside>
+</section>
+
+</div></div>
+<div id="bar"><button id="prev" aria-label="הקודם">‹</button><button id="next" aria-label="הבא">›</button>
+<button id="fs">מסך מלא</button><button id="pr">הדפסה / PDF</button><span id="count"></span></div>
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('#deck>section')),i=0,deck=document.getElementById('deck');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+k+')';}
+function frags(x){return [].slice.call(s[x].querySelectorAll('.fragment'));}
+function show(n,end){s[i].classList.remove('on');i=Math.max(0,Math.min(s.length-1,n));var el=s[i];
+ el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+ frags(i).forEach(function(f){f.classList.toggle('visible',!!end);});
+ document.getElementById('count').textContent=(i+1)+' / '+s.length;location.hash=i+1;}
+function next(){var h=frags(i).filter(function(f){return !f.classList.contains('visible');});
+ if(h.length)h[0].classList.add('visible');else if(i<s.length-1)show(i+1);}
+function prev(){var v=frags(i).filter(function(f){return f.classList.contains('visible');});
+ if(v.length)v[v.length-1].classList.remove('visible');else if(i>0)show(i-1,true);}
+addEventListener('keydown',function(e){if(['ArrowLeft','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}
+ if(['ArrowRight','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
+document.getElementById('stage').addEventListener('click',function(e){(e.clientX<innerWidth/2?next:prev)();});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)(d>0?next:prev)();x0=null;});
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('fs').onclick=function(){var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);};
+document.getElementById('pr').onclick=function(){window.print();};
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script></body></html>
