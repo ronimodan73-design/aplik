@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#14123a">
+<title>מלמדים את אולי · פונקציה קווית</title>
+<style>
+:root{--bg:#14123a;--card:#221f55;--gold:#ffd36b;--txt:#f4f2ff;--b:#4fc3f7;--s:#ffa94d;--ok:#5be39b;--no:#ff7a8a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Rubik","Assistant","Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 50% 0,#2c2770,var(--bg) 70%);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:520px;padding:14px 14px 70px}
+header{display:flex;justify-content:space-between;align-items:center;font-size:15px;opacity:.9}
+.stars{color:var(--gold);font-weight:700;font-size:18px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.dot{width:11px;height:11px;border-radius:50%;background:#3d3880}.dot.on{background:var(--gold)}
+.owlrow{display:flex;align-items:flex-end;gap:10px;margin:6px 0 12px}
+#owl{width:92px;height:92px;flex:none;transition:transform .3s}
+#owl.jump{animation:jump .6s 2}#owl.tilt{transform:rotate(-12deg)}
+@keyframes jump{50%{transform:translateY(-22px) rotate(6deg)}}
+.bubble{background:#fff;color:#1d1a44;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:17px;line-height:1.4;flex:1;min-height:48px}
+.prompt{font-size:19px;font-weight:700;text-align:center;margin:6px 0 10px;color:var(--gold)}
+.card{background:var(--card);border:2px solid #3d3880;border-radius:16px;padding:13px 15px;margin:8px 0;font-size:19px;line-height:1.5;cursor:pointer;transition:all .2s}
+.card:active{transform:scale(.98)}
+.card.bad{border-color:var(--no);background:#4a2140;animation:shake .35s}
+.card.good{border-color:var(--ok);background:#1f4a3c}
+.card.dim{opacity:.45}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.m{font-family:"Segoe UI",Arial,sans-serif;unicode-bidi:isolate;white-space:nowrap;font-weight:600}
+.cb{color:var(--b)}.cs{color:var(--s)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:19px;font-weight:700;margin:9px 0;cursor:pointer;font-family:inherit;line-height:1.4}
+.btn.main{background:var(--gold);color:#1d1a44}
+.btn.opt{background:var(--card);color:var(--txt);border:2px solid #4b45a0;text-align:right}
+.btn.opt.good{border-color:var(--ok);background:#1f4a3c}.btn.opt.bad{border-color:var(--no);background:#4a2140}
+.duo{display:flex;gap:10px}.duo .btn{font-size:22px}
+.yes{background:var(--ok);color:#10301f}.no{background:var(--no);color:#3a0d16}
+.fix{background:#1f4a3c;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:18px;line-height:1.5}
+.tb{border-collapse:collapse;margin:6px auto;direction:ltr}.tb td{border:1px solid #6d66c9;padding:4px 10px;text-align:center;font-weight:600}
+.tb td:first-child{color:var(--gold)}
+svg.g{display:block;margin:4px auto;background:#fff;border-radius:10px}
+input{width:100%;font-size:19px;padding:13px;border-radius:14px;border:2px solid #4b45a0;background:var(--card);color:var(--txt);font-family:inherit;margin:8px 0}
+.hint{font-size:14px;opacity:.75;text-align:center}
+.rep{background:var(--card);border-radius:16px;padding:12px 15px;font-size:17px;line-height:1.7}
+footer{position:fixed;bottom:0;width:100%;text-align:center;font-size:13px;padding:8px;background:rgba(20,18,58,.92);opacity:.85}
+.swipe{touch-action:pan-y}
+.task{background:#fff7dd;color:#1d1a44;border-radius:16px;padding:12px 15px;font-size:19px;line-height:1.5;font-weight:600}
+.task .tl{font-size:15px;color:#8a5a00;margin-bottom:4px}
+.task .cb{color:#0a74b8}.task .cs{color:#d0650a}
+.big{font-size:30px;font-weight:700;text-align:center;margin:8px 0 2px;font-family:"Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+.task .tb td{border-color:#b9a86a}.task .tb td:first-child{color:#8a5a00}
+.sub{font-size:16px;opacity:.8;margin:12px 4px 0}
+.num{display:inline-block;width:26px;height:26px;border-radius:50%;background:#4b45a0;color:#fff;text-align:center;font-size:15px;line-height:26px;margin-left:8px;vertical-align:middle}
+.m{display:inline-block;direction:ltr}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;margin:0 3px}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>מלמדים את אולי · פונקציה קווית</span><span class="stars" id="stars">★ 0</span></header>
+<div class="dots" id="dots"></div>
+<div class="owlrow">
+<svg id="owl" viewBox="0 0 100 100" aria-hidden="true">
+ <path d="M30 22 L50 2 L70 22 Z" fill="#6c4fd8"/><circle cx="56" cy="12" r="2.5" fill="#ffd36b"/>
+ <ellipse cx="50" cy="60" rx="33" ry="36" fill="#8a6a4a"/>
+ <ellipse cx="50" cy="70" rx="20" ry="22" fill="#d9c3a3"/>
+ <circle cx="37" cy="45" r="13" fill="#fff"/><circle cx="63" cy="45" r="13" fill="#fff"/>
+ <circle id="e1" cx="39" cy="46" r="6" fill="#1d1a44"/><circle id="e2" cx="65" cy="46" r="6" fill="#1d1a44"/>
+ <path d="M46 55 L50 62 L54 55 Z" fill="#ffa94d"/>
+ <path d="M18 60 Q8 75 20 88" stroke="#6b4f35" stroke-width="6" fill="none"/><path d="M82 60 Q92 75 80 88" stroke="#6b4f35" stroke-width="6" fill="none"/>
+</svg>
+<div class="bubble" id="say"></div>
+</div>
+<div id="main"></div>
+</div>
+<footer>ערכה: רוני מודן · שחקים</footer>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const M=s=>`<span class="m" dir="ltr">${s}</span>`;
+const CB=s=>`<b class="cb">${s}</b>`, CS=s=>`<b class="cs">${s}</b>`;
+const neg=n=>n<0?'−'+(-n):''+n;
+function lin(m,b,col=true){
+  const mt=m===1?'':m===-1?'−':neg(m);
+  const bt=b===0?'':(b>0?' + '+b:' − '+(-b));
+  return col?`y = ${CS(mt)}x${CB(bt)}`:`y = ${mt}x${bt}`;
+}
+const pt=(a,b)=>M(`(${a}, ${b})`);
+function grid(o){ // o:{point:[a,c]} or {line:[m,b]}
+  const mn=-1,mx=7,s=26,p=10,W=(mx-mn)*s+2*p;
+  const X=x=>p+(x-mn)*s, Y=y=>p+(mx-y)*s;
+  let g=`<svg class="g" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}"><defs><clipPath id="c"><rect x="${p}" y="${p}" width="${W-2*p}" height="${W-2*p}"/></clipPath></defs>`;
+  for(let i=mn;i<=mx;i++){g+=`<line x1="${X(i)}" y1="${p}" x2="${X(i)}" y2="${W-p}" stroke="#ddd"/><line x1="${p}" y1="${Y(i)}" x2="${W-p}" y2="${Y(i)}" stroke="#ddd"/>`;
+    if(i>0&&i<mx){g+=`<text x="${X(i)}" y="${Y(0)+14}" font-size="12" font-weight="700" text-anchor="middle" fill="#333" stroke="#fff" stroke-width="3" paint-order="stroke">${i}</text><text x="${X(0)-5}" y="${Y(i)+4}" font-size="12" font-weight="700" text-anchor="end" fill="#333" stroke="#fff" stroke-width="3" paint-order="stroke">${i}</text>`}}
+  g+=`<line x1="${p}" y1="${Y(0)}" x2="${W-p}" y2="${Y(0)}" stroke="#222" stroke-width="1.6"/><line x1="${X(0)}" y1="${p}" x2="${X(0)}" y2="${W-p}" stroke="#222" stroke-width="1.6"/>`;
+  g+=`<text x="${W-p-2}" y="${Y(0)-5}" font-size="13" font-weight="700" text-anchor="end">x</text><text x="${X(0)+6}" y="${p+12}" font-size="13" font-weight="700">y</text>`;
+  if(o.point){const[a,c]=o.point;g+=`<line x1="${X(a)}" y1="${Y(0)}" x2="${X(a)}" y2="${Y(c)}" stroke="#e8890c" stroke-dasharray="4 3" stroke-width="2"/><line x1="${X(0)}" y1="${Y(c)}" x2="${X(a)}" y2="${Y(c)}" stroke="#1c8fd1" stroke-dasharray="4 3" stroke-width="2"/><circle cx="${X(a)}" cy="${Y(c)}" r="6" fill="#d6336c"/>`}
+  if(o.line){const[m,b]=o.line;g+=`<line clip-path="url(#c)" x1="${X(-1)}" y1="${Y(m*-1+b)}" x2="${X(8)}" y2="${Y(m*8+b)}" stroke="#d6336c" stroke-width="3"/>`}
+  if(o.marks)o.marks.forEach(([a,c,col])=>{g+=`<circle cx="${X(a)}" cy="${Y(c)}" r="7" fill="${col||'#0a74b8'}" stroke="#fff" stroke-width="2"/>`});
+  return g+'</svg>';
+}
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const BIG=s=>`<div class="big" dir="ltr">${s}</div>`;
+const tb=(xs,ys)=>`<table class="tb"><tr><td>x</td>${xs.map(v=>`<td>${v}</td>`).join('')}</tr><tr><td>y</td>${ys.map(v=>`<td>${v}</td>`).join('')}</tr></table>`;
+const NAMES={M1:'מבלבל בין נקודת ההתחלה לשיפוע',M2:'כיוון של קו עם שיפוע שלילי',M3:'הצבה: mx זה כפל',M4:'סדר בנקודה (x, y)',M5:'שיפוע מטבלה כש־x קופץ ביותר מ־1',M6:'חיתוך עם ציר y: מציבים x = 0',M7:'קו y = c מקביל לציר x',M8:'חיתוך עם ציר x: סימן במעבר אגף',M9:'שיפוע משתי נקודות: y חלקי x',M10:'b = החיתוך עם ציר y (לא עם ציר x)'};
+const GEN={
+ M1(){const m=R(2,5);let b;do{b=R(1,6)}while(b===m);
+  const m2=R(2,6);let b2;do{b2=R(1,7)}while(b2===m2);const ok=Math.random()<.5;
+  return{owl:'קלי קלות! המספר הראשון זה ההתחלה. נכון? נכון.',
+   task:'מה נקודת ההתחלה ומה הצעד (השיפוע) של הפונקציה?',show:BIG(lin(m,b)),
+   steps:[`המספר שליד x הוא ${M(m)}, והמספר הבודד הוא ${M(b)}`,`לכן ההתחלה היא ${M(m)} והצעד הוא ${M(b)}`],wrong:1,
+   fix:`ההתחלה b = המספר הבודד: ${M(CB(b))}. כאן הקו חותך את ציר y, בנקודה ${M(`(0, ${b})`)}<br>הצעד = המספר שליד x: ${M(CS(m))}`+grid({line:[m,b],marks:[[0,b]]}),
+   good:`ההתחלה היא המספר <u>בלי</u> x, כי כש־${M('x = 0')} נשאר רק הוא`,bad:'ההתחלה היא תמיד המספר הראשון שכתוב',
+   tTask:'מה ההתחלה ומה הצעד?',tShow:BIG(lin(m2,b2)),tAns:`ההתחלה ${M(ok?b2:m2)}, הצעד ${M(ok?m2:b2)}`,ok,
+   explain:`ההתחלה היא המספר הבודד: ${M(CB(b2))}<br>הצעד הוא המספר שליד x: ${M(CS(m2))}`}},
+ M2(){const k=R(1,3),b=R(3,6),k2=R(1,3),b2=R(1,4);const up=Math.random()<.5;const ok=Math.random()<.5;
+  const m2=up?k2:-k2;
+  return{owl:'יש פה פלוס, אז הקו עולה. אני גאון.',
+   task:'הקו של הפונקציה עולה או יורד (משמאל לימין)?',show:BIG(lin(-k,b)),
+   steps:[`הצעד (המספר שליד x) הוא ${M(CS('−'+k))}`,`לכן הקו עולה`],wrong:1,
+   fix:`צעד שלילי: כל צעד ימינה, y יורד ב־${k} ← הקו <b>יורד</b>`+grid({line:[-k,b]}),
+   good:'צעד שלילי: כש־x גדל, y קטן ← הקו יורד',bad:'יש פלוס בפונקציה, אז הקו עולה',
+   tTask:'הקו עולה או יורד?',tShow:BIG(lin(m2,b2+2)),tAns:`הקו ${(up===ok)?'עולה':'יורד'}`,ok,
+   explain:`הצעד ${M(CS(neg(m2)))} ${up?'חיובי ← הקו עולה':'שלילי ← הקו יורד'}`}},
+ M3(){let m,x;do{m=R(2,5);x=R(2,4)}while(m*x===m+x);const b=R(1,5);
+  let m2,x2;do{m2=R(2,6);x2=R(2,5)}while(m2*x2===m2+x2);const b2=R(1,6);const ok=Math.random()<.5;
+  return{owl:'מציבים? אני מחבר הכול וזהו.',
+   task:`מה הערך של y כש־${M('x = '+x)}?`,show:BIG(lin(m,b)),
+   steps:[`מציבים ${M(x)} במקום x`,`${M(`y = ${m} + ${x} + ${b}`)}`,`${M('y = '+(m+x+b))}`],wrong:1,
+   fix:`${M(`y = ${m}·${x} + ${b} = ${m*x} + ${b} = ${m*x+b}`)}`,
+   good:`${M(m+'x')} פירושו ${M(m)} <b>כפול</b> x`,bad:`${M(m+'x')} פירושו ${M(m)} <b>ועוד</b> x`,
+   tTask:`מה y כש־${M('x = '+x2)}?`,tShow:BIG(lin(m2,b2)),tAns:ok?M(`y = ${m2}·${x2} + ${b2} = ${m2*x2+b2}`):M(`y = ${m2} + ${x2} + ${b2} = ${m2+x2+b2}`),ok,
+   explain:M(`y = ${m2}·${x2} + ${b2} = ${m2*x2+b2}`)}},
+ M4(){let a,c;do{a=R(1,6);c=R(1,6)}while(a===c);let a2,c2;do{a2=R(1,6);c2=R(1,6)}while(a2===c2);const ok=Math.random()<.5;
+  return{owl:'נקודה? קודם למעלה, כי למעלה זה חשוב.',
+   task:'מה השיעורים של הנקודה האדומה?',show:grid({point:[a,c]}),
+   steps:[`הנקודה ${CS(a)} צעדים ימינה ו־${CB(c)} צעדים למעלה`,`לכן הנקודה היא ${pt(c,a)}`],wrong:1,
+   fix:`קודם ימינה (x), אחר כך למעלה (y): ${M(`(${CS(a)}, ${CB(c)})`)}`,
+   good:'קודם x (ימינה/שמאלה), אחר כך y (למעלה/למטה)',bad:'קודם y, כי הוא הציר שעומד',
+   tTask:'מה השיעורים של הנקודה?',tShow:grid({point:[a2,c2]}),tAns:`הנקודה ${ok?pt(a2,c2):pt(c2,a2)}`,ok,
+   explain:`קודם x ואחר כך y: ${pt(a2,c2)}`}},
+ M5(){const m=R(1,3),b=R(0,4),m2=R(1,4),b2=R(0,4);const ok=Math.random()<.5;const d=ok?1:3;
+  return{owl:'בטבלה? מסתכלים רק על y. מי צריך את x בכלל?',
+   task:'מה השיפוע של הפונקציה?',show:tb([0,2,4],[b,b+2*m,b+4*m]),
+   steps:[`בשורת y המספרים עולים כל פעם ב־${M(2*m)}`,`לכן השיפוע הוא ${M(2*m)}`],wrong:1,
+   fix:`x קפץ ב־2, ובצעד של 1 בלבד: ${M(`${2*m} : 2 = ${CS(m)}`)}`,
+   good:'שיפוע = כמה y משתנה כש־x גדל <b>ב־1 בלבד</b>',bad:'שיפוע = ההפרש בין המספרים בשורת y',
+   tTask:'מה השיפוע?',tShow:tb([0,d,2*d],[b2,b2+d*m2,b2+2*d*m2]),tAns:`השיפוע ${M(d*m2)}`,ok,
+   explain:`x קפץ ב־${d} ← ${M(`${d*m2} : ${d} = ${CS(m2)}`)}`}},
+ M6(){const m=R(2,4),b=R(1,6),m2=R(2,4),b2=R(1,6);const ok=Math.random()<.5;
+  return{owl:'ציר y? אז מציבים y = 0. הגיוני, לא?',
+   task:'באיזו נקודה הקו חותך את ציר y?',show:BIG(lin(m,b)),
+   steps:[`על ציר y מציבים ${M('y = 0')}`,`${M(`0 = ${m}x + ${b}`)}`],wrong:0,
+   fix:`על ציר y מציבים ${M('x = 0')} ← ${M(`y = ${CB(b)}`)} ← הנקודה ${M(`(0, ${b})`)}<br>שימו לב: זה בדיוק b!`+grid({line:[m,b],marks:[[0,b]]}),
+   good:`כל הנקודות על ציר y הן עם ${M('x = 0')}`,bad:`על ציר y, y שווה 0`,
+   tTask:'איפה הקו חותך את ציר y?',tShow:BIG(lin(m2,b2)),tAns:ok?`מציבים ${M('x = 0')} ← ${M(`(0, ${b2})`)}`:`מציבים ${M('y = 0')}`,ok,
+   explain:`ציר y ← מציבים ${M('x = 0')} ← ${M(`(0, ${b2})`)}`}},
+ M7(){const c=R(1,6),c2=R(1,6);const ok=Math.random()<.5;
+  return{owl:'אין פה x בכלל! אז הקו עומד. כמו אני בבוקר.',
+   task:'איך נראה הקו של הפונקציה?',show:BIG('y = '+CB(c)),
+   steps:[`בכל נקודה על הקו, y שווה ${M(c)}`,`לכן הקו עומד, מקביל לציר y`],wrong:1,
+   fix:`הגובה תמיד ${M(CB(c))} ← הקו <b>שוכב</b>, מקביל לציר x`+grid({line:[0,c]}),
+   good:'y קבוע = הגובה לא משתנה ← הקו שוכב, מקביל לציר x',bad:'אין x, אז הקו עומד',
+   tTask:'איך נראה הקו?',tShow:BIG('y = '+c2),tAns:ok?'שוכב, מקביל לציר x':'עומד, מקביל לציר y',ok,
+   explain:`הגובה תמיד ${c2} ← קו שוכב, מקביל לציר x`}},
+ M8(){const m=R(2,4),r=R(1,4),m2=R(2,4),r2=R(1,4);const ok=Math.random()<.5;
+  return{owl:'מעבירים אגף וזהו. סימנים זה לחלשים.',
+   task:'באיזו נקודה הקו חותך את ציר x?',show:BIG(lin(m,-m*r)),
+   steps:[`על ציר x מציבים ${M('y = 0')}: ${M(`0 = ${m}x − ${m*r}`)}`,`${M(`${m}x = −${m*r}`)}`,`${M(`x = −${r}`)}`],wrong:1,
+   fix:`מעבירים אגף ← הסימן מתהפך: ${M(`${m}x = ${m*r}`)} ← ${M('x = '+r)} ← ${M(`(${r}, 0)`)}`+(m*r<=7?grid({line:[m,-m*r],marks:[[r,0,'#d0650a']]}):''),
+   good:'כשמעבירים מספר לאגף השני, הסימן שלו מתהפך',bad:'כשמעבירים אגף, המספר נשאר אותו דבר',
+   tTask:'פותרים:',tShow:BIG(`0 = ${m2}x − ${m2*r2}`),tAns:`${M(`${m2}x = ${ok?'':'−'}${m2*r2}`)} ← ${M(`x = ${ok?'':'−'}${r2}`)}`,ok,
+   explain:`${M(`${m2}x = ${m2*r2}`)} ← ${M('x = '+r2)}`}},
+ M9(){const x1=R(0,2),y1=R(0,3),dx=R(2,3),k=R(2,3),dy=dx*k;
+  const a=R(0,2),b=R(0,2),d2=R(2,3),k2=R(2,4),dy2=d2*k2;const ok=Math.random()<.5;
+  return{owl:'מחלקים משהו במשהו. לא משנה מה במה.',
+   task:'מה השיפוע של הישר שעובר בשתי הנקודות?',show:BIG(`(${x1}, ${y1})&nbsp;&nbsp;&nbsp;(${x1+dx}, ${y1+dy})`),
+   steps:[`השינוי ב־x הוא ${M(dx)}, השינוי ב־y הוא ${M(dy)}`,`השיפוע: ${M(F(dx,dy))}`],wrong:1,
+   fix:`שיפוע = ${F('השינוי ב־y','השינוי ב־x')} = ${M(F(dy,dx)+' = '+k)}`,
+   good:'שיפוע = השינוי ב־y חלקי השינוי ב־x',bad:'שיפוע = השינוי ב־x חלקי השינוי ב־y',
+   tTask:'מה השיפוע?',tShow:BIG(`(${a}, ${b})&nbsp;&nbsp;&nbsp;(${a+d2}, ${b+dy2})`),tAns:`השיפוע: ${ok?M(F(dy2,d2)+' = '+k2):M(F(d2,dy2))}`,ok,
+   explain:`${M(F(dy2,d2)+' = '+k2)} (y חלקי x)`}},
+ M10(){const r=R(2,3),b=2*r,r2=R(2,3),b2=2*r2;const ok=Math.random()<.5;
+  return{owl:'b זה איפה שהקו פוגש ציר. איזה ציר? לא משנה, נבחר את x.',
+   task:`בפונקציה ${M('y = mx + '+CB('b'))}: כמה שווה ${M(CB('b'))} לפי הגרף?`,show:grid({line:[-2,b]}),
+   steps:[`הקו חותך את ציר x בנקודה ${M(`(${r}, 0)`)}`,`לכן ${M(`b = ${r}`)}`],wrong:1,
+   fix:`${M(CB('b'))} הוא הגובה שבו הקו חותך את ציר <b>y</b>.<br>שם ${M('x = 0')}, ולכן ${M(`b = ${CB(b)}`)}`+grid({line:[-2,b],marks:[[0,b],[r,0,'#d0650a']]}),
+   good:`${M('b')} הוא המקום שבו הקו חותך את ציר <b>y</b>, כי שם ${M('x = 0')}`,bad:`${M('b')} הוא המקום שבו הקו חותך את ציר x`,
+   tTask:`כמה שווה ${M(CB('b'))} לפי הגרף?`,tShow:grid({line:[-2,b2]}),tAns:M(`b = ${ok?b2:r2}`),ok,
+   explain:`הקו חותך את ציר y בגובה ${b2} ← ${M(`b = ${CB(b2)}`)}`}}
+};
+
+const ALL=Object.keys(GEN), TOTAL=10;
+let S={name:'',round:0,stars:0,unseen:[],retry:[],res:{},cur:null,mc:null,fail:false};
+const $=id=>document.getElementById(id);
+const say=(t,mood)=>{$('say').innerHTML=t;const o=$('owl');o.className='';if(mood){void o.offsetWidth;o.className=mood}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function dots(){$('dots').innerHTML=Array.from({length:TOTAL},(_,i)=>`<div class="dot ${i<S.round?'on':''}"></div>`).join('')}
+function star(n=1){S.stars+=n;$('stars').textContent='★ '+S.stars}
+function start(){
+  say('היי, אני אולי 🦉 מחר יש לי מבחן בפונקציות ואני… מתבלבל. תעזרו לי? כל סבב 15 שניות, מבטיח.');
+  $('main').innerHTML=`<input id="nm" placeholder="שם פרטי (בשביל הדוח למורה)" maxlength="20"><button class="btn main" id="go">יאללה, מתחילים</button><p class="hint">10 סבבים · בערך 3 דקות</p>`;
+  $('go').onclick=()=>{S.name=$('nm').value.trim();S.unseen=shuffle(ALL.slice());next()};dots();
+}
+function pick(){
+  if(S.retry.length&&(S.round%2===1||!S.unseen.length))return S.retry.shift();
+  if(S.unseen.length)return S.unseen.shift();
+  return ALL[R(0,ALL.length-1)];
+}
+function next(){
+  if(S.round>=TOTAL)return end();
+  S.mc=pick();S.cur=GEN[S.mc]();S.fail=false;S.tries=0;dots();
+  const c=S.cur;say(c.owl,'tilt');
+  $('main').innerHTML=`<div class="task"><div class="tl">📜 המשימה של אולי</div>${c.task}${c.show}</div><div class="sub">הפתרון של אולי:</div>`+c.steps.map((t,i)=>`<div class="card" data-i="${i}"><span class="num">${i+1}</span>${t}</div>`).join('')+`<div class="prompt">באיזו שורה אולי טעה? לחצו עליה 👆</div>`;
+  document.querySelectorAll('.card').forEach(el=>el.onclick=()=>tap(+el.dataset.i,el));
+}
+function tap(i,el){
+  const c=S.cur;if(S.locked)return;
+  if(i===c.wrong){el.classList.add('bad');if(S.tries===0)star();lockThen(()=>reason(),700);say('אוי. תפסתם אותי 🙈 אבל למה זו טעות?')}
+  else{S.tries++;S.fail=true;el.classList.add('dim');
+    if(S.tries>=2){const w=document.querySelector(`.card[data-i="${c.wrong}"]`);w.classList.add('bad');say('הנה, פה הסתבכתי. בואו נבין למה.');lockThen(()=>reason(),1400)}
+    else say('לא, זה דווקא נכון 😅 תסתכלו שוב.')}
+}
+function lockThen(f,ms){S.locked=true;setTimeout(()=>{S.locked=false;f()},ms)}
+function reason(){
+  const c=S.cur;const opts=shuffle([{t:c.good,g:1},{t:c.bad,g:0}]);
+  $('main').innerHTML=`<div class="prompt">למה זו טעות? תבחרו את ההסבר 👇</div>`+opts.map((o,i)=>`<button class="btn opt" data-g="${o.g}">${o.t}</button>`).join('');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(S.locked)return;
+    const g=b.dataset.g==='1';
+    if(g){b.classList.add('good');star();say('וואו!! עכשיו הבנתי 🤯','jump')}
+    else{S.fail=true;b.classList.add('bad');document.querySelector('.opt[data-g="1"]').classList.add('good');say('אה… אז ככה זה עובד באמת!')}
+    $('main').insertAdjacentHTML('beforeend',`<div class="fix">✔ ${c.fix}</div><button class="btn main" id="nx">עכשיו תבדקו אותי</button>`);
+    $("nx").onclick=twist;
+    document.querySelectorAll('.opt').forEach(x=>x.onclick=null);
+  });
+}
+function twist(){
+  const c=S.cur;say('ניסיון שני! עכשיו נכון?','tilt');
+  $('main').innerHTML=`<div class="task"><div class="tl">📜 משימה חדשה</div>${c.tTask}${c.tShow}</div><div class="sub">התשובה של אולי:</div><div class="card swipe" id="tw" style="cursor:default">${c.tAns}</div><div class="prompt">אולי צדק?</div>
+  <div class="duo"><button class="btn yes" id="y">✔ נכון</button><button class="btn no" id="n">✘ לא נכון</button></div><p class="hint">אפשר גם להחליק: ימינה = נכון · שמאלה = לא נכון</p>`;
+  $('y').onclick=()=>judge(true);$('n').onclick=()=>judge(false);
+  let x0=null;const tw=$('tw');tw.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+  tw.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)judge(dx>0);x0=null});
+}
+function judge(v){
+  const c=S.cur;if(S.locked)return;S.locked=true;
+  const right=v===c.ok;document.querySelector('.hint')?.remove();
+  if(right){star();say(c.ok?'כן!! צדקתי! בזכותכם 🎉':'נכון, טעיתי שוב. אתם חדים 🔥','jump')}
+  else{S.fail=true;say('הממ… בואו נבדוק ביחד:')}
+  $('tw').classList.add(right?'good':'bad');
+  document.querySelector('.duo').outerHTML=`<div class="fix">${right?'✔ ':''}${c.explain}</div><button class="btn main" id="nx">לסבב הבא ←</button>`;
+  $('nx').onclick=()=>{S.locked=false;S.res[S.mc]=!S.fail;if(S.fail&&!S.retry.includes(S.mc))S.retry.push(S.mc);S.round++;next()};
+}
+function end(){
+  dots();const seen=Object.keys(S.res);
+  const closed=seen.filter(k=>S.res[k]),open=seen.filter(k=>!S.res[k]);
+  say(`עברתי את המבחן בזכותכם${S.name?', '+S.name:''}! 🎓 קיבלתם ${S.stars} כוכבים.`,'jump');
+  const li=a=>a.length?a.map(k=>'• '+NAMES[k]).join('<br>'):'—';
+  $('main').innerHTML=`<div class="rep"><b>✔ מה כבר סגור אצלכם:</b><br>${li(closed)}<br><br><b>🔁 מה כדאי לחזק:</b><br>${li(open)}</div>
+  <button class="btn main" id="wa">שליחת הדוח למורה בוואטסאפ</button><button class="btn opt" id="again" style="text-align:center">עוד סיבוב</button>`;
+  const txt=`דוח "מלמדים את אולי" – פונקציה קווית\nשם: ${S.name||'—'}\nכוכבים: ${S.stars}/${TOTAL*3}\nסגור: ${closed.map(k=>NAMES[k]).join('; ')||'—'}\nלחזק: ${open.map(k=>NAMES[k]).join('; ')||'—'}`;
+  $('wa').onclick=()=>location.href='https://wa.me/?text='+encodeURIComponent(txt);
+  $('again').onclick=()=>{S={...S,round:0,stars:0,unseen:shuffle(open.concat(ALL.filter(k=>!open.includes(k)))),retry:[],res:{}};$('stars').textContent='★ 0';next()};
+}
+start();
+</script>
+</body>
+</html>
