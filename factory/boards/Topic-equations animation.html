@@ -664,7 +664,20 @@ const T_WHERE = {g:"איפה עוד?", nm:"איפה עוד פגשנו את הר�
    SAY(t,.3,"איפה עוד פגשנו את הרעיון? בשברים שקולים, ביחס, ובמערכות משוואות. משנים את הצורה ולא את הערך.");
  }};
 
-const STEPS = [T_IDEA].concat(TOPIC.ladder.map(([p,i])=>POOLS[p][i])).concat([T_BACK,T_TRY,T_WHERE]);
+const T_WHY = {g:"איפה עוד?", nm:"למה זה אותו דבר?", title:"למה זה אותו דבר? צמצום והרחבה = שומרים על שוויון", key:"אותה פעולה על שני הצדדים — הערך לא משתנה", dur:15, cap:[[0,""]], note:"",
+ draw(t){ const o1=pop(t,.3), o2=pop(t,4), o3=pop(t,7.5), o4=pop(t,11);
+   FR(330,120,"4","6",INK,o1); HC(220,100,"מחלקים ב־2",{"font-size":20,fill:OPC,opacity:o1}); M(220,135,[["⟵",OPC]],34,{opacity:o1}); FR(110,120,"2","3",OK,o1);
+   HR(620,110,"שבר: מחלקים מונה ומכנה",{"font-size":24,opacity:o1}); HR(620,145,"באותו מספר — צמצום",{"font-size":24,opacity:o1});
+   if(t>=4){ M(330,260,[["6 : 9",INK]],36,{opacity:o2}); HC(220,240,"מחלקים ב־3",{"font-size":20,fill:OPC,opacity:o2}); M(220,272,[["⟵",OPC]],34,{opacity:o2}); M(110,260,[["2 : 3",OK]],36,{opacity:o2});
+     HR(620,250,"יחס: מחלקים את שני",{"font-size":24,opacity:o2}); HR(620,285,"החלקים באותו מספר",{"font-size":24,opacity:o2}); }
+   if(t>=7.5){ M(318,385,[["3x = 12",INK]],32,{opacity:o3}); HC(205,365,"מחלקים ב־3",{"font-size":20,fill:OPC,opacity:o3}); M(205,397,[["⟵",OPC]],34,{opacity:o3}); M(90,385,[["x = 4",OK]],36,{opacity:o3});
+     HR(620,375,"משוואה: מחלקים את שני",{"font-size":24,opacity:o3}); HR(620,410,"האגפים באותו מספר",{"font-size":24,opacity:o3}); }
+   HR(940,90,"למה זה אותו דבר?",{"font-size":29,"font-weight":700,opacity:o1}); HR(940,135,"בשלושתם עושים",{"font-size":25,opacity:o1}); HR(940,175,"אותה פעולה",{"font-size":25,"font-weight":700,opacity:o1}); HR(940,215,"על שני הצדדים.",{"font-size":25,opacity:o1});
+   if(t>=11){ HR(940,280,"לכן הצורה משתנה —",{"font-size":25,opacity:o4}); HR(940,320,"והערך נשאר אותו ערך.",{"font-size":25,"font-weight":700,opacity:o4}); HR(940,375,"צמצום והרחבה",{"font-size":25,opacity:o4}); HR(940,415,"= שומרים על שוויון",{"font-size":25,"font-weight":700,fill:OK,opacity:o4}); }
+   SAY(t,.3,"למה זה אותו דבר? בשבר, ביחס ובמשוואה עושים אותה פעולה על שני הצדדים. לכן הצורה משתנה, והערך נשאר. צמצום והרחבה, זה בדיוק לשמור על שוויון.");
+ }};
+
+const STEPS = [T_IDEA].concat(TOPIC.ladder.map(([p,i])=>POOLS[p][i])).concat([T_BACK,T_TRY,T_WHERE,T_WHY]);
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²³½¼)✓]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 
 /* דף לתלמיד: בלי כרטיס יציאה ובלי הערות מורה (אלה במערך השיעור) */

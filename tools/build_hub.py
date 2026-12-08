@@ -7,7 +7,7 @@ import glob, html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TYPES = [  # (מפתח, שם בעברית, סמל, תבניות קבצים)
-    ("video", "סרטונים", "🎬", ["share/video/magic_*.mp4", "share/video/*.mp4", "share/video/*.html", "videos/out/*.mp4"]),
+    ("video", "סרטונים", "🎬", ["share/video/magic_*.mp4", "share/video/*.mp4", "share/video/*.html", "videos/out/*.mp4", "videos/out/*.html", "videos/library/*.mp4", "videos/triangles/*.html", "pythagoras-film.html"]),
     ("app", "אפליקציות תרגול", "📱", ["apps/*.html", "tutor/ratio.html", "share/kids/*.html"]),
     ("lab", "מעבדות ללוח", "🧪", ["labs/*.html"]),
     ("escape", "חדרי בריחה ללוח", "🗝️", ["escape/*.html"]),
@@ -16,7 +16,7 @@ TYPES = [  # (מפתח, שם בעברית, סמל, תבניות קבצים)
     ("lesson", "מערכי שיעור ודפי עבודה", "📄", ["lessons/*.html", "share/h8/ws_*.html", "share/z7/*.html", "share/t9/*.html"]),
     ("tool", "מחוללים וכלים למורה", "🛠️", ["exams/generator.html", "teachers.html", "animations.html", "math.html", "tutor/teacher.html"]),
 ]
-SKIP = re.compile(r"boards/equations-(add-sub|h8|h8-more)\.html$|(_src|template|index|record|play|live|chip)\.html$|/(factory|lib|content|bank|audio|dec|jan|nov|print)/")
+SKIP = re.compile(r"videos/out/mean-zyufi\.html$|boards/equations-(add-sub|h8|h8-more)\.html$|(_src|template|index|record|play|live|chip)\.html$|/(factory|lib|content|bank|audio|dec|jan|nov|print)/")
 
 def klass(path):
     p = path.lower()
@@ -27,6 +27,7 @@ def klass(path):
     return "כל הכיתות"
 
 NAMES = {  # שמות יפים לקבצים בלי כותרת
+    "pythagoras_rescue": "פיתגורס: משימת הצלה (סרטון)", "pythagoras_squares": "פיתגורס: הריבועים (סרטון)", "triangles_ep1": "בדולח המשולש · פרק 1 (סרטון)",
     "yachas_3_doors": "יחס: שלוש הדלתות", "function_plans": "תוכניות ופונקציות", "function_plans_vertical": "תוכניות ופונקציות (לטלפון)",
     "magic_ep1_negative_mult": "הסדרה הקסומה · פרק 1: כפל במספר שלילי", "magic_ep2_parallel_axes": "הסדרה הקסומה · פרק 2: ישר המקביל לציר",
 }
