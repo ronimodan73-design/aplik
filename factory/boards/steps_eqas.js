@@ -1,7 +1,7 @@
 INTENT_COL=true; X_LEFT=true;
 /* ---- משוואות בחיבור וחיסור (דף bagrut עמ' 6): 5 תרגילים מדורגים ---- */
 function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push("שימו לב, מוקש. "+wrong+" זו טעות. "+why);
-  el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
+  el("rect",{x:40,y:374,width:600,height:96,rx:14,fill:"#FDF2F1",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
   HR(620,406,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=M(330,406,[[wrong,"var(--bad)"]],26,{opacity:o}); if(t>t0+.8){ const b=w.getBBox(); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*E(t,t0+.8,t0+1.4),y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
   HC(340,450,why,{"font-size":21,opacity:pop(t,t0+1)}); }

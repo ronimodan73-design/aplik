@@ -1,0 +1,73 @@
+/* ============================================================================
+   קובץ נושא: משוואות  (מפעל "קובץ נושא" – פיילוט, 8.12.2026)
+   קובץ אחד לנושא → כל התוצרים. כאן נכתבים פעם אחת: הרעיון הגדול, הסולם המדורג
+   (מעט → ביסוס → טיפוס צ'יק צ'אק), שאלה אחורה, ו"איפה עוד פגשנו אותו".
+   בקרת ברירת מחדל לדף הדפסה: רמת כנות (ראו TOPIC.print).
+   בנייה:  cd factory/boards && python3 build.py topic:equations
+   ============================================================================ */
+const TOPIC = {
+  id: "equations", name: "משוואות", grades: ["ז׳", "ח׳"],
+  idea: "שומרים על שוויון: מה שעושים לאגף אחד — עושים גם לשני",
+  skills: ["תהליכית", "סימון", "פיצוח"],
+  /* הסולם: [מאגר, מספר תרגיל במאגר]. מאגרים = קובצי steps קיימים, בלי לכתוב מחדש */
+  ladder: [["eqas",0],["eqas",1],["eq8",0],            // ★ מעט: פעולה אחת, ואז שתיים
+           ["eqas",2],["eq8",2],["eq8b",3],["eq8b",4], // ★★ ביסוס: x חסר, סוגריים, x בשני אגפים, תשובה שלילית
+           ["eqas",4],["eq8b",6],["eq8",4]],           // ★★★ טיפוס: b במקום x, כינוס+פילוג, שאלה מילולית
+  print: { level: "כנות", note: "דף הדפסה: אותו סולם, ברמת מבחן כנות, מיושר לימין, שורות כתיבה" }
+};
+
+/* שבר אמיתי: מונה מעל מכנה (אף פעם לא לוכסן) */
+function FR(x,y,n,d,c,o){ M(x,y-14,[[n,c||INK]],32,{opacity:o}); el("line",{x1:x-18,y1:y-4,x2:x+18,y2:y-4,stroke:c||INK,"stroke-width":3,opacity:o}); M(x,y+28,[[d,c||INK]],32,{opacity:o}); }
+function SAY(t,t0,s){ if(t<t0) return; (window.__say=window.__say||[]).push(s); }
+
+const T_IDEA = {g:"הרעיון", nm:"הרעיון הגדול", title:"הרעיון הגדול: שומרים על שוויון", key:"מה שעושים לאגף אחד — עושים גם לשני", dur:13, cap:[[0,""]], note:"",
+ draw(t){ const o1=pop(t,.2), o2=pop(t,3), o3=pop(t,6.5), o4=pop(t,9.5);
+   M(330,120,[["x",XC],[" + 6",OPC],[" = ",INK],["7",INK]],46,{opacity:o1});
+   HC(330,175,"שני האגפים שווים זה לזה",{"font-size":24,opacity:o1});
+   if(t>=3){ M(330,250,[["x",XC],[" + 6 − 6",OPC],[" = ",INK],["7 − 6",OPC]],42,{opacity:o2}); HC(330,300,"מורידים 6 משני האגפים, ולכן השוויון נשמר",{"font-size":24,opacity:o2}); }
+   if(t>=6.5){ M(330,375,[["x",XC],[" = ",INK],["1",OK]],48,{opacity:o3}); }
+   if(t>=9.5){ el("rect",{x:40,y:410,width:600,height:72,rx:14,fill:"#F4F6F9",stroke:"var(--grid)","stroke-width":2,opacity:o4});
+     HC(340,440,"אומרים בקול: מה מפריע ל־x? מה הפעולה ההפוכה?",{"font-size":24,"font-weight":700,opacity:o4});
+     HC(340,470,"ועושים אותה בשני האגפים.",{"font-size":24,opacity:o4}); }
+   HR(940,90,"מה הרעיון?",{"font-size":29,"font-weight":700,opacity:o1}); HR(940,135,"משוואה היא שוויון.",{"font-size":25,opacity:o1});
+   HR(940,175,"כדי לא לשבור אותו —",{"font-size":25,opacity:o2}); HR(940,215,"כל פעולה נעשית",{"font-size":25,opacity:o2}); HR(940,255,"בשני האגפים.",{"font-size":25,opacity:o2});
+   SAY(t,.2,"הרעיון הגדול: משוואה היא שוויון. מה שעושים לאגף אחד, עושים גם לשני.");
+ }};
+
+const T_BACK = {g:"★★★ אחורה", nm:"אחורה: מהפתרון למשוואה", title:"★★★ אחורה: בונים משוואה שהפתרון שלה x = 4", key:"x = 4 ⇐ ·3 ⇐ 3x = 12 ⇐ +2 ⇐ 3x + 2 = 14", dur:20, cap:[[0,""]], note:"",
+ draw(t){ const L=[[0,[["x",XC],[" = ",INK],["4",OK]],""],[3,[["3x",XC],[" = ",INK],["12",INK]],"│ ·3"],[6.5,[["3x",XC],[" + 2",OPC],[" = ",INK],["14",INK]],"│ +2"]];
+   L.forEach(([t0,p,op],i)=>{ if(t<t0) return; const o=pop(t,t0); M(300,110+i*80,p,44,{opacity:o}); if(op) M(520,110+i*80,[[op,OPC]],34,{opacity:o}); });
+   HR(940,90,"מה עשינו?",{"font-size":29,"font-weight":700,opacity:pop(t,.2)});
+   if(t>=3) HR(940,135,"כפלנו ב־3 את שני האגפים",{"font-size":25,opacity:pop(t,3)});
+   if(t>=6.5) HR(940,180,"הוספנו 2 לשני האגפים",{"font-size":25,opacity:pop(t,6.5)});
+   if(t>=9.5){ HR(940,240,"למה?",{"font-size":29,"font-weight":700,opacity:pop(t,9.5)}); HR(940,285,"שמרנו על שוויון,",{"font-size":25,opacity:pop(t,9.5)}); HR(940,325,"אז הפתרון נשאר 4.",{"font-size":25,opacity:pop(t,9.5)});
+     HR(940,375,"לפתור = ללכת אחורה:",{"font-size":25,opacity:pop(t,11)}); HR(940,415,"מורידים 2, ואז מחלקים ב־3",{"font-size":25,opacity:pop(t,11)}); }
+   if(t>=12.5){ const o=pop(t,12.5); HR(620,375,"בדיקה:",{"font-size":22,"font-weight":700,fill:OK,opacity:o}); M(330,375,[["3·4 + 2 = 14 ✓",OK]],30,{opacity:o}); }
+   if(t>=15){ const o=pop(t,15); el("rect",{x:40,y:400,width:600,height:84,rx:14,fill:"#FDF2F1",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
+     HR(620,432,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o}); M(330,432,[["3x = 4",OPC]],28,{opacity:o});
+     HC(340,468,"כפלו רק אגף אחד — השוויון נשבר",{"font-size":22,opacity:o}); }
+   SAY(t,.2,"אחורה: מתחילים מהפתרון x שווה 4, ובונים משוואה. כופלים ב־3 את שני האגפים, ומוסיפים 2 לשני האגפים.");
+ }};
+
+const T_TRY = {g:"★★★ אחורה", nm:"תורכם: בנו משוואה", title:"תורכם: בנו משוואה שהפתרון שלה x = −2", key:"למשל 2x + 5 = 1", dur:12, cap:[[0,""]], note:"",
+ draw(t){ M(330,130,[["x",XC],[" = ",INK],["−2",OK]],52,{opacity:pop(t,.2)});
+   HC(330,200,"בחרו פעולה, עשו אותה בשני האגפים — ועוד אחת.",{"font-size":25,opacity:pop(t,1)});
+   HC(330,240,"יש הרבה תשובות נכונות!",{"font-size":25,"font-weight":700,opacity:pop(t,1.5)});
+   if(t>=6){ const o=pop(t,6); HC(330,310,"למשל:",{"font-size":24,opacity:o}); M(330,360,[["2x",XC],[" + 5",OPC],[" = ",INK],["1",INK]],42,{opacity:o}); }
+   if(t>=8.5){ const o=pop(t,8.5); HR(620,430,"בדיקה:",{"font-size":22,"font-weight":700,fill:OK,opacity:o}); M(330,430,[["2·(−2) + 5 = 1 ✓",OK]],30,{opacity:o}); }
+   HR(940,90,"איך בודקים?",{"font-size":29,"font-weight":700,opacity:pop(t,.2)}); HR(940,135,"מציבים מינוס 2 במקום x",{"font-size":25,opacity:pop(t,.2)}); HR(940,175,"ובודקים ששני האגפים",{"font-size":25,opacity:pop(t,.2)}); HR(940,215,"יוצאים שווים.",{"font-size":25,opacity:pop(t,.2)});
+   SAY(t,.2,"תורכם: בנו משוואה שהפתרון שלה x שווה מינוס 2. בודקים בהצבה.");
+ }};
+
+const T_WHERE = {g:"איפה עוד?", nm:"איפה עוד פגשנו את הרעיון?", title:"איפה עוד פגשנו את \"שומרים על שוויון\"?", key:"שברים שקולים · יחס · מערכות משוואות", dur:12, cap:[[0,""]], note:"",
+ draw(t){ const o1=pop(t,.3), o2=pop(t,4), o3=pop(t,7.5);
+   FR(150,140,"2","3",INK,o1); M(205,140,[["=",INK]],34,{opacity:o1}); FR(260,140,"4","6",INK,o1);
+   HR(620,140,"שברים שקולים: כופלים",{"font-size":24,opacity:o1}); HR(620,175,"מונה ומכנה באותו מספר",{"font-size":24,opacity:o1});
+   if(t>=4){ M(200,270,[["2 : 3",INK],["  =  ",INK],["6 : 9",INK]],38,{opacity:o2}); HR(620,265,"יחס: מרחיבים את שני",{"font-size":24,opacity:o2}); HR(620,300,"החלקים באותו גורם",{"font-size":24,opacity:o2}); }
+   if(t>=7.5){ M(200,390,[["2x + y = 7",INK]],34,{opacity:o3}); HR(620,385,"מערכות משוואות (ח׳):",{"font-size":24,opacity:o3}); HR(620,420,"אותו חוק בכל משוואה",{"font-size":24,opacity:o3}); }
+   HR(940,90,"החוט המקשר",{"font-size":29,"font-weight":700,opacity:o1}); HR(940,135,"בכל המקומות האלה",{"font-size":25,opacity:o1}); HR(940,175,"משנים את הצורה —",{"font-size":25,opacity:o2}); HR(940,215,"ולא את הערך.",{"font-size":25,"font-weight":700,opacity:o2});
+   SAY(t,.3,"איפה עוד פגשנו את הרעיון? בשברים שקולים, ביחס, ובמערכות משוואות. משנים את הצורה ולא את הערך.");
+ }};
+
+const STEPS = [T_IDEA].concat(TOPIC.ladder.map(([p,i])=>POOLS[p][i])).concat([T_BACK,T_TRY,T_WHERE]);
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²³½¼)✓]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }

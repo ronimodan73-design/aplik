@@ -16,7 +16,7 @@ TYPES = [  # (מפתח, שם בעברית, סמל, תבניות קבצים)
     ("lesson", "מערכי שיעור ודפי עבודה", "📄", ["lessons/*.html", "share/h8/ws_*.html", "share/z7/*.html", "share/t9/*.html"]),
     ("tool", "מחוללים וכלים למורה", "🛠️", ["exams/generator.html", "teachers.html", "animations.html", "math.html", "tutor/teacher.html"]),
 ]
-SKIP = re.compile(r"(_src|template|index|record|play|live|chip)\.html$|/(factory|lib|content|bank|audio|dec|jan|nov|print)/")
+SKIP = re.compile(r"boards/equations-(add-sub|h8|h8-more)\.html$|(_src|template|index|record|play|live|chip)\.html$|/(factory|lib|content|bank|audio|dec|jan|nov|print)/")
 
 def klass(path):
     p = path.lower()
