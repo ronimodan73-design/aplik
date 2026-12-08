@@ -11,8 +11,8 @@ const TOPIC = {
   skills: ["תהליכית", "סימון", "פיצוח"],
   /* הסולם: [מאגר, מספר תרגיל במאגר]. מאגרים = קובצי steps קיימים, בלי לכתוב מחדש */
   ladder: [["eqas",0],["eqas",1],["eq8",0],            // ★ מעט: פעולה אחת, ואז שתיים
-           ["eqas",2],["eq8",2],["eq8b",3],["eq8b",4], // ★★ ביסוס: x חסר, סוגריים, x בשני אגפים, תשובה שלילית
-           ["eqas",4],["eq8b",6],["eq8",4]],           // ★★★ טיפוס: b במקום x, כינוס+פילוג, שאלה מילולית
+           ["eqas",2],["@","pilug"],["eq8",2],["eq8b",3],["eq8b",4], // ★★ ביסוס: x חסר, למה פותחים סוגריים, סוגריים, x בשני אגפים, תשובה שלילית
+           ["eqas",4],["like",0],["eq8b",6],["eq8",4]],  // ★★★ טיפוס: b במקום x, למה מכנסים (מהלוח הקיים), כינוס+פילוג, שאלה מילולית
   print: { level: "כנות", note: "דף הדפסה: אותו סולם, ברמת מבחן כנות, מיושר לימין, שורות כתיבה" }
 };
 
@@ -69,6 +69,25 @@ const T_WHERE = {g:"איפה עוד?", nm:"איפה עוד פגשנו את הר�
    SAY(t,.3,"איפה עוד פגשנו את הרעיון? בשברים שקולים, ביחס, ובמערכות משוואות. משנים את הצורה ולא את הערך.");
  }};
 
+/* מושג לפני כלל: מה זה שבר, ולמה צמצום לא משנה את הערך — לא מקצרים בהבנת שברים */
+function BAR(x,y,w,n,k,c,o){ const sw=w/n; for(let i=0;i<n;i++) el("rect",{x:x+w-(i+1)*sw,y,width:sw,height:46,fill:i<k?(c||"#FFE3A8"):"#fff",stroke:INK,"stroke-width":2,opacity:o}); }
+const T_FRAC = {g:"איפה עוד?", nm:"מה זה שבר?", title:"מה זה שבר? המכנה והמונה — ולמה צמצום לא משנה את הכמות", key:"ארבע שישיות = שני שלישים", dur:22, cap:[[0,""]], note:"",
+ draw(t){ const o1=pop(t,.3), o2=pop(t,6), o3=pop(t,11), o4=pop(t,15.5);
+   FR(585,105,"4","6",INK,o1); BAR(60,80,460,6,4,null,o1);
+   if(t>=6){ FR(585,205,"2","3",OK,o2); BAR(60,180,460,3,2,"#C9EFD6",o2); HC(290,262,"מאחדים כל שני חלקים לחלק אחד — הכמות לא זזה",{"font-size":22,opacity:o2}); }
+   if(t>=11){ HC(330,310,"שלוש משמעויות לאותו שבר:",{"font-size":24,"font-weight":700,opacity:o3});
+     HR(620,350,"1. חלק משלם: 2 חלקים מתוך 3 חלקים שווים",{"font-size":22,opacity:o3});
+     HR(620,390,"2. חלק מכמות: שני שלישים מ־12 ילדים הם 8 ילדים",{"font-size":22,opacity:pop(t,12.5)});
+     HR(620,430,"3. מנה (חילוק): 2 פיצות לחלק שווה בין 3 ילדים",{"font-size":22,opacity:pop(t,14)}); }
+   if(t>=15.5){ HC(400,475,"וגם יחס — אותו מספר בכל המשמעויות",{"font-size":22,fill:OK,"font-weight":700,opacity:o4}); M(150,475,[["2 : 3",OK]],30,{opacity:o4}); }
+   HR(940,90,"מה המכנה אומר?",{"font-size":28,"font-weight":700,opacity:o1}); HR(940,130,"לכמה חלקים שווים",{"font-size":24,opacity:o1}); HR(940,165,"חילקנו את השלם.",{"font-size":24,opacity:o1});
+   HR(940,215,"מה המונה אומר?",{"font-size":28,"font-weight":700,opacity:o1}); HR(940,255,"כמה חלקים לקחנו.",{"font-size":24,opacity:o1});
+   if(t>=6){ HR(940,315,"צמצום ב־2:",{"font-size":26,"font-weight":700,opacity:o2}); HR(940,355,"כל חלק גדל פי 2",{"font-size":24,opacity:o2}); HR(940,390,"ולכן צריך פי 2",{"font-size":24,opacity:o2}); HR(940,425,"פחות חלקים.",{"font-size":24,opacity:o2}); HR(940,465,"הכמות נשארת.",{"font-size":24,"font-weight":700,fill:OK,opacity:o2}); }
+   SAY(t,.3,"מה זה שבר? המכנה אומר לכמה חלקים שווים חילקנו את השלם. המונה אומר כמה חלקים לקחנו.");
+   SAY(t,6,"כשמצמצמים ב־2, כל חלק גדל פי 2, ולכן צריך פי 2 פחות חלקים. הכמות הצבועה לא משתנה.");
+   SAY(t,11,"לשבר יש כמה משמעויות: חלק משלם, חלק מכמות, ומנה, כלומר תוצאה של חילוק.");
+ }};
+
 const T_WHY = {g:"איפה עוד?", nm:"למה זה אותו דבר?", title:"למה זה אותו דבר? צמצום והרחבה = שומרים על שוויון", key:"אותה פעולה על שני הצדדים — הערך לא משתנה", dur:15, cap:[[0,""]], note:"",
  draw(t){ const o1=pop(t,.3), o2=pop(t,4), o3=pop(t,7.5), o4=pop(t,11);
    FR(330,120,"4","6",INK,o1); HC(220,100,"מחלקים ב־2",{"font-size":20,fill:OPC,opacity:o1}); M(220,135,[["⟵",OPC]],34,{opacity:o1}); FR(110,120,"2","3",OK,o1);
@@ -82,5 +101,24 @@ const T_WHY = {g:"איפה עוד?", nm:"למה זה אותו דבר?", title:"�
    SAY(t,.3,"למה זה אותו דבר? בשבר, ביחס ובמשוואה עושים אותה פעולה על שני הצדדים. לכן הצורה משתנה, והערך נשאר. צמצום והרחבה, זה בדיוק לשמור על שוויון.");
  }};
 
-const STEPS = [T_IDEA].concat(TOPIC.ladder.map(([p,i])=>POOLS[p][i])).concat([T_BACK,T_TRY,T_WHERE,T_WHY]);
+/* מושג לפני כלל: למה פותחים סוגריים (חוק הפילוג) — ממשי → ציורי → מופשט */
+const T_PILUG = {g:"★★ למה?", nm:"למה פותחים סוגריים?", title:"למה פותחים סוגריים? כי אי אפשר לחבר x ועוד 2", key:"3(x + 2) = 3x + 6", dur:18, cap:[[0,""]], note:"",
+ draw(t){ const o1=pop(t,.3), o2=pop(t,4), o3=pop(t,8), o4=pop(t,12.5);
+   M(330,85,[["3(",INK],["x",XC],[" + 2",NUM2],[")",INK]],40,{opacity:o1}); HC(330,125,"3 שקיות, ובכל שקית: x ועוד 2",{"font-size":23,opacity:o1});
+   [110,330,550].forEach((cx,k)=>{ const o=pop(t,1+k*.7); el("rect",{x:cx-85,y:145,width:170,height:70,rx:16,fill:"#F4F6F9",stroke:"var(--grid)","stroke-width":2,opacity:o});
+     el("rect",{x:cx-70,y:157,width:62,height:46,rx:8,fill:"#FFF4E0",stroke:XC,"stroke-width":2,opacity:o}); M(cx-39,190,[["x",XC]],32,{opacity:o}); M(cx+38,190,[["+ 2",NUM2]],32,{opacity:o}); });
+   if(t>=4){ M(330,270,[["x",XC],[" + x + x",XC],["  +  ",INK],["2 + 2 + 2",NUM2]],34,{opacity:o2}); HC(330,305,"x עם x, מספר עם מספר",{"font-size":23,opacity:o2}); }
+   if(t>=8){ M(330,355,[["3(x + 2) = ",INK],["3x",XC],[" + 6",NUM2]],40,{opacity:o3}); }
+   if(t>=12.5){ el("rect",{x:40,y:395,width:600,height:90,rx:14,fill:"#FDF2F1",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o4});
+     HR(620,428,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o4}); M(330,428,[["3(x + 2) = 3x + 2",OPC]],28,{opacity:o4});
+     HC(340,465,"שכחו לכפול גם את 2 — בכל שקית יש 2",{"font-size":22,opacity:o4}); }
+   HR(940,90,"למה?",{"font-size":29,"font-weight":700,opacity:o1}); HR(940,135,"x ו־2 הם לא איברים",{"font-size":25,opacity:o1}); HR(940,175,"דומים — אי אפשר",{"font-size":25,opacity:o1}); HR(940,215,"לחבר אותם ל־2x.",{"font-size":25,opacity:o1});
+   if(t>=8){ HR(940,270,"לכן כל אחד מהם",{"font-size":25,opacity:o3}); HR(940,310,"נכפל ב־3:",{"font-size":25,opacity:o3}); HR(940,350,"זה חוק הפילוג.",{"font-size":25,"font-weight":700,opacity:o3}); }
+   if(t>=10){ const o=pop(t,10); HR(940,405,"דרך נוספת: מחלקים",{"font-size":23,fill:OK,opacity:o}); HR(940,440,"את שני האגפים ב־3",{"font-size":23,fill:OK,opacity:o}); HR(940,475,"גם זה: שומרים על שוויון",{"font-size":23,fill:OK,opacity:o}); }
+   SAY(t,.3,"למה פותחים סוגריים? כי אי אפשר לחבר x ועוד 2. הם לא איברים דומים. יש 3 שקיות, ובכל שקית x ועוד 2. ביחד: 3x ועוד 6.");
+ }};
+const NUM2="var(--opt)";
+const CONCEPT = {pilug: T_PILUG};
+
+const STEPS = [T_IDEA].concat(TOPIC.ladder.map(([p,i])=>p==='@'?CONCEPT[i]:POOLS[p][i])).concat([T_BACK,T_TRY,T_WHERE,T_FRAC,T_WHY]);
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.]*[0-9xyma-zA-Z²³½¼)✓]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
