@@ -6,7 +6,7 @@
 
 - `template.html` – נגן (מהתוסף Tweenkit animation-html), מתורגם לעברית ע"י `tr.py`.
 - `common.js` – עזרים משותפים: `solve(t, lines)` לשורות פתרון עם "=" מיושר, פעולה בצד, כרטיס מה עשינו/למה; `M()` ביטוי צבעוני; `HC()` טקסט עברי; `arcs()` קשתות פילוג.
-- `steps.js` משוואות · `steps_ratio.js` יחס ויחס הפוך · `steps_pyth.js` פיתגורס · `steps_slope.js` שיפוע · `steps_neg.js` מינוס ועוד מינוס (ז׳) · `steps_stat.js` דיאגרמת עמודות (שאלות 5, 14) · `steps_eqas.js` משוואות בחיבור וחיסור (5 תרגילים מדף) · `steps_func.js` מה זו פונקציה – סיפור המונית, קדימה ואחורה (`python3 build.py func` → boards/function-machine.html).
+- `steps.js` משוואות · `steps_ratio.js` יחס ויחס הפוך · `steps_pyth.js` פיתגורס · `steps_slope.js` שיפוע · `steps_neg.js` מינוס ועוד מינוס (ז׳) · `steps_stat.js` דיאגרמת עמודות (שאלות 5, 14) · `steps_freq.js` שכיחות, שכיח ושכיחות יחסית (ח׳, משבצת 482–505) · `steps_eqas.js` משוואות בחיבור וחיסור (5 תרגילים מדף) · `steps_func.js` מה זו פונקציה – סיפור המונית, קדימה ואחורה (`python3 build.py func` → boards/function-machine.html).
 - בנייה: `python3 build.py` (משוואות) · `python3 build.py ratio` · `python3 build.py pyth` → מעתיקים לתיקייה `boards/`.
 - נושא חדש: קובץ steps חדש באותו מבנה + שורה ב־TT בתוך build.py. עברית ומתמטיקה: מתמטיקה תמיד LTR (`M`), בכיתובים `wrapMath` עוטף אוטומטית.
 
