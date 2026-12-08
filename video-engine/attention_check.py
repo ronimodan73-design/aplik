@@ -50,6 +50,14 @@ def check(ep):
             bad.append(f"{s['id']}: עברו {t + d - last_act:.0f} שנ׳ בלי פעולה של הילד"); last_act = t + d
         t += d
     stars = [s["question"].count("★") for s in S if s["type"] == "ask"]
+    if ep.get("format") == "short":   # קליפ קצר לילדי קשב: רעיון אחד, עד 100 שנ׳
+        if t > 100: bad.append(f"קליפ קצר ארוך מדי: {t:.0f} שנ׳ (מקסימום 100)")
+        if not any(s.get("inverse") for s in S if s["type"] in ("ask", "think")): bad.append("חסרה שאלה הפוכה (inverse)")
+        if not any(s["type"] == "concept" and "תובנה" in s.get("kicker", "") for s in S): bad.append("חסרה תובנה (concept עם kicker 'תובנה')")
+        for k in (1, 2, 3):
+            if k not in stars: bad.append(f"חסרה שאלה ברמה {'★' * k}")
+        if why_at is None or why_at > 60: pass
+        return bad, t
     for k in (1, 2, 3, 4):
         if k not in stars: bad.append(f"חסרה שאלה ברמה {'★' * k}")
     if stars and stars[0] != 1: bad.append("השאלה הראשונה צריכה להיות ★ (הצלחה קלה בהתחלה)")

@@ -108,7 +108,7 @@ def equation(p):
     n = len(p["lines"])
     return head(css) + _bg(p) + f"""<div class="title">{heb(p.get('title',''))}</div><div class="wrap">{rows}</div>
 <script>{COMMON_JS}
-const N={n},T=1.7;window.NATURAL=0.6+N*T+1.6;
+document.querySelectorAll('.eq').forEach(e=>{{let f=120;e.style.whiteSpace='nowrap';while(e.scrollWidth>e.parentElement.clientWidth&&f>56){{f-=4;e.style.fontSize=f+'px'}}}});const N={n},T=1.7;window.NATURAL=0.6+N*T+1.6;
 window.EVENTS=[...Array(N).keys()].map(i=>[0.6+i*T,'pop']).concat([[0.6+N*T,'ding']]);
 window.draw=function(t){{for(let i=0;i<N;i++){{const t0=0.6+i*T,e=document.getElementById('e'+i);
  e.style.clipPath=`inset(0 ${{100*(1-ease((t-t0)/0.8))}}% 0 0)`;
