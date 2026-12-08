@@ -853,5 +853,5 @@ function edPanelPage(){
   var _g=go; go=function(i){ if(window.speechSynthesis) speechSynthesis.cancel(); wait=false; last=""; _g(i); };
 })();
 </script>
-<script>(function(){const f=()=>{const h=document.querySelector(".shead");if(!h)return;const x=Math.max(0,h.getBoundingClientRect().height-40);document.documentElement.style.setProperty("--hx",x+"px");};new ResizeObserver(f).observe(document.querySelector(".shead"));f();})();</script></body>
+<script>(function(){const f=()=>{const h=document.querySelector(".shead");if(!h)return;const x=Math.max(0,h.offsetHeight-40);document.documentElement.style.setProperty("--hx",x+"px");};new ResizeObserver(f).observe(document.querySelector(".shead"));f();})();</script><style>@media (max-width:760px) and (orientation:portrait){.scroll{align-items:flex-start!important}svg#svg{width:100%!important;flex:1 1 auto!important;height:calc(100vw - 58px - var(--hx,0px))!important}}</style></body>
 </html>

@@ -41,7 +41,8 @@ SHOW_NOA=False  # רוני 8.12.2026: הדמות העומדת לא מוסיפה 
 s=s.replace('<g id="fg"></g></svg></div>','<g id="fg"></g></svg>'+('<div id="ava" title="נועה מסבירה (לחיצה = להקטין)"><img alt="נועה" src="data:image/webp;base64,'+NOA+'"><i class="spark"></i></div>' if SHOW_NOA else '')+'</div><div id="sub" aria-live="polite"></div>',1)
 assert ('id="ava"' in s) or not SHOW_NOA
 s=s.replace('</body>',open('voice.js').read()+'</body>',1)
-s=s.replace('</body>','<script>(function(){const f=()=>{const h=document.querySelector(".shead");if(!h)return;const x=Math.max(0,h.getBoundingClientRect().height-40);document.documentElement.style.setProperty("--hx",x+"px");};new ResizeObserver(f).observe(document.querySelector(".shead"));f();})();</script></body>',1)
+s=s.replace('</body>','<script>(function(){const f=()=>{const h=document.querySelector(".shead");if(!h)return;const x=Math.max(0,h.offsetHeight-40);document.documentElement.style.setProperty("--hx",x+"px");};new ResizeObserver(f).observe(document.querySelector(".shead"));f();})();</script></body>',1)
+s=s.replace('</body>','<style>@media (max-width:760px) and (orientation:portrait){.scroll{align-items:flex-start!important}svg#svg{width:100%!important;flex:1 1 auto!important;height:calc(100vw - 58px - var(--hx,0px))!important}}</style></body>',1)  # טלפון לאורך: הלוח בגודל המסך המסובב
 OUT=TT[3]
 if os.path.exists(OUT):
     m=re.search(r'<script id="edits" type="application/json">.*?</script>',open(OUT,encoding='utf-8').read(),re.S)
