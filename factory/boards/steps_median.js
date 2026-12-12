@@ -10,16 +10,16 @@ function card(t,cards){ let c=null; cards.forEach(k=>{ if(t>=k[0]) c=k; });
     const rtl=/[א-ת]/.test(l), e=wr(HC(800,y,l,{"font-size":fs,"font-weight":fw}),u,rtl); chalk(e,u,rtl); }); }
 function talk(t,t0,txt){ if(t<t0) return; const o=pop(t,t0); (window.__say=window.__say||[]).push(txt);
   el("rect",{x:40,y:382,width:600,height:66,rx:20,fill:"#EAF4FF",stroke:"var(--opt)","stroke-width":3,opacity:o});
-  HR(615,408,"🗣 אומרים בקול:",{"font-size":19,"font-weight":700,fill:"var(--opt)",opacity:o});
-  HC(340,436,txt,{"font-size":27,"font-weight":700,opacity:pop(t,t0+.3)}); }
+  HR(615,408,"🗣 אומרים בקול:",{"font-size":window.__P?24:19,"font-family":window.__P?"Assistant,Rubik,Arial":null,"font-weight":700,fill:"var(--opt)",opacity:o});
+  HC(340,438,txt,{"font-size":window.__P?31:27,"font-weight":700,opacity:pop(t,t0+.3)}); }
 function crack(t,t0,rows){ rows.forEach(([q,a,c],k)=>{ const tk=t0+k*1.2; if(t<tk) return; const o=pop(t,tk), y=72+k*46;
-    HR(615,y,q,{"font-size":25,"font-weight":700,fill:MU,opacity:o}); HR(400,y,a,{"font-size":27,"font-weight":700,fill:c||INK,opacity:o}); }); }
+    HR(615,y,q,{"font-size":window.__P?29:25,"font-weight":700,fill:MU,opacity:o}); HR(400,y,a,{"font-size":window.__P?30:27,"font-weight":700,fill:c||INK,opacity:o}); }); }
 function mineB(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
   el("rect",{x:40,y:298,width:600,height:76,rx:14,fill:"rgba(217,59,48,.05)",stroke:"var(--bad)","stroke-width":2,"stroke-dasharray":"10 6",opacity:o});
-  HR(615,328,"⚠ המוקש:",{"font-size":22,"font-weight":700,fill:"var(--bad)",opacity:o});
+  HR(615,328,"⚠ המוקש:",{"font-size":window.__P?26:22,"font-weight":700,fill:"var(--bad)",opacity:o});
   const w=/[א-ת]/.test(wrong)?HC(300,328,wrong,{"font-size":24,"font-weight":700,fill:"var(--bad)",opacity:o}):M(300,328,[[wrong,"var(--bad)"]],26,{opacity:o});
   if(t>t0+.8&&w&&w.getBBox){ const b=w.getBBox(), u=E(t,t0+.8,t0+1.4); el("line",{x1:b.x,y1:b.y+b.height/2,x2:b.x+b.width*u,y2:b.y+b.height/2,stroke:"var(--bad)","stroke-width":3}); }
-  HR(615,362,why,{"font-size":22,fill:INK,opacity:pop(t,t0+1)}); }
+  HR(615,364,why,{"font-size":window.__P?27:22,"font-family":window.__P?"Assistant,Rubik,Arial":null,fill:INK,opacity:pop(t,t0+1)}); }
 
 /* שורת כרטיסי מספרים (משמאל לימין, כמו במודל). x מרכז הכרטיס ה־i */
 const TW=62, TG=8;
