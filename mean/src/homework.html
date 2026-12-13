@@ -43,6 +43,7 @@ table{width:100%;border-collapse:collapse;font-size:18px}td,th{border-bottom:1px
 <div class="app"><div id="main"></div><div class="foot">ערכה: רוני מודן · שחקים</div></div>
 <script>
 /* ===== הגדרות ===== */
+if(!window.charSVG)window.charSVG=function(){return ''};
 var TOPIC='ממוצע';
 var SHEET_URL=''; /* כתובת Apps Script לשליחת תוצאות לגיליון (ריק = לא נשלח) */
 var Q=new URLSearchParams(location.search), MODE=Q.get('m')==='quiz'?'quiz':(Q.get('teacher')==='1'?'teacher':'hw'), KEY=(Q.get('k')||'mean1').slice(0,20);
@@ -65,9 +66,9 @@ var GEN={
   function(){var n=pick([3,4,5]),m=ri(4,15),a=listWithMean(n,m,1,25);return {t:'מה הממוצע של '+L(a)+'?',type:'num',a:m,
     h:'מחברים את כל המספרים ('+M(String(sum(a)))+') ומחלקים בכמה מספרים יש.',w:M(a.join(' + ')+' = '+sum(a))+' , '+M(sum(a)+' : '+n+' = '+m)}},
   function(){var m,a=null;while(!a){m=ri(3,9);var x=ri(2,16),y=ri(2,16),z=4*m-x-y;if(z>=1&&z<=20&&x!==y&&z!==x&&z!==y)a=shuffle([0,x,y,z])}
-    return {t:'💣 נבו קיבל בארבעה מבחני פתע את הציונים '+L(a)+'. מה הממוצע שלו?',type:'num',a:m,
-    h:'גם 0 הוא ציון! כמה מספרים יש ברשימה?',w:M(sum(a)+' : 4 = '+m)+'. מחלקים ב־4, כי גם ה־0 נספר.'}},
-  function(){var m=ri(5,12),a=listWithMean(3,m,1,22);var s=sum(a);var opts=shuffle([String(m),String(s),fmt(s/2)]);return {t:'נועה, נבו וגל אספו '+L(a)+' בקבוקים למיחזור. כמה בקבוקים יקבל כל אחד אם יחלקו שווה בשווה?',type:'ch',opts:opts,a:opts.indexOf(String(m)),
+    return {t:'💣 נבו צבר בארבעה משחקים את הנקודות '+L(a)+'. מה הממוצע שלו?',type:'num',a:m,
+    h:'גם 0 הוא תוצאה! כמה מספרים יש ברשימה?',w:M(sum(a)+' : 4 = '+m)+'. מחלקים ב־4, כי גם ה־0 נספר.'}},
+  function(){var m=ri(5,12),a=listWithMean(3,m,1,22);var s=sum(a);var opts=shuffle([String(m),String(s),fmt(s/2)]);return {t:'נועה אספה '+M(String(a[0]))+' בקבוקים למיחזור, נבו '+M(String(a[1]))+' וגל '+M(String(a[2]))+'. כמה בקבוקים יקבל כל אחד אם יחלקו שווה בשווה?',type:'ch',opts:opts,a:opts.indexOf(String(m)),
     h:'חלוקה שווה בשווה = ממוצע. מחברים ומחלקים ב־3.',w:M(s+' : 3 = '+m)}}
  ],
  2:[
@@ -75,14 +76,13 @@ var GEN={
     h:'אם מחלקים שווה בשווה, לכל אחד יש '+m+'. כמה יש לכולם ביחד?',w:'הסכום = ממוצע · כמה מספרים: '+M(m+' · '+n+' = '+n*m)}},
   function(){var m=ri(5,12),a=listWithMean(3,m,1,24),miss=a[2],k=a.slice(0,2);return {t:'הממוצע של '+L(k.concat(['?']))+' הוא '+m+'. מה המספר החסר?',type:'num',a:miss,
     h:'כמה צריך להיות הסכום של 3 המספרים? '+M(m+' · 3')+'.',w:'הסכום הוא '+M(m+' · 3 = '+3*m)+'. כבר יש '+M(k[0]+' + '+k[1]+' = '+(k[0]+k[1]))+', לכן חסר '+M(3*m+' − '+(k[0]+k[1])+' = '+miss)+'.'}},
-  function(){var a=[ri(2,5),ri(6,9),ri(11,16)];var mn=a[0],mx=a[2];var bad=mx+ri(1,5);var opts=shuffle(['כן, הממוצע יכול להיות גדול מכל המספרים','לא, הממוצע תמיד בין המספר הקטן לגדול','רק אם יש 0 ברשימה']);
+  function(){var a;do{a=[ri(2,5),ri(6,9),ri(11,16)]}while(sum(a)%3);var mn=a[0],mx=a[2];var bad=mx+ri(1,5);var opts=shuffle(['כן, הממוצע יכול להיות גדול מכל המספרים','לא, הממוצע תמיד בין המספר הקטן לגדול','רק אם יש 0 ברשימה']);
     return {t:'גל טוען שהממוצע של '+L(a)+' הוא '+bad+'. זה אפשרי?',type:'ch',opts:opts,a:opts.indexOf('לא, הממוצע תמיד בין המספר הקטן לגדול'),
     h:'חשבו על חלוקה שווה: האם אפשר שלכל אחד יהיה יותר ממה שהיה לגדול ביותר?',w:'בחלוקה שווה הגדול נותן לקטנים. לכן הממוצע תמיד בין '+mn+' ל־'+mx+'. הממוצע האמיתי: '+M(sum(a)+' : 3 = '+fmt(sum(a)/3))+'.'}},
-  function(){var w=ri(4,6),base=pick([5000,6000,7000]),boss=base*w+pick([20000,25000,30000]);var all=[];for(var i=0;i<w;i++)all.push(base);all.push(boss);
-    var tot=sum(all),n=all.length;if(tot%n){boss+=n-tot%n;all[all.length-1]=boss;tot=sum(all)}var mean=tot/n;
-    var opts=shuffle(['השכר הממוצע: '+mean.toLocaleString('en-US')+' ₪','השכר שבאמצע (החציון): '+base.toLocaleString('en-US')+' ₪']);
-    return {t:'בעסק קטן '+w+' עובדים מרוויחים '+M(base.toLocaleString('en-US')+' ₪')+' והמנהל '+M(boss.toLocaleString('en-US')+' ₪')+'. איזה מספר מתאר טוב יותר כמה מרוויח <b>עובד רגיל</b>?',type:'ch',opts:opts,a:opts.indexOf('השכר שבאמצע (החציון): '+base.toLocaleString('en-US')+' ₪'),
-    h:'כמה עובדים באמת מרוויחים את השכר הממוצע?',w:'הממוצע הוא '+M(mean.toLocaleString('en-US'))+' כי משכורת אחת גבוהה משכה אותו. אף עובד רגיל לא מרוויח אותו. לכן בחדשות בודקים גם את השכר החציוני.'}}
+  function(){var w=ri(4,6),base=pick([5000,6000,7000]),k=ri(3,6),boss=base+(w+1)*k*1000,mean=base+k*1000;
+    var opts=shuffle(['השכר הממוצע: '+mean.toLocaleString('en-US')+' ₪','השכר של רוב העובדים: '+base.toLocaleString('en-US')+' ₪']);
+    return {t:'בעסק קטן '+w+' עובדים מרוויחים '+M(base.toLocaleString('en-US')+' ₪')+' והמנהל '+M(boss.toLocaleString('en-US')+' ₪')+'. איזה מספר מתאר טוב יותר כמה מרוויח <b>עובד רגיל</b>?',type:'ch',opts:opts,a:opts.indexOf('השכר של רוב העובדים: '+base.toLocaleString('en-US')+' ₪'),
+    h:'כמה עובדים באמת מרוויחים את השכר הממוצע?',w:'הממוצע הוא '+M(mean.toLocaleString('en-US'))+' כי משכורת אחת גבוהה משכה אותו. אף עובד רגיל לא מרוויח אותו. לכן בחדשות בודקים גם את השכר שבאמצע (השכר החציוני).'}}
  ],
  3:[
   function(){var m=ri(5,10),a=listWithMean(3,m,1,20),kind=pick(['down','up','same','zero']),v=kind==='down'?ri(1,m-1):kind==='up'?ri(m+1,m+8):kind==='same'?m:0;
@@ -101,7 +101,7 @@ var S={name:'',set:[],i:0,score:[],tries:0,start:0};
 var LVN={1:'★ רמה 1: לחשב',2:'★★ רמה 2: להבין',3:'★★★ רמה 3: לחשוב'};
 function storeKey(){return 'hw_'+KEY+'_'+S.name}
 function home(){
- if(MODE==='teacher')return teacher();
+ if(MODE==='teacher'){var own=false;try{own=!!localStorage.getItem('roniOwner')}catch(e){}if(!own){$('#main').innerHTML='<h1>הדף הזה מיועד למורה בלבד</h1>';return}return teacher()}
  var quiz=MODE==='quiz';
  $('#main').innerHTML='<div class="chars">'+charSVG('noa',{size:140,magic:false})+charSVG('nevo',{size:140,magic:false})+'</div>'+
  '<h1>'+(quiz?'בוחן קצר · ממוצע':'שיעורי בית · ממוצע')+'</h1><div class="sub">'+(quiz?'6 שאלות, 2 בכל רמה. אין זמן ואין לחץ.':'9 תרגילים, 3 בכל רמה. לכל אחד יש מספרים משלו.')+'</div>'+
@@ -127,14 +127,14 @@ function ask(){if(S.i>=S.set.length)return done();var q=S.set[S.i];S.tries=0;
   else{if(sel<0){$('#fb').className='fb hint';$('#fb').textContent='בחרו תשובה 🙂';return}ok=sel===q.a}
   var fb=$('#fb');
   if(ok){var pts=S.tries===0?1:.5;fb.className='fb good';fb.innerHTML='✅ נכון! '+q.w;finish(pts)}
-  else{S.tries++;if(S.tries===1){fb.className='fb hint';fb.innerHTML='💡 עוד לא. רמז: '+q.h}
+  else{S.tries++;if(q.type==='ch'){var w=document.querySelector('.opt.sel');if(w){w.disabled=true;w.classList.remove('sel');w.style.opacity=.45}sel=-1}if(S.tries===1){fb.className='fb hint';fb.innerHTML='💡 עוד לא. רמז: '+q.h}
    else{fb.className='fb bad';fb.innerHTML='🙂 לא נורא, זה חלק מהלמידה. התשובה: '+M(q.type==='num'?fmt(q.a):'')+(q.type==='ch'?'<b>'+q.opts[q.a]+'</b>':'')+'<br>'+q.w;finish(0)}}};
 }
 function finish(pts){S.score.push(pts);if(MODE==='hw'){try{localStorage.setItem(storeKey(),JSON.stringify({score:S.score,start:S.start}))}catch(e){}}
  var b=$('#chk');b.textContent=S.i+1<S.set.length?'הבא ←':'לסיום';b.onclick=function(){S.i++;ask()};
  [].forEach.call(document.querySelectorAll('.opt,#ans'),function(x){x.disabled=true})}
 function lvScore(lv){var s=0;S.set.forEach(function(q,k){if(q.lv===lv)s+=S.score[k]||0});return s}
-function code(){var t=S.name+'|'+KEY+'|'+S.score.join(',');return hash(t).toString(36).toUpperCase().slice(0,4)}
+function code(){var t=S.name+'|'+KEY+'|'+S.score.join(',');return hash(t).toString(36).toUpperCase().slice(0,5)}
 function done(){var tot=S.score.reduce(function(a,b){return a+b},0),n=S.set.length,per=n/3;
  var d=new Date(),when=d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
  var line=[1,2,3].map(function(l){return '★'.repeat(l)+' '+fmt(lvScore(l))+'/'+per}).join(' · ');
@@ -156,7 +156,7 @@ function teacher(){$('#main').innerHTML='<h1>מצב מורה · ממוצע</h1><
  $('#tg').onclick=function(){var n=($('#tn').value||'').trim().replace(/\s+/g,' ');if(!n)return;var set=makeSet(hash(n.toLowerCase()+'|'+KEY),3);
   var h='<table><tr><th>#</th><th>תרגיל</th><th>תשובה</th></tr>';set.forEach(function(q,k){h+='<tr><td>'+(k+1)+' '+'★'.repeat(q.lv)+'</td><td>'+q.t+'</td><td>'+(q.type==='num'?M(fmt(q.a)):q.opts[q.a])+'</td></tr>'});h+='</table>';
   var c=($('#tk').value||'').trim().toUpperCase();if(c){var ok=false,found='';var vals=[0,.5,1];var tries=0;
-   (function rec(arr){if(ok||arr.length===set.length){if(!ok&&arr.length===set.length){if(hash(n+'|'+KEY+'|'+arr.join(',')).toString(36).toUpperCase().slice(0,4)===c){ok=true;found=arr.reduce(function(a,b){return a+b},0)}}return}for(var i=0;i<3&&!ok;i++)rec(arr.concat([vals[i]]))})([]);
+   (function rec(arr){if(ok||arr.length===set.length){if(!ok&&arr.length===set.length){if(hash(n+'|'+KEY+'|'+arr.join(',')).toString(36).toUpperCase().slice(0,5)===c){ok=true;found=arr.reduce(function(a,b){return a+b},0)}}return}for(var i=0;i<3&&!ok;i++)rec(arr.concat([vals[i]]))})([]);
    h='<div class="res">'+(ok?'✅ הקוד תקין. הציון: <b>'+fmt(found)+' מתוך '+set.length+'</b>':'❌ הקוד לא מתאים לשם הזה')+'</div>'+h}
   $('#tout').innerHTML=h};}
 home();
