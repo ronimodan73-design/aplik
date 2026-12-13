@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<!--EXPIRE-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141a46">
+<title>איי האיזון · מתי הממוצע משקר?</title>
+<!--FONTS-->
+<!--CHARS-->
+<style>
+:root{--ink:#f6f0e2;--mute:#c8c2e4;--gold:#f5c96a;--gold2:#ffe3a3;--teal:#5fd6c8;--panel:rgba(18,22,58,.84);--panel2:rgba(36,42,92,.92);--line:rgba(255,255,255,.15);--ok:#86e3a8;--bad:#ffa08e;--c0:#ff8fb1;--c1:#7ee08a;--c2:#7cc4ff;--c3:#ffc46b;--c4:#b49cff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Rubik','Heebo',Arial,sans-serif;font-size:20px;line-height:1.5;color:var(--ink);background:linear-gradient(180deg,#121741 0%,#1b2560 38%,#1c4f6b 74%,#1f6a72 100%);overflow:hidden;-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+#app{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+#screens{position:relative;flex:1;min-height:0}
+.screen{position:absolute;top:0;left:0;right:0;bottom:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+#credit{flex:none;text-align:center;font-size:16px;color:var(--mute);padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:rgba(8,10,30,.55);letter-spacing:.2px}
+.btn{font-weight:600;font-size:21px;min-height:54px;padding:10px 24px;border-radius:16px;border:1.5px solid rgba(255,227,163,.7);background:linear-gradient(180deg,#f9d98d,#e3a94b);color:#2a1c06;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.choice:focus-visible,.tower:focus-visible,.bar:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.m{unicode-bidi:isolate;font-weight:600;letter-spacing:.3px}
+.formula{direction:ltr;text-align:center;font-size:24px;font-weight:700;margin:10px 0;line-height:1.6}
+.formula.big{font-size:30px}
+.k0{color:var(--c0)}.k1{color:var(--c1)}.k2{color:var(--c2)}.k3{color:var(--c3)}.k4{color:var(--c4)}.kg{color:var(--gold)}
+.sub{color:var(--mute);font-size:20px;margin:6px 0}
+.kicker{font-size:17px;font-weight:700;color:var(--teal);letter-spacing:.5px;margin:2px 0 4px}
+.q{font-size:26px;font-weight:600;line-height:1.45;margin:6px 0 4px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.choice{display:block;width:100%;text-align:right;font-size:22px;min-height:58px;padding:12px 18px;margin:10px 0;border-radius:16px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s}
+.choice:active{background:rgba(255,255,255,.14)}
+.choice.good{border-color:var(--ok);background:rgba(134,227,168,.2)}
+.choice.bad{border-color:var(--bad);background:rgba(255,160,142,.1);opacity:.7}
+.choice.show{border-color:var(--ok);border-style:dashed}
+.choice[disabled]{cursor:default}
+.trap{display:inline-block;background:rgba(255,160,142,.16);border:1px solid var(--bad);color:#ffd3c9;border-radius:999px;padding:2px 14px;font-size:18px;font-weight:600;margin-bottom:4px}
+.bub{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0;animation:fadeUp .45s ease both}
+.bub.ok{border-color:var(--ok)}.bub.hint{border-color:var(--gold)}.bub.exp{border-color:var(--teal)}.bub.wizb{border-color:#a98cff;background:rgba(60,36,120,.85)}
+.bub .face{flex:none;width:52px;height:60px;border-radius:14px;background:rgba(255,255,255,.09);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.bub .bt{flex:1;min-width:0}
+.bub .who{font-weight:700;color:var(--gold);font-size:17px;margin-bottom:2px}
+.bub.wizb .who{color:#cbb8ff}
+.insight{border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(245,201,106,.18),rgba(95,214,200,.1));border-radius:20px;padding:16px 18px;font-size:23px;font-weight:600;text-align:center;margin:14px 0;box-shadow:0 0 30px rgba(245,201,106,.12)}
+.insight small{display:block;font-size:16px;color:var(--gold2);letter-spacing:1px;margin-bottom:4px}
+.pic{display:flex;justify-content:center;margin:8px 0}
+.svt{font-family:'Rubik','Heebo',Arial,sans-serif;font-size:15px;font-weight:600;fill:#f1e6c8}
+.svt.g{fill:var(--gold)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes floaty{50%{transform:translateY(-5px)}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes drift{to{transform:translateX(-60px)}}
+@keyframes dropin{from{transform:translateY(-16px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes glowp{50%{filter:drop-shadow(0 0 14px rgba(255,227,163,.9))}}
+@keyframes sway{50%{transform:rotate(2deg)}}
+/* ---------- intro ---------- */
+#scr-intro{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.intro{max-width:640px;margin:0 auto;padding:22px 18px 30px;text-align:center}
+.intro h1{font-size:40px;margin:6px 0 0;font-weight:800;color:var(--gold2);text-shadow:0 0 24px rgba(245,201,106,.35)}
+.intro .tag{font-size:24px;color:var(--teal);font-weight:600;margin:2px 0 12px}
+.intro .story{font-size:20px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;text-align:right}
+.pick{display:flex;gap:12px;justify-content:center;margin:16px 0 8px}
+.pcard{flex:1;max-width:240px;background:rgba(255,255,255,.06);border:2px solid var(--line);border-radius:20px;padding:10px 8px 14px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:border-color .3s,background .3s}
+.pcard b{font-size:26px}
+.pcard span{font-size:17px;color:var(--mute);line-height:1.35}
+.pcard.sel{border-color:var(--gold);background:rgba(245,201,106,.13);box-shadow:0 0 26px rgba(245,201,106,.2)}
+.linkbtn{background:none;border:0;color:var(--mute);font-size:18px;text-decoration:underline;padding:12px;min-height:48px;cursor:pointer}
+/* ---------- map ---------- */
+.hud{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+.hud .ttl{font-weight:800;font-size:22px;color:var(--gold2);line-height:1.15}
+.hud .ttl small{display:block;font-size:15px;color:var(--teal);font-weight:600}
+.hud .hr{display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:20px;min-height:48px}
+.icon{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;cursor:pointer;padding:0}
+#mapview{position:relative;flex:1;min-height:0;overflow:hidden}
+#mapview .sun{position:absolute;top:-120px;left:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.35),rgba(255,214,140,.08) 45%,transparent 70%);pointer-events:none}
+.layer{position:absolute;top:0;left:0;height:100%;will-change:transform;pointer-events:none}
+.layer svg{display:block;height:100%}
+.tw1{animation:twinkle 7s ease-in-out infinite}.tw2{animation:twinkle 9s ease-in-out infinite 2s}
+.cl{animation:drift 40s ease-in-out infinite alternate}
+#world{position:absolute;top:0;left:0;transform-origin:0 0}
+#world .isles{position:absolute;top:0;left:0;display:block}
+.isl{cursor:pointer}
+.isl.locked{opacity:.5}
+.gemf{animation:floaty 5s ease-in-out infinite}
+.ilab{position:absolute;width:190px;text-align:center;font-size:17px;color:var(--mute);line-height:1.25;pointer-events:none}
+.ilab b{display:block;font-size:21px;color:var(--ink)}
+.ilab.locked b{color:var(--mute)}
+.ilab .ok{color:var(--ok);font-weight:700}
+#hero{position:absolute;width:65px;height:130px;z-index:3;pointer-events:none}
+#hero .flip{width:100%;height:100%}
+#hero svg{display:block;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,227,163,.35))}
+.ctrl{flex:none;padding:8px 12px 10px;background:linear-gradient(180deg,transparent,rgba(8,10,30,.55))}
+.ctrl .stn{text-align:center;font-size:21px;font-weight:700;margin-bottom:6px}
+.ctrl .stn small{display:block;font-size:16px;color:var(--teal);font-weight:600}
+.ctrl .got{color:var(--ok);font-size:17px}
+.ctrl .crow{display:flex;align-items:center;gap:12px;justify-content:center}
+.arrow{width:64px;height:64px;min-height:64px;padding:0;border-radius:50%;font-size:26px}
+.ctrl .enter{flex:1;max-width:300px}
+#toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold);border-radius:14px;padding:10px 16px;font-size:18px;z-index:9;max-width:92%;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none}
+#toast.on{opacity:1}
+/* ---------- station ---------- */
+.shead{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(8,10,30,.45);border-bottom:1px solid var(--line)}
+.shead .st{flex:1;min-width:0;font-weight:800;font-size:22px;line-height:1.15}
+.shead .st small{display:block;font-size:15px;color:var(--teal);font-weight:600}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dots i.on{background:var(--gold)}.dots i.cur{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+#stage{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 40px}
+#stage>div{max-width:680px;margin-left:auto;margin-right:auto}
+.scene{text-align:center}
+.duo{display:flex;justify-content:center;gap:26px;align-items:flex-end;margin:4px 0}
+.wizscene{display:flex;justify-content:center;margin-top:6px}
+.wizsvg .wzb{transform-origin:60px 190px;animation:sway 5s ease-in-out infinite}
+.wizscene.bye{transition:opacity 2s,transform 2s;opacity:0;transform:translateY(-30px)}
+/* towers */
+.twrap{position:relative;margin:10px auto 4px}
+.towers{display:flex;justify-content:center;gap:12px;align-items:stretch}
+.tower{flex:1;max-width:86px;border:0;background:rgba(255,255,255,.04);border-radius:14px 14px 10px 10px;padding:0 6px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;color:var(--ink);transition:background .25s}
+.tower.sel{background:rgba(245,201,106,.16)}
+.stack{display:flex;flex-direction:column-reverse;justify-content:flex-start}
+.blk{display:block;height:calc(var(--u) - 3px);margin-top:3px;border-radius:6px;width:100%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4);transition:transform .25s}
+.blk.lift{transform:translateY(-12px);box-shadow:0 0 14px rgba(255,227,163,.9),inset 0 2px 0 rgba(255,255,255,.5)}
+.blk.drop{animation:dropin .35s ease both}
+.tl{height:44px;line-height:44px;font-size:24px;font-weight:800;display:block}
+.tline{position:absolute;left:0;right:0;border-top:3px dashed var(--gold);pointer-events:none;transition:opacity .5s}
+.tline span{position:absolute;left:0;top:-30px;background:var(--gold);color:#2a1c06;font-weight:800;border-radius:8px;padding:0 8px;font-size:18px}
+.tinfo{text-align:center;font-size:20px;color:var(--mute)}
+.tinfo b{color:var(--ink)}
+.note{color:var(--gold2);text-align:center;font-size:18px;min-height:27px}
+/* anim */
+.anim{position:relative;width:320px;height:212px;margin:8px auto 0}
+.ab{position:absolute;top:0;left:0;width:22px;height:22px;border-radius:5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4);transition:transform .9s cubic-bezier(.45,.05,.55,.95)}
+.alab{position:absolute;top:196px;width:60px;margin-left:-30px;text-align:center;font-weight:800;font-size:20px;transition:opacity .5s}
+.cap{min-height:64px;text-align:center;font-size:21px}
+/* beam */
+.beamw,.lakew{display:flex;justify-content:center}
+.beam{width:100%;max-width:440px;height:auto;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.binfo{text-align:center;font-size:19px;color:var(--mute);min-height:58px}
+.binfo b{color:var(--ink)}
+.binfo .st{font-weight:700;color:var(--gold2)}
+.binfo .st.ok{color:var(--ok)}
+/* lake */
+.lake{width:100%;max-width:420px;height:auto}
+.legend{text-align:center;font-size:19px;color:var(--mute)}
+.legend b{color:#bdf6ff;font-size:22px}
+/* chart */
+.chart{margin:8px auto}
+.plot{position:relative;margin:0 4px}
+.bars{position:absolute;left:0;right:0;bottom:0;top:0;display:flex;gap:5px;align-items:flex-end}
+.bar{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--ink);height:100%;cursor:default}
+.tappable .bar{cursor:pointer}
+.bar i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#9fd7ff,#5d8fd8);transition:height 1.5s cubic-bezier(.45,.05,.55,.95),background .4s}
+.bar .bv{font-size:13px;font-weight:700;letter-spacing:-.3px;margin-bottom:2px;white-space:nowrap}
+.bar.low i{background:linear-gradient(180deg,#ffe3a3,#e3a94b)}
+.bar.hit i{background:linear-gradient(180deg,#ffb0a1,#e86b5a);box-shadow:0 0 16px rgba(255,160,142,.7)}
+.bar.miss i{opacity:.55}
+.tappable .bar i{outline:2px dashed rgba(255,255,255,.25);outline-offset:2px}
+.mline{position:absolute;left:0;right:0;border-top:3px dashed var(--gold);z-index:2;pointer-events:none;transition:bottom 1.5s cubic-bezier(.45,.05,.55,.95)}
+.mline span{position:absolute;left:0;bottom:3px;background:var(--gold);color:#2a1c06;font-weight:800;font-size:16px;border-radius:8px;padding:0 8px;direction:rtl;white-space:nowrap}
+.l100{position:absolute;left:0;right:0;border-top:2px dotted #bdf6ff;z-index:1;pointer-events:none;transition:bottom 1.5s}
+.l100 span{position:absolute;right:0;bottom:2px;color:#bdf6ff;font-size:15px;font-weight:700;direction:rtl}
+.xcap{text-align:center;color:var(--mute);font-size:17px;margin-top:4px}
+/* gems, modal */
+.gems{display:flex;justify-content:center;gap:6px;margin:10px 0}
+#modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,8,26,.72);display:none;align-items:center;justify-content:center;z-index:20;padding:18px}
+#modal.on{display:flex}
+.mcard{background:linear-gradient(180deg,#232a6a,#1a3e5e);border:1.5px solid var(--gold);border-radius:24px;padding:20px 18px;max-width:440px;width:100%;text-align:center;box-shadow:0 0 60px rgba(245,201,106,.25);animation:fadeUp .5s ease both;max-height:100%;overflow-y:auto}
+.mcard h2{font-size:26px;margin:6px 0;color:var(--gold2)}
+.gembig{display:flex;justify-content:center;animation:glowp 3s ease-in-out infinite}
+.stars{color:var(--gold);letter-spacing:2px}
+.floors{display:flex;justify-content:center}
+@media (max-height:520px){
+ .hud{padding-top:4px;padding-bottom:2px}.hud .ttl small{display:none}
+ .ctrl{padding:4px 12px 6px}.ctrl .stn{font-size:17px;margin-bottom:2px}.ctrl .stn small{display:inline;margin-left:6px}.arrow{width:54px;height:54px;min-height:54px}.ctrl .enter{min-height:50px}
+ .shead{padding-top:4px;padding-bottom:4px}
+}
+@media (min-width:900px){#stage{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f5c96a"/><stop offset="1" stop-color="#5fd6c8"/></linearGradient>
+  <radialGradient id="grass" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#7fe3c4"/><stop offset=".7" stop-color="#3aa592"/><stop offset="1" stop-color="#22706f"/></radialGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f8f"/><stop offset=".6" stop-color="#2a2c62"/><stop offset="1" stop-color="#1a1b45"/></linearGradient>
+  <radialGradient id="glowG"><stop offset="0" stop-color="#ffd98c" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cloudG"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d79a"/><stop offset="1" stop-color="#b9894a"/></linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe8ff"/><stop offset="1" stop-color="#1f5f8f"/></linearGradient>
+  <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b7b2d8"/><stop offset=".5" stop-color="#8e88bd"/><stop offset="1" stop-color="#6a6499"/></linearGradient>
+ </defs>
+</svg>
+<div id="app">
+ <div id="screens">
+  <!-- פתיחה -->
+  <section id="scr-intro" class="screen">
+   <div class="intro">
+    <div class="kicker">ערכת הממוצע · מסע</div>
+    <h1>איי האיזון</h1>
+    <div class="tag">מתי הממוצע משקר?</div>
+    <div class="story">באיי האיזון כל דבר מתחלק בהוגנות — עד שהקוסם השובב התחיל לעשות קסמים במספרים. בכל אי מחכה רעיון אחד על הממוצע וקריסטל אחד. אספו את כל 6 הקריסטלים — ותגלו מתי הממוצע "משקר".</div>
+    <div class="q" style="margin-top:16px">בחרו את הדמות שלכם</div>
+    <div class="pick" id="pick"></div>
+    <div class="row"><button class="btn" id="go" disabled>יוצאים לדרך</button></div>
+    <button class="linkbtn" id="reset" style="display:none">התחלת המסע מחדש</button>
+   </div>
+  </section>
+  <!-- מפה -->
+  <section id="scr-map" class="screen">
+   <div class="hud">
+    <div class="ttl">איי האיזון<small>מתי הממוצע משקר?</small></div>
+    <div class="hr">
+     <span class="pill" id="gemcount" aria-label="קריסטלים שנאספו"></span>
+     <button class="icon snd" aria-label="צלילים">🔈</button>
+     <button class="icon" id="home" aria-label="מסך הפתיחה">🏠</button>
+    </div>
+   </div>
+   <div id="mapview">
+    <div class="sun"></div>
+    <div class="layer" id="lyStars"></div>
+    <div class="layer" id="lyFar"></div>
+    <div class="layer" id="lyMid"></div>
+    <div id="world"><div id="isles"></div><div id="hero"><div class="flip"></div></div></div>
+    <div id="toast"></div>
+   </div>
+   <div class="ctrl">
+    <div class="stn" id="stname"></div>
+    <div class="crow" dir="ltr">
+     <button class="btn ghost arrow" id="next" aria-label="לתחנה הבאה">◀</button>
+     <button class="btn enter" id="enter">כניסה לתחנה</button>
+     <button class="btn ghost arrow" id="prev" aria-label="לתחנה הקודמת">▶</button>
+    </div>
+   </div>
+  </section>
+  <!-- תחנה -->
+  <section id="scr-station" class="screen">
+   <div class="shead">
+    <button class="icon" id="back" aria-label="חזרה למפה">🗺️</button>
+    <div class="st" id="sttitle"></div>
+    <div class="dots" id="dots"></div>
+    <button class="icon snd" aria-label="צלילים">🔈</button>
+   </div>
+   <div id="stage"></div>
+  </section>
+ </div>
+ <footer id="credit">ערכה: רוני מודן · שחקים</footer>
+</div>
+<div id="modal" role="dialog" aria-modal="true"><div class="mcard" id="mcard"></div></div>
+<noscript><p style="text-align:center;padding:20px">כדי לשחק צריך להפעיל JavaScript.</p></noscript>
+<script>
+(function(){
+'use strict';
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var $=function(s){return document.querySelector(s)};
+var COL=['#ff8fb1','#7ee08a','#7cc4ff','#ffc46b','#b49cff'];
+var NAME={noa:'נועה',nevo:'נבו',wiz:'הקוסם השובב'};
+var BIO={noa:'קעקוע π על פרק היד. לא מוותרת על אף חישוב.',nevo:'סימן Σ זוהר בכף היד. סופר הכול — גם אפסים.'};
+var STN=[
+ {n:'מגדלי ההוגנות',g:'קריסטל ההוגנות',ins:'הממוצע הוא הגובה שבו כולם שווים — אחרי שמחלקים בהוגנות.'},
+ {n:'שער החישוב',g:'קריסטל החישוב',ins:'ממוצע = סכום : כמות'},
+ {n:'גשר האיזון',g:'קריסטל האיזון',ins:'הממוצע הוא נקודת האיזון. הוא לא חייב להיות אחד המספרים — אבל תמיד נמצא בין הקטן ביותר לגדול ביותר.'},
+ {n:'אגם הגובה',g:'קריסטל המפלס',ins:'מוסיפים ערך קטן מהממוצע (גם 0!) — הממוצע יורד. ערך גדול מהממוצע — עולה. ערך ששווה לממוצע — לא משנה אותו.'},
+ {n:'המגדל ההפוך',g:'קריסטל ההיפוך',ins:'יודעים ממוצע וכמות? יודעים גם את הסכום: סכום = ממוצע · כמות.'},
+ {n:'מצודת הקוסם השובב',g:'קריסטל האמת',ins:'הממוצע לא שיקר — ערך קיצוני משך אותו.'}
+];
+
+/* ---------- שמירה ---------- */
+var KEY='roni-mean-islands-v1';
+var D={char:null,unlocked:0,gems:[0,0,0,0,0,0],pos:0,sound:false,done:false};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&typeof sv==='object'){for(var k in D)if(k in sv)D[k]=sv[k];}}catch(e){}
+if(!Array.isArray(D.gems)||D.gems.length!==6)D.gems=[0,0,0,0,0,0];
+D.unlocked=Math.max(0,Math.min(5,D.unlocked|0));D.pos=Math.max(0,Math.min(D.unlocked,D.pos|0));
+if(D.char!=='noa'&&D.char!=='nevo')D.char=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function partner(){return D.char==='nevo'?'noa':'nevo'}
+function gemsN(){return D.gems.reduce(function(a,b){return a+(b?1:0)},0)}
+
+/* ---------- עזרי טקסט ---------- */
+function fmt(x){var r=Math.round(x*100)/100;var s=String(r);if(Number.isInteger(r)&&Math.abs(r)>=1000)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s}
+function M(s){return '<span class="m" dir="ltr">'+s+'</span>'}
+function F(s,big){return '<div class="formula'+(big?' big':'')+'" dir="ltr">'+s+'</div>'}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function fx(a){return '('+a.map(function(v,i){return '<b class="k'+(i%5)+'">'+v+'</b>'}).join(' + ')+') : '+a.length}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rint(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+
+/* ---------- צלילים (כבויים כברירת מחדל) ---------- */
+var AC=null;
+function tone(kind){if(!D.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ var seq={ok:[[523,.12],[784,.2]],no:[[294,.22]],tap:[[660,.05]],gem:[[523,.12],[659,.12],[784,.12],[1047,.32]]}[kind]||[[440,.1]];
+ var t=AC.currentTime;seq.forEach(function(p){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=p[0];g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.06,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+p[1]+.18);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+p[1]+.22);t+=p[1]*.9})}catch(e){}}
+function sndUI(){document.querySelectorAll('.snd').forEach(function(b){b.textContent=D.sound?'🔊':'🔈';b.setAttribute('aria-label',D.sound?'צלילים פועלים — לחצו לכיבוי':'צלילים כבויים — לחצו להפעלה')})}
+document.querySelectorAll('.snd').forEach(function(b){b.onclick=function(){D.sound=!D.sound;save();sndUI();tone('ok')}});
+
+/* ---------- דמויות ---------- */
+(function(){var s=document.createElement('style');s.textContent=window.CHAR_CSS||'';document.head.appendChild(s)})();
+function chr(n,size,walk){return window.charSVG?window.charSVG(n,{size:size,walk:!!walk}):''}
+function face(n){
+ if(n==='wiz')return wizardSVG(170).replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/,'viewBox="32 4 58 64" width="52" height="58"');
+ return chr(n,120).replace(/viewBox="0 0 100 200" width="[\d.]+" height="[\d.]+"/,'viewBox="24 14 52 60" width="52" height="60"')}
+function wizardSVG(h){return '<svg class="wizsvg" viewBox="0 0 120 200" width="'+Math.round(h*.6)+'" height="'+h+'" role="img" aria-label="הקוסם השובב"><g class="wzb">'+
+ '<ellipse cx="60" cy="195" rx="34" ry="5" fill="rgba(0,0,0,.3)"/>'+
+ '<path d="M28 192 Q34 128 44 96 L76 96 Q86 128 92 192 Z" fill="#4b2f91"/>'+
+ '<path d="M44 96 L76 96 L72 112 L48 112 Z" fill="#3a2275"/>'+
+ '<g fill="#f5c96a"><circle cx="46" cy="142" r="1.8"/><circle cx="72" cy="128" r="1.5"/><circle cx="56" cy="170" r="2"/><circle cx="78" cy="176" r="1.6"/><circle cx="40" cy="180" r="1.4"/><path d="M64 146 l2 4 4 .6 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.6z"/></g>'+
+ '<path d="M44 100 Q26 118 30 140" stroke="#4b2f91" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="30" cy="143" r="6" fill="#e6b98f"/>'+
+ '<path d="M76 100 Q94 110 96 126" stroke="#4b2f91" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="96" cy="128" r="6" fill="#e6b98f"/>'+
+ '<line x1="94" y1="130" x2="112" y2="94" stroke="#7a4a26" stroke-width="3.5" stroke-linecap="round"/><circle cx="112" cy="93" r="10" fill="#ffe3a3" opacity=".25"/><circle cx="112" cy="93" r="4.5" fill="#ffe3a3"/>'+
+ '<ellipse cx="60" cy="80" rx="15" ry="17" fill="#e6b98f"/>'+
+ '<path d="M46 86 Q60 116 74 86 Q68 97 60 97 Q52 97 46 86Z" fill="#dcd6ec"/>'+
+ '<path d="M54 93 Q60 98 66 93" stroke="#7a3b3b" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+ '<path d="M48 89 Q54 83 60 88 Q66 83 72 89 Q66 92 60 90 Q54 92 48 89Z" fill="#cfc8e2"/>'+
+ '<circle cx="54" cy="78" r="5" fill="rgba(255,255,255,.15)" stroke="#2a2340" stroke-width="1.6"/><circle cx="66" cy="78" r="5" fill="rgba(255,255,255,.15)" stroke="#2a2340" stroke-width="1.6"/><line x1="59" y1="78" x2="61" y2="78" stroke="#2a2340" stroke-width="1.6"/>'+
+ '<circle cx="55" cy="78" r="1.7" fill="#2a2340"/><circle cx="67" cy="78" r="1.7" fill="#2a2340"/>'+
+ '<path d="M50 70 Q54 66 58 69 M62 70 Q66 65 70 68" stroke="#6b5a8a" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+ '<path d="M36 68 Q60 58 84 68 L82 73 Q60 65 38 73 Z" fill="#2f1d66"/>'+
+ '<path d="M42 66 Q50 32 62 16 Q70 5 86 8 Q73 12 71 22 Q74 44 78 66 Z" fill="#3a2a85"/>'+
+ '<path d="M44 60 Q60 55 77 60 L78 66 Q60 61 43 66Z" fill="#f5c96a"/>'+
+ '<path d="M60 36 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5z" fill="#ffe3a3"/>'+
+ '</g></svg>'}
+function gemSVG(h,on){var w=Math.round(h*40/48);return '<svg viewBox="0 0 40 48" width="'+w+'" height="'+h+'" aria-hidden="true"><path d="M20 2 L36 16 L20 46 L4 16 Z" fill="'+(on?'url(#gg)':'rgba(255,255,255,.06)')+'" stroke="'+(on?'rgba(255,255,255,.7)':'rgba(255,255,255,.4)')+'" stroke-width="1.5"'+(on?'':' stroke-dasharray="3 3"')+'/><path d="M4 16 L36 16 M20 2 L14 16 L20 46 L26 16 Z" fill="none" stroke="rgba(255,255,255,'+(on?'.6':'.25')+')" stroke-width="1"/></svg>'}
+function gemRow(){return '<div class="gems">'+D.gems.map(function(g){return gemSVG(34,!!g)}).join('')+'</div>'}
+
+/* ---------- מסכים ---------- */
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+id)});if(id==='map'){setTimeout(function(){cam(stX(D.pos),0)},0)}}
+var toastT=0;function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},2800)}
+function modal(html,btns){var c=$('#mcard');c.innerHTML=html+'<div class="row"></div>';var r=c.querySelector('.row');btns.forEach(function(b){var e=document.createElement('button');e.className='btn'+(b[2]?' ghost':'');e.textContent=b[0];e.onclick=b[1];r.appendChild(e)});$('#modal').classList.add('on');var f=r.querySelector('button');if(f)setTimeout(function(){f.focus()},60)}
+function closeModal(){$('#modal').classList.remove('on')}
+
+/* ---------- פתיחה ---------- */
+function renderIntro(){
+ var pk=$('#pick');pk.innerHTML=['noa','nevo'].map(function(n){return '<button class="pcard'+(D.char===n?' sel':'')+'" data-c="'+n+'" aria-pressed="'+(D.char===n)+'">'+chr(n,170)+'<b>'+NAME[n]+'</b><span>'+BIO[n]+'</span></button>'}).join('');
+ pk.querySelectorAll('.pcard').forEach(function(b){b.onclick=function(){D.char=b.getAttribute('data-c');save();tone('tap');renderIntro()}});
+ var hasProg=gemsN()>0||D.unlocked>0;
+ $('#go').disabled=!D.char;$('#go').textContent=hasProg?'ממשיכים במסע':'יוצאים לדרך';
+ $('#reset').style.display=hasProg?'':'none';
+}
+$('#go').onclick=function(){if(!D.char)return;tone('ok');buildMap();show('map')};
+$('#reset').onclick=function(){modal('<h2>להתחיל את המסע מחדש?</h2><p>כל הקריסטלים שנאספו יימחקו.</p>',[['כן, מתחילים מחדש',function(){var c=D.char,s=D.sound;D={char:c,unlocked:0,gems:[0,0,0,0,0,0],pos:0,sound:s,done:false};save();closeModal();renderIntro()}],['ביטול',closeModal,1]])};
+$('#home').onclick=function(){renderIntro();show('intro')};
+
+/* ---------- מפה ---------- */
+var MAP={H:490,P:270,sp:290,m:170};MAP.W=MAP.m*2+MAP.sp*5;
+var HW=65,HH=130,camX=0;
+function stX(i){return MAP.W-MAP.m-i*MAP.sp}
+function seedR(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function landmark(i,cx,P){var x=cx+48,s='';
+ if(i===0){[[2,0],[4,1],[6,2]].forEach(function(t,j){for(var k=0;k<t[0];k++)s+='<rect x="'+(x-30+j*22)+'" y="'+(P-14-k*13)+'" width="18" height="11" rx="2.5" fill="'+COL[t[1]]+'"/>'})}
+ if(i===1){s+='<path d="M'+(x-30)+' '+P+' L'+(x-30)+' '+(P-62)+' Q'+x+' '+(P-104)+' '+(x+30)+' '+(P-62)+' L'+(x+30)+' '+P+'" stroke="#f5c96a" stroke-width="7" fill="rgba(95,214,200,.15)" stroke-linejoin="round"/><text x="'+x+'" y="'+(P-34)+'" text-anchor="middle" font-size="30" font-weight="800" fill="#ffe3a3" font-family="Rubik,Arial">Σ</text>'}
+ if(i===2){s+='<path d="M'+x+' '+(P-30)+' L'+(x-12)+' '+P+' L'+(x+12)+' '+P+'Z" fill="#5fd6c8"/><rect x="'+(x-40)+'" y="'+(P-34)+'" width="80" height="5" rx="2.5" fill="#f3d79a"/><circle cx="'+(x-30)+'" cy="'+(P-42)+'" r="7" fill="'+COL[0]+'"/><circle cx="'+(x-12)+'" cy="'+(P-42)+'" r="7" fill="'+COL[1]+'"/><circle cx="'+(x+32)+'" cy="'+(P-42)+'" r="7" fill="'+COL[2]+'"/>'}
+ if(i===3){s+='<ellipse cx="'+x+'" cy="'+(P-6)+'" rx="40" ry="9" fill="#5cc8ec" opacity=".85"/>';[[-22,26],[-6,40],[10,30],[24,20]].forEach(function(p){s+='<rect x="'+(x+p[0]-5)+'" y="'+(P-6-p[1])+'" width="10" height="'+p[1]+'" rx="2" fill="url(#stone)"/>'});s+='<line x1="'+(x-36)+'" x2="'+(x+36)+'" y1="'+(P-24)+'" y2="'+(P-24)+'" stroke="#bdf6ff" stroke-width="2" stroke-dasharray="4 3"/>'}
+ if(i===4){for(var f=0;f<4;f++){var y=P-20-f*22,wt=16+f*10,wb=wt-8;s+='<path d="M'+(x-wb)+' '+y+' L'+(x+wb)+' '+y+' L'+(x+wt)+' '+(y-20)+' L'+(x-wt)+' '+(y-20)+' Z" fill="'+(f%2?'#8e88bd':'#b7b2d8')+'"/>'}s+='<rect x="'+(x-3)+'" y="'+(P-20)+'" width="6" height="20" fill="#8e88bd"/>'}
+ if(i===5){s+='<path d="M'+(x-22)+' '+P+' L'+(x-14)+' '+(P-92)+' L'+(x+14)+' '+(P-92)+' L'+(x+22)+' '+P+' Z" fill="#3a2a85"/><path d="M'+(x-20)+' '+(P-90)+' Q'+(x-4)+' '+(P-150)+' '+(x+18)+' '+(P-140)+' Q'+(x+6)+' '+(P-130)+' '+(x+20)+' '+(P-90)+'Z" fill="#4b2f91"/><rect x="'+(x-5)+'" y="'+(P-60)+'" width="10" height="14" rx="5" fill="#ffe3a3" opacity=".8"/><circle cx="'+(x+18)+'" cy="'+(P-141)+'" r="4" fill="#ffe3a3"/>'}
+ return s}
+function islandsSVG(){var P=MAP.P,s='<svg class="isles" width="'+MAP.W+'" height="'+MAP.H+'" viewBox="0 0 '+MAP.W+' '+MAP.H+'">';
+ for(var i=0;i<5;i++){var a=stX(i)-96,b=stX(i+1)+96,on=i<D.unlocked,mx=(a+b)/2;
+  s+='<path d="M'+a+' '+(P-26)+' Q'+mx+' '+(P-14)+' '+b+' '+(P-26)+'" stroke="'+(on?'#e9cf8f':'#7d78ad')+'" stroke-width="1.6" fill="none" opacity=".8"/>';
+  s+='<path d="M'+a+' '+(P+2)+' Q'+mx+' '+(P+12)+' '+b+' '+(P+2)+'" stroke="'+(on?'#d9b46a':'#6b6699')+'" stroke-width="7" fill="none" stroke-dasharray="9 5" opacity="'+(on?.95:.55)+'"/>'}
+ for(i=0;i<6;i++){var cx=stX(i),lk=i>D.unlocked,got=!!D.gems[i];
+  s+='<g class="isl'+(lk?' locked':'')+'" data-i="'+i+'">'+
+   '<ellipse cx="'+cx+'" cy="'+(P+120)+'" rx="80" ry="26" fill="url(#glowG)"/>'+
+   '<path d="M'+(cx-102)+' '+(P+4)+' Q'+(cx-84)+' '+(P+58)+' '+(cx-34)+' '+(P+92)+' Q'+(cx-6)+' '+(P+142)+' '+(cx+8)+' '+(P+128)+' Q'+(cx+30)+' '+(P+96)+' '+(cx+60)+' '+(P+70)+' Q'+(cx+92)+' '+(P+42)+' '+(cx+102)+' '+(P+4)+' Z" fill="url(#rock)"/>'+
+   '<path d="M'+(cx-40)+' '+(P+60)+' l6 26 6 -22 M'+(cx+30)+' '+(P+56)+' l5 20 5 -18" stroke="#5fd6c8" stroke-width="2" fill="none" opacity=".7"/>'+
+   '<polygon points="'+(cx-8)+','+(P+132)+' '+(cx)+','+(P+156)+' '+(cx+6)+','+(P+132)+'" fill="#5fd6c8" opacity=".75"/>'+
+   '<ellipse cx="'+cx+'" cy="'+(P+3)+'" rx="106" ry="21" fill="url(#grass)"/>'+
+   '<ellipse cx="'+(cx-10)+'" cy="'+(P-2)+'" rx="80" ry="10" fill="#bff3e0" opacity=".18"/>'+
+   landmark(i,cx,P)+
+   '<g transform="translate('+(cx+30)+','+(P-205)+')"><g class="gemf" style="animation-delay:'+(i*.7)+'s">'+(got?'<circle cx="18" cy="22" r="26" fill="url(#glowG)"/>':'')+gemSVG(44,got).replace(/^<svg /,'<svg x="0" y="0" ')+'</g></g>'+
+   '<rect x="'+(cx-110)+'" y="'+(P-215)+'" width="220" height="365" fill="transparent"/>'+
+   '</g>'}
+ return s+'</svg>'}
+function buildIslands(){var h=islandsSVG();for(var i=0;i<6;i++){var lk=i>D.unlocked;h+='<div class="ilab'+(lk?' locked':'')+'" style="left:'+(stX(i)-95)+'px;top:'+(MAP.P+160)+'px">תחנה '+(i+1)+(lk?' 🔒':'')+(D.gems[i]?' <span class="ok">✓</span>':'')+'<b>'+STN[i].n+'</b></div>'}
+ var is=$('#isles');is.innerHTML=h;is.querySelector('svg').addEventListener('click',function(e){var g=e.target.closest?e.target.closest('[data-i]'):null;if(g)walkTo(+g.getAttribute('data-i'))});
+ $('#gemcount').innerHTML=gemSVG(26,true)+'<span>'+gemsN()+'/6</span>'}
+function buildSky(){var W=MAP.W,r=seedR(7),s='<svg width="'+W+'" height="100%"><g class="tw1">',t='';
+ for(var i=0;i<90;i++){var c='<circle cx="'+Math.round(r()*W)+'" cy="'+Math.round(r()*62)+'%" r="'+(r()*1.3+.4).toFixed(1)+'" fill="#fff" opacity="'+(r()*.6+.25).toFixed(2)+'"/>';if(i%2)s+=c;else t+=c}
+ $('#lyStars').innerHTML=s+'</g><g class="tw2">'+t+'</g></svg>';
+ var f='<svg width="'+W+'" height="100%">';for(i=0;i<9;i++){f+='<g class="cl" style="animation-delay:-'+(i*4)+'s"><ellipse cx="'+Math.round(r()*W)+'" cy="'+Math.round(15+r()*55)+'%" rx="'+Math.round(90+r()*80)+'" ry="'+Math.round(18+r()*14)+'" fill="url(#cloudG)"/></g>'}
+ $('#lyFar').innerHTML=f+'</svg>';
+ var m='<svg width="'+W+'" height="100%">';for(i=0;i<14;i++){var x=Math.round(r()*W),y=Math.round(8+r()*80),sz=(r()*5+4).toFixed(1),col=r()<.5?'#5fd6c8':'#f5c96a';m+='<g class="gemf" style="animation-delay:-'+(i*.9).toFixed(1)+'s"><svg x="'+x+'" y="'+y+'%" overflow="visible"><path d="M0 -'+sz+' L'+(sz*.7).toFixed(1)+' 0 L0 '+sz+' L-'+(sz*.7).toFixed(1)+' 0Z" fill="'+col+'" opacity=".55"/></svg></g>'}
+ $('#lyMid').innerHTML=m+'</svg>'}
+function cam(x,dur){var mv=$('#mapview');if(!mv||!mv.clientWidth)return;camX=x;var vw=mv.clientWidth,vh=mv.clientHeight;
+ var sc=Math.max(.4,Math.min(1.3,vh/MAP.H)),ty=(vh-MAP.H*sc)/2,tx=vw/2-x*sc;
+ if(MAP.W*sc>vw)tx=Math.max(vw-MAP.W*sc,Math.min(0,tx));else tx=(vw-MAP.W*sc)/2;
+ var tr=dur?'transform '+dur+'s cubic-bezier(.45,.05,.55,.95)':'none';
+ var w=$('#world');w.style.transition=tr;w.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+sc.toFixed(3)+')';
+ [['#lyStars',.15],['#lyFar',.35],['#lyMid',.6]].forEach(function(l){var e=$(l[0]);e.style.transition=tr;e.style.transform='translateX('+(tx*l[1]).toFixed(1)+'px)'})}
+function placeHero(){var h=$('#hero');h.style.transition='none';h.style.left=(stX(D.pos)-HW/2)+'px';h.style.top=(MAP.P-HH+3)+'px';h.querySelector('.flip').innerHTML=chr(D.char,HH)}
+function buildMap(){buildIslands();placeHero();updCard();setTimeout(function(){cam(stX(D.pos),0)},0)}
+function updCard(){var i=D.pos;$('#stname').innerHTML='<small>תחנה '+(i+1)+' מתוך 6</small>'+STN[i].n+(D.gems[i]?' <span class="got">✓ הקריסטל נאסף</span>':'')+(D.done?'<div><button class="btn ghost" id="toEnd" style="min-height:48px;font-size:18px;padding:4px 16px;margin-top:6px">🏁 לסיכום המסע</button></div>':'');
+ if(D.done)$('#toEnd').onclick=openEnd;
+ $('#enter').textContent=D.gems[i]?'משחקים שוב':'כניסה לתחנה';
+ $('#next').disabled=i>=5;$('#prev').disabled=i<=0;
+ $('#next').textContent=(i<5&&i+1>D.unlocked)?'🔒':'◀'}
+var walking=false;
+function walkTo(i){if(walking||i<0||i>5)return;
+ if(i>D.unlocked){toast('🔒 התחנה הזאת תיפתח אחרי שתאספו את הקריסטל של התחנה הקודמת.');return}
+ if(i===D.pos){openStation(i);return}
+ var x0=stX(D.pos),x1=stX(i),dur=RM?.3:Math.min(3.4,Math.max(1,Math.abs(x1-x0)/250));
+ walking=true;var h=$('#hero'),sv=h.querySelector('svg');
+ h.querySelector('.flip').style.transform=x1>x0?'scaleX(-1)':'none';
+ if(sv)sv.classList.add('walking');
+ h.style.transition='left '+dur+'s cubic-bezier(.45,.05,.55,.95)';h.style.left=(x1-HW/2)+'px';
+ cam(x1,dur);tone('tap');
+ setTimeout(function(){if(sv)sv.classList.remove('walking');walking=false;D.pos=i;save();updCard()},dur*1000+40)}
+$('#next').onclick=function(){walkTo(D.pos+1)};
+$('#prev').onclick=function(){walkTo(D.pos-1)};
+$('#enter').onclick=function(){openStation(D.pos)};
+window.addEventListener('resize',function(){if($('#scr-map').classList.contains('on'))cam(camX,0)});
+document.addEventListener('keydown',function(e){if(!$('#scr-map').classList.contains('on')||$('#modal').classList.contains('on'))return;if(e.key==='ArrowLeft')walkTo(D.pos+1);else if(e.key==='ArrowRight')walkTo(D.pos-1)});
+
+/* ---------- מסגרת התחנה ---------- */
+var RUN=0,STAGE=$('#stage'),CUR=0;
+function sleep(ms){var t=RUN;return new Promise(function(r){setTimeout(function(){if(t===RUN)r()},ms)})}
+function scrollIn(el){try{var r=el.getBoundingClientRect(),sr=STAGE.getBoundingClientRect(),d=0;
+ if(r.height>sr.height-20)d=r.top-sr.top-10;else if(r.bottom>sr.bottom-12)d=r.bottom-sr.bottom+20;
+ if(d>0){if(STAGE.scrollBy&&!RM)STAGE.scrollBy({top:d,behavior:'smooth'});else STAGE.scrollTop+=d}}catch(e){}}
+function add(html){var d=document.createElement('div');d.innerHTML=html;STAGE.appendChild(d);setTimeout(function(){scrollIn(d)},60);return d}
+function clear(){STAGE.innerHTML='';STAGE.scrollTop=0}
+function btn(label,ghost){return new Promise(function(res){var d=add('<div class="row"><button class="btn'+(ghost?' ghost':'')+'">'+label+'</button></div>');d.querySelector('button').onclick=function(){d.remove();tone('tap');res()}})}
+function prog(k,n){var h='';for(var i=0;i<n;i++)h+='<i class="'+(i<k?'on':i===k?'cur':'')+'"></i>';$('#dots').innerHTML=h}
+function say(html,kind,who){who=who||partner();return '<div class="bub '+(kind||'')+'"><div class="face">'+face(who)+'</div><div class="bt"><div class="who">'+NAME[who]+'</div><div>'+html+'</div></div></div>'}
+function scene(html){return add('<div class="scene"><div class="duo">'+chr(D.char,118)+chr(partner(),118)+'</div>'+say(html)+'</div>')}
+var PRAISE=['בדיוק!','נכון מאוד!','יפה! זה בדיוק הרעיון.','מצוין!'];
+/* שאלה עם בחירה: טעות ראשונה = רמז, טעות שנייה = הסבר מלא עם תמונה */
+function ask(o){return new Promise(function(res){
+ var box=add('<div class="qbox">'+(o.trap?'<div class="trap">💣 שאלת מוקש</div>':'')+'<div class="q">'+o.q+'</div><div class="chs"></div><div class="fb"></div></div>');
+ var ch=box.querySelector('.chs'),fb=box.querySelector('.fb'),wrong=0,done=false,btns=[];
+ var list=o.keep?o.choices.slice():shuffle(o.choices.slice());
+ function lock(){btns.forEach(function(b){b.disabled=true})}
+ function cont(){var k=document.createElement('div');k.className='row';k.innerHTML='<button class="btn">ממשיכים</button>';fb.appendChild(k);k.querySelector('button').onclick=function(){k.remove();tone('tap');res(wrong)};setTimeout(function(){scrollIn(fb)},80)}
+ list.forEach(function(c){var b=document.createElement('button');b.className='choice';b.innerHTML=c.t;btns.push(b);ch.appendChild(b);
+  b.onclick=function(){if(done||b.disabled)return;
+   if(c.ok){done=true;b.classList.add('good');lock();tone('ok');fb.innerHTML=say(o.okMsg||PRAISE[Math.floor(Math.random()*PRAISE.length)],'ok');if(o.onAnswer)o.onAnswer();cont();return}
+   wrong++;b.classList.add('bad');b.disabled=true;tone('no');
+   var trapTxt=c.trap?'<b>💣 זה המוקש!</b> ':'';
+   var left=list.filter(function(x,j){return !x.ok&&!btns[j].disabled}).length;
+   if(wrong===1&&left>0){fb.innerHTML=say(trapTxt+(c.hint||o.hint||'כמעט. נסו שוב.')+'<br><span class="sub">נסו שוב 🙂</span>','hint');setTimeout(function(){scrollIn(fb)},60)}
+   else{done=true;lock();btns.forEach(function(x,j){if(list[j].ok)x.classList.add('show')});
+    fb.innerHTML=say(trapTxt+(c.hint?c.hint+'<br>':'')+'<b>בואו נראה יחד:</b>','exp')+(o.explain||'');if(o.onAnswer)o.onAnswer();cont()}};
+ });
+})}
+function insight(t,label){return add('<div class="insight"><small>'+(label||'💡 תובנה')+'</small>'+t+'</div>')}
+function miniTowers(a,m,o){o=o||{};var n=a.length,mx=Math.max.apply(null,a.concat([m||0,1]));
+ var u=Math.max(7,Math.min(16,Math.floor(150/mx))),w=Math.max(18,Math.min(38,Math.floor(270/n)-8)),gap=8,W=n*(w+gap)+gap,H=mx*u+40,s='';
+ s+='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" style="max-width:100%" dir="ltr">';
+ a.forEach(function(v,i){var x=gap+i*(w+gap),col=o.hi===i?'#f5c96a':COL[i%5];
+  for(var k=0;k<v;k++)s+='<rect x="'+x+'" y="'+(H-26-(k+1)*u+1)+'" width="'+w+'" height="'+(u-2)+'" rx="2.5" fill="'+col+'"/>';
+  if(v===0)s+='<rect x="'+x+'" y="'+(H-29)+'" width="'+w+'" height="3" rx="1.5" fill="'+col+'" opacity=".7"/>';
+  s+='<text x="'+(x+w/2)+'" y="'+(H-6)+'" text-anchor="middle" class="svt'+(o.hi===i?' g':'')+'">'+(o.q===i?'?':v)+'</text>'});
+ if(m!=null){var ly=H-26-m*u;s+='<line x1="1" x2="'+(W-1)+'" y1="'+ly+'" y2="'+ly+'" stroke="#f5c96a" stroke-width="2.5" stroke-dasharray="6 4"/>'}
+ return '<div class="pic">'+s+'</svg></div>'+(m!=null?'<div class="sub" style="text-align:center">הקו המקווקו = הממוצע ('+M(fmt(m))+') — הגובה שבו כולם שווים</div>':'')}
+function tween(dur,fn,end){var t=RUN;if(RM){fn(1);if(end)end();return}var t0=performance.now();
+ function st(now){if(t!==RUN)return;var k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;fn(e);if(k<1)requestAnimationFrame(st);else if(end)end()}
+ requestAnimationFrame(st)}
+
+function openStation(i){RUN++;var t=RUN;CUR=i;closeModal();
+ $('#sttitle').innerHTML='<small>תחנה '+(i+1)+' מתוך 6</small>'+STN[i].n;clear();prog(0,1);show('station');
+ SFN[i]().then(function(){if(t===RUN)complete(i)})}
+$('#back').onclick=function(){RUN++;buildIslands();updCard();show('map')};
+function complete(i){var first=!D.gems[i];D.gems[i]=1;D.unlocked=Math.max(D.unlocked,Math.min(5,i+1));if(i===5)D.done=true;save();tone('gem');
+ var html='<div class="gembig">'+gemSVG(96,true)+'</div><h2>'+(first?'אספתם את ':'שוב אצלכם: ')+STN[i].g+'!</h2><div class="insight" style="font-size:21px">'+STN[i].ins+'</div>'+gemRow();
+ if(i<5)modal(html,[['חזרה למפה',function(){closeModal();RUN++;buildIslands();updCard();show('map');if(first&&D.pos===i)setTimeout(function(){toast('תחנה '+(i+2)+' נפתחה! ממשיכים ◀');walkTo(i+1)},700)}]]);
+ else modal(html,[['לסיכום המסע',function(){closeModal();openEnd()}]])}
+
+/* ===== תחנה 1: מגדלי ההוגנות ===== */
+function level(nums,idx,msg,final){return new Promise(function(res){
+ clear();prog(idx,5);
+ var n=nums.length,S=sum(nums),m=S/n,cap=Math.max.apply(null,nums),T=nums.map(function(v,i){var a=[];for(var k=0;k<v;k++)a.push(i);return a}),sel=-1,hl=0,solved=false;
+ add('<div class="kicker">סבב '+(idx+1)+' מתוך 5</div><div class="q">הביאו את המגדלים '+M(nums.join(', '))+' לאותו גובה</div><p class="sub">לחצו על מגדל גבוה, ואחר כך על מגדל נמוך — הקובייה העליונה עוברת.</p>');
+ var u=Math.max(18,Math.min(32,Math.floor(250/cap)));
+ var box=add('<div class="twrap" style="--u:'+u+'px"><div class="towers" dir="ltr" style="height:'+(cap*u+50)+'px"></div><div class="tline" style="bottom:'+(44+m*u)+'px;opacity:0"><span>'+fmt(m)+'</span></div></div><div class="tinfo">סה״כ קוביות: <b>'+S+'</b> · מגדלים: <b>'+n+'</b></div><div class="note"></div><div class="row hr"><button class="btn ghost hb">💡 רמז</button></div><div class="fb"></div>');
+ var tw=box.querySelector('.towers'),line=box.querySelector('.tline'),note=box.querySelector('.note'),fb=box.querySelector('.fb'),hb=box.querySelector('.hb');
+ function draw(drop){tw.innerHTML=T.map(function(s,i){return '<button class="tower'+(sel===i?' sel':'')+'" data-i="'+i+'" aria-label="מגדל בגובה '+s.length+'"><span class="stack" style="height:'+(cap*u)+'px">'+s.map(function(c,k){var top=k===s.length-1;return '<i class="blk'+(top&&sel===i?' lift':'')+(top&&drop===i?' drop':'')+'" style="background:'+COL[c]+'"></i>'}).join('')+'</span><b class="tl">'+s.length+'</b></button>'}).join('')}
+ draw();
+ tw.onclick=function(e){var b=e.target.closest('.tower');if(!b||solved)return;var i=+b.getAttribute('data-i');note.textContent='';
+  if(sel<0){if(!T[i].length){note.textContent='המגדל הזה ריק — אין ממנו מה להעביר. בחרו מגדל עם קוביות.';return}sel=i;tone('tap');draw();return}
+  if(sel===i){sel=-1;draw();return}
+  if(T[i].length>=cap){note.textContent='המגדל הזה כבר הכי גבוה. העבירו את הקובייה למגדל נמוך יותר.';return}
+  T[i].push(T[sel].pop());sel=-1;tone('tap');draw(i);
+  if(T.every(function(s){return s.length===T[0].length})){solved=true;line.style.opacity=1;hb.parentNode.remove();tone('ok');
+   fb.innerHTML=say('<b>כל המגדלים בגובה '+fmt(m)+'!</b> '+msg,'ok')+'<p style="text-align:center;font-size:21px"><b>'+S+'</b> קוביות : <b>'+n+'</b> מגדלים = <b>'+fmt(m)+'</b> קוביות בכל מגדל</p>'+F(fx(nums)+' = '+S+' : '+n+' = '+fmt(m));
+   if(idx===0||final)fb.innerHTML+='<div class="insight"><small>💡 תובנה</small>הממוצע הוא הגובה שבו כולם שווים</div>';
+   var r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn">'+(final?'לאיסוף הקריסטל':'לסבב הבא')+'</button>';fb.appendChild(r);r.querySelector('button').onclick=function(){tone('tap');res()};setTimeout(function(){scrollIn(fb)},80)}};
+ hb.onclick=function(){if(hl===0){fb.innerHTML=say('ספרו את כל הקוביות: יש '+S+'. חלקו אותן שווה בשווה בין '+n+' המגדלים. כמה יקבל כל מגדל?','hint');hl=1}
+  else{fb.innerHTML=say('כל מגדל צריך להגיע לקו המקווקו: '+M(S+' : '+n+' = '+fmt(m))+'. הורידו מהמגדלים שמעל הקו, והוסיפו לאלה שמתחתיו.','exp');line.style.opacity=1;hb.parentNode.remove()}
+  setTimeout(function(){scrollIn(fb)},60)};
+})}
+async function S1(){
+ scene('הקוסם השובב בנה כאן מגדלים לא הוגנים. המשימה: להביא את כל המגדלים לאותו גובה — בלי להוסיף ובלי לזרוק קוביות. רק להעביר ממגדל למגדל.');
+ await btn('מתחילים');
+ await level([2,4,6],0,'4 הוא הממוצע של '+M('2, 4, 6')+'.');
+ await level([1,5,6],1,'שימו לב: 4 בכלל לא היה אחד המגדלים בהתחלה — ובכל זאת הוא הממוצע.');
+ await level([3,3,6,4],2,'הפעם 4 מגדלים — אז מחלקים את הקוביות ל־4.');
+ clear();prog(3,5);
+ add('<div class="kicker">סבב 4 מתוך 5</div>'+miniTowers([6,0,3],null));
+ await ask({trap:true,q:'לפני שמיישרים: לאיזה גובה יגיעו המגדלים '+M('6, 0, 3')+'?',
+  choices:[{t:M('3'),ok:1},{t:M('4.5'),trap:1,hint:'חילקתם ב־2 — כאילו המגדל הריק לא קיים. אבל גם מגדל בגובה 0 הוא מגדל, והוא מקבל קוביות. כמה מגדלים יש?'},{t:M('9'),hint:'9 הוא מספר כל הקוביות — הסכום. עכשיו מחלקים אותן שווה בשווה בין המגדלים.'}],
+  explain:F(fx([6,0,3])+' = 9 : 3 = 3')+miniTowers([6,0,3],3),
+  okMsg:'נכון! גם המגדל הריק נספר: 9 קוביות : 3 מגדלים = 3. עכשיו בדקו את זה בידיים.'});
+ await level([6,0,3],3,'גם המגדל הריק קיבל קוביות. 0 הוא ערך אמיתי — והוא נספר בכמות!');
+ await level([5,9,1],4,'המגדל של 5 כבר היה בגובה הממוצע — הוא לא היה צריך לתת או לקבל.',true);
+}
+
+/* ===== תחנה 2: שער החישוב ===== */
+function waitBtn(b){return new Promise(function(r){b.onclick=function(){tone('tap');r()}})}
+async function introAnim(){
+ clear();prog(0,6);
+ add('<div class="kicker">מהמגדלים לנוסחה</div>');
+ var box=add('<div class="anim" dir="ltr"></div><div class="cap"></div><div class="row"><button class="btn nx">הבא</button></div>');
+ var an=box.querySelector('.anim'),cap=box.querySelector('.cap'),nx=box.querySelector('.nx'),bl=[],j=0,labs=[];
+ [2,4,6].forEach(function(v,t){for(var k=0;k<v;k++){var e=document.createElement('i');e.className='ab';e.style.background=COL[t];e._t=t;e._k=k;e._j=j++;an.appendChild(e);bl.push(e)}});
+ for(var t=0;t<3;t++){var l=document.createElement('div');l.className='alab';l.style.left=(70+90*t)+'px';an.appendChild(l);labs.push(l)}
+ var top=document.createElement('div');top.className='alab';top.style.left='160px';top.style.top='86px';top.style.width='120px';top.style.marginLeft='-60px';top.style.opacity=0;top.style.color='#ffe3a3';top.textContent='12';an.appendChild(top);
+ function place(st){bl.forEach(function(e){var x,y;if(st==='A'){x=70+90*e._t-11;y=194-(e._k+1)*24}else if(st==='B'){x=16+e._j*24;y=118}else{var g=Math.floor(e._j/4);x=70+90*g-11;y=194-(e._j%4+1)*24}
+  e.style.transitionDelay=(RM?0:e._j*45)+'ms';e.style.transform='translate('+x+'px,'+y+'px)'})}
+ place('A');[2,4,6].forEach(function(v,t){labs[t].textContent=v;labs[t].style.color=COL[t]});
+ cap.innerHTML='אלה המגדלים '+M('<b class="k0">2</b>, <b class="k1">4</b>, <b class="k2">6</b>')+' מהתחנה הקודמת.';
+ await waitBtn(nx);
+ place('B');labs.forEach(function(l){l.style.opacity=0});top.style.opacity=1;
+ cap.innerHTML='שמים את כל הקוביות בשורה אחת: '+M('<b class="k0">2</b> + <b class="k1">4</b> + <b class="k2">6</b> = 12')+'<br>זה <b>הסכום</b>.';
+ await waitBtn(nx);
+ place('C');top.style.opacity=0;labs.forEach(function(l){l.textContent='4';l.style.color='#ffe3a3';l.style.opacity=1});
+ cap.innerHTML='מחלקים את 12 הקוביות שווה בשווה ל־3 מגדלים: '+M('12 : 3 = 4')+'<br>זה <b>הממוצע</b>.';
+ await waitBtn(nx);
+ nx.textContent='לשער!';
+ cap.innerHTML=F(fx([2,4,6])+' = 4',true)+'<div class="insight"><small>💡 הנוסחה</small>ממוצע = סכום : כמות</div><p class="sub">הנוסחה היא בדיוק מה שעשינו בידיים: אוספים הכול (סכום), ומחלקים שווה בשווה (כמות).</p>';
+ setTimeout(function(){scrollIn(box)},80);
+ await waitBtn(nx);
+}
+function genSet(n,trap){
+ for(var tries=0;tries<800;tries++){
+  var m=rint(3,8),a=[],i;for(i=0;i<n;i++)a.push(m);
+  for(var k=0;k<n*4;k++){var x=rint(0,n-1),y=rint(0,n-1),d=rint(1,3);if(x!==y&&a[x]-d>=1&&a[y]+d<=14){a[x]-=d;a[y]+=d}}
+  if(trap){var z=rint(0,n-1),rest=a[z],g=0;a[z]=0;while(rest>0&&g<200){var q=rint(0,n-1);g++;if(q!==z&&a[q]<14){a[q]++;rest--}}if(rest>0)continue}
+  var uniq=a.filter(function(v,ii){return a.indexOf(v)===ii});if(uniq.length<2)continue;
+  if(a.indexOf(m)>=0&&Math.random()<.5)continue;
+  var S=m*n,wc=trap?n-1:(Math.random()<.5?n-1:n+1);
+  if(wc<2)wc=n+1;
+  if(S%wc!==0){if(trap)continue;wc=(wc===n-1)?n+1:n-1;if(wc<2||S%wc!==0)continue}
+  if(sum(a)!==S)continue;
+  return {a:a,m:m,S:S,n:n,wc:wc,wrong:S/wc,trap:!!trap}}
+ var fb={3:[2,7,9],4:[5,0,9,6],5:[3,8,4,6,9]}[n]||[2,7,9];var Sb=sum(fb);
+ return {a:fb,m:Sb/n,S:Sb,n:n,wc:n+1,wrong:Sb/(n+1),trap:!!trap};
+}
+async function S2(){
+ scene('בשער הזה אין קוביות — רק מספרים. כדי לעבור צריך לחשב ממוצע בלי לגעת בכלום. בואו נראה איך המגדלים הופכים לנוסחה.');
+ await btn('בואו נראה');
+ await introAnim();
+ var sets=[genSet(3),genSet(4),genSet(4,true),genSet(5),genSet(3)];
+ for(var k=0;k<5;k++){var s=sets[k];clear();prog(k+1,6);
+  add('<div class="kicker">שאלה '+(k+1)+' מתוך 5</div>');
+  var full=fx(s.a)+' = '+s.S+' : '+s.n+' = '+s.m;
+  await ask({trap:s.trap,q:'מה הממוצע של '+M(s.a.join(', '))+'?',
+   choices:[{t:M(String(s.m)),ok:1},
+    {t:M(String(s.S)),hint:M(String(s.S))+' הוא <b>הסכום</b> — חיברתם נכון! נשאר צעד אחד: לחלק במספר המספרים ברשימה.'},
+    {t:M(fmt(s.wrong)),trap:s.trap,hint:s.trap?'חילקתם ב־'+s.wc+' — כאילו ה־0 לא קיים. אבל 0 הוא מספר ברשימה: הוא לא מוסיף לסכום, אבל הוא נספר בכמות!':'חילקתם ב־'+s.wc+'. ספרו שוב: כמה מספרים יש ברשימה?'}],
+   explain:F(full)+miniTowers(s.a,s.m),
+   okMsg:'נכון! '+(s.trap?'גם ה־0 נספר בכמות. ':'')+'<div class="formula" dir="ltr" style="font-size:21px">'+full+'</div>'});
+ }
+ clear();prog(6,6);
+ insight('ממוצע = סכום : כמות'+F(fx([2,4,6])+' = 4'),'💡 הנוסחה של השער');
+ add('<p class="sub" style="text-align:center">ואם יש 0 ברשימה — גם הוא נספר בכמות!</p>');
+ await btn('לאיסוף הקריסטל');
+}
+
+/* ===== תחנה 3: גשר האיזון ===== */
+function beam(nums,p0,okHtml){return new Promise(function(res){
+ var X=function(v){return 20+v*30},BY=140,cnt={},keys=[],inner='';
+ nums.forEach(function(v){if(!cnt[v]){cnt[v]=0;keys.push(v)}cnt[v]++});
+ inner='<rect x="10" y="'+(BY-5)+'" width="320" height="10" rx="5" fill="url(#wood)"/>';
+ for(var v=0;v<=10;v++)inner+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+(BY+5)+'" y2="'+(BY+12)+'" stroke="#f1e6c8" stroke-width="2"/><text x="'+X(v)+'" y="'+(BY+30)+'" text-anchor="middle" class="svt">'+v+'</text>';
+ keys.forEach(function(v,ki){for(var k=0;k<cnt[v];k++)inner+='<circle cx="'+X(v)+'" cy="'+(BY-17-k*23)+'" r="11" fill="'+COL[ki%5]+'" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>'});
+ var box=add('<div class="beamw"><svg class="beam" viewBox="0 0 340 220" dir="ltr" role="img" aria-label="קורת איזון על ציר מספרים"><ellipse cx="170" cy="205" rx="150" ry="9" fill="rgba(95,214,200,.14)"/><g class="fc"><path d="M0 '+(BY+6)+' L-19 '+(BY+56)+' L19 '+(BY+56)+' Z" fill="#2a8f88" stroke="#bff3ec" stroke-width="1.5"/></g><g class="bm">'+inner+'</g></svg></div><div class="binfo"></div><div class="row" dir="ltr"><button class="btn ghost arrow bl" aria-label="נקודת המשען שמאלה">◀</button><button class="btn ghost arrow br" aria-label="נקודת המשען ימינה">▶</button></div><div class="fb"></div>');
+ var svg=box.querySelector('svg'),bm=svg.querySelector('.bm'),fc=svg.querySelector('.fc'),info=box.querySelector('.binfo'),fb=box.querySelector('.fb');
+ var p=p0,ang=0,fxp=X(p0),done=false,raf=0,tok=RUN;
+ function T(){return nums.reduce(function(s,v){return s+(v-p)},0)}
+ function apply(){bm.setAttribute('transform','rotate('+ang.toFixed(2)+' '+fxp.toFixed(1)+' '+BY+')');fc.setAttribute('transform','translate('+fxp.toFixed(1)+' 0)')}
+ function lr(list){return list.length?M(list.join(' + ')+(list.length>1?' = '+sum(list):'')):M('0')}
+ function go(){var t=T(),tA=Math.max(-12,Math.min(12,t*2.4)),tX=X(p);
+  var L=nums.filter(function(v){return v<p}).map(function(v){return p-v}),R=nums.filter(function(v){return v>p}).map(function(v){return v-p});
+  info.innerHTML='נקודת המשען על <b>'+p+'</b><br>מרחקים משמאל: '+lr(L)+' · מימין: '+lr(R)+'<br><span class="st'+(t===0?' ok':'')+'">'+(t===0?'⚖️ מאוזן!':t>0?'הקורה נוטה ימינה':'הקורה נוטה שמאלה')+'</span>';
+  cancelAnimationFrame(raf);var a0=ang,x0=fxp;
+  if(RM){ang=tA;fxp=tX;apply();after();return}
+  var t0=performance.now();function st(now){if(tok!==RUN)return;var k=Math.min(1,(now-t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;ang=a0+(tA-a0)*e;fxp=x0+(tX-x0)*e;apply();if(k<1)raf=requestAnimationFrame(st);else after()}
+  raf=requestAnimationFrame(st)}
+ function after(){if(T()===0&&!done){done=true;tone('ok');box.querySelector('.row').remove();
+  fb.innerHTML=say(okHtml,'ok');var r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn">ממשיכים</button>';fb.appendChild(r);r.querySelector('button').onclick=function(){tone('tap');res()};setTimeout(function(){scrollIn(fb)},80)}}
+ function setP(np){if(done)return;np=Math.max(0,Math.min(10,np));if(np===p)return;p=np;tone('tap');go()}
+ function px2v(cx){var r=svg.getBoundingClientRect();return Math.round(((cx-r.left)*340/r.width-20)/30)}
+ var drag=false;
+ if(window.PointerEvent){
+  svg.addEventListener('pointerdown',function(e){drag=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}setP(px2v(e.clientX))});
+  svg.addEventListener('pointermove',function(e){if(drag)setP(px2v(e.clientX))});
+  svg.addEventListener('pointerup',function(){drag=false});svg.addEventListener('pointercancel',function(){drag=false});
+ }else{
+  svg.addEventListener('touchstart',function(e){setP(px2v(e.touches[0].clientX))},{passive:true});
+  svg.addEventListener('touchmove',function(e){setP(px2v(e.touches[0].clientX))},{passive:true});
+  svg.addEventListener('mousedown',function(e){drag=true;setP(px2v(e.clientX))});
+  svg.addEventListener('mousemove',function(e){if(drag)setP(px2v(e.clientX))});
+  window.addEventListener('mouseup',function(){drag=false});
+ }
+ box.querySelector('.bl').onclick=function(){setP(p-1)};box.querySelector('.br').onclick=function(){setP(p+1)};
+ go();
+})}
+async function S3(){
+ scene('על הגשר הזה המספרים הם משקולות על קורה. איפה צריך לשים את נקודת המשען — המשולש — כדי שהקורה תהיה ישרה?');
+ await btn('לגשר');
+ clear();prog(0,5);
+ add('<div class="kicker">קורה 1 מתוך 3</div><div class="q">משקולות על '+M('3')+' ועל '+M('7')+'. מצאו את נקודת האיזון.</div><p class="sub">גררו את המשולש או לחצו על הקורה. אפשר גם בחיצים.</p>');
+ await beam([3,7],0,'נקודת האיזון היא 5 — בדיוק הממוצע: '+M('(3 + 7) : 2 = 5')+'. מרחק 2 משמאל ומרחק 2 מימין.');
+ clear();prog(1,5);
+ add('<div class="kicker">קורה 2 מתוך 3</div><div class="q">משקולות על '+M('2, 4, 9')+'. מצאו את נקודת האיזון.</div>');
+ await beam([2,4,9],1,'האיזון ב־5: '+M('(2 + 4 + 9) : 3 = 15 : 3 = 5')+'. משמאל '+M('3 + 1 = 4')+', מימין '+M('4')+' — שווה!');
+ await ask({q:'הממוצע של '+M('2, 4, 9')+' הוא 5 — אבל אף אחד לא התחיל עם 5. אפשר?',keep:true,
+  choices:[{t:'כן, אפשר. הממוצע לא חייב להיות אחד המספרים.',ok:1},{t:'לא. הממוצע תמיד אחד המספרים ברשימה.',trap:1,hint:'הסתכלו על הקורה: אין משקולת על 5 — ובכל זאת היא מאוזנת שם.'}],
+  explain:F('(2 + 4 + 9) : 3 = 5')+miniTowers([2,4,9],5)+'<p class="sub">אם מיישרים את המגדלים 2, 4, 9 — כולם מגיעים ל־5, גם אם אף מגדל לא היה 5 בהתחלה.</p>',
+  okMsg:'נכון! הממוצע הוא נקודת האיזון — הוא לא חייב להיות אחד המספרים. (גם בתחנה הראשונה: הממוצע של 1, 5, 6 היה 4.)'});
+ clear();prog(2,5);
+ add('<div class="kicker">קורה 3 מתוך 3</div>'+miniTowers([1,2,3,10],null));
+ await ask({trap:true,q:'משקולות על '+M('1, 2, 3, 10')+'. איפה תהיה נקודת האיזון?',
+  choices:[{t:M('4'),ok:1},{t:M('5.5'),trap:1,hint:'5.5 הוא האמצע בין 1 ל־10 — אבל הממוצע תלוי בכל המספרים, לא רק בקטן ובגדול.'},{t:M('2'),hint:'רוב המשקולות ליד 2, אבל 10 רחוק מאוד — והוא מושך את נקודת האיזון לכיוונו.'}],
+  explain:F('(1 + 2 + 3 + 10) : 4 = 16 : 4 = 4')+miniTowers([1,2,3,10],4),
+  okMsg:'נכון! '+M('(1 + 2 + 3 + 10) : 4 = 16 : 4 = 4')+'. עכשיו בדקו על הקורה.'});
+ await beam([1,2,3,10],8,'האיזון ב־4. משמאל '+M('3 + 2 + 1 = 6')+', מימין '+M('6')+'. ה־10 הרחוק משך את נקודת האיזון אליו — ועדיין היא בין 1 ל־10.');
+ clear();prog(4,5);
+ add(say('"הממוצע של 3, 5, 8 הוא 9!"','wizb','wiz'));
+ await ask({trap:true,q:'הקוסם השובב טוען שהממוצע של '+M('3, 5, 8')+' הוא 9. בלי לחשב — איך יודעים שהוא טועה?',
+  choices:[{t:'9 גדול מכל המספרים — והממוצע תמיד בין הקטן ביותר לגדול ביותר.',ok:1},
+   {t:'כי 9 לא מופיע ברשימה.',trap:1,hint:'כבר ראינו שהממוצע לא חייב להופיע ברשימה (הממוצע של 2, 4, 9 הוא 5). הבעיה אחרת: אפשר ליישר מגדלים לגובה שגבוה מכולם?'},
+   {t:'כי 9 הוא מספר אי־זוגי.',hint:'זוגי או אי־זוגי לא קובע. חשבו על נקודת האיזון: היא יכולה להיות מחוץ למשקולות?'}],
+  explain:'<p>נקודת האיזון תמיד בין המשקולת הקטנה ביותר (3) לגדולה ביותר (8). החישוב: '+M('(3 + 5 + 8) : 3 = 16 : 3')+' — קצת יותר מ־5.</p>'+miniTowers([3,5,8],16/3),
+  okMsg:'בדיוק! ממוצע לא יכול להיות גדול מכל המספרים או קטן מכולם. הממוצע של 3, 5, 8 הוא '+M('16 : 3')+' — קצת יותר מ־5.'});
+ insight(STN[2].ins);
+ await btn('לאיסוף הקריסטל');
+}
+
+/* ===== תחנה 4: אגם הגובה ===== */
+var lakeN=0;
+async function lakeRound(base,v,idx,total){
+ clear();prog(idx,total);lakeN++;
+ var n=base.length,S=sum(base),m=S/n,S2=S+v,m2=S2/(n+1),u=20,G=262,PW=42,xs=function(i){return 24+i*60};
+ add('<div class="kicker">סבב '+(idx+1)+' מתוך '+total+'</div><p style="margin:4px 0">ארבעה עמודים: '+M(base.join(', '))+'. מפלס המים מראה את הממוצע שלהם: '+M(fmt(m))+'.</p>');
+ var s='<svg class="lake" viewBox="0 0 340 300" dir="ltr" role="img" aria-label="אגם עם עמודים"><defs><clipPath id="lk'+lakeN+'"><rect x="8" y="0" width="324" height="'+G+'"/></clipPath></defs>';
+ s+='<rect x="8" y="'+G+'" width="324" height="16" rx="8" fill="#2b2f63"/>';
+ base.forEach(function(h,i){s+='<rect x="'+xs(i)+'" y="'+(G-h*u)+'" width="'+PW+'" height="'+(h*u)+'" rx="6" fill="url(#stone)"/><rect x="'+(xs(i)-3)+'" y="'+(G-h*u-4)+'" width="'+(PW+6)+'" height="8" rx="4" fill="#d8d3f0"/>'});
+ s+='<rect class="npr" x="'+xs(n)+'" y="'+G+'" width="'+PW+'" height="0" rx="6" fill="#f5c96a"/>';
+ s+='<rect class="ghost" x="'+xs(n)+'" y="'+(G-v*u)+'" width="'+PW+'" height="'+Math.max(v*u,2)+'" rx="6" fill="rgba(245,201,106,.08)" stroke="#f5c96a" stroke-width="2" stroke-dasharray="6 5"/>';
+ s+='<g clip-path="url(#lk'+lakeN+')"><g class="wat" transform="translate(0 '+(G-m*u)+')"><rect x="8" y="0" width="324" height="330" fill="url(#water)" opacity=".5"/><path d="M8 0 Q28 -5 48 0 T88 0 T128 0 T168 0 T208 0 T248 0 T288 0 T328 0" stroke="#bdf6ff" stroke-width="2.5" fill="none"/></g></g>';
+ base.forEach(function(h,i){s+='<text x="'+(xs(i)+PW/2)+'" y="'+(G-h*u-12)+'" text-anchor="middle" class="svt" style="font-size:17px">'+h+'</text>'});
+ s+='<text x="'+(xs(n)+PW/2)+'" y="'+(G-v*u-12)+'" text-anchor="middle" class="svt g" style="font-size:19px">'+v+'</text></svg>';
+ var box=add('<div class="lakew">'+s+'</div><div class="legend">〰 מפלס המים = הממוצע: <b class="lv">'+fmt(m)+'</b></div>');
+ var npr=box.querySelector('.npr'),wat=box.querySelector('.wat'),lv=box.querySelector('.lv'),gh=box.querySelector('.ghost');
+ function anim(){tween(1500,function(e){npr.setAttribute('y',G-v*u*e);npr.setAttribute('height',v*u*e);wat.setAttribute('transform','translate(0 '+(G-(m+(m2-m)*e)*u).toFixed(2)+')')},function(){lv.textContent=fmt(m2);gh.style.display='none'})}
+ var rel=v<m?'down':v>m?'up':'eq';
+ var calc=F('('+base.join(' + ')+' + <b class="kg">'+v+'</b>) : '+(n+1)+' = '+S2+' : '+(n+1)+' = '+fmt(m2));
+ var why=rel==='down'?v+' קטן מהממוצע '+fmt(m)+' — לכן הממוצע ירד, מ־'+fmt(m)+' ל־'+fmt(m2)+'.':rel==='up'?v+' גדול מהממוצע '+fmt(m)+' — לכן הממוצע עלה, מ־'+fmt(m)+' ל־'+fmt(m2)+'.':v+' שווה בדיוק לממוצע — לכן הממוצע לא השתנה: עדיין '+fmt(m)+'.';
+ var zeroTrap='0 לא מוסיף לסכום — אבל הוא מוסיף עוד עמוד לכמות! הסכום נשאר '+S+', ומחלקים ב־'+(n+1)+' במקום ב־'+n+'.';
+ var H={up:{down:v+' גדול מהממוצע '+fmt(m)+'. עמוד שגבוה מהמפלס "נותן" לאחרים — אז המפלס יורד או עולה?',eq:'רק ערך ששווה בדיוק לממוצע ('+fmt(m)+') לא משנה אותו. '+v+' שווה ל־'+fmt(m)+'?'},
+  down:{up:v===0?zeroTrap:v+' קטן מהממוצע '+fmt(m)+'. עמוד שנמוך מהמפלס "צריך לקבל" מהאחרים — אז המפלס עולה או יורד?',eq:v===0?zeroTrap:'רק ערך ששווה בדיוק לממוצע ('+fmt(m)+') לא משנה אותו. '+v+' שווה ל־'+fmt(m)+'?'},
+  eq:{up:v+' בדיוק בגובה המפלס. הוא לא צריך לתת וגם לא לקבל — אז מה קורה למפלס?',down:v+' בדיוק בגובה המפלס. הוא לא צריך לתת וגם לא לקבל — אז מה קורה למפלס?'}}[rel];
+ await ask({keep:true,trap:v===0,q:'מצטרף עמוד חדש בגובה '+M(String(v))+'. מה יקרה למפלס — לממוצע?',
+  choices:[{t:'⬆ יעלה',ok:rel==='up',hint:H.up},{t:'⬇ ירד',ok:rel==='down',hint:H.down},{t:'= לא ישתנה',ok:rel==='eq',hint:H.eq,trap:v===0}],
+  explain:calc+'<p>'+why+'</p><p class="sub">צפו במים: העמוד החדש עולה, והמפלס זז לממוצע החדש.</p>',okMsg:'נכון! '+why+calc,onAnswer:anim});
+}
+async function S4(){
+ scene('באגם הזה גובה המים הוא תמיד הממוצע של גובהי העמודים. כשמצטרף עמוד חדש — המפלס זז. נחשו לאן, לפני שהמים זזים.');
+ await btn('לאגם');
+ await lakeRound([3,5,7,5],2,0,4);
+ await lakeRound([4,6,8,6],11,1,4);
+ await lakeRound([2,4,6,8],5,2,4);
+ await lakeRound([5,7,9,7],0,3,4);
+ insight(STN[3].ins);
+ await btn('לאיסוף הקריסטל');
+}
+
+/* ===== תחנה 5: המגדל ההפוך ===== */
+function floorsSVG(k){var s='<svg viewBox="0 0 200 120" width="180" height="108" aria-hidden="true">';
+ for(var f=0;f<4;f++){var y=8+f*27,wt=82-f*15,wb=wt-15,lit=(3-f)<k;s+='<path d="M'+(100-wt)+' '+y+' L'+(100+wt)+' '+y+' L'+(100+wb)+' '+(y+24)+' L'+(100-wb)+' '+(y+24)+' Z" fill="'+(lit?'#f5c96a':'#3b3f7a')+'" stroke="rgba(255,255,255,.25)"/>'+(lit?'<circle cx="100" cy="'+(y+12)+'" r="4" fill="#fff6d6"/>':'')}
+ return '<div class="floors">'+s+'</svg></div>'}
+async function S5(){
+ scene('המגדל הזה עומד על הראש — וגם השאלות בו הפוכות: נותנים לכם את הממוצע, ואתם מגלים מה היה לפניו. כל תשובה מדליקה קומה.');
+ await btn('נכנסים למגדל');
+ var Q=[
+  {q:'הממוצע של 4 מספרים הוא 6. מה הסכום שלהם?',trap:true,
+   choices:[{t:M('24'),ok:1},{t:M('10'),trap:1,hint:'חיברתם 6 + 4. אבל ממוצע 6 אומר: אם מיישרים — כל אחד מ־4 המגדלים בגובה 6. כמה קוביות יש בסך הכול?'},{t:M('1.5'),hint:'חילקתם 6 : 4. כשיודעים את הממוצע, הולכים הפוך — לא מחלקים אלא כופלים.'}],
+   explain:miniTowers([6,6,6,6],6)+F('6 · 4 = 24')+'<p class="sub">סכום = ממוצע · כמות</p>',okMsg:'נכון! 4 מגדלים בגובה 6: '+M('6 · 4 = 24')+'. סכום = ממוצע · כמות.'},
+  {q:'הממוצע של '+M('3, 8, ?')+' הוא 6. מה המספר החסר?',
+   choices:[{t:M('7'),ok:1},{t:M('1'),trap:1,hint:'חישבתם '+M('6 · 2')+'. אבל יש 3 מספרים — כולל החסר. כמה צריך להיות הסכום של שלושתם?'},{t:M('6'),hint:'הממוצע לא חייב להיות אחד המספרים. התחילו מהסכום הדרוש: '+M('6 · 3')+'.'}],
+   explain:miniTowers([3,8,7],6,{hi:2})+F('6 · 3 = 18')+F('3 + 8 = 11')+F('18 − 11 = 7'),okMsg:'נכון! הסכום צריך להיות '+M('6 · 3 = 18')+'. יש כבר '+M('3 + 8 = 11')+', אז חסר '+M('18 − 11 = 7')+'.'},
+  {q:'איזה מספר אפשר להוסיף ל־'+M('4, 6, 8')+' בלי לשנות את הממוצע?',trap:true,
+   choices:[{t:M('6'),ok:1},{t:M('0'),trap:1,hint:'0 לא מוסיף לסכום — אבל מוסיף לכמות. '+M('18 : 4 = 4.5')+' — הממוצע ירד!'},{t:M('18'),hint:'18 הוא הסכום של 4, 6, 8. הוספה של 18 תמשוך את הממוצע למעלה. איזה מספר לא מושך לשום כיוון?'}],
+   explain:miniTowers([4,6,8,6],6,{hi:3})+F('(4 + 6 + 8 + 6) : 4 = 24 : 4 = 6'),okMsg:'נכון! הממוצע של 4, 6, 8 הוא 6. מוסיפים בדיוק 6 — והממוצע לא זז: '+M('24 : 4 = 6')+'.'},
+  {q:'הממוצע של 5 מספרים הוא 4. הוסיפו מספר אחד — והממוצע עלה ל־5. איזה מספר הוסיפו?',
+   choices:[{t:M('10'),ok:1},{t:M('5'),hint:'אם מוסיפים 5, הסכום יהיה '+M('20 + 5 = 25')+', והממוצע '+M('25 : 6')+' — פחות מ־5. חשבו את הסכום לפני ואחרי.'},{t:M('1'),hint:'הממוצע עלה ב־1, אבל זה לא המספר שהוסיפו. חשבו: מה הסכום לפני ('+M('5 · 4')+') ומה הסכום אחרי ('+M('6 · 5')+')?'}],
+   explain:F('5 · 4 = 20')+F('6 · 5 = 30')+F('30 − 20 = 10')+miniTowers([4,4,4,4,4,10],5,{hi:5}),okMsg:'מצוין! לפני: '+M('5 · 4 = 20')+'. אחרי: '+M('6 · 5 = 30')+'. המספר שנוסף: '+M('30 − 20 = 10')+'.'}];
+ for(var k=0;k<Q.length;k++){clear();prog(k,4);add(floorsSVG(k)+'<div class="kicker">קומה '+(k+1)+' מתוך 4'+(k===3?' · <span class="stars">★★★</span> אתגר':'')+'</div>');await ask(Q[k])}
+ clear();prog(4,4);add(floorsSVG(4));
+ insight(STN[4].ins);
+ await btn('לאיסוף הקריסטל');
+}
+
+/* ===== תחנה 6: מצודת הקוסם השובב ===== */
+function chart(vals){var H=220;
+ var box=add('<div class="chart"><div class="plot" style="height:'+(H+28)+'px" dir="ltr"><div class="l100" style="display:none"><span>100 ₪</span></div><div class="mline"><span></span></div><div class="bars">'+vals.map(function(v,i){return '<button class="bar" data-i="'+i+'" tabindex="-1"><span class="bv">'+v+'</span><i></i></button>'}).join('')+'</div></div><div class="xcap">דמי הכיס של 9 חברים (₪)</div></div>');
+ var bars=[].slice.call(box.querySelectorAll('.bar')),ml=box.querySelector('.mline'),l1=box.querySelector('.l100');
+ var api={box:box,bars:bars,set:function(vs){api.vals=vs.slice();var mx=Math.max.apply(null,[200].concat(vs)),m=sum(vs)/vs.length;
+  bars.forEach(function(b,i){b.querySelector('i').style.height=Math.max(3,vs[i]/mx*H)+'px';b.querySelector('.bv').textContent=vs[i];b.setAttribute('aria-label',vs[i]+' ₪')});
+  ml.style.bottom=(m/mx*H)+'px';ml.querySelector('span').textContent='ממוצע: '+fmt(m)+' ₪';l1.style.bottom=(100/mx*H)+'px'},
+  show100:function(){l1.style.display='block'}};
+ api.set(vals);return api}
+function askBar(ch,ci,q,hint,explain,okMsg){return new Promise(function(res){
+ var box=add('<div class="qbox"><div class="q">'+q+'</div><div class="fb"></div></div>'),fb=box.querySelector('.fb'),wrong=0,done=false;
+ ch.box.classList.add('tappable');ch.bars.forEach(function(b){b.tabIndex=0});
+ function fin(){done=true;ch.box.classList.remove('tappable');ch.bars.forEach(function(b){b.onclick=null;b.tabIndex=-1});var r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn">ממשיכים</button>';fb.appendChild(r);r.querySelector('button').onclick=function(){tone('tap');res()};setTimeout(function(){scrollIn(fb)},80)}
+ ch.bars.forEach(function(b,i){b.onclick=function(){if(done)return;
+  if(i===ci){b.classList.add('hit');tone('ok');fb.innerHTML=say(okMsg,'ok');fin();return}
+  wrong++;b.classList.add('miss');tone('no');
+  if(wrong===1){fb.innerHTML=say(hint+'<br><span class="sub">נסו שוב 🙂</span>','hint');setTimeout(function(){scrollIn(fb)},60)}
+  else{ch.bars[ci].classList.add('hit');fb.innerHTML=say('<b>בואו נראה יחד:</b> '+explain,'exp');fin()}}});
+ setTimeout(function(){scrollIn(ch.box)},60);
+})}
+async function S6(){
+ var before=[40,50,50,50,60,70,80,90,140],after=[40,50,50,50,60,70,80,90,1760];
+ add('<div class="wizscene">'+wizardSVG(170)+'</div>');
+ add(say('"דמי הכיס הממוצעים בקבוצה הם 250 ₪ — אז טיול של 200 ₪ מתאים לכולם!"','wizb','wiz'));
+ add(say('ממוצע 250? ואם כן — זה אומר שלכולם יש מספיק? בואו נבדוק את הנתונים של 9 החברים.'));
+ await btn('מראים את הנתונים');
+ clear();prog(0,5);
+ add('<div class="kicker">הנתונים · לפני הקסם</div>');
+ var ch=chart(before);
+ var cap=add('<p>לפני הקסם: הסכום '+M('40 + 50 + 50 + 50 + 60 + 70 + 80 + 90 + 140 = 630')+', והממוצע '+M('630 : 9 = 70')+' ₪.</p>');
+ await btn('✨ מה עשה הקוסם השובב?');
+ cap.innerHTML=say('הנפתי את השרביט — ודמי הכיס של החבר האחרון קפצו מ־140 ₪ ל־1,760 ₪. כל השאר נשארו בדיוק אותו דבר. 😏','wizb','wiz');
+ tone('gem');ch.set(after);await sleep(RM?100:1700);
+ prog(1,5);
+ await ask({q:'הקוסם השובב טוען שהממוצע עכשיו 250 ₪. החישוב נכון?',
+  choices:[{t:'כן: '+M('2,250 : 9 = 250'),ok:1},{t:'לא, הממוצע עדיין 70 ₪',hint:'70 היה הממוצע לפני הקסם. ערך אחד השתנה — אז גם הסכום השתנה. חשבו את הסכום החדש.'},{t:'לא, צריך לחלק ב־8 ולא לספור את 1,760',trap:1,hint:'גם ערך חריג הוא חלק מהנתונים. יש 9 חברים — מחלקים ב־9.'}],
+  explain:F('40 + 50 + 50 + 50 + 60 + 70 + 80 + 90 = 490')+F('490 + 1,760 = 2,250')+F('2,250 : 9 = 250'),
+  okMsg:'נכון! '+M('490 + 1,760 = 2,250')+' ו־'+M('2,250 : 9 = 250')+'. החישוב מדויק — הממוצע לא שיקר.'});
+ clear();prog(2,5);
+ ch=chart(after);
+ await askBar(ch,8,'איזה ערך מושך את הממוצע למעלה? לחצו על העמודה.','חפשו ערך שרחוק מאוד מכל השאר.','1,760 ₪ רחוק מאוד מכל שאר הערכים. הוא לבדו משך את קו הממוצע מ־70 ₪ ל־250 ₪.','בדיוק! 1,760 ₪ הוא <b>ערך קיצוני</b>. הוא לבדו משך את הממוצע מ־70 ₪ ל־250 ₪ — עלייה של 180 ₪.');
+ clear();prog(3,5);
+ ch=chart(after);ch.show100();
+ await ask({q:'כמה מתוך 9 החברים מקבלים פחות מ־100 ₪?',
+  choices:[{t:M('8'),ok:1},{t:M('1'),hint:'1 הוא מספר החברים שמקבלים יותר מ־100 ₪. ספרו את העמודות שמתחת לקו ה־100 המנוקד.'},{t:M('4'),hint:'ספרו שוב את כל העמודות שמתחת לקו ה־100 המנוקד.'}],
+  explain:'<p>40, 50, 50, 50, 60, 70, 80, 90 — שמונה ערכים מתחת ל־100. רק 1,760 מעל.</p>',
+  okMsg:'נכון! 8 מתוך 9 חברים מקבלים פחות מ־100 ₪ — ואף אחד מהם לא מתקרב ל־250 ₪.',
+  onAnswer:function(){ch.bars.forEach(function(b,i){if(after[i]<100)b.classList.add('low')})}});
+ clear();prog(4,5);
+ await ask({trap:true,q:'אז מה נכון להגיד על הטיול של 200 ₪?',
+  choices:[{t:'הממוצע נכון, אבל ערך קיצוני משך אותו. ל־8 מתוך 9 יש פחות מ־100 ₪ דמי כיס — הטיול עלול להיות כבד לרובם.',ok:1},
+   {t:'הטיול מתאים לכולם — הממוצע 250 ₪, יותר מ־200 ₪.',trap:1,hint:'הממוצע נכון, אבל רק לחבר אחד יש יותר מ־200 ₪. ממוצע גבוה לא אומר שלכל אחד יש הרבה.'},
+   {t:'הממוצע שיקר — אסור להשתמש בו.',hint:'החישוב של הממוצע מדויק — הוא לא שיקר. השאלה היא מה אפשר להסיק ממנו.'}],
+  explain:'<p>הממוצע 250 ₪ נכון, אבל ערך אחד (1,760 ₪) משך אותו למעלה. ל־8 מתוך 9 החברים יש פחות מ־100 ₪.</p>',
+  okMsg:'בדיוק. הממוצע לבד לא מספר את כל הסיפור.'});
+ insight('הממוצע לא שיקר — ערך קיצוני משך אותו. לכן הטיול עלול להיות כבד לרוב החברים.','💡 התובנה הגדולה');
+ add('<p class="sub">שימו לב: הנתונים לא מוכיחים שהחברים לא יכולים לשלם — אולי יש להם חסכונות. הם רק מראים שאי אפשר להסיק מהממוצע לבד שהטיול "מתאים לכולם".</p>');
+ add(say('טוב, טוב... תפסתם אותי. הממוצע באמת לא שיקר — אני רק סיפרתי חצי סיפור. 🎩','wizb','wiz'));
+ await btn('לאיסוף הקריסטל האחרון');
+}
+var SFN=[S1,S2,S3,S4,S5,S6];
+
+/* ===== סיום ===== */
+function openEnd(){RUN++;var t=RUN;closeModal();$('#sttitle').innerHTML='<small>סוף המסע</small>מתי הממוצע משקר?';clear();prog(0,3);show('station');
+ (async function(){
+  add('<div class="scene"><div class="duo">'+chr(D.char,118)+chr(partner(),118)+'</div></div>'+gemRow());
+  insight('הממוצע הוא הגובה שבו כולם שווים: סכום : כמות. הוא לא חייב להיות אחד המספרים, ערך חדש מזיז אותו — וערך קיצוני יכול למשוך אותו רחוק. הממוצע לא משקר — צריך לדעת לקרוא אותו.','💡 מה גילינו במסע');
+  add('<div class="q" style="text-align:center">3 שאלות אחרונות — אחת בכל רמת חשיבה</div>');
+  add('<div class="kicker"><span class="stars">★</span> רמה 1</div>');
+  await ask({q:'מה הממוצע של '+M('4, 6, 8')+'?',choices:[{t:M('6'),ok:1},{t:M('18'),hint:'18 הוא הסכום. נשאר לחלק ב־3.'},{t:M('9'),hint:'חילקתם ב־2. כמה מספרים יש ברשימה?'}],explain:F(fx([4,6,8])+' = 18 : 3 = 6'),okMsg:'נכון! '+M('(4 + 6 + 8) : 3 = 18 : 3 = 6')});
+  if(t!==RUN)return;prog(1,3);
+  add('<div class="kicker"><span class="stars">★★</span> רמה 2</div>');
+  await ask({q:'למה הממוצע של '+M('3, 5, 10')+' יכול להיות 6, אף ש־6 לא ברשימה?',
+   choices:[{t:'כי הממוצע הוא הגובה אחרי יישור — נקודת האיזון. הוא לא חייב להיות אחד המספרים.',ok:1},{t:'זו טעות — הממוצע תמיד אחד המספרים ברשימה.',hint:'זכרו את גשר האיזון: הממוצע של 2, 4, 9 היה 5, ואף משקולת לא הייתה על 5.'},{t:'כי 6 נמצא בדיוק באמצע בין 3 ל־10.',trap:1,hint:'האמצע בין 3 ל־10 הוא 6.5, לא 6. הממוצע תלוי בכל המספרים, לא רק בקטן ובגדול.'}],
+   explain:F('(3 + 5 + 10) : 3 = 18 : 3 = 6')+miniTowers([3,5,10],6),okMsg:'נכון! '+M('(3 + 5 + 10) : 3 = 18 : 3 = 6')+' — כשמיישרים את המגדלים כולם מגיעים ל־6, גם אם אף אחד לא היה 6.'});
+  if(t!==RUN)return;prog(2,3);
+  add('<div class="kicker"><span class="stars">★★★</span> רמה 3</div>');
+  var ex3='<p>הממוצע של 4, 6, 8 הוא 6.</p>'+F('0 → (4 + 6 + 8 + 0) : 4 = 4.5')+F('6 → (4 + 6 + 8 + 6) : 4 = 6')+F('9 → (4 + 6 + 8 + 9) : 4 = 6.75')+'<p>0 קטן מהממוצע — מוריד אותו. 6 שווה לממוצע — לא משנה. 9 גדול מהממוצע — מעלה אותו.</p>';
+  await ask({keep:true,q:'איזה מספר, אם נוסיף אותו ל־'+M('4, 6, 8')+', יעלה את הממוצע?',
+   choices:[{t:M('0'),trap:1,hint:'0 קטן מהממוצע (6), ולכן מוריד אותו: '+M('18 : 4 = 4.5')+'.'},{t:M('6'),hint:'6 שווה לממוצע — הוא לא משנה אותו: '+M('24 : 4 = 6')+'.'},{t:M('9'),ok:1}],
+   explain:ex3,okMsg:'נכון! 9 גדול מהממוצע 6 — ולכן מעלה אותו: '+M('27 : 4 = 6.75')+'.'+ex3});
+  if(t!==RUN)return;prog(3,3);
+  add('<div class="insight" style="font-size:30px">נתראה מחר 👋</div><div class="row"><a class="btn" href="homework.html?m=quiz">לבוחן קצר</a><button class="btn ghost" id="tomap">חזרה למפה</button></div>');
+  $('#tomap').onclick=function(){RUN++;buildIslands();updCard();show('map')};
+ })();
+}
+
+/* ---------- התחלה ---------- */
+sndUI();buildSky();renderIntro();
+if(D.char){buildMap()}
+show('intro');
+})();
+</script>
+</body>
+</html>
