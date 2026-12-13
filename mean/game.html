@@ -116,6 +116,10 @@ button{font-family:inherit}
 .bar.picked i{outline:3px solid var(--gold);outline-offset:2px}
 .hintlink{display:block;margin:0 auto}
 .insight{border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(245,201,106,.18),rgba(95,214,200,.1));border-radius:20px;padding:16px 18px;font-size:23px;font-weight:600;text-align:center;margin:14px 0;box-shadow:0 0 30px rgba(245,201,106,.12)}
+.life{border:1.5px solid var(--teal);background:rgba(95,214,200,.1);border-radius:18px;padding:10px 14px;font-size:19px;line-height:1.5;text-align:right;margin:12px 0}
+.life small{display:block;font-size:16px;font-weight:700;color:var(--teal);margin-bottom:2px}
+.bub .formula{font-size:21px;margin:6px 0}
+.mapsay .guide{margin:0 0 4px}.mapsay .bub{font-size:17px;padding:6px 12px}.mapsay .bub .who{font-size:14px}
 .insight small{display:block;font-size:16px;color:var(--gold2);letter-spacing:1px;margin-bottom:4px}
 .pic{display:flex;justify-content:center;margin:8px 0}
 .svt{font-family:'Rubik','Heebo',Arial,sans-serif;font-size:15px;font-weight:600;fill:#f1e6c8}
@@ -247,6 +251,7 @@ button{font-family:inherit}
 .gembig{display:flex;justify-content:center;animation:glowp 3s ease-in-out infinite}
 .stars{color:var(--gold);letter-spacing:2px}
 .floors{display:flex;justify-content:center}
+@media (max-height:600px){.mapsay{display:none}}
 @media (max-height:520px){
  .hud{padding-top:4px;padding-bottom:2px}.hud .ttl small{display:none}
  .ctrl{padding:4px 12px 6px}.ctrl .stn{font-size:17px;margin-bottom:2px}.ctrl .stn small{display:inline;margin-left:6px}.arrow{width:54px;height:54px;min-height:54px}.ctrl .enter{min-height:50px}
@@ -279,7 +284,7 @@ button{font-family:inherit}
     <div class="kicker">ערכת הממוצע · מסע</div>
     <h1>איי האיזון</h1>
     <div class="tag">מתי הממוצע משקר?</div>
-    <div class="story">באיי האיזון כל דבר מתחלק בהוגנות — עד שהקוסם השובב התחיל לעשות קסמים במספרים. בכל אי מחכה רעיון אחד על הממוצע וקריסטל אחד. אספו את כל 6 הקריסטלים — ותגלו מתי הממוצע "משקר".</div>
+    <div class="story">באיי האיזון כל דבר מתחלק בהוגנות, עד שהקוסם השובב התחיל לעשות קסמים במספרים. בכל אי מחכה רעיון אחד על הממוצע וקריסטל אחד. אספו את כל 6 הקריסטלים, ותגלו מתי הממוצע "משקר".</div>
     <div class="q" style="margin-top:16px">בחרו את הדמות שלכם</div>
     <div class="pick" id="pick"></div>
     <div class="row"><button class="btn" id="go" disabled>יוצאים לדרך</button></div>
@@ -305,6 +310,7 @@ button{font-family:inherit}
     <div id="toast"></div>
    </div>
    <div class="ctrl">
+    <div class="mapsay" id="mapsay"></div>
     <div class="stn" id="stname"></div>
     <div class="crow" dir="ltr">
      <button class="btn ghost arrow" id="next" aria-label="לתחנה הבאה">◀</button>
@@ -337,12 +343,12 @@ var COL=['#ff8fb1','#7ee08a','#7cc4ff','#ffc46b','#b49cff'];
 var NAME={noa:'נועה',nevo:'נבו',wiz:'הקוסם השובב'};
 var BIO={noa:'חותם של אור בצורת π מופיע על היד שלה רק בעולם הקסום. היא תמיד שואלת "למה?"',nevo:'חותם של אור בצורת = מופיע על היד שלו רק בעולם הקסום. הוא מהיר, ולפעמים מהיר מדי.'};
 var STN=[
- {n:'מגדלי ההוגנות',g:'קריסטל ההוגנות',ins:'הממוצע הוא הגובה שבו כולם שווים — אחרי שמחלקים בהוגנות.'},
- {n:'שער החישוב',g:'קריסטל החישוב',ins:'ממוצע = הסכום : כמה מספרים יש'},
- {n:'גשר האיזון',g:'קריסטל האיזון',ins:'הממוצע הוא נקודת האיזון. הוא לא חייב להיות אחד המספרים — אבל תמיד נמצא בין הקטן ביותר לגדול ביותר.'},
- {n:'אגם הגובה',g:'קריסטל המפלס',ins:'מוסיפים ערך קטן מהממוצע (גם 0!) — הממוצע יורד. ערך גדול מהממוצע — עולה. ערך ששווה לממוצע — לא משנה אותו.'},
- {n:'המגדל ההפוך',g:'קריסטל ההיפוך',ins:'יודעים את הממוצע ואת כמה מספרים יש? יודעים גם את הסכום: הסכום = ממוצע · כמה מספרים.'},
- {n:'מצודת הקוסם השובב',g:'קריסטל האמת',ins:'הממוצע לא שיקר — ערך קיצוני משך אותו.'}
+ {n:'מגדלי ההוגנות',g:'קריסטל ההוגנות',tz:'כאן נגלה מה זה ממוצע, בעזרת קוביות.',life:'כשמחלקים פיצה או ממתקים בין חברים כך שלכל אחד יהיה בדיוק אותו דבר, מוצאים את הממוצע.',ins:'הממוצע הוא הגובה שבו כולם שווים, אחרי שמחלקים בהוגנות.'},
+ {n:'שער החישוב',g:'קריסטל החישוב',tz:'כאן נלמד לחשב ממוצע בלי לגעת בקוביות.',life:'הציון הממוצע בתעודה מחושב בדיוק כך: מחברים את כל הציונים, ומחלקים בכמה ציונים יש.',ins:'ממוצע = הסכום : כמה מספרים יש'},
+ {n:'גשר האיזון',g:'קריסטל האיזון',tz:'כאן נמצא את הנקודה שבה הממוצע מאזן את כולם.',life:'נדנדה בגן השעשועים עובדת כמו הקורה כאן: יש נקודה אחת שבה הכול מאוזן.',ins:'הממוצע הוא נקודת האיזון. הוא לא חייב להיות אחד המספרים, אבל תמיד נמצא בין הקטן ביותר לגדול ביותר.'},
+ {n:'אגם הגובה',g:'קריסטל המפלס',tz:'כאן ננחש לאן זז הממוצע כשמגיע מספר חדש.',life:'כל ציון חדש מזיז את הממוצע שלכם: ציון נמוך מהממוצע מוריד אותו, וציון גבוה ממנו מעלה אותו.',ins:'ערך קטן מהממוצע (גם 0!) מוריד אותו. ערך גדול מהממוצע מעלה אותו. ערך ששווה לממוצע לא משנה אותו.'},
+ {n:'המגדל ההפוך',g:'קריסטל ההיפוך',tz:'כאן נלך הפוך: מהממוצע חזרה לסכום.',life:'ככה מגלים כמה צריך לקבל במבחן הבא: מי שרוצה ממוצע 80 בשלושה מבחנים צריך לצבור '+'<span class="m" dir="ltr">80&nbsp;·&nbsp;3&nbsp;=&nbsp;240</span>'+' נקודות.',ins:'יודעים את הממוצע ואת כמה מספרים יש? יודעים גם את הסכום: הסכום = ממוצע · כמה מספרים.'},
+ {n:'מצודת הקוסם השובב',g:'קריסטל האמת',tz:'כאן נתפוס את הקוסם השובב בתרגיל עם ממוצע.',life:'בחדשות ובפרסומות שומעים "שכר ממוצע" או "מחיר ממוצע". ערך קיצוני אחד יכול למשוך את הממוצע, ולכן חשוב לדעת לקרוא אותו.',ins:'הממוצע לא שיקר. ערך קיצוני משך אותו.'}
 ];
 
 /* ---------- שמירה ---------- */
@@ -358,7 +364,9 @@ function gemsN(){return D.gems.reduce(function(a,b){return a+(b?1:0)},0)}
 
 /* ---------- עזרי טקסט ---------- */
 function fmt(x){var r=Math.round(x*100)/100;var s=String(r);if(Number.isInteger(r)&&Math.abs(r)>=1000)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s}
-function M(s){return '<span class="m" dir="ltr">'+s+'</span>'}
+function M(s){var L=s.replace(/<[^>]*>/g,'').length;
+ s=s.replace(/(^|>)([^<]*)/g,function(_,a,t){t=t.replace(/ /g,'\u00a0');if(L>22)t=t.replace(/\u00a0=\u00a0/g,' =\u00a0');if(L>34)t=t.replace(/\u00a0\+\u00a0/g,'\u00a0+ ').replace(/,\u00a0/g,', ');return a+t});
+ return '<span class="m" dir="ltr">'+s+'</span>'}
 function F(s,big){return '<div class="formula'+(big?' big':'')+'" dir="ltr">'+s+'</div>'}
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function fx(a){return '('+a.map(function(v,i){return '<b class="k'+(i%5)+'">'+v+'</b>'}).join(' + ')+') : '+a.length}
@@ -370,13 +378,13 @@ var AC=null;
 function tone(kind){if(!D.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
  var seq={ok:[[523,.12],[784,.2]],no:[[294,.22]],tap:[[660,.05]],gem:[[523,.12],[659,.12],[784,.12],[1047,.32]]}[kind]||[[440,.1]];
  var t=AC.currentTime;seq.forEach(function(p){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=p[0];g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.06,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+p[1]+.18);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+p[1]+.22);t+=p[1]*.9})}catch(e){}}
-function sndUI(){document.querySelectorAll('.snd').forEach(function(b){b.textContent=D.sound?'🔊':'🔈';b.setAttribute('aria-label',D.sound?'צלילים פועלים — לחצו לכיבוי':'צלילים כבויים — לחצו להפעלה')})}
+function sndUI(){document.querySelectorAll('.snd').forEach(function(b){b.textContent=D.sound?'🔊':'🔈';b.setAttribute('aria-label',D.sound?'צלילים פועלים, לחצו לכיבוי':'צלילים כבויים, לחצו להפעלה')})}
 document.querySelectorAll('.snd').forEach(function(b){b.onclick=function(){D.sound=!D.sound;save();sndUI();tone('ok')}});
 
 /* ---------- דמויות ---------- */
 (function(){var s=document.createElement('style');s.textContent=window.CHAR_CSS||'';document.head.appendChild(s)})();
 function chr(n,size,walk){return window.charSVG?window.charSVG(n,{size:size,walk:!!walk}):''}
-/* חזה של דמות (ראש, גוף וידיים עם החותם) — לצד בועת הדיבור */
+/* חזה של דמות (ראש, גוף וידיים עם החותם), לצד בועת הדיבור */
 function bust(n,h){
  if(n==='wiz')return wizardSVG(170).replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/,'viewBox="24 4 78 124" width="'+Math.round(h*78/124)+'" height="'+h+'"');
  return chr(n,120).replace(/viewBox="0 0 100 200" width="[\d.]+" height="[\d.]+"/,'viewBox="10 14 80 132" width="'+Math.round(h*80/132)+'" height="'+h+'"')}
@@ -471,12 +479,14 @@ function placeHero(){var h=$('#hero');h.style.transition='none';h.style.left=(st
 function buildMap(){buildIslands();placeHero();updCard();setTimeout(function(){cam(stX(D.pos),0)},0)}
 function updCard(){var i=D.pos;$('#stname').innerHTML='<small>תחנה '+(i+1)+' מתוך 6</small>'+STN[i].n+(D.gems[i]?' <span class="got">✓ הקריסטל נאסף</span>':'')+(D.done?'<div><button class="btn ghost" id="toEnd" style="min-height:48px;font-size:18px;padding:4px 16px;margin-top:6px">🏁 לסיכום המסע</button></div>':'');
  if(D.done)$('#toEnd').onclick=openEnd;
+ var line=gemsN()===6?'אספתם את כל הקריסטלים! אפשר לשחק שוב בכל תחנה, או לעבור לסיכום.':STN[i].tz;
+ $('#mapsay').innerHTML=say(line,'',null,{h:58,me:false});
  $('#enter').textContent=D.gems[i]?'משחקים שוב':'כניסה לתחנה';
  $('#next').disabled=i>=5;$('#prev').disabled=i<=0;
  $('#next').textContent=(i<5&&i+1>D.unlocked)?'🔒':'◀'}
 var walking=false;
 function walkTo(i){if(walking||i<0||i>5)return;
- if(i>D.unlocked){toast('🔒 התחנה הזאת תיפתח אחרי שתאספו את הקריסטל של התחנה הקודמת.');return}
+ if(i>D.unlocked){toast('🔒 התחנה הזאת תיפתח אחרי שתאספו את הקריסטל של התחנה הקודמת.');$('#mapsay').innerHTML=say('התחנה הזאת עוד נעולה. קודם אוספים את הקריסטל של התחנה הקודמת.','hint',null,{h:58,me:false});return}
  if(i===D.pos){openStation(i);return}
  var x0=stX(D.pos),x1=stX(i),dur=RM?.3:Math.min(3.4,Math.max(1,Math.abs(x1-x0)/250));
  walking=true;var h=$('#hero'),sv=h.querySelector('svg');
@@ -501,20 +511,21 @@ function add(html){var d=document.createElement('div');d.innerHTML=html;STAGE.ap
 function clear(){STAGE.innerHTML='';STAGE.scrollTop=0}
 function btn(label,ghost){return new Promise(function(res){var d=add('<div class="row"><button class="btn'+(ghost?' ghost':'')+'">'+label+'</button></div>');d.querySelector('button').onclick=function(){d.remove();tone('tap');res()}})}
 function prog(k,n){var h='';for(var i=0;i<n;i++)h+='<i class="'+(i<k?'on':i===k?'cur':'')+'"></i>';$('#dots').innerHTML=h}
-/* בועת דיבור: הדמות המלווה מדברת, והדמות שנבחרה מקשיבה בצד — כך נועה נראית בכל מסך (כמלווה או כדמות של השחקן). o.nob = בלי דמויות */
+/* בועת דיבור: הדמות המלווה מדברת, והדמות שנבחרה מקשיבה בצד, כך נועה נראית בכל מסך (כמלווה או כדמות של השחקן). o.nob = בלי דמויות */
 function say(html,kind,who,o){who=who||partner();o=o||{};if(o.me===undefined)o.me=(who===partner());
  return '<div class="guide '+(kind||'')+(o.nob?' nob':'')+'">'+(o.nob?'':'<div class="gb">'+bust(who,o.h||(who==='wiz'?96:104))+'</div>')+
   '<div class="bub '+(kind||'')+'"><div class="who">'+NAME[who]+'</div><div>'+html+'</div></div>'+
   (o.me&&who!==D.char&&who!=='wiz'?'<div class="gp" aria-hidden="true">'+bust(D.char,o.h?Math.round(o.h*.62):62)+'</div>':'')+'</div>'}
-function scene(html){return add('<div class="scene">'+say(html,'',null,{me:true,h:112})+'</div>')}
+function lifeBox(i){return '<div class="life"><small>🌍 למה צריך את זה בחיים?</small>'+STN[i].life+'</div>'}
+function scene(html,extra){return add('<div class="scene">'+say(html,'',null,{me:true,h:112})+(extra||'')+lifeBox(CUR)+'</div>')}
 var PRAISE=['נכון!','בדיוק!','יפה מאוד!','מצוין!'];
-var LEAD=['בחרו תשובה, ואז לחצו על „בדיקה”.','קחו רגע לחשוב. בחרו — ולחצו על „בדיקה”.','אין לחץ של זמן. בחרו תשובה ולחצו על „בדיקה”.'];
+var LEAD=['בחרו תשובה, ואז לחצו על „בדיקה”.','קחו רגע לחשוב. בחרו תשובה ולחצו על „בדיקה”.','אין לחץ של זמן. בחרו תשובה ולחצו על „בדיקה”.'];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function nextBtn(fb,res,val,label){var k=document.createElement('div');k.className='row';k.innerHTML='<button class="btn nxt">'+(label||'הבא ←')+'</button>';fb.appendChild(k);k.querySelector('button').onclick=function(){k.remove();tone('tap');res(val)};setTimeout(function(){scrollIn(fb)},80)}
 function chkBtn(){return '<button class="btn chk" disabled>בדיקה</button>'}
 /* שאלה עם בחירה: בוחרים → לוחצים „בדיקה”. נכון = ✅ והסבר למה. טעות ראשונה = רמז (והתשובה השגויה ננעלת). טעות שנייה = התשובה הנכונה, הסבר מלא ותמונה. ואז „הבא ←”. */
 function ask(o){return new Promise(function(res){
- var box=add('<div class="qbox">'+(o.trap?'<div class="trap">💣 שאלת מוקש</div>':'')+'<div class="q">'+o.q+'</div><div class="chs" role="radiogroup"></div>'+chkBtn()+'<div class="fb"></div></div>');
+ var box=add('<div class="qbox">'+(o.trap?'<div class="trap">⚠️ שאלת מוקש</div>':'')+'<div class="q">'+o.q+'</div><div class="chs" role="radiogroup"></div>'+chkBtn()+'<div class="fb"></div></div>');
  var ch=box.querySelector('.chs'),fb=box.querySelector('.fb'),chk=box.querySelector('.chk'),wrong=0,done=false,btns=[],sel=-1;
  var list=o.keep?o.choices.slice():shuffle(o.choices.slice());
  var okC=list.filter(function(c){return c.ok})[0];
@@ -526,7 +537,7 @@ function ask(o){return new Promise(function(res){
  chk.onclick=function(){if(done||sel<0)return;var c=list[sel],b=btns[sel];b.classList.remove('picked');sel=-1;chk.disabled=true;
   if(c.ok){b.classList.add('good');tone('ok');fb.innerHTML=say('✅ <b>'+pick(PRAISE)+'</b> '+(o.why||''),'ok')+(o.okPic||'');finish();return}
   wrong++;b.classList.add('bad');b.disabled=true;tone('no');
-  var trapTxt=c.trap?'<b>💣 זה המוקש!</b> ':'';
+  var trapTxt=c.trap?'<b>⚠️ זה המוקש!</b> ':'';
   var left=list.filter(function(x,k){return !x.ok&&!btns[k].disabled}).length;
   if(wrong===1&&left>0){fb.innerHTML=say(trapTxt+(c.hint||o.hint||'כמעט. נסו שוב.')+'<span class="sub ex">בחרו תשובה אחרת ולחצו שוב על „בדיקה”.</span>','hint');setTimeout(function(){scrollIn(fb)},60);return}
   btns.forEach(function(x,k){if(list[k].ok)x.classList.add('show')});
@@ -541,7 +552,7 @@ function miniTowers(a,m,o){o=o||{};var n=a.length,mx=Math.max.apply(null,a.conca
   if(v===0)s+='<rect x="'+x+'" y="'+(H-29)+'" width="'+w+'" height="3" rx="1.5" fill="'+col+'" opacity=".7"/>';
   s+='<text x="'+(x+w/2)+'" y="'+(H-6)+'" text-anchor="middle" class="svt'+(o.hi===i?' g':'')+'">'+(o.q===i?'?':v)+'</text>'});
  if(m!=null){var ly=H-26-m*u;s+='<line x1="1" x2="'+(W-1)+'" y1="'+ly+'" y2="'+ly+'" stroke="#f5c96a" stroke-width="2.5" stroke-dasharray="6 4"/>'}
- return '<div class="pic">'+s+'</svg></div>'+(m!=null?'<div class="sub" style="text-align:center">הקו המקווקו = הממוצע, '+M((Number.isInteger(m)?'':'≈ ')+fmt(m))+' — הגובה שבו כולם שווים</div>':'')}
+ return '<div class="pic">'+s+'</svg></div>'+(m!=null?'<div class="sub" style="text-align:center">הקו המקווקו הוא הממוצע, '+M((Number.isInteger(m)?'':'≈ ')+fmt(m))+'. בגובה הזה כולם שווים.</div>':'')}
 function tween(dur,fn,end){var t=RUN;if(RM){fn(1);if(end)end();return}var t0=performance.now();
  function st(now){if(t!==RUN)return;var k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;fn(e);if(k<1)requestAnimationFrame(st);else if(end)end()}
  requestAnimationFrame(st)}
@@ -551,7 +562,7 @@ function openStation(i){RUN++;var t=RUN;CUR=i;closeModal();
  SFN[i]().then(function(){if(t===RUN)complete(i)})}
 $('#back').onclick=function(){RUN++;buildIslands();updCard();show('map')};
 function complete(i){var first=!D.gems[i];D.gems[i]=1;D.unlocked=Math.max(D.unlocked,Math.min(5,i+1));if(i===5)D.done=true;save();tone('gem');
- var html='<div class="gembig">'+gemSVG(96,true)+'</div><h2>'+(first?'אספתם את ':'שוב אצלכם: ')+STN[i].g+'!</h2><div class="insight" style="font-size:21px">'+STN[i].ins+'</div>'+gemRow();
+ var html='<div class="gembig">'+gemSVG(96,true)+'</div><h2>'+(first?'אספתם את ':'שוב אצלכם: ')+STN[i].g+'!</h2>'+say(pick(['כל הכבוד! הנה מה שגילינו כאן:','יש! עוד קריסטל אצלנו. זה מה שגילינו:','מעולה! את זה כדאי לזכור:']),'ok',null,{h:72,me:false})+'<div class="insight" style="font-size:21px">'+STN[i].ins+'</div>'+gemRow();
  if(i<5)modal(html,[['חזרה למפה',function(){closeModal();RUN++;buildIslands();updCard();show('map');if(first&&D.pos===i)setTimeout(function(){toast('תחנה '+(i+2)+' נפתחה! ממשיכים ◀');walkTo(i+1)},700)}]]);
  else modal(html,[['לסיכום המסע',function(){closeModal();openEnd()}]])}
 
@@ -559,15 +570,15 @@ function complete(i){var first=!D.gems[i];D.gems[i]=1;D.unlocked=Math.max(D.unlo
 function level(nums,idx,msg,final){return new Promise(function(res){
  clear();prog(idx,5);
  var n=nums.length,S=sum(nums),m=S/n,cap=Math.max.apply(null,nums),T=nums.map(function(v,i){var a=[];for(var k=0;k<v;k++)a.push(i);return a}),sel=-1,hl=0,done=false,wrong=0;
- add('<div class="kicker">סבב '+(idx+1)+' מתוך 5</div><div class="q">הביאו את המגדלים '+M(nums.join(', '))+' לאותו גובה</div><p class="sub">לחצו על מגדל גבוה, ואחר כך על מגדל נמוך — הקובייה העליונה עוברת. בסוף לחצו על „בדיקה”.</p>');
+ add('<div class="kicker">סבב '+(idx+1)+' מתוך 5</div><div class="q">הביאו את המגדלים '+M(nums.join(', '))+' לאותו גובה</div><p class="sub">לחצו על מגדל גבוה, ואחר כך על מגדל נמוך, והקובייה העליונה עוברת. בסוף לחצו על „בדיקה”.</p>');
  var u=Math.max(18,Math.min(30,Math.floor(230/cap)));
  var box=add('<div class="twrap" style="--u:'+u+'px"><div class="towers" dir="ltr" style="height:'+(cap*u+50)+'px"></div><div class="tline" style="bottom:'+(44+m*u)+'px;opacity:0"><span>'+fmt(m)+'</span></div></div><div class="tinfo">סה״כ קוביות: <b>'+S+'</b> · מגדלים: <b>'+n+'</b></div><div class="note"></div>'+chkBtn()+'<button class="linkbtn hintlink hb">💡 רוצים רמז?</button><div class="fb"></div>');
  var tw=box.querySelector('.towers'),line=box.querySelector('.tline'),note=box.querySelector('.note'),fb=box.querySelector('.fb'),hb=box.querySelector('.hb'),chk=box.querySelector('.chk');
- fb.innerHTML=say(idx===0?'העבירו קוביות ממגדל למגדל עד שנראה לכם שכולם באותו גובה — ואז לחצו על „בדיקה”.':pick(['כשנראה לכם שכולם שווים — לחצו על „בדיקה”.','לאט ובטוח. כשסיימתם — „בדיקה”.']),'',null,{me:true});
+ fb.innerHTML=say(idx===0?'העבירו קוביות ממגדל למגדל עד שנראה לכם שכולם באותו גובה, ואז לחצו על „בדיקה”.':pick(['כשנראה לכם שכולם שווים, לחצו על „בדיקה”.','לאט ובטוח. כשסיימתם, לחצו על „בדיקה”.']),'',null,{me:true});
  function draw(drop){tw.innerHTML=T.map(function(s,i){return '<button class="tower'+(sel===i?' sel':'')+'" data-i="'+i+'" aria-label="מגדל בגובה '+s.length+'"><span class="stack" style="height:'+(cap*u)+'px">'+s.map(function(c,k){var top=k===s.length-1;return '<i class="blk'+(top&&sel===i?' lift':'')+(top&&drop===i?' drop':'')+'" style="background:'+COL[c]+'"></i>'}).join('')+'</span><b class="tl">'+s.length+'</b></button>'}).join('')}
  draw();
  tw.onclick=function(e){var b=e.target.closest('.tower');if(!b||done)return;var i=+b.getAttribute('data-i');note.textContent='';
-  if(sel<0){if(!T[i].length){note.textContent='המגדל הזה ריק — אין ממנו מה להעביר. בחרו מגדל עם קוביות.';return}sel=i;tone('tap');draw();return}
+  if(sel<0){if(!T[i].length){note.textContent='המגדל הזה ריק. אין ממנו מה להעביר. בחרו מגדל עם קוביות.';return}sel=i;tone('tap');draw();return}
   if(sel===i){sel=-1;draw();return}
   if(T[i].length>=cap){note.textContent='המגדל הזה כבר הכי גבוה. העבירו את הקובייה למגדל נמוך יותר.';return}
   T[i].push(T[sel].pop());sel=-1;tone('tap');draw(i);chk.disabled=false};
@@ -577,30 +588,30 @@ function level(nums,idx,msg,final){return new Promise(function(res){
   nextBtn(fb,res,wrong,final?'לאיסוף הקריסטל ←':'לסבב הבא ←')}
  chk.onclick=function(){if(done)return;chk.disabled=true;
   if(T.every(function(s){return s.length===T[0].length})){tone('ok');
-   fb.innerHTML=say('✅ <b>כל המגדלים בגובה '+fmt(m)+'!</b> לא הוספנו ולא זרקנו קוביות — רק חילקנו אותן שווה בשווה: '+M(S+' : '+n+' = '+fmt(m))+'. '+msg,'ok')+calcHtml();finish();return}
+   fb.innerHTML=say('✅ <b>כל המגדלים בגובה '+fmt(m)+'!</b> לא הוספנו ולא זרקנו קוביות, רק חילקנו אותן שווה בשווה: '+M(S+' : '+n+' = '+fmt(m))+'. '+msg,'ok')+calcHtml();finish();return}
   wrong++;tone('no');var hs=T.map(function(s){return s.length});
-  if(wrong===1){fb.innerHTML=say('עוד לא — הגבהים עכשיו '+M(hs.join(', '))+', והם לא שווים. יש '+S+' קוביות ו־'+n+' מגדלים. כמה קוביות יקבל כל מגדל אם מחלקים שווה בשווה?<span class="sub ex">המשיכו להעביר, ואז לחצו שוב על „בדיקה”.</span>','hint');setTimeout(function(){scrollIn(fb)},60);return}
-  /* טעות שנייה: מראים את הפתרון — מיישרים את המגדלים לקו הממוצע */
+  if(wrong===1){fb.innerHTML=say('עוד לא. הגבהים עכשיו '+M(hs.join(', '))+', והם לא שווים. יש '+S+' קוביות ו־'+n+' מגדלים. כמה קוביות יקבל כל מגדל אם מחלקים שווה בשווה?<span class="sub ex">המשיכו להעביר, ואז לחצו שוב על „בדיקה”.</span>','hint');setTimeout(function(){scrollIn(fb)},60);return}
+  /* טעות שנייה: מראים את הפתרון, מיישרים את המגדלים לקו הממוצע */
   var all=[];T.forEach(function(s){all=all.concat(s)});all.sort();T=[];for(var i=0;i<n;i++)T.push(all.slice(i*m,(i+1)*m));
-  fb.innerHTML=say('<b>בואו נראה יחד:</b> יש '+S+' קוביות ו־'+n+' מגדלים. מחלקים שווה בשווה: '+M(S+' : '+n+' = '+fmt(m))+'. לכן כל מגדל צריך להגיע לגובה '+fmt(m)+' — הקו המקווקו. '+msg,'exp')+calcHtml();finish()};
+  fb.innerHTML=say('<b>בואו נראה יחד:</b> יש '+S+' קוביות ו־'+n+' מגדלים. מחלקים שווה בשווה: '+M(S+' : '+n+' = '+fmt(m))+'. לכן כל מגדל צריך להגיע לגובה '+fmt(m)+', הקו המקווקו. '+msg,'exp')+calcHtml();finish()};
  hb.onclick=function(){if(hl===0){fb.innerHTML=say('ספרו את כל הקוביות: יש '+S+'. חלקו אותן שווה בשווה בין '+n+' המגדלים. כמה יקבל כל מגדל?','hint');hl=1}
   else{fb.innerHTML=say('כל מגדל צריך להגיע לקו המקווקו: '+M(S+' : '+n+' = '+fmt(m))+'. הורידו מהמגדלים שמעל הקו, והוסיפו לאלה שמתחתיו. ואז „בדיקה”.','exp');line.style.opacity=1;hb.remove()}
   setTimeout(function(){scrollIn(fb)},60)};
 })}
 async function S1(){
- scene('תראו את המגדלים האלה — הקוסם השובב בנה אותם עקום. בואו נביא את כולם לאותו גובה: בלי להוסיף ובלי לזרוק קוביות, רק להעביר ממגדל למגדל.');
+ scene('הקוסם השובב בנה את המגדלים האלה בגבהים שונים. בואו נביא את כולם לאותו גובה: בלי להוסיף ובלי לזרוק קוביות, רק להעביר ממגדל למגדל.',miniTowers([2,4,6],null));
  await btn('מתחילים');
  await level([2,4,6],0,'4 הוא הממוצע של '+M('2, 4, 6')+'.');
- await level([1,5,6],1,'שימו לב: 4 בכלל לא היה אחד המגדלים בהתחלה — ובכל זאת הוא הממוצע.');
- await level([3,3,6,4],2,'הפעם 4 מגדלים — אז מחלקים את הקוביות ל־4.');
+ await level([1,5,6],1,'שימו לב: 4 בכלל לא היה אחד המגדלים בהתחלה, ובכל זאת הוא הממוצע.');
+ await level([3,3,6,4],2,'הפעם 4 מגדלים, אז מחלקים את הקוביות ל־4.');
  clear();prog(3,5);
  add('<div class="kicker">סבב 4 מתוך 5</div>'+miniTowers([6,0,3],null));
  await ask({trap:true,q:'לפני שמיישרים: לאיזה גובה יגיעו המגדלים '+M('6, 0, 3')+'?',
-  choices:[{t:M('3'),ok:1},{t:M('4.5'),trap:1,hint:'חילקתם ב־2 — כאילו המגדל הריק לא קיים. אבל גם מגדל בגובה 0 הוא מגדל, והוא מקבל קוביות. כמה מגדלים יש?'},{t:M('9'),hint:'9 הוא מספר כל הקוביות — הסכום. עכשיו מחלקים אותן שווה בשווה בין המגדלים.'}],
+  choices:[{t:M('3'),ok:1},{t:M('4.5'),trap:1,hint:'חילקתם ב־2, כאילו המגדל הריק לא קיים. אבל גם מגדל בגובה 0 הוא מגדל, והוא מקבל קוביות. כמה מגדלים יש?'},{t:M('9'),hint:'9 הוא מספר כל הקוביות, כלומר הסכום. עכשיו מחלקים אותן שווה בשווה בין המגדלים.'}],
   why:'יש '+M('6 + 0 + 3 = 9')+' קוביות. גם המגדל הריק הוא מגדל, אז מחלקים ל־3: '+M('9 : 3 = 3')+'. עכשיו נבדוק את זה בידיים.',
   explain:F(fx([6,0,3])+' = 9 : 3 = 3')+miniTowers([6,0,3],3)});
- await level([6,0,3],3,'גם המגדל הריק קיבל קוביות. 0 הוא מספר אמיתי ברשימה — והוא נספר!');
- await level([5,9,1],4,'המגדל של 5 כבר היה בגובה הממוצע — הוא לא היה צריך לתת או לקבל.',true);
+ await level([6,0,3],3,'גם המגדל הריק קיבל קוביות. 0 הוא מספר אמיתי ברשימה, והוא נספר!');
+ await level([5,9,1],4,'המגדל של 5 כבר היה בגובה הממוצע, ולכן הוא לא היה צריך לתת או לקבל.',true);
 }
 
 /* ===== תחנה 2: שער החישוב ===== */
@@ -641,11 +652,11 @@ function genSet(n,trap){
   if(S%wc!==0){if(trap)continue;wc=(wc===n-1)?n+1:n-1;if(wc<2||S%wc!==0)continue}
   if(sum(a)!==S)continue;
   return {a:a,m:m,S:S,n:n,wc:wc,wrong:S/wc,trap:!!trap}}
- var fb={3:[2,7,9],4:[5,0,9,6],5:[3,8,4,6,9]}[n]||[2,7,9];var Sb=sum(fb);
- return {a:fb,m:Sb/n,S:Sb,n:n,wc:n+1,wrong:Sb/(n+1),trap:!!trap};
+ var fb=trap?[6,0,9,9]:({3:[2,7,9],4:[5,3,9,7],5:[3,8,4,6,9]}[n]||[2,7,9]),nn=fb.length,Sb=sum(fb),wc=trap?nn-1:nn+1;
+ return {a:fb,m:Sb/nn,S:Sb,n:nn,wc:wc,wrong:Sb/wc,trap:!!trap};
 }
 async function S2(){
- scene('בשער הזה אין קוביות — רק מספרים. כדי לעבור, צריך לחשב ממוצע בלי לגעת בכלום. בואו נראה קודם איך המגדלים הופכים לנוסחה.');
+ scene('בשער הזה אין קוביות, רק מספרים. כדי לעבור, צריך לחשב ממוצע בלי לגעת בכלום. בואו נראה קודם איך המגדלים הופכים לנוסחה.');
  await btn('בואו נראה');
  await introAnim();
  var sets=[genSet(3),genSet(4),genSet(4,true),genSet(5),genSet(3)];
@@ -654,14 +665,14 @@ async function S2(){
   var full=fx(s.a)+' = '+s.S+' : '+s.n+' = '+s.m;
   await ask({trap:s.trap,q:'מה הממוצע של '+M(s.a.join(', '))+'?',
    choices:[{t:M(String(s.m)),ok:1},
-    {t:M(String(s.S)),hint:M(String(s.S))+' הוא <b>הסכום</b> — חיברתם נכון! נשאר צעד אחד: לחלק בכמה מספרים יש ברשימה.'},
-    {t:M(fmt(s.wrong)),trap:s.trap,hint:s.trap?'חילקתם ב־'+s.wc+' — כאילו ה־0 לא קיים. אבל 0 הוא מספר ברשימה: הוא לא מוסיף לסכום, אבל גם הוא נספר!':'חילקתם ב־'+s.wc+'. ספרו שוב: כמה מספרים יש ברשימה?'}],
-   why:'ממוצע = הסכום : כמה מספרים יש. הסכום הוא '+M(String(s.S))+', ויש '+s.n+' מספרים: '+M(s.S+' : '+s.n+' = '+s.m)+'.'+(s.trap?' גם ה־0 נספר — הוא לא מוסיף לסכום, אבל הוא מספר ברשימה.':''),
+    {t:M(String(s.S)),hint:M(String(s.S))+' הוא <b>הסכום</b>. חיברתם נכון! נשאר צעד אחד: לחלק בכמה מספרים יש ברשימה.'},
+    {t:M(fmt(s.wrong)),trap:s.trap,hint:s.trap?'חילקתם ב־'+s.wc+', כאילו ה־0 לא קיים. אבל 0 הוא מספר ברשימה: הוא לא מוסיף לסכום, אבל גם הוא נספר!':'חילקתם ב־'+s.wc+'. ספרו שוב: כמה מספרים יש ברשימה?'}],
+   why:'ממוצע = הסכום : כמה מספרים יש. הסכום הוא '+M(String(s.S))+', ויש '+s.n+' מספרים: '+M(s.S+' : '+s.n+' = '+s.m)+'.'+(s.trap?' גם ה־0 נספר: הוא לא מוסיף לסכום, אבל הוא מספר ברשימה.':''),
    explain:F(full)+miniTowers(s.a,s.m),okPic:F(full)});
  }
  clear();prog(6,6);
  insight('ממוצע = הסכום : כמה מספרים יש'+F(fx([2,4,6])+' = 4'),'💡 הנוסחה של השער');
- add(say('ואם יש 0 ברשימה — גם הוא נספר!'));
+ add(say('ואם יש 0 ברשימה, גם הוא נספר!'));
  await btn('לאיסוף הקריסטל');
 }
 
@@ -675,7 +686,7 @@ function beam(nums,p0,okHtml){return new Promise(function(res){
  var box=add('<div class="beamw"><svg class="beam" viewBox="0 0 340 220" dir="ltr" role="img" aria-label="קורת איזון על ציר מספרים"><ellipse cx="170" cy="205" rx="150" ry="9" fill="rgba(95,214,200,.14)"/><g class="fc"><path d="M0 '+(BY+6)+' L-19 '+(BY+56)+' L19 '+(BY+56)+' Z" fill="#2a8f88" stroke="#bff3ec" stroke-width="1.5"/></g><g class="bm">'+inner+'</g></svg></div><div class="binfo"></div><div class="row" dir="ltr"><button class="btn ghost arrow bl" aria-label="נקודת המשען שמאלה">◀</button><button class="btn ghost arrow br" aria-label="נקודת המשען ימינה">▶</button></div>'+chkBtn()+'<div class="fb"></div>');
  var svg=box.querySelector('svg'),bm=svg.querySelector('.bm'),fc=svg.querySelector('.fc'),info=box.querySelector('.binfo'),fb=box.querySelector('.fb'),chk=box.querySelector('.chk');
  var p=p0,ang=0,fxp=X(p0),done=false,raf=0,tok=RUN,wrong=0,S=sum(nums),mean=S/nums.length;
- fb.innerHTML=say('הזיזו את המשולש עד שהקורה ישרה — ואז לחצו על „בדיקה”.','',null,{me:true});
+ fb.innerHTML=say('הזיזו את המשולש עד שהקורה ישרה, ואז לחצו על „בדיקה”.','',null,{me:true});
  function T(){return nums.reduce(function(s,v){return s+(v-p)},0)}
  function apply(){bm.setAttribute('transform','rotate('+ang.toFixed(2)+' '+fxp.toFixed(1)+' '+BY+')');fc.setAttribute('transform','translate('+fxp.toFixed(1)+' 0)')}
  function lr(list){return list.length?M(list.join(' + ')+(list.length>1?' = '+sum(list):'')):M('0')}
@@ -690,8 +701,8 @@ function beam(nums,p0,okHtml){return new Promise(function(res){
  chk.onclick=function(){if(done)return;chk.disabled=true;
   if(T()===0){tone('ok');fb.innerHTML=say('✅ <b>מאוזן!</b> '+okHtml,'ok');finish();return}
   wrong++;tone('no');
-  if(wrong===1){fb.innerHTML=say('עוד לא — '+(T()>0?'הקורה נוטה ימינה, אז הזיזו את המשולש ימינה.':'הקורה נוטה שמאלה, אז הזיזו את המשולש שמאלה.')+' רמז: נקודת האיזון היא הממוצע. כמה זה '+M('('+nums.join(' + ')+') : '+nums.length)+'?<span class="sub ex">הזיזו, ואז לחצו שוב על „בדיקה”.</span>','hint');setTimeout(function(){scrollIn(fb)},60);return}
-  p=mean;go();fb.innerHTML=say('<b>בואו נראה יחד:</b> נקודת האיזון היא הממוצע: '+M('('+nums.join(' + ')+') : '+nums.length+' = '+S+' : '+nums.length+' = '+fmt(mean))+'. הזזתי את המשולש ל־'+fmt(mean)+' — עכשיו הקורה ישרה. '+okHtml,'exp');finish()};
+  if(wrong===1){fb.innerHTML=say('עוד לא. '+(T()>0?'הקורה נוטה ימינה, אז הזיזו את המשולש ימינה.':'הקורה נוטה שמאלה, אז הזיזו את המשולש שמאלה.')+' רמז: נקודת האיזון היא הממוצע. כמה זה '+M('('+nums.join(' + ')+') : '+nums.length)+'?<span class="sub ex">הזיזו, ואז לחצו שוב על „בדיקה”.</span>','hint');setTimeout(function(){scrollIn(fb)},60);return}
+  p=mean;go();fb.innerHTML=say('<b>בואו נראה יחד:</b> נקודת האיזון היא הממוצע: '+M('('+nums.join(' + ')+') : '+nums.length+' = '+S+' : '+nums.length+' = '+fmt(mean))+'. הזזתי את המשולש ל־'+fmt(mean)+'. עכשיו הקורה ישרה. '+okHtml,'exp');finish()};
  function setP(np){if(done)return;np=Math.max(0,Math.min(10,np));if(np===p)return;p=np;tone('tap');chk.disabled=false;go()}
  function px2v(cx){var r=svg.getBoundingClientRect();return Math.round(((cx-r.left)*340/r.width-20)/30)}
  var drag=false;
@@ -710,32 +721,32 @@ function beam(nums,p0,okHtml){return new Promise(function(res){
  go();
 })}
 async function S3(){
- scene('על הגשר הזה המספרים הם משקולות על קורה. איפה צריך לשים את נקודת המשען — המשולש — כדי שהקורה תהיה ישרה? בואו נגלה.');
+ scene('על הגשר הזה המספרים הם משקולות על קורה. איפה צריך לשים את נקודת המשען (המשולש) כדי שהקורה תהיה ישרה? בואו נגלה.');
  await btn('לגשר');
  clear();prog(0,5);
  add('<div class="kicker">קורה 1 מתוך 3</div><div class="q">משקולות על '+M('3')+' ועל '+M('7')+'. מצאו את נקודת האיזון.</div><p class="sub">גררו את המשולש או לחצו על הקורה. אפשר גם בחיצים.</p>');
- await beam([3,7],0,'נקודת האיזון היא 5 — בדיוק הממוצע: '+M('(3 + 7) : 2 = 5')+'. מרחק 2 משמאל ומרחק 2 מימין.');
+ await beam([3,7],0,'נקודת האיזון היא 5, בדיוק הממוצע: '+M('(3 + 7) : 2 = 5')+'. מרחק 2 משמאל ומרחק 2 מימין.');
  clear();prog(1,5);
  add('<div class="kicker">קורה 2 מתוך 3</div><div class="q">משקולות על '+M('2, 4, 9')+'. מצאו את נקודת האיזון.</div>');
- await beam([2,4,9],1,'האיזון ב־5: '+M('(2 + 4 + 9) : 3 = 15 : 3 = 5')+'. משמאל '+M('3 + 1 = 4')+', מימין '+M('4')+' — שווה!');
- await ask({q:'הממוצע של '+M('2, 4, 9')+' הוא 5 — אבל אף אחד לא התחיל עם 5. אפשר?',keep:true,
-  choices:[{t:'כן, אפשר. הממוצע לא חייב להיות אחד המספרים.',ok:1},{t:'לא. הממוצע תמיד אחד המספרים ברשימה.',trap:1,hint:'הסתכלו על הקורה: אין משקולת על 5 — ובכל זאת היא מאוזנת שם.'}],
+ await beam([2,4,9],1,'האיזון ב־5: '+M('(2 + 4 + 9) : 3 = 15 : 3 = 5')+'. משמאל '+M('3 + 1 = 4')+', מימין '+M('4')+'. שווה!');
+ await ask({q:'הממוצע של '+M('2, 4, 9')+' הוא 5, אבל 5 בכלל לא ברשימה. זה אפשרי?',keep:true,
+  choices:[{t:'כן, אפשר. הממוצע לא חייב להיות אחד המספרים.',ok:1},{t:'לא. הממוצע תמיד אחד המספרים ברשימה.',trap:1,hint:'הסתכלו על הקורה: אין משקולת על 5, ובכל זאת היא מאוזנת שם.'},{t:'לא. כנראה שכחנו לחבר אחד המספרים.',hint:'בדקו שוב: '+M('2 + 4 + 9 = 15')+', ו־'+M('15 : 3 = 5')+'. לא שכחנו אף מספר.'}],
   why:'הממוצע הוא נקודת האיזון, והוא לא חייב להיות אחד המספרים: '+M('(2 + 4 + 9) : 3 = 15 : 3 = 5')+', ואין 5 ברשימה. (גם בתחנה הראשונה הממוצע של '+M('1, 5, 6')+' היה 4.)',
-  explain:F('(2 + 4 + 9) : 3 = 5')+miniTowers([2,4,9],5)+'<p class="sub">אם מיישרים את המגדלים '+M('2, 4, 9')+' — כולם מגיעים ל־5, גם אם אף מגדל לא היה 5 בהתחלה.</p>'});
+  explain:F('(2 + 4 + 9) : 3 = 5')+miniTowers([2,4,9],5)+'<p class="sub">אם מיישרים את המגדלים '+M('2, 4, 9')+', כולם מגיעים ל־5, גם אם אף מגדל לא היה 5 בהתחלה.</p>'});
  clear();prog(2,5);
  add('<div class="kicker">קורה 3 מתוך 3</div>'+miniTowers([1,2,3,10],null));
  await ask({trap:true,q:'משקולות על '+M('1, 2, 3, 10')+'. איפה תהיה נקודת האיזון?',
-  choices:[{t:M('4'),ok:1},{t:M('5.5'),trap:1,hint:'5.5 הוא האמצע בין 1 ל־10 — אבל הממוצע תלוי בכל המספרים, לא רק בקטן ובגדול.'},{t:M('2'),hint:'רוב המשקולות ליד 2, אבל 10 רחוק מאוד — והוא מושך את נקודת האיזון לכיוונו.'}],
+  choices:[{t:M('4'),ok:1},{t:M('5.5'),trap:1,hint:'5.5 הוא האמצע בין 1 ל־10, אבל הממוצע תלוי בכל המספרים, לא רק בקטן ובגדול.'},{t:M('2'),hint:'רוב המשקולות ליד 2, אבל 10 רחוק מאוד, והוא מושך את נקודת האיזון לכיוונו.'}],
   why:'הממוצע תלוי בכל המספרים: '+M('(1 + 2 + 3 + 10) : 4 = 16 : 4 = 4')+'. ה־10 הרחוק מושך את נקודת האיזון אליו. עכשיו נבדוק על הקורה.',
   explain:F('(1 + 2 + 3 + 10) : 4 = 16 : 4 = 4')+miniTowers([1,2,3,10],4)});
- await beam([1,2,3,10],8,'האיזון ב־4. משמאל '+M('3 + 2 + 1 = 6')+', מימין '+M('6')+'. ה־10 הרחוק משך את נקודת האיזון אליו — ועדיין היא בין 1 ל־10.');
+ await beam([1,2,3,10],8,'האיזון ב־4. משמאל '+M('3 + 2 + 1 = 6')+', מימין '+M('6')+'. ה־10 הרחוק משך את נקודת האיזון אליו, ועדיין היא בין 1 ל־10.');
  clear();prog(4,5);
  add(say('"הממוצע של '+M('2, 5, 8')+' הוא 9!"','wizb','wiz'));
- await ask({trap:true,q:'הקוסם השובב טוען שהממוצע של '+M('2, 5, 8')+' הוא 9. בלי לחשב — איך יודעים שהוא טועה?',
+ await ask({trap:true,q:'הקוסם השובב טוען שהממוצע של '+M('2, 5, 8')+' הוא 9. בלי לחשב, איך יודעים שהוא טועה?',
   choices:[{t:'9 גדול מכל המספרים, והממוצע תמיד בין הקטן לגדול.',ok:1},
    {t:'כי 9 לא מופיע ברשימה.',trap:1,hint:'כבר ראינו שהממוצע לא חייב להופיע ברשימה (הממוצע של '+M('2, 4, 9')+' הוא 5). הבעיה אחרת: אפשר ליישר מגדלים לגובה שגבוה מכולם?'},
    {t:'כי 9 הוא מספר אי־זוגי.',hint:'זוגי או אי־זוגי לא קובע. חשבו על נקודת האיזון: היא יכולה להיות מחוץ למשקולות?'}],
-  why:'הממוצע תמיד בין המספר הקטן ביותר (2) לגדול ביותר (8). 9 גדול מכולם — אז הוא לא יכול להיות הממוצע. החישוב מאשר: '+M('(2 + 5 + 8) : 3 = 15 : 3 = 5')+'.',
+  why:'הממוצע תמיד בין המספר הקטן ביותר (2) לגדול ביותר (8). 9 גדול מכולם, אז הוא לא יכול להיות הממוצע. החישוב מאשר: '+M('(2 + 5 + 8) : 3 = 15 : 3 = 5')+'.',
   explain:miniTowers([2,5,8],5)});
  insight(STN[2].ins);
  await btn('לאיסוף הקריסטל');
@@ -760,18 +771,18 @@ async function lakeRound(base,v,idx,total){
  function anim(){tween(1500,function(e){npr.setAttribute('y',G-v*u*e);npr.setAttribute('height',v*u*e);wat.setAttribute('transform','translate(0 '+(G-(m+(m2-m)*e)*u).toFixed(2)+')')},function(){lv.textContent=fmt(m2);gh.style.display='none'})}
  var rel=v<m?'down':v>m?'up':'eq';
  var calc=F('('+base.join(' + ')+' + <b class="kg">'+v+'</b>) : '+(n+1)+' = '+S2+' : '+(n+1)+' = '+fmt(m2));
- var why=rel==='down'?v+' קטן מהממוצע '+fmt(m)+' — לכן הממוצע ירד, מ־'+fmt(m)+' ל־'+fmt(m2)+'.':rel==='up'?v+' גדול מהממוצע '+fmt(m)+' — לכן הממוצע עלה, מ־'+fmt(m)+' ל־'+fmt(m2)+'.':v+' שווה בדיוק לממוצע — לכן הממוצע לא השתנה: עדיין '+fmt(m)+'.';
- var zeroTrap='0 לא מוסיף לסכום — אבל הוא עוד עמוד, עוד מספר ברשימה! הסכום נשאר '+S+', ומחלקים ב־'+(n+1)+' במקום ב־'+n+'.';
- var H={up:{down:v+' גדול מהממוצע '+fmt(m)+'. עמוד שגבוה מהמפלס "נותן" לאחרים — אז המפלס יורד או עולה?',eq:'רק ערך ששווה בדיוק לממוצע ('+fmt(m)+') לא משנה אותו. '+v+' שווה ל־'+fmt(m)+'?'},
-  down:{up:v===0?zeroTrap:v+' קטן מהממוצע '+fmt(m)+'. עמוד שנמוך מהמפלס "צריך לקבל" מהאחרים — אז המפלס עולה או יורד?',eq:v===0?zeroTrap:'רק ערך ששווה בדיוק לממוצע ('+fmt(m)+') לא משנה אותו. '+v+' שווה ל־'+fmt(m)+'?'},
-  eq:{up:v+' בדיוק בגובה המפלס. הוא לא צריך לתת וגם לא לקבל — אז מה קורה למפלס?',down:v+' בדיוק בגובה המפלס. הוא לא צריך לתת וגם לא לקבל — אז מה קורה למפלס?'}}[rel];
- await ask({keep:true,trap:v===0,q:'מצטרף עמוד חדש בגובה '+M(String(v))+'. מה יקרה למפלס — לממוצע?',
+ var why=rel==='down'?v+' קטן מהממוצע '+fmt(m)+', לכן הממוצע ירד, מ־'+fmt(m)+' ל־'+fmt(m2)+'.':rel==='up'?v+' גדול מהממוצע '+fmt(m)+', לכן הממוצע עלה, מ־'+fmt(m)+' ל־'+fmt(m2)+'.':v+' שווה בדיוק לממוצע, לכן הממוצע לא השתנה: עדיין '+fmt(m)+'.';
+ var zeroTrap='0 לא מוסיף לסכום, אבל הוא עוד עמוד, עוד מספר ברשימה! הסכום נשאר '+S+', ומחלקים ב־'+(n+1)+' במקום ב־'+n+'.';
+ var H={up:{down:v+' גדול מהממוצע '+fmt(m)+'. עמוד שגבוה מהמפלס "נותן" לאחרים, אז המפלס יורד או עולה?',eq:'רק ערך ששווה בדיוק לממוצע ('+fmt(m)+') לא משנה אותו. '+v+' שווה ל־'+fmt(m)+'?'},
+  down:{up:v===0?zeroTrap:v+' קטן מהממוצע '+fmt(m)+'. עמוד שנמוך מהמפלס "צריך לקבל" מהאחרים, אז המפלס עולה או יורד?',eq:v===0?zeroTrap:'רק ערך ששווה בדיוק לממוצע ('+fmt(m)+') לא משנה אותו. '+v+' שווה ל־'+fmt(m)+'?'},
+  eq:{up:v+' בדיוק בגובה המפלס. הוא לא צריך לתת וגם לא לקבל, אז מה קורה למפלס?',down:v+' בדיוק בגובה המפלס. הוא לא צריך לתת וגם לא לקבל, אז מה קורה למפלס?'}}[rel];
+ await ask({keep:true,trap:v===0,q:'מצטרף עמוד חדש בגובה '+M(String(v))+'. מה יקרה למפלס, כלומר לממוצע?',
   choices:[{t:'⬆ יעלה',ok:rel==='up',hint:H.up},{t:'⬇ ירד',ok:rel==='down',hint:H.down},{t:'= לא ישתנה',ok:rel==='eq',hint:H.eq,trap:v===0}],
   why:why,okPic:calc+'<p class="sub" style="text-align:center">צפו במים: העמוד החדש עולה, והמפלס זז לממוצע החדש.</p>',
   explain:calc+'<p class="sub" style="text-align:center">צפו במים: העמוד החדש עולה, והמפלס זז לממוצע החדש.</p>',onAnswer:anim});
 }
 async function S4(){
- scene('באגם הזה גובה המים הוא תמיד הממוצע של גובהי העמודים. כשמצטרף עמוד חדש, המפלס זז. נסו לנחש לאן — לפני שהמים זזים.');
+ scene('באגם הזה גובה המים הוא תמיד הממוצע של גובהי העמודים. כשמצטרף עמוד חדש, המפלס זז. נסו לנחש לאן, לפני שהמים זזים.');
  await btn('לאגם');
  await lakeRound([3,5,7,5],2,0,4);
  await lakeRound([4,6,8,6],11,1,4);
@@ -786,23 +797,23 @@ function floorsSVG(k){var s='<svg viewBox="0 0 200 120" width="180" height="108"
  for(var f=0;f<4;f++){var y=8+f*27,wt=82-f*15,wb=wt-15,lit=(3-f)<k;s+='<path d="M'+(100-wt)+' '+y+' L'+(100+wt)+' '+y+' L'+(100+wb)+' '+(y+24)+' L'+(100-wb)+' '+(y+24)+' Z" fill="'+(lit?'#f5c96a':'#3b3f7a')+'" stroke="rgba(255,255,255,.25)"/>'+(lit?'<circle cx="100" cy="'+(y+12)+'" r="4" fill="#fff6d6"/>':'')}
  return '<div class="floors">'+s+'</svg></div>'}
 async function S5(){
- scene('המגדל הזה עומד על הראש — וגם השאלות בו הפוכות: נותנים לכם את הממוצע, ואתם מגלים מה היה לפניו. כל תשובה מדליקה קומה.');
+ scene('המגדל הזה עומד על הראש, וגם השאלות בו הפוכות: נותנים לכם את הממוצע, ואתם מגלים מה היה לפניו. כל תשובה מדליקה קומה.');
  await btn('נכנסים למגדל');
  var Q=[
   {q:'הממוצע של 4 מספרים הוא 6. מה הסכום שלהם?',trap:true,
-   choices:[{t:M('24'),ok:1},{t:M('10'),trap:1,hint:'חיברתם '+M('6 + 4')+'. אבל ממוצע 6 אומר: אם מיישרים — כל אחד מ־4 המגדלים בגובה 6. כמה קוביות יש בסך הכול?'},{t:M('1.5'),hint:'חילקתם '+M('6 : 4')+'. כשיודעים את הממוצע, הולכים הפוך — לא מחלקים אלא כופלים.'}],
+   choices:[{t:M('24'),ok:1},{t:M('10'),trap:1,hint:'חיברתם '+M('6 + 4')+'. אבל ממוצע 6 אומר: אם מיישרים, כל אחד מ־4 המגדלים בגובה 6. כמה קוביות יש בסך הכול?'},{t:M('1.5'),hint:'חילקתם '+M('6 : 4')+'. כשיודעים את הממוצע, הולכים הפוך: לא מחלקים אלא כופלים.'}],
    why:'הסכום = ממוצע · כמה מספרים: '+M('6 · 4 = 24')+'. אם מיישרים, כל אחד מ־4 המגדלים בגובה 6.',
    explain:miniTowers([6,6,6,6],6)+F('6 · 4 = 24')+'<p class="sub" style="text-align:center">הסכום = ממוצע · כמה מספרים</p>'},
   {q:'הממוצע של '+M('3, 8, ?')+' הוא 6. מה המספר החסר?',
-   choices:[{t:M('7'),ok:1},{t:M('1'),trap:1,hint:'חישבתם '+M('6 · 2')+'. אבל יש 3 מספרים — כולל החסר. כמה צריך להיות הסכום של שלושתם?'},{t:M('6'),hint:'הממוצע לא חייב להיות אחד המספרים. התחילו מהסכום הדרוש: '+M('6 · 3')+'.'}],
+   choices:[{t:M('7'),ok:1},{t:M('1'),trap:1,hint:'חישבתם '+M('6 · 2')+'. אבל יש 3 מספרים, כולל החסר. כמה צריך להיות הסכום של שלושתם?'},{t:M('6'),hint:'הממוצע לא חייב להיות אחד המספרים. התחילו מהסכום הדרוש: '+M('6 · 3')+'.'}],
    why:'הסכום של שלושת המספרים צריך להיות '+M('6 · 3 = 18')+'. יש כבר '+M('3 + 8 = 11')+', אז חסר '+M('18 − 11 = 7')+'.',
    explain:miniTowers([3,8,7],6,{hi:2})+F('6 · 3 = 18')+F('3 + 8 = 11')+F('18 − 11 = 7')},
   {q:'איזה מספר אפשר להוסיף ל־'+M('4, 6, 8')+' בלי לשנות את הממוצע?',trap:true,
-   choices:[{t:M('6'),ok:1},{t:M('0'),trap:1,hint:'0 לא מוסיף לסכום — אבל הוא עוד מספר ברשימה: '+M('18 : 4 = 4.5')+'. הממוצע ירד!'},{t:M('18'),hint:'18 הוא הסכום של '+M('4, 6, 8')+'. הוספה של 18 תמשוך את הממוצע למעלה. איזה מספר לא מושך לשום כיוון?'}],
+   choices:[{t:M('6'),ok:1},{t:M('0'),trap:1,hint:'0 לא מוסיף לסכום, אבל הוא עוד מספר ברשימה: '+M('18 : 4 = 4.5')+'. הממוצע ירד!'},{t:M('18'),hint:'18 הוא הסכום של '+M('4, 6, 8')+'. הוספה של 18 תמשוך את הממוצע למעלה. איזה מספר לא מושך לשום כיוון?'}],
    why:'הממוצע של '+M('4, 6, 8')+' הוא 6. מספר ששווה לממוצע לא מושך לשום כיוון: '+M('(4 + 6 + 8 + 6) : 4 = 24 : 4 = 6')+'.',
    explain:miniTowers([4,6,8,6],6,{hi:3})+F('(4 + 6 + 8 + 6) : 4 = 24 : 4 = 6')},
-  {q:'הממוצע של 5 מספרים הוא 4. הוסיפו מספר אחד — והממוצע עלה ל־5. איזה מספר הוסיפו?',
-   choices:[{t:M('10'),ok:1},{t:M('5'),hint:'אם מוסיפים 5, הסכום יהיה '+M('20 + 5 = 25')+', והממוצע '+M('25 : 6')+' — פחות מ־5. חשבו את הסכום לפני ואחרי.'},{t:M('1'),hint:'הממוצע עלה ב־1, אבל זה לא המספר שהוסיפו. חשבו: מה הסכום לפני ('+M('5 · 4')+') ומה הסכום אחרי ('+M('6 · 5')+')?'}],
+  {q:'הממוצע של 5 מספרים הוא 4. הוסיפו מספר אחד, והממוצע עלה ל־5. איזה מספר הוסיפו?',
+   choices:[{t:M('10'),ok:1},{t:M('5'),hint:'אם מוסיפים 5, הסכום יהיה '+M('20 + 5 = 25')+', והממוצע '+M('25 : 6')+', שזה פחות מ־5. חשבו את הסכום לפני ואחרי.'},{t:M('1'),hint:'הממוצע עלה ב־1, אבל זה לא המספר שהוסיפו. חשבו: מה הסכום לפני ('+M('5 · 4')+') ומה הסכום אחרי ('+M('6 · 5')+')?'}],
    why:'לפני: '+M('5 · 4 = 20')+'. אחרי יש 6 מספרים: '+M('6 · 5 = 30')+'. המספר שנוסף הוא ההפרש: '+M('30 − 20 = 10')+'.',
    explain:F('5 · 4 = 20')+F('6 · 5 = 30')+F('30 − 20 = 10')+miniTowers([4,4,4,4,4,10],5,{hi:5})}];
  for(var k=0;k<Q.length;k++){clear();prog(k,4);add(floorsSVG(k)+'<div class="kicker">קומה '+(k+1)+' מתוך 4'+(k===3?' · <span class="stars">★★★</span> אתגר':'')+'</div>');await ask(Q[k])}
@@ -841,40 +852,41 @@ function askBar(ch,ci,q,hint,why){return new Promise(function(res){
 async function S6(){
  var before=[40,50,50,50,60,70,80,90,140],after=[40,50,50,50,60,70,80,90,1760];
  add('<div class="wizscene">'+wizardSVG(170)+'</div>');
- add(say('"דמי הכיס הממוצעים בקבוצה הם 250 ₪ — אז טיול של 200 ₪ מתאים לכולם!"','wizb','wiz'));
- add(say('סמכו עליי, זה פשוט. ממוצע 250 — אז לכל אחד יש בערך 250, ויש מספיק לטיול.','','nevo'));
- add(say('רגע. מישהו פה עובד עלינו. ממוצע 250 — זה באמת אומר שלכולם יש מספיק? בואו נבדוק את הנתונים של 9 החברים.','','noa'));
+ add(say('"דמי הכיס הממוצעים בקבוצה הם 250 ₪, אז טיול של 200 ₪ מתאים לכולם!"','wizb','wiz'));
+ add(say('סמכו עליי, זה פשוט. ממוצע 250, אז לכל אחד יש בערך 250, ויש מספיק לטיול.','','nevo'));
+ add(say('רגע. מישהו פה עובד עלינו. ממוצע 250? זה באמת אומר שלכולם יש מספיק? בואו נבדוק את הנתונים של 9 החברים.','','noa'));
+ add(lifeBox(5));
  await btn('מראים את הנתונים');
  clear();prog(0,5);
  add('<div class="kicker">הנתונים · לפני הקסם</div>');
  var ch=chart(before);
  var cap=add(say('לפני הקסם: הסכום '+M('40 + 50 + 50 + 50 + 60 + 70 + 80 + 90 + 140 = 630')+', והממוצע '+M('630 : 9 = 70')+' ₪.'));
  await btn('✨ מה עשה הקוסם השובב?');
- cap.innerHTML=say('הנפתי את השרביט — ודמי הכיס של החבר האחרון קפצו מ־140 ₪ ל־1,760 ₪. כל השאר נשארו בדיוק אותו דבר. 😏','wizb','wiz');
+ cap.innerHTML=say('הנפתי את השרביט, ודמי הכיס של החבר האחרון קפצו מ־140 ₪ ל־1,760 ₪. כל השאר נשארו בדיוק אותו דבר. 😏','wizb','wiz');
  tone('gem');ch.set(after);await sleep(RM?100:1700);
  prog(1,5);
  await ask({q:'הקוסם השובב טוען שהממוצע עכשיו 250 ₪. החישוב נכון?',
-  choices:[{t:'כן: '+M('2,250 : 9 = 250'),ok:1},{t:'לא, הממוצע עדיין 70 ₪',hint:'70 היה הממוצע לפני הקסם. מספר אחד השתנה — אז גם הסכום השתנה. חשבו את הסכום החדש.'},{t:'לא, צריך לחלק ב־8 ולא לספור את 1,760',trap:1,hint:'גם ערך קיצוני הוא חלק מהנתונים. יש 9 חברים — מחלקים ב־9.'}],
-  why:'מספר אחד השתנה, אז גם הסכום השתנה: '+M('490 + 1,760 = 2,250')+', ו־'+M('2,250 : 9 = 250')+'. החישוב נכון — הממוצע לא שיקר.',
+  choices:[{t:'כן: '+M('2,250 : 9 = 250'),ok:1},{t:'לא, הממוצע עדיין 70 ₪',hint:'70 היה הממוצע לפני הקסם. מספר אחד השתנה, אז גם הסכום השתנה. חשבו את הסכום החדש.'},{t:'לא, צריך לחלק ב־8 ולא לספור את 1,760',trap:1,hint:'גם ערך קיצוני הוא חלק מהנתונים. יש 9 חברים, אז מחלקים ב־9.'}],
+  why:'מספר אחד השתנה, אז גם הסכום השתנה: '+M('490 + 1,760 = 2,250')+', ו־'+M('2,250 : 9 = 250')+'. החישוב נכון. הממוצע לא שיקר.',
   explain:F('40 + 50 + 50 + 50 + 60 + 70 + 80 + 90 = 490')+F('490 + 1,760 = 2,250')+F('2,250 : 9 = 250')});
  clear();prog(2,5);
  ch=chart(after);
- await askBar(ch,8,'איזה מספר מושך את הממוצע למעלה? לחצו על העמודה.','חפשו מספר שרחוק מאוד מכל השאר.','1,760 ₪ רחוק מאוד מכל שאר המספרים — הוא <b>ערך קיצוני</b>. הוא לבדו משך את הממוצע מ־70 ₪ ל־250 ₪: עלייה של '+M('250 − 70 = 180')+' ₪.');
+ await askBar(ch,8,'איזה מספר מושך את הממוצע למעלה? לחצו על העמודה.','חפשו מספר שרחוק מאוד מכל השאר.','1,760 ₪ רחוק מאוד מכל שאר המספרים. הוא <b>ערך קיצוני</b>. הוא לבדו משך את הממוצע מ־70 ₪ ל־250 ₪: עלייה של '+M('250 − 70 = 180')+' ₪.');
  clear();prog(3,5);
  ch=chart(after);ch.show100();
  await ask({q:'כמה מתוך 9 החברים מקבלים פחות מ־100 ₪?',
   choices:[{t:M('8'),ok:1},{t:M('1'),hint:'1 הוא מספר החברים שמקבלים יותר מ־100 ₪. ספרו את העמודות שמתחת לקו ה־100 המנוקד.'},{t:M('4'),hint:'ספרו שוב את כל העמודות שמתחת לקו ה־100 המנוקד.'}],
-  why:'מתחת לקו ה־100 יש 8 עמודות: '+M('40, 50, 50, 50, 60, 70, 80, 90')+'. רק 1,760 מעל — ואף אחד מה־8 לא מתקרב ל־250 ₪.',
+  why:'מתחת לקו ה־100 יש 8 עמודות: '+M('40, 50, 50, 50, 60, 70, 80, 90')+'. רק 1,760 מעל, ואף אחד מה־8 לא מתקרב ל־250 ₪.',
   onAnswer:function(){ch.bars.forEach(function(b,i){if(after[i]<100)b.classList.add('low')})}});
  clear();prog(4,5);
  await ask({trap:true,q:'אז מה נכון להגיד על הטיול של 200 ₪?',
   choices:[{t:'ערך קיצוני משך את הממוצע. לרובם זה יקר מדי.',ok:1},
-   {t:'הממוצע 250 ₪ — אז הטיול מתאים לכולם.',trap:1,hint:'הממוצע נכון, אבל רק לחבר אחד יש יותר מ־200 ₪. ממוצע גבוה לא אומר שלכל אחד יש הרבה.'},
-   {t:'הממוצע שיקר — אסור להשתמש בו.',hint:'החישוב של הממוצע מדויק — הוא לא שיקר. השאלה היא מה אפשר להסיק ממנו.'}],
-  why:'הממוצע 250 ₪ נכון, אבל ערך קיצוני אחד (1,760 ₪) משך אותו למעלה. ל־8 מתוך 9 החברים יש פחות מ־100 ₪ — אז הטיול עלול להיות יקר מדי לרובם.'});
- insight('הממוצע לא שיקר — ערך קיצוני משך אותו. לכן הטיול עלול להיות יקר מדי לרוב החברים.','💡 התובנה הגדולה');
- add('<p class="sub">שימו לב: הנתונים לא מוכיחים שהחברים לא יכולים לשלם — אולי יש להם חסכונות. הם רק מראים שאי אפשר להסיק מהממוצע לבד שהטיול "מתאים לכולם".</p>');
- add(say('טוב, טוב... תפסתם אותי. הממוצע באמת לא שיקר — אני רק סיפרתי חצי סיפור. 🎩','wizb','wiz'));
+   {t:'הממוצע 250 ₪, אז הטיול מתאים לכולם.',trap:1,hint:'הממוצע נכון, אבל רק לחבר אחד יש יותר מ־200 ₪. ממוצע גבוה לא אומר שלכל אחד יש הרבה.'},
+   {t:'הממוצע שיקר, אז אסור להשתמש בו.',hint:'החישוב של הממוצע מדויק. הוא לא שיקר. השאלה היא מה אפשר להסיק ממנו.'}],
+  why:'הממוצע 250 ₪ נכון, אבל ערך קיצוני אחד (1,760 ₪) משך אותו למעלה. ל־8 מתוך 9 החברים יש פחות מ־100 ₪, אז הטיול עלול להיות יקר מדי לרובם.'});
+ insight('הממוצע לא שיקר. ערך קיצוני משך אותו. לכן הטיול עלול להיות יקר מדי לרוב החברים.','💡 התובנה הגדולה');
+ add('<p class="sub">שימו לב: הנתונים לא מוכיחים שהחברים לא יכולים לשלם. אולי יש להם חסכונות. הם רק מראים שאי אפשר להסיק מהממוצע לבד שהטיול "מתאים לכולם".</p>');
+ add(say('טוב, טוב... תפסתם אותי. הממוצע באמת לא שיקר. אני רק סיפרתי חצי סיפור. 🎩','wizb','wiz'));
  await btn('לאיסוף הקריסטל האחרון');
 }
 var SFN=[S1,S2,S3,S4,S5,S6];
@@ -883,22 +895,22 @@ var SFN=[S1,S2,S3,S4,S5,S6];
 function openEnd(){RUN++;var t=RUN;closeModal();$('#sttitle').innerHTML='<small>סוף המסע</small>מתי הממוצע משקר?';clear();prog(0,3);show('station');
  (async function(){
   add('<div class="scene"><div class="duo">'+chr(D.char,118)+chr(partner(),118)+'</div></div>'+gemRow());
-  add(say('עשינו את זה! עכשיו שלוש שאלות אחרונות — ואתם כבר יודעים לקרוא ממוצע כמו מקצוענים.'));
-  insight('הממוצע הוא הגובה שבו כולם שווים: הסכום : כמה מספרים יש. הוא לא חייב להיות אחד המספרים, ערך חדש מזיז אותו — וערך קיצוני יכול למשוך אותו רחוק. הממוצע לא משקר — צריך לדעת לקרוא אותו.','💡 מה גילינו במסע');
-  add('<div class="q" style="text-align:center">3 שאלות אחרונות — אחת בכל רמת חשיבה</div>');
+  add(say('עשינו את זה! עכשיו שלוש שאלות אחרונות, ואתם כבר יודעים לקרוא ממוצע כמו מקצוענים.'));
+  insight('הממוצע הוא הגובה שבו כולם שווים: הסכום : כמה מספרים יש. הוא לא חייב להיות אחד המספרים, ערך חדש מזיז אותו, וערך קיצוני יכול למשוך אותו רחוק. הממוצע לא משקר. צריך לדעת לקרוא אותו.','💡 מה גילינו במסע');
+  add('<div class="q" style="text-align:center">3 שאלות אחרונות, אחת בכל רמת חשיבה</div>');
   add('<div class="kicker"><span class="stars">★</span> רמה 1</div>');
   await ask({q:'מה הממוצע של '+M('4, 6, 8')+'?',choices:[{t:M('6'),ok:1},{t:M('18'),hint:'18 הוא הסכום. נשאר לחלק ב־3.'},{t:M('9'),hint:'חילקתם ב־2. כמה מספרים יש ברשימה?'}],why:'מחברים את כל המספרים, ומחלקים בכמה מספרים יש: '+M('(4 + 6 + 8) : 3 = 18 : 3 = 6')+'.',explain:F(fx([4,6,8])+' = 18 : 3 = 6')});
   if(t!==RUN)return;prog(1,3);
   add('<div class="kicker"><span class="stars">★★</span> רמה 2</div>');
   await ask({q:'למה הממוצע של '+M('3, 5, 10')+' יכול להיות 6, אף ש־6 לא ברשימה?',
-   choices:[{t:'אחרי יישור כולם בגובה 6 — גם בלי 6 ברשימה.',ok:1},{t:'זו טעות — הממוצע תמיד אחד המספרים ברשימה.',hint:'זכרו את גשר האיזון: הממוצע של '+M('2, 4, 9')+' היה 5, ואף משקולת לא הייתה על 5.'},{t:'כי 6 נמצא בדיוק באמצע בין 3 ל־10.',trap:1,hint:'האמצע בין 3 ל־10 הוא 6.5, לא 6. הממוצע תלוי בכל המספרים, לא רק בקטן ובגדול.'}],
-   why:'הממוצע הוא הגובה אחרי יישור — נקודת האיזון: '+M('(3 + 5 + 10) : 3 = 18 : 3 = 6')+'. כשמיישרים, כולם מגיעים ל־6, גם אם אף אחד לא היה 6.',
+   choices:[{t:'אחרי יישור כולם בגובה 6, גם בלי 6 ברשימה.',ok:1},{t:'זו טעות. הממוצע תמיד אחד המספרים ברשימה.',hint:'זכרו את גשר האיזון: הממוצע של '+M('2, 4, 9')+' היה 5, ואף משקולת לא הייתה על 5.'},{t:'כי 6 נמצא בדיוק באמצע בין 3 ל־10.',trap:1,hint:'האמצע בין 3 ל־10 הוא 6.5, לא 6. הממוצע תלוי בכל המספרים, לא רק בקטן ובגדול.'}],
+   why:'הממוצע הוא הגובה אחרי יישור, והוא נקודת האיזון: '+M('(3 + 5 + 10) : 3 = 18 : 3 = 6')+'. כשמיישרים, כולם מגיעים ל־6, גם אם אף אחד לא היה 6.',
    explain:F('(3 + 5 + 10) : 3 = 18 : 3 = 6')+miniTowers([3,5,10],6)});
   if(t!==RUN)return;prog(2,3);
   add('<div class="kicker"><span class="stars">★★★</span> רמה 3</div>');
-  var ex3='<p>הממוצע של 4, 6, 8 הוא 6.</p>'+F('0 → (4 + 6 + 8 + 0) : 4 = 4.5')+F('6 → (4 + 6 + 8 + 6) : 4 = 6')+F('9 → (4 + 6 + 8 + 9) : 4 = 6.75')+'<p>0 קטן מהממוצע — מוריד אותו. 6 שווה לממוצע — לא משנה. 9 גדול מהממוצע — מעלה אותו.</p>';
+  var ex3='<p>הממוצע של '+M('4, 6, 8')+' הוא 6.</p>'+F('0 → (4 + 6 + 8 + 0) : 4 = 4.5')+F('6 → (4 + 6 + 8 + 6) : 4 = 6')+F('9 → (4 + 6 + 8 + 9) : 4 = 6.75')+'<p>0 קטן מהממוצע, ולכן מוריד אותו. 6 שווה לממוצע, ולכן לא משנה אותו. 9 גדול מהממוצע, ולכן מעלה אותו.</p>';
   await ask({keep:true,q:'איזה מספר, אם נוסיף אותו ל־'+M('4, 6, 8')+', יעלה את הממוצע?',
-   choices:[{t:M('0'),trap:1,hint:'0 קטן מהממוצע (6), ולכן מוריד אותו: '+M('18 : 4 = 4.5')+'.'},{t:M('6'),hint:'6 שווה לממוצע — הוא לא משנה אותו: '+M('24 : 4 = 6')+'.'},{t:M('9'),ok:1}],
+   choices:[{t:M('0'),trap:1,hint:'0 קטן מהממוצע (6), ולכן מוריד אותו: '+M('18 : 4 = 4.5')+'.'},{t:M('6'),hint:'6 שווה לממוצע, ולכן הוא לא משנה אותו: '+M('24 : 4 = 6')+'.'},{t:M('9'),ok:1}],
    why:'רק מספר שגדול מהממוצע (6) מעלה אותו. 9 גדול מ־6: '+M('(4 + 6 + 8 + 9) : 4 = 27 : 4 = 6.75')+'.',okPic:ex3,explain:ex3});
   if(t!==RUN)return;prog(3,3);
   add('<div class="insight" style="font-size:30px">נתראה מחר 👋</div><div class="row"><a class="btn" href="homework.html?m=quiz">לבוחן קצר</a><button class="btn ghost" id="tomap">חזרה למפה</button></div>');

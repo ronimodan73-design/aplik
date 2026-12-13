@@ -85,7 +85,7 @@ h1.ttl{font-size:26px;margin:8px 0 2px;line-height:1.25}
 .stage{position:relative;width:100%;height:330px;margin:8px 0;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);overflow:hidden}
 .cap{font-size:24px;line-height:1.45;min-height:3.2em;padding:4px 2px;font-weight:500}
 .cap b{color:var(--gold)}
-.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700;white-space:nowrap}
+.m{direction:ltr;unicode-bidi:isolate;display:inline;font-weight:700;white-space:nowrap}
 .nav{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:8px}
 .nav .big{flex:1;font:inherit;font-size:24px;font-weight:700;min-height:60px;border:0;border-radius:18px;background:var(--gold);color:#1b1b2a;cursor:pointer}
 .nav .big[disabled]{opacity:.35}
@@ -103,12 +103,13 @@ h1.ttl{font-size:26px;margin:8px 0 2px;line-height:1.25}
 .tnum{position:absolute;width:64px;text-align:center;font-size:22px;font-weight:800}
 .line{position:absolute;left:12px;right:12px;height:0;border-top:4px dashed var(--gold);transition:bottom .9s ease,opacity .5s}
 .line span{position:absolute;left:0;top:-30px;font-weight:800;color:var(--gold);font-size:20px;background:var(--bg1);padding:0 6px;border-radius:8px}
+.line span.two{top:-50px;font-size:16px;line-height:1.15;text-align:center;padding:2px 5px}
 .hl{outline:4px solid var(--gold);outline-offset:4px;border-radius:12px}
 .eq{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:34px;font-weight:800;direction:ltr}
 .eq .bx{display:inline-block;padding:2px 10px;border-radius:12px;margin:2px}
-.card{position:absolute;left:14px;right:14px;background:rgba(0,0,0,.35);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;font-size:22px;line-height:1.45;transition:opacity .5s,transform .5s}
-.phone{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:230px;height:290px;border-radius:30px;background:#0b0e1f;border:3px solid #3a4270;padding:30px 12px}
-.msg{background:#273259;border-radius:16px;padding:10px 12px;font-size:19px;line-height:1.4;margin-bottom:10px;opacity:0;transform:translateY(8px);transition:.5s}
+.card{position:absolute;left:14px;right:14px;text-align:center;background:rgba(0,0,0,.35);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;font-size:22px;line-height:1.45;transition:opacity .5s,transform .5s}
+.phone{position:absolute;left:50%;top:8px;bottom:8px;transform:translateX(-50%);width:calc(100% - 24px);max-width:320px;border-radius:24px;background:#0b0e1f;border:3px solid #3a4270;padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.msg{background:#273259;border-radius:14px;padding:7px 11px;font-size:17px;line-height:1.35;opacity:0;transform:translateY(8px);transition:.5s}
 .msg.show{opacity:1;transform:none}
 .who{font-size:14px;color:var(--gold);font-weight:700}
 .bars{position:absolute;left:10px;right:10px;bottom:44px;top:20px}
@@ -163,12 +164,12 @@ var STEPS=[
 /* 0 · וו מהחיים */
 {lvl:'למה צריך את זה?',render:function(S){
   S.innerHTML='<div class="phone" id="ph"><div class="who">קבוצת הכיתה · הקוסם השובב</div>'+
-  '<div class="msg" id="m1">דמי הכיס <b>הממוצעים</b> אצלכם: '+M('250 ₪')+'</div>'+
-  '<div class="msg" id="m2">אז טיול ב־'+M('200 ₪')+' מתאים לכולם! 😎</div>'+
-  '<div class="msg" id="m3" style="background:#4a2a52"><span class="who" style="color:'+C.pink+'">נועה</span><br>רגע. אני מקבלת '+M('50 ₪')+'. מישהו פה עובד עלינו.</div></div>';},
+  '<div class="msg" id="m1">דמי הכיס <b>הממוצעים</b> אצלכם: 250 ₪</div>'+
+  '<div class="msg" id="m2">אז טיול ב־200 ₪ מתאים לכולם! 😎</div>'+
+  '<div class="msg" id="m3" style="background:#4a2a52"><span class="who" style="color:'+C.pink+'">נועה</span><br>רגע. אני מקבלת רק 50 ₪. מישהו פה עובד עלינו.</div></div>';},
  beats:[
   {t:'הקוסם השובב שלח הודעה לקבוצה של הכיתה.',say:'הקוסם השובב שלח הודעה לקבוצה של הכיתה.',at:'#m1',run:function(){show('#m1')}},
-  {t:'הוא אומר: הממוצע הוא <b>250 ₪</b>, אז הטיול מתאים לכולם.',say:'הוא אומר: דמי הכיס הממוצעים הם מאתיים וחמישים שקלים, אז טיול במאתיים שקלים מתאים לכולם.',at:'#m2',run:function(){show('#m2')}},
+  {t:'הוא כותב: דמי הכיס הממוצעים הם <b>250 ₪</b>, אז טיול ב־200 ₪ מתאים לכולם.',say:'הוא כותב: דמי הכיס הממוצעים הם מאתיים וחמישים שקלים, אז טיול במאתיים שקלים מתאים לכולם.',at:'#m2',run:function(){show('#m2')}},
   {t:'אבל נועה מקבלת רק 50 ₪. <b>מתי הממוצע משקר?</b> כדי לגלות, צריך להבין מה זה ממוצע.',say:'אבל נועה מקבלת רק חמישים שקלים. אז מתי הממוצע משקר? כדי לגלות, צריך להבין מה זה בכלל ממוצע.',at:'#m3',run:function(){show('#m3')}}
  ]},
 /* 1 · ★ חלוקה הוגנת */
@@ -176,14 +177,14 @@ var STEPS=[
  beats:[
   {t:'לנועה 4 קוביות, לנבו 6, ולגל 8.',say:'לנועה ארבע קוביות, לנבו שש, ולגל שמונה.',at:'#tw2'},
   {t:'בואו נחלק <b>שווה בשווה</b>: גל נותן 2 קוביות לנועה.',say:'בואו נחלק שווה בשווה. גל נותן שתי קוביות לנועה.',at:'#tw2',run:function(){moveCubes(2,0,2)}},
-  {t:'עכשיו לכל אחד יש 6. <b>הממוצע הוא 6.</b>',say:'עכשיו לכל אחד יש שש. הממוצע הוא שש.',at:'#ln',run:function(){meanLine(6,'ממוצע = 6')}},
-  {t:'<b>ממוצע</b> = כמה יקבל כל אחד, אם נחלק הכול שווה בשווה.',say:'ממוצע זה כמה יקבל כל אחד, אם נחלק את הכול שווה בשווה.',at:'#ln'}
+  {t:'עכשיו לכל אחד יש 6. <b>הממוצע הוא 6.</b>',say:'עכשיו לכל אחד יש שש. הממוצע הוא שש.',at:'#ln span',run:function(){meanLine(6,'ממוצע<br>6')}},
+  {t:'<b>ממוצע</b> = כמה יקבל כל אחד, אם נחלק הכול שווה בשווה.',say:'ממוצע זה כמה יקבל כל אחד, אם נחלק את הכול שווה בשווה.',at:'#ln span'}
  ]},
 /* 2 · ★ החישוב */
 {lvl:'★ איך מחשבים?',render:function(S){
   S.innerHTML='<div class="eq" id="eq1" style="top:22%"><span class="bx" style="background:'+C.pink+'33">4</span> + <span class="bx" style="background:'+C.blue+'33">6</span> + <span class="bx" style="background:'+C.green+'33">8</span> = <span class="bx" id="sum" style="opacity:0;border:2px solid '+C.gold+'">18</span></div>'+
   '<div class="eq" id="eq2" style="top:48%;opacity:0">18 : <span class="bx" id="cnt" style="border:2px solid '+C.tq+'">3</span> = <span class="bx" id="res" style="background:'+C.gold+';color:#1b1b2a">6</span></div>'+
-  '<div class="card" id="trap" style="bottom:12px;opacity:0;border-color:'+C.red+'">💣 <b>המוקש:</b> מחלקים במספר האנשים (3), לא במספר אחר.</div>';},
+  '<div class="card" id="trap" style="bottom:12px;opacity:0;border-color:'+C.red+'">💣 <b>המוקש:</b> מחלקים בכמה מספרים יש (כאן 3), ולא במספר אחר.</div>';},
  beats:[
   {t:'קודם <b>מחברים</b> את כל המספרים: 4 ועוד 6 ועוד 8 זה 18.',say:'קודם מחברים את כל המספרים. ארבע ועוד שש ועוד שמונה, זה שמונה עשרה.',at:'#sum',run:function(){show('#sum',1)}},
   {t:'אחר כך <b>מחלקים</b> בכמה מספרים יש: 3. יוצא 6.',say:'אחר כך מחלקים בכמה מספרים יש. יש שלושה מספרים, אז שמונה עשרה חלקי שלוש, יוצא שש.',at:'#cnt',run:function(){show('#eq2',1)}},
@@ -200,16 +201,16 @@ var STEPS=[
 /* 4 · ★★ הממוצע לא חייב להיות אחד המספרים */
 {lvl:'★★ למה אף אחד לא התחיל עם הממוצע?',render:function(S){towers(S,[2,4,9],['נועה','נבו','גל'],[C.pink,C.blue,C.green]);},
  beats:[
-  {t:'עכשיו: 2, 4 ו־9. הסכום 15, ו־'+M('15 : 3 = 5')+'.',say:'עכשיו יש שתיים, ארבע ותשע. הסכום חמש עשרה, וחמש עשרה חלקי שלוש זה חמש.',at:'#tw2'},
+  {t:'עכשיו יש '+M('2, 4, 9')+'. הסכום 15, ולכן '+M('15 : 3 = 5')+'.',say:'עכשיו יש שתיים, ארבע ותשע. הסכום חמש עשרה, וחמש עשרה חלקי שלוש זה חמש.',at:'#tw2'},
   {t:'גל נותן 3 לנועה ועוד 1 לנבו. לכולם יש 5.',say:'גל נותן שלוש קוביות לנועה ועוד קובייה אחת לנבו. עכשיו לכולם יש חמש.',at:'#tw0',run:function(){var my=runId;moveCubes(2,0,3);setTimeout(function(){if(my===runId)moveCubes(2,1,1)},900)}},
-  {t:'אבל <b>אף אחד לא התחיל עם 5</b>! הממוצע לא חייב להיות אחד המספרים.',say:'אבל רגע, אף אחד לא התחיל עם חמש. הממוצע לא חייב להיות אחד המספרים.',at:'#ln',run:function(){meanLine(5,'ממוצע = 5')}},
-  {t:'הוא תמיד <b>בין הקטן לגדול</b> (או שווה להם, אם כולם שווים). זו נקודת האיזון.',say:'הוא תמיד נמצא בין המספר הקטן לגדול. הוא נקודת האיזון של כולם.',at:'#ln'}
+  {t:'אבל <b>אף אחד לא התחיל עם 5</b>! הממוצע לא חייב להיות אחד המספרים.',say:'אבל רגע, אף אחד לא התחיל עם חמש. הממוצע לא חייב להיות אחד המספרים.',at:'#ln span',run:function(){meanLine(5,'ממוצע<br>5')}},
+  {t:'הוא תמיד <b>בין המספר הקטן לגדול</b>, כאן בין 2 ל־9. זו נקודת האיזון.',say:'הוא תמיד נמצא בין המספר הקטן לגדול, כאן בין שתיים לתשע. הוא נקודת האיזון של כולם.',at:'#ln span'}
  ]},
 /* 5 · ★★★ מוסיפים מספר */
-{lvl:'★★★ מה קורה כשמוסיפים מספר?',render:function(S){towers(S,[4,6,8,null],['נועה','נבו','גל','חדש'],[C.pink,C.blue,C.green,C.gold]);meanLine(6,'ממוצע = 6',true);
+{lvl:'★★★ מה קורה כשמוסיפים מספר?',render:function(S){towers(S,[4,6,8,null],['נועה','נבו','גל','חדש'],[C.pink,C.blue,C.green,C.gold]);meanLine(6,'ממוצע<br>6',true);
   S.insertAdjacentHTML('beforeend','<div class="card" id="res4" style="top:8px;right:auto;width:56%;font-size:20px;opacity:0;text-align:center"></div>');},
  beats:[
-  {t:'הממוצע של 4, 6, 8 הוא 6. מצטרף חבר עם <b>0</b>.',say:'הממוצע של ארבע, שש ושמונה הוא שש. עכשיו מצטרף חבר שאין לו קוביות בכלל, אפס.',at:'#tw3',run:function(){setNew(0)}},
+  {t:'הממוצע של '+M('4, 6, 8')+' הוא 6. מצטרף חבר עם <b>0</b> קוביות.',say:'הממוצע של ארבע, שש ושמונה הוא שש. עכשיו מצטרף חבר שאין לו קוביות בכלל, אפס.',at:'#tw3',run:function(){setNew(0)}},
   {t:M('18 : 4 = 4.5')+'. הממוצע <b>ירד</b>. גם 0 נספר!',say:'שמונה עשרה חלקי ארבע, זה ארבע וחצי. הממוצע ירד. גם אפס נספר כמספר.',at:'#res4',run:function(){res('18 : 4 = 4.5','⬇ ירד');meanLine(4.5,'4.5')}},
   {t:'ואם החבר החדש מביא <b>10</b>? '+M('28 : 4 = 7')+'. הממוצע <b>עלה</b>.',say:'ואם החבר החדש מביא עשר? עשרים ושמונה חלקי ארבע זה שבע. הממוצע עלה.',at:'#tw3',run:function(){setNew(10);res('28 : 4 = 7','⬆ עלה');meanLine(7,'7')}},
   {t:'ואם הוא מביא בדיוק <b>6</b>? '+M('24 : 4 = 6')+'. הממוצע <b>לא השתנה</b>.',say:'ואם הוא מביא בדיוק שש, כמו הממוצע? עשרים וארבע חלקי ארבע זה שש. הממוצע לא השתנה.',at:'#tw3',run:function(){setNew(6);res('24 : 4 = 6','= לא השתנה');meanLine(6,'6')}},
@@ -218,12 +219,12 @@ var STEPS=[
 /* 6 · חזרה לסיפור: ערך קיצוני */
 {lvl:'מתי הממוצע משקר?',render:function(S){friends(S);},
  beats:[
-  {t:'אלה דמי הכיס של 9 חברים. הממוצע: <b>70 ₪</b>.',say:'אלה דמי הכיס של תשעה חברים. הסכום שש מאות ושלושים, והממוצע שבעים שקלים.',at:'#ml',run:function(){fline(70)}},
-  {t:'הקוסם השובב משנה רק ערך אחד: <b>140 ⬅ 1,760</b>.',say:'הקוסם השובב משנה רק ערך אחד: מאה וארבעים הופך לאלף שבע מאות ושישים.',at:'#b8',run:function(){bigBar()}},
-  {t:'עכשיו הסכום 2,250, והממוצע קופץ ל־<b>250 ₪</b>.',say:'עכשיו הסכום אלפיים מאתיים וחמישים, והממוצע קופץ למאתיים וחמישים שקלים.',at:'#ml',run:function(){fline(250)}},
-  {t:'אבל <b>8 מתוך 9</b> מקבלים פחות מ־100 ₪!',say:'אבל שמונה מתוך תשעה חברים מקבלים פחות ממאה שקלים.',at:'#b0',run:function(){lowBars()}},
+  {t:'אלה דמי הכיס של 9 חברים. הממוצע: <b>70 ₪</b>.',say:'אלה דמי הכיס של תשעה חברים. הסכום שש מאות ושלושים, והממוצע שבעים שקלים.',at:'#ml span',run:function(){fline(70)}},
+  {t:'הקוסם השובב משנה רק ערך אחד: '+M('140 → 1,760')+'.',say:'הקוסם השובב משנה רק ערך אחד: מאה וארבעים הופך לאלף שבע מאות ושישים.',at:'#b8',run:function(){bigBar()}},
+  {t:'עכשיו הסכום 2,250, והממוצע קופץ ל־<b>250 ₪</b>.',say:'עכשיו הסכום אלפיים מאתיים וחמישים, והממוצע קופץ למאתיים וחמישים שקלים.',at:'#ml span',run:function(){fline(250)}},
+  {t:'אבל <b>8 מתוך 9</b> מקבלים פחות מ־100 ₪!',say:'אבל שמונה מתוך תשעה חברים מקבלים פחות ממאה שקלים.',at:null,run:function(){lowBars()}},
   {t:'הממוצע לא שיקר: <b>ערך קיצוני משך אותו</b>. לרוב החברים הטיול עלול להיות יקר מדי.',say:'הממוצע לא שיקר. ערך קיצוני אחד משך אותו למעלה. לכן טיול במאתיים שקלים עלול להיות יקר מדי לרוב החברים.',at:'#b8'},
-  {t:'גם ב<b>חדשות על שכר</b> משכורות ענק מושכות את הממוצע. לכן בודקים גם את <b>החציון</b>: האמצע.',say:'ככה זה גם בחדשות על שכר. כמה משכורות ענק מושכות את השכר הממוצע למעלה. לכן בודקים גם את החציון, המספר שבאמצע. עליו נלמד בפעם הבאה.',at:'#b4',run:function(){$('#b4').style.outline='3px solid '+C.tq}}
+  {t:'גם ב<b>חדשות על שכר</b>, משכורות ענק מושכות את הממוצע למעלה. לכן בודקים גם את <b>החציון</b>: המספר שבאמצע.',say:'ככה זה גם בחדשות על שכר. כמה משכורות ענק מושכות את השכר הממוצע למעלה. לכן בודקים גם את החציון, המספר שבאמצע. עליו נלמד בפעם הבאה.',at:'#bv4',run:function(){$('#b4').style.outline='3px solid '+C.tq;var v=$('#bv4');v.innerHTML='<span style="color:'+C.tq+'">חציון</span><br>60';v.style.lineHeight='1.2'}}
  ]}
 ];
 
@@ -231,10 +232,10 @@ var QUESTIONS=[
  {stars:'★',q:'מה הממוצע של '+M('4, 6, 8')+'?',opts:['6','18','9'],a:0,
   hint:{1:'18 הוא הסכום. מה עושים עם הסכום?',2:'הממוצע הוא בין הקטן לגדול. האם 9 בין 4 ל־8?'},
   why:'מחברים: '+M('4 + 6 + 8 = 18')+', ומחלקים בכמה מספרים יש: '+M('18 : 3 = 6')+'.'},
- {stars:'★★',q:'הממוצע של '+M('3, 5, 10')+' הוא 6, אבל 6 לא ברשימה. איך זה יכול להיות?',opts:['טעות בחישוב: הממוצע חייב להיות אחד המספרים','הממוצע הוא מה שכל אחד יקבל בחלוקה שווה, והוא יכול לא להופיע ברשימה','הממוצע הוא המספר שבאמצע, כלומר 5'],a:1,
+ {stars:'★★',q:'הממוצע של '+M('3, 5, 10')+' הוא 6, אבל 6 לא ברשימה. איך זה יכול להיות?',opts:['טעות בחישוב: הממוצע חייב להיות אחד המספרים','הממוצע הוא מה שכל אחד יקבל בחלוקה שווה, והוא לא חייב להופיע ברשימה','הממוצע הוא המספר שבאמצע, כלומר 5'],a:1,
   hint:{0:'בדקו: '+M('3 + 5 + 10 = 18')+', ו־'+M('18 : 3 = 6')+'. אין טעות.',2:'המספר שבאמצע נקרא חציון. הממוצע הוא משהו אחר.'},
   why:'המגדל של 10 נותן 3 קוביות למגדל של 3 וקובייה אחת למגדל של 5, ולכולם יש 6. הממוצע הוא נקודת האיזון, ולא חייב להופיע ברשימה.'},
- {stars:'★★★',q:'איזה מספר כדאי להוסיף ל־'+M('4, 6, 8')+' כדי שהממוצע <b>יעלה</b>?',opts:['0','6','9'],a:2,
+ {stars:'★★★',q:'איזה מספר צריך להוסיף ל־'+M('4, 6, 8')+' כדי שהממוצע <b>יעלה</b>?',opts:['0','6','9'],a:2,
   hint:{0:'0 קטן מהממוצע 6, אז הממוצע יורד: '+M('18 : 4 = 4.5')+'.',1:'6 שווה לממוצע, אז הממוצע לא משתנה: '+M('24 : 4 = 6')+'.'},
   why:'9 גדול מהממוצע 6, אז הממוצע עולה: '+M('27 : 4 = 6.75')+'.'}
 ];
@@ -258,9 +259,12 @@ function speak(text,done){
   setTimeout(end,est*1.7+2500);}catch(e){setTimeout(end,est)}
 }
 function show(sel,inline){var e=$(sel);if(!e)return;e.classList.add('show');e.style.opacity=1;e.style.transform='none'}
-function point(sel){var t=sel&&$(sel);if(!t||!finger){finger&&(finger.style.opacity=0);return}
- var r=t.getBoundingClientRect(),s=stage.getBoundingClientRect(),inStage=stage.contains(t);
- var x=r.left+r.width/2-s.left, y=Math.min(r.bottom-s.top+2, s.height-50);
+function point(sel){[].forEach.call(document.querySelectorAll('.hl'),function(e){e.classList.remove('hl')});
+ var t=sel&&$(sel);if(!t||!finger){finger&&(finger.style.opacity=0);return}
+ var r=t.getBoundingClientRect(),s=stage.getBoundingClientRect();
+ /* אין מקום לאצבע מתחת (או מגדל): מדגישים במסגרת במקום לכסות טקסט */
+ if(t.classList.contains('tower')||r.bottom-s.top+48>s.height){t.classList.add('hl');finger.style.opacity=0;return}
+ var x=r.left+r.width/2-s.left, y=r.bottom-s.top+2;
  if(y<0)y=4; finger.style.left=x+'px';finger.style.top=y+'px';finger.style.opacity=1;
  finger.classList.remove('tap');void finger.offsetWidth;setTimeout(function(){finger.classList.add('tap')},700)}
 
@@ -304,15 +308,15 @@ function moveCubes(from,to,k){var F=TW[from],T=TW[to];for(var j=0;j<k;j++){(func
   c.style.transform='translate('+dx+'px,'+dy+'px)';})(j)}
  var my=runId;setTimeout(function(){if(my!==runId)return;setTower(from,F.v-k);setTower(to,T.v+k);},850)}
 function meanLine(m,label,instant){var S=stage,l=$('#ln');if(!l){l=document.createElement('div');l.className='line';l.id='ln';l.innerHTML='<span></span>';S.appendChild(l);if(!instant){l.style.bottom='52px';void l.offsetWidth}}
- l.style.bottom=(52+m*U-3)+'px';l.querySelector('span').textContent=label}
+ l.style.bottom=(52+m*U-3)+'px';var sp=l.querySelector('span');sp.innerHTML=label;sp.className=/<br>/.test(label)?'two':''}
 function setNew(v){var t=TW[3];t.el.style.opacity=1;setTower(3,v);t.num.textContent=v}
 function res(eq,word){var r=$('#res4');r.style.opacity=1;r.innerHTML=M(eq)+' &nbsp; <b>'+word+'</b>'}
 /* friends bars */
 var FR=[40,50,50,50,60,70,80,90,140],SC=0.62;
-function friends(S){var h='<div class="bars" id="bars">',W=(S.clientWidth||340)-20,g=W/9;
- FR.forEach(function(v,i){h+='<div class="bar" id="b'+i+'" style="left:'+(i*g+g/2-14)+'px;height:'+v*SC+'px"></div><div class="bval" id="bv'+i+'" style="left:'+(i*g+g/2-20)+'px;bottom:'+(v*SC+4)+'px">'+v+'</div>'});
+function friends(S){var G=64,h='<div class="bars" id="bars">',W=(S.clientWidth||340)-20-G,g=W/9,bw=Math.max(14,Math.min(28,g-8));
+ FR.forEach(function(v,i){var c=G+i*g+g/2;h+='<div class="bar" id="b'+i+'" style="left:'+(c-bw/2)+'px;width:'+bw+'px;height:'+v*SC+'px"></div><div class="bval" id="bv'+i+'" style="left:'+(c-20)+'px;bottom:'+(v*SC+4)+'px">'+v+'</div>'});
  h+='<div class="line" id="ml" style="left:0;right:0;bottom:0"><span>ממוצע</span></div></div>';S.innerHTML=h;}
-function fline(m){var top=$('#bars').clientHeight-6,y=Math.min(m*SC,top-24);var l=$('#ml');l.style.bottom=y+'px';l.querySelector('span').textContent='ממוצע '+m;
+function fline(m){var top=$('#bars').clientHeight-6,y=Math.min(m*SC,top-50);var l=$('#ml');l.style.bottom=y+'px';var sp=l.querySelector('span');sp.innerHTML='ממוצע<br>'+m;sp.className='two';
  }
 function bigBar(){var b=$('#b8'),top=$('#bars').clientHeight-4;b.classList.add('hi');b.style.height=top+'px';var v=$('#bv8');v.textContent='1,760';v.style.bottom=(top-22)+'px';v.style.color='#fff';
  if(!$('#zz')){b.insertAdjacentHTML('beforeend','<div id="zz" style="position:absolute;top:30%;left:-4px;right:-4px;height:14px;background:repeating-linear-gradient(135deg,#121633 0 5px,transparent 5px 10px)"></div>')}}
