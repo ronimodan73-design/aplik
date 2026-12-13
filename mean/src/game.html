@@ -597,7 +597,7 @@ function waitBtn(id){return new Promise(function(r){$(id).onclick=function(){ton
 async function playMission(i){var tok=++TOK,m=MS[i];RUN={i:i,pts:0};tHide();
  head(m.title,'ממוצע · תיק '+(i+1)+' · '+stars(m.lvl),true);
  /* מסך 1: הפריט מגיע */
- V.innerHTML='<div class="fade"><div class="kicker">ממוצע · תיק '+(i+1)+' · <span class="st">'+stars(m.lvl)+'</span></div><h2>'+m.title+'</h2>'+m.item+
+ V.innerHTML='<div class="fade"><div class="kicker">תיק '+(i+1)+' · <span class="st">'+stars(m.lvl)+'</span></div><h2>'+m.title+'</h2>'+m.item+
   say(m.intro[0][0],m.intro[0][1],true,500)+say(m.intro[1][0],m.intro[1][1],true,1200)+
   '<div class="act"><button class="btn wide" id="n1">ממשיכים</button></div></div>';V.scrollTop=0;
  await waitBtn('#n1');if(tok!==TOK)return;
