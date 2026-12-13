@@ -42,20 +42,23 @@ html,body{{margin:0;height:100%;background:#14182f;overflow:hidden}}
 <button id="fs">מסך מלא</button><button id="pr">הדפסה / PDF</button><span id="count"></span></div>
 <script>
 (function(){{
-var s=[].slice.call(document.querySelectorAll('#deck>section')),i=0,deck=document.getElementById('deck');
+var s=[].slice.call(document.querySelectorAll('#deck>section')),i=0,st=0,deck=document.getElementById('deck');
+function talk(){{if(window.__deckSay)window.__deckSay(s[i].id,st);}}
+window.__deckHere=talk;
 function fit(){{var k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+k+')';}}
 function fk(f){{return +(f.getAttribute('data-f')||0);}}
 function frags(x){{return [].slice.call(s[x].querySelectorAll('.fragment')).sort(function(a,b){{return fk(a)-fk(b);}});}}
 function show(n,end){{[].forEach.call(s[i].querySelectorAll('video'),function(v){{try{{v.pause();}}catch(e){{}}}});s[i].classList.remove('on');i=Math.max(0,Math.min(s.length-1,n));var el=s[i];
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
  frags(i).forEach(function(f){{f.classList.toggle('visible',!!end);}});
- document.getElementById('count').textContent=(i+1)+' / '+s.length;location.hash=i+1;}}
+ document.getElementById('count').textContent=(i+1)+' / '+s.length;location.hash=i+1;
+ st=0;if(end){{if(window.__deckStop)window.__deckStop();}}else talk();}}
 function next(){{var h=frags(i).filter(function(f){{return !f.classList.contains('visible');}});
- if(h.length){{var k=h[0].getAttribute('data-f');h.forEach(function(f,j){{if(j===0||(k!==null&&f.getAttribute('data-f')===k))f.classList.add('visible');}});}}
+ if(h.length){{var k=h[0].getAttribute('data-f');h.forEach(function(f,j){{if(j===0||(k!==null&&f.getAttribute('data-f')===k))f.classList.add('visible');}});st++;talk();}}
  else if(i<s.length-1)show(i+1);}}
 function prev(){{var v=frags(i).filter(function(f){{return f.classList.contains('visible');}});
  if(v.length){{var l=v[v.length-1],k=l.getAttribute('data-f');v.forEach(function(f){{if(f===l||(k!==null&&f.getAttribute('data-f')===k))f.classList.remove('visible');}});}}
- else if(i>0)show(i-1,true);}}
+ else if(i>0)show(i-1,true);if(window.__deckStop)window.__deckStop();}}
 addEventListener('keydown',function(e){{if(e.target&&e.target.tagName==='VIDEO')return;if(['ArrowLeft','PageDown',' ','Enter'].indexOf(e.key)>-1){{e.preventDefault();next();}}
  if(['ArrowRight','PageUp','Backspace'].indexOf(e.key)>-1){{e.preventDefault();prev();}}}});
 document.getElementById('stage').addEventListener('click',function(e){{if(e.target.closest&&e.target.closest('video,a,button,input,select,textarea'))return;(e.clientX<innerWidth/2?next:prev)();}});
@@ -66,7 +69,10 @@ document.getElementById('fs').onclick=function(){{var d=document.documentElement
 document.getElementById('pr').onclick=function(){{window.print();}};
 addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
 }})();
-</script></body></html>'''
+</script>
+<script>window.__NARR={narr};</script>
+<script>{audio}</script>
+</body></html>'''
 
 if __name__ == '__main__':
     name = sys.argv[1]
@@ -77,5 +83,9 @@ if __name__ == '__main__':
     dest = os.path.join(ROOT, 'share', 'competition')
     os.makedirs(dest, exist_ok=True)
     path = os.path.join(dest, name + '.html')
-    open(path, 'w', encoding='utf-8').write(PAGE.format(title=deck['title'], css=css, slides=slides))
+    np = os.path.join(HERE, 'topics', name, 'narration.json')
+    narr = open(np, encoding='utf-8').read() if os.path.isfile(np) else '{}'
+    json.loads(narr)
+    audio = open(os.path.join(HERE, 'voice_music.js'), encoding='utf-8').read()
+    open(path, 'w', encoding='utf-8').write(PAGE.format(title=deck['title'], css=css, slides=slides, narr=narr.replace('</', '<\\/'), audio=audio.replace('</', '<\\/')))
     print('https://ronimodan73-design.github.io/aplik/share/competition/' + name + '.html')

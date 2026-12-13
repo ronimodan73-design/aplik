@@ -112,3 +112,5 @@ p{font-size:32px;line-height:1.45;margin:0;color:var(--soft)}
 .s-link{font:700 30px 'Rubik',Arial,sans-serif;color:var(--mean);direction:ltr;unicode-bidi:isolate;word-break:break-all}
 .dark .s-link{color:#8fd0ff}
 @media print{.s-grow,.s-count{animation:none!important}}
+
+.kx{color:#b36b00;background:#fff1dc;border-radius:10px;padding:0 8px;font-weight:900}
