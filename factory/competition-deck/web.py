@@ -43,19 +43,22 @@ html,body{{margin:0;height:100%;background:#14182f;overflow:hidden}}
 (function(){{
 var s=[].slice.call(document.querySelectorAll('#deck>section')),i=0,deck=document.getElementById('deck');
 function fit(){{var k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+k+')';}}
-function frags(x){{return [].slice.call(s[x].querySelectorAll('.fragment'));}}
-function show(n,end){{s[i].classList.remove('on');i=Math.max(0,Math.min(s.length-1,n));var el=s[i];
+function fk(f){{return +(f.getAttribute('data-f')||0);}}
+function frags(x){{return [].slice.call(s[x].querySelectorAll('.fragment')).sort(function(a,b){{return fk(a)-fk(b);}});}}
+function show(n,end){{[].forEach.call(s[i].querySelectorAll('video'),function(v){{try{{v.pause();}}catch(e){{}}}});s[i].classList.remove('on');i=Math.max(0,Math.min(s.length-1,n));var el=s[i];
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
  frags(i).forEach(function(f){{f.classList.toggle('visible',!!end);}});
  document.getElementById('count').textContent=(i+1)+' / '+s.length;location.hash=i+1;}}
 function next(){{var h=frags(i).filter(function(f){{return !f.classList.contains('visible');}});
- if(h.length)h[0].classList.add('visible');else if(i<s.length-1)show(i+1);}}
+ if(h.length){{var k=h[0].getAttribute('data-f');h.forEach(function(f,j){{if(j===0||(k!==null&&f.getAttribute('data-f')===k))f.classList.add('visible');}});}}
+ else if(i<s.length-1)show(i+1);}}
 function prev(){{var v=frags(i).filter(function(f){{return f.classList.contains('visible');}});
- if(v.length)v[v.length-1].classList.remove('visible');else if(i>0)show(i-1,true);}}
-addEventListener('keydown',function(e){{if(['ArrowLeft','PageDown',' ','Enter'].indexOf(e.key)>-1){{e.preventDefault();next();}}
+ if(v.length){{var l=v[v.length-1],k=l.getAttribute('data-f');v.forEach(function(f){{if(f===l||(k!==null&&f.getAttribute('data-f')===k))f.classList.remove('visible');}});}}
+ else if(i>0)show(i-1,true);}}
+addEventListener('keydown',function(e){{if(e.target&&e.target.tagName==='VIDEO')return;if(['ArrowLeft','PageDown',' ','Enter'].indexOf(e.key)>-1){{e.preventDefault();next();}}
  if(['ArrowRight','PageUp','Backspace'].indexOf(e.key)>-1){{e.preventDefault();prev();}}}});
-document.getElementById('stage').addEventListener('click',function(e){{(e.clientX<innerWidth/2?next:prev)();}});
-var x0=null;addEventListener('touchstart',function(e){{x0=e.touches[0].clientX;}},{{passive:true}});
+document.getElementById('stage').addEventListener('click',function(e){{if(e.target.closest&&e.target.closest('video,a,button,input,select,textarea'))return;(e.clientX<innerWidth/2?next:prev)();}});
+var x0=null;addEventListener('touchstart',function(e){{x0=(e.target.closest&&e.target.closest('video'))?null:e.touches[0].clientX;}},{{passive:true}});
 addEventListener('touchend',function(e){{if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)(d>0?next:prev)();x0=null;}});
 document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
 document.getElementById('fs').onclick=function(){{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){{}}).call(d);}};

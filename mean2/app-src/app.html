@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--EXPIRE-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>אתם האנליסטים · דסק השכר</title>
+<!--FONTS-->
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#0f1b2d;--mute:#5b6b82;--line:#dde3ec;--navy:#0f1b2d;--navy2:#163a63;
+--cm:#0b5fa5;--cd:#1e7a45;--co:#c2185b;--cr:#8a5a0c;--ok:#0f9d58;--bad:#d93025;--amber:#f2a900;--bar:#a9b8cc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Rubik','Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:19px;line-height:1.4;color:var(--ink);background:#dfe4ec;-webkit-text-size-adjust:100%;overflow:hidden}
+button{font-family:inherit;color:inherit;font-size:inherit;border:0;background:none;padding:0;cursor:pointer}
+#app{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-width:540px;margin:0 auto;background:var(--bg);box-shadow:0 0 40px rgba(15,27,45,.12)}
+/* כותרת */
+#top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--navy);color:#fff}
+#back{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.1);font-size:22px;display:flex;align-items:center;justify-content:center}
+#back[hidden]{display:none}
+#ttl{flex:1;min-width:0;line-height:1.15}
+#ttl b{display:block;font-size:19px;font-weight:800;letter-spacing:.2px}
+#ttl small{display:block;font-size:13.5px;color:#b9c7da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bal{flex:none;position:relative;background:rgba(255,255,255,.1);border-radius:14px;padding:5px 11px;text-align:center;min-width:104px}
+#bal small{display:block;font-size:12px;color:#b9c7da;line-height:1.1}
+#bal b{display:block;font-size:19px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+#bal.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.12);background:rgba(15,157,88,.45)}}
+#view{flex:1;min-height:0;display:flex;flex-direction:column}
+#credit{flex:none;text-align:center;font-size:13px;color:var(--mute);padding:3px 8px calc(3px + env(safe-area-inset-bottom));background:#e6eaf1;border-top:1px solid var(--line)}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 16px}
+.fade{animation:fd .3s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.92em;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}
+.cm{color:var(--cm)}.cd{color:var(--cd)}.co{color:var(--co)}.cr{color:var(--cr)}
+b.bad{color:var(--bad);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+b.good{color:var(--ok)}
+/* בית */
+.hero{background:linear-gradient(135deg,#0f1b2d 0%,#163a63 70%,#1d4f82 100%);color:#fff;border-radius:22px;padding:16px 18px 14px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(15,27,45,.28)}
+.hero:after{content:"";position:absolute;left:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+.hero .k{font-size:14px;color:#9fc3ea;font-weight:700;letter-spacing:.5px}
+.hero h1{margin:2px 0 8px;font-size:30px;line-height:1.1}
+.hero .amt{font-size:40px;font-weight:800;direction:ltr;text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.hero .lb{font-size:14px;color:#b9c7da}
+.hero .row2{display:flex;gap:16px;margin-top:10px;font-size:14px;color:#cfe0f3}
+.hero .row2 b{color:#fff;font-size:17px}
+.mentors{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 12px;margin:12px 0;border:1px solid var(--line)}
+.duo{display:flex;flex:none}.duo img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}.duo img+img{margin-right:-14px}
+.mentors p{margin:0;font-size:16px;line-height:1.35}
+h3{font-size:17px;color:var(--mute);margin:14px 4px 8px;font-weight:700}
+.lvl{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;min-height:76px;box-shadow:0 2px 8px rgba(15,27,45,.05)}
+.lvl:active{transform:scale(.985)}
+.lvl .st{flex:none;width:56px;text-align:center;color:var(--amber);font-size:15px;letter-spacing:-1px;line-height:1.1}
+.lvl .st b{display:block;color:var(--ink);font-size:13px;letter-spacing:0;font-weight:600;margin-top:2px}
+.lvl .tx{flex:1;min-width:0}
+.lvl .tx b{display:block;font-size:20px}
+.lvl .tx small{display:block;color:var(--mute);font-size:14.5px;line-height:1.3}
+.lvl .pg{height:6px;border-radius:4px;background:#e7ecf3;margin-top:6px;overflow:hidden}.lvl .pg i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.lvl .go{flex:none;font-size:22px;color:var(--navy2)}
+.lvl.lock{opacity:.55}.lvl.lock .go{font-size:18px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lg{border-radius:14px;padding:9px 11px;color:#fff;font-size:14.5px;line-height:1.3}
+.lg b{display:block;font-size:17px}
+.sets{display:flex;gap:8px;margin-top:12px}
+.tg{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:50px;font-size:16px}
+.tg i{width:44px;height:26px;border-radius:13px;background:#c9d2de;position:relative;transition:background .2s;flex:none}
+.tg i:after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:right .2s}
+.tg.on i{background:var(--ok)}.tg.on i:after{right:21px}
+/* שאלה */
+.prog{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.segs{flex:1;display:flex;gap:4px}.segs i{flex:1;height:7px;border-radius:4px;background:#d3dae5}
+.segs i.d{background:var(--ok)}.segs i.h{background:var(--amber)}.segs i.c{background:var(--navy2)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:#e3e9f2;color:var(--navy2);white-space:nowrap}
+.chip.fire{background:#fff1d6;color:#8a5a0c}
+.chip.real{background:#e3f4ea;color:#14633a}
+.case{background:#fff;border-radius:20px;padding:12px 12px 10px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(15,27,45,.05)}
+.case .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.case h2{margin:0;font-size:22px;line-height:1.2}
+.case .ctx{margin:3px 0 8px;font-size:16px;color:var(--mute);line-height:1.35}
+.event{display:flex;gap:10px;align-items:center;background:#0f1b2d;color:#fff;border-radius:14px;padding:9px 12px;margin:4px 0 10px;font-size:16px;line-height:1.3;animation:slidein .5s cubic-bezier(.2,1.3,.4,1) both}
+.event .ic{flex:none;width:32px;height:32px;border-radius:10px;background:var(--amber);color:#0f1b2d;display:flex;align-items:center;justify-content:center;font-weight:800}
+.event small{display:block;font-size:12px;color:#9fb3cc}
+.event b.cm,.event b.cd,.event b.co{color:#9fd0ff}
+@keyframes slidein{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+.kpis{display:flex;gap:6px;margin:2px 0 10px}
+.kpi{flex:1;border-radius:12px;padding:6px 8px;color:#fff;text-align:center;line-height:1.15;transition:transform .3s}
+.kpi small{display:block;font-size:12.5px;opacity:.9}
+.kpi b{display:block;font-size:18px;direction:ltr}
+.kpi.ch{animation:pop2 .6s ease}
+@keyframes pop2{40%{transform:scale(1.08)}}
+.vchips{display:flex;gap:6px;flex-wrap:wrap;min-height:0}
+.vchip{font-size:14.5px;font-weight:700;border-radius:10px;padding:3px 10px;color:#fff;animation:fd .35s ease both;margin-bottom:6px}
+/* שורות הדוח */
+.rows{position:relative;margin-top:22px;transition:height .35s ease}
+.row{position:absolute;right:0;left:0;height:40px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:12px;background:#f5f7fb;border:2px solid transparent;transition:top .45s cubic-bezier(.3,1.2,.5,1),background .25s,border-color .25s,opacity .3s;text-align:right}
+.row .bdg{flex:none;width:24px;height:24px;border-radius:8px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;background:transparent;color:#fff}
+.row .nm{flex:none;width:62px;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .trk{flex:1;height:14px;border-radius:7px;background:#e4e9f1;position:relative;overflow:hidden}
+.row .fill{position:absolute;right:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--bar);transition:width .7s cubic-bezier(.3,1,.4,1),background .3s}
+.row .val{flex:none;width:82px;text-align:left;font-size:16.5px;font-weight:700}
+.row.tap{cursor:pointer}.row.tap:active{transform:scale(.985)}
+.row.srt .bdg{background:var(--navy2)}.row.srt .fill{background:#6c87a8}
+.row.mid{background:#e2f2e8;border-color:var(--cd)}.row.mid .fill{background:var(--cd)}.row.mid .bdg{background:var(--cd)}
+.row.mode{background:#fbe3ee;border-color:var(--co)}.row.mode .fill{background:var(--co)}
+.row.eq .fill{background:var(--cm)}
+.row.blw{background:#fff4dc}
+.row.pick{border-color:var(--cd);background:#e2f2e8}
+.row.err{border-color:var(--bad);background:#fde7e5;animation:shake .4s}
+.row.hint{border-color:var(--ok);animation:pulse 1s ease 2}
+.row.s1{background:#e8eefb}.row.s2{background:#fdeedd}
+.row.new{animation:fd .5s ease both}
+.row .cnt{position:absolute;left:92px;top:-7px;font-size:11.5px;font-weight:800;background:var(--co);color:#fff;border-radius:8px;padding:0 6px;line-height:16px}
+.row.q .val{color:var(--amber)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(15,157,88,.25)}}
+.mline{position:absolute;top:-4px;bottom:-4px;right:112px;left:100px;pointer-events:none}
+.mline i{position:absolute;top:0;bottom:0;width:0;border-right:2.5px dashed var(--cm);transition:right .7s cubic-bezier(.3,1,.4,1)}
+.mline i.g{border-color:var(--cd)}
+.mline i span{position:absolute;top:-20px;transform:translateX(50%);font-size:12.5px;font-weight:800;color:#fff;background:var(--cm);border-radius:6px;padding:0 6px;white-space:nowrap;line-height:18px}
+.mline i.g span{background:var(--cd)}
+/* טבלה */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 5px}
+.tbl th{font-size:14px;color:var(--mute);font-weight:600;text-align:right;padding:0 8px}
+.tbl td{background:#f5f7fb;padding:7px 8px;font-size:17px}
+.tbl td:first-child{border-radius:0 10px 10px 0;font-weight:700}.tbl td:last-child{border-radius:10px 0 0 10px;text-align:left;font-weight:700}
+.tbl tr.hi td{background:#fbf0dc}
+.dots{display:inline-flex;flex-wrap:wrap;gap:3px;vertical-align:middle;max-width:150px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#9fb0c6}
+.tbl tr.hi .dots i{background:var(--cr)}
+.stack{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:4px 0 6px;background:#e4e9f1}
+.stack i{height:100%;background:#b9c6d8;border-left:2px solid #fff;transition:background .4s;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:800;color:#fff}
+.stack i.on{background:var(--cr)}
+/* השוואה */
+.cmp{display:flex;gap:8px}
+.cmp>div{flex:1;background:#f5f7fb;border-radius:14px;padding:8px;text-align:center}
+.cmp h4{margin:0 0 2px;font-size:16px}
+.cmp .kt{font-size:15px;color:var(--mute);margin-bottom:6px}
+.grid{display:grid;gap:2px;margin:0 auto 6px;direction:ltr}
+.grid i{aspect-ratio:1;border-radius:50%;background:#c3cede}
+.grid i.y{background:var(--cr)}
+.cmp .pc{font-size:24px;font-weight:800;color:var(--cr);direction:ltr}
+.cmp .pc.q{color:#b0bccc}
+/* נתון אמיתי */
+.realv{display:flex;flex-direction:column;gap:8px}
+.rv{border-radius:14px;padding:10px 12px;color:#fff}
+.rv small{display:block;font-size:14px;opacity:.9}.rv b{font-size:28px;display:inline-block}
+.rv .bb{height:10px;border-radius:5px;background:rgba(255,255,255,.35);margin-top:6px}.rv .bb i{display:block;height:100%;border-radius:5px;background:#fff}
+.src{font-size:12.5px;color:var(--mute)}
+/* מגש הצעדים */
+.dock{flex:none;background:#fff;border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(15,27,45,.08);padding:10px 12px 8px;max-height:58%;overflow-y:auto}
+.dock.flash{animation:okf .7s ease}
+@keyframes okf{30%{box-shadow:0 -8px 24px rgba(15,157,88,.5),inset 0 0 0 3px var(--ok)}}
+.sh{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--mute);font-weight:700;margin-bottom:2px}
+.prompt{font-size:21px;font-weight:700;line-height:1.3;margin:2px 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.grid2{display:grid;grid-template-columns:1fr 1fr}
+.opt{min-height:56px;width:100%;border-radius:16px;border:2px solid var(--line);background:#f8fafd;font-size:19px;font-weight:700;padding:8px 14px;text-align:center;line-height:1.3;transition:transform .1s,background .2s,border-color .2s}
+.opt.long{font-size:17px;font-weight:600;text-align:right}
+.opt:active{transform:scale(.98)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}.opt.right b,.opt.right .m b{color:#fff}
+.opt.wrong{background:#fde7e5;border-color:var(--bad);animation:shake .4s}
+.opt:disabled{opacity:1}
+.opt.tried{opacity:.45;text-decoration:line-through;text-decoration-color:var(--bad)}
+.tapnote{display:flex;align-items:center;gap:8px;background:#eef3fa;border-radius:14px;padding:10px 12px;font-size:17px;font-weight:600}
+.tapnote .hand{font-size:24px}
+.msg{min-height:0;font-size:16.5px;line-height:1.4;margin-top:8px}
+.msg:empty{display:none}
+.msg.e{background:#fde7e5;border-radius:12px;padding:8px 10px}
+.tip{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.tip img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.tip p{margin:0;font-size:15.5px;line-height:1.3;color:#33465f}
+.tip p b{color:var(--ink)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.lnk{flex:1;min-height:46px;border-radius:14px;background:#eef3fa;color:var(--navy2);font-weight:700;font-size:16px}
+.tbar{height:6px;border-radius:3px;background:#e4e9f1;overflow:hidden;margin:2px 0 6px}
+.tbar i{display:block;height:100%;background:var(--amber);transform-origin:right;transition:transform .25s linear}
+.btn{min-height:56px;width:100%;border-radius:16px;background:var(--navy);color:#fff;font-weight:800;font-size:20px;padding:8px 16px}
+.btn.ok{background:var(--ok)}.btn.ghost{background:#eef3fa;color:var(--navy2)}
+/* גיליון משוב */
+#shade{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,18,30,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#shade.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:540px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,1,.3,1);z-index:21;max-height:82vh;overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+#sheet.on{transform:none}
+#sheet .grab{width:44px;height:5px;border-radius:3px;background:#d0d7e2;margin:0 auto 10px}
+#sheet h2{margin:0 0 8px;font-size:23px;display:flex;align-items:center;gap:8px}
+#sheet .ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex:none}
+#sheet .body{font-size:18.5px;line-height:1.55;background:#f5f7fb;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+#sheet .why{font-size:17px;line-height:1.5;border-right:4px solid var(--cm);padding:4px 10px;margin:6px 0 12px;background:#eef5fc;border-radius:8px 0 0 8px}
+#sheet .acts{display:flex;flex-direction:column;gap:8px}
+#sheet .earn{font-size:30px;font-weight:800;color:var(--ok);direction:ltr;text-align:right}
+.exs{counter-reset:s;list-style:none;margin:0 0 10px;padding:0}
+.exs li{position:relative;padding:6px 40px 6px 4px;font-size:18px;line-height:1.45;border-bottom:1px solid #eef1f6}
+.exs li:before{counter-increment:s;content:counter(s);position:absolute;right:4px;top:7px;width:26px;height:26px;border-radius:9px;background:var(--navy2);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fly{position:fixed;z-index:30;font-weight:800;font-size:22px;color:var(--ok);pointer-events:none;direction:ltr;animation:fly 1s ease-in forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.8)}15%{opacity:1;transform:translate(0,-10px) scale(1.1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}}
+.sum h2{font-size:26px;margin:6px 0}
+.stat3{display:flex;gap:8px;margin:12px 0}
+.stat3>div{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.stat3 b{display:block;font-size:26px;direction:ltr}
+.stat3 small{font-size:14px;color:var(--mute)}
+@media (max-height:700px){.prompt{font-size:19px;margin-bottom:8px}.opt{min-height:50px;font-size:18px}.case h2{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button id="back" hidden aria-label="חזרה">→</button>
+    <div id="ttl"><b>דסק השכר · אתם האנליסטים</b><small>נושא: ממוצע, חציון, שכיח ושכיחות יחסית</small></div>
+    <div id="bal"><small>היתרה שלכם</small><b id="balv">0 ₪</b></div>
+  </header>
+  <main id="view"></main>
+  <footer id="credit">ערכה: רוני מודן · שחקים · נתונים בדויים, חוץ מנתון ביטוח לאומי</footer>
+</div>
+<div id="shade"></div>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<script>/*GEN*/</script>
+<script>
+(function(){
+'use strict';
+var IMG={noa:'__NOA__',nevo:'__NEVO__'};
+var G=GEN, fmt=G.fmt, M=G.M, NIS=G.S, C=G.C;
+var $=function(s,r){return (r||document).querySelector(s)};
+var view=$('#view'), sheet=$('#sheet'), shade=$('#shade');
+var LVL={1:{st:'★',name:'ידע',sub:'ממוצע, שכיח, חציון',pts:100},2:{st:'★★',name:'יישום',sub:'חציון זוגי, שכיחות יחסית מטבלה',pts:150},3:{st:'★★★',name:'הבנה ונימוק',sub:'מה קורה אם…? מודעות וכתבות',pts:200},4:{st:'★★★★',name:'חשיבה',sub:'שאלות הפוכות, השוואת קבוצות',pts:250}};
+var PER=10, NEED=7, KEY='mean2_analysts_v1';
+/* ---------- שמירה ---------- */
+var P;
+try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){P=null}
+P=P||{};P.bal=P.bal||0;P.closed=P.closed||0;P.bestStreak=P.bestStreak||0;P.best=P.best||{};P.open=P.open||{1:1};if(P.sound===undefined)P.sound=1;P.timer=P.timer?1:0;
+if(location.hash.indexOf('open')>=0){P.open={1:1,2:1,3:1,4:1}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+save();
+/* ---------- צליל ---------- */
+var AC=null;
+function tone(fs,dur,type,vol){if(!P.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;fs.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*dur);g.gain.linearRampToValueAtTime(vol||.08,t+i*dur+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*dur+dur*1.6);o.connect(g);g.connect(AC.destination);o.start(t+i*dur);o.stop(t+i*dur+dur*1.8)})}catch(e){}}
+function sGood(){tone([988,1319],.09,'triangle',.07)}
+function sCoin(){tone([1319,1568,2093],.07,'square',.025)}
+function sBad(){tone([220,196],.12,'sine',.06);try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}
+/* ---------- יתרה מתגלגלת ---------- */
+var shown=P.bal;
+function rollTo(el,from,to,ms){var t0=performance.now();function f(t){var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3),v=Math.round(from+(to-from)*e);el.textContent=fmt(v)+' ₪';if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function setBal(){var el=$('#balv');rollTo(el,shown,P.bal,700);shown=P.bal;var b=$('#bal');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+$('#balv').textContent=fmt(P.bal)+' ₪';
+function fly(txt,fromEl){var r=fromEl?fromEl.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0},b=$('#bal').getBoundingClientRect();var d=document.createElement('div');d.className='fly';d.textContent=txt;var x=r.left+r.width/2-30,y=r.top;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',(b.left+20-x)+'px');d.style.setProperty('--dy',(b.top-y)+'px');document.body.appendChild(d);setTimeout(function(){d.remove()},1050)}
+/* ---------- גיליון ---------- */
+function openSheet(html){sheet.innerHTML='<div class="grab"></div>'+html;sheet.classList.add('on');shade.classList.add('on');sheet.scrollTop=0}
+function closeSheet(){sheet.classList.remove('on');shade.classList.remove('on')}
+shade.onclick=function(){if(sheet.dataset.lock!=='1')closeSheet()};
+/* ---------- דוגמאות ("הראו לי דוגמה") ---------- */
+var EX={
+ sum:['דמי כיס: '+M('20, 30, 40')+' ₪','מחברים: '+M('20 + 30 + 40 = 90'),'בין כמה מחלקים? '+M('3'),'מחלקים: '+M('90 : 3 = 30')+'. ה'+C('cm','ממוצע')+': '+NIS(30)],
+ sort:['סכומים: '+M('50, 20, 40'),'מי הכי קטן? '+M('20')+'. הוא ראשון.','מי הכי קטן מהשאר? '+M('40')+'. הוא שני.','מסודר: '+M('20, 40, 50')],
+ median:['מסודר: '+M('20, 40, 50, 70, 90'),'יש 5. מחפשים את מי שיש לו 2 מתחת ו־2 מעל.','באמצע: '+M('50')+'. ה'+C('cd','חציון')+': '+NIS(50)],
+ median2:['מסודר: '+M('20, 40, 60, 90'),'יש 4 (זוגי): באמצע שניים: '+M('40')+' ו־'+M('60'),'באמצע ביניהם: '+M('(40 + 60) : 2 = 50'),'ה'+C('cd','חציון')+': '+NIS(50)],
+ mode:['סכומים: '+M('30, 50, 30, 70'),M('30')+' מופיע פעמיים. כל השאר פעם אחת.','ה'+C('co','שכיח')+': '+NIS(30)+'. זה הסכום הכי נפוץ.'],
+ rel:['בכיתה '+M('10')+' תלמידים. '+M('3')+' עובדים בחופש.','כשבר: '+G.FR(3,10),'באחוזים: '+M('3/10 = 30/100 = 30%')],
+ pct:['שבר: '+G.FR(4,20),'כמה פעמים 20 נכנס ב־100? '+M('5'),'מרחיבים ב־5: '+M('4 · 5 = 20')+' → '+M('20/100 = 20%')],
+ which:[C('cm','ממוצע')+': כמה כל אחד מקבל בחלוקה שווה?',C('cd','חציון')+': כמה מקבל מי שבאמצע?',C('co','שכיח')+': מה הכי נפוץ?',C('cr','שכיחות יחסית')+': איזה חלק מתוך כולם?'],
+ whatif:['סכומים: '+M('20, 40, 60')+'. ממוצע: '+M('120 : 3 = 40'),'מוסיפים 0: '+M('120 : 4 = 30')+' → יורד','מוסיפים 40 (בדיוק הממוצע): '+M('160 : 4 = 40')+' → לא משתנה','לכולם עוד 10: הממוצע '+M('50')+' → עולה ב־10'],
+ honest:['שכר (באלפי ₪): '+M('6, 6, 7, 8, 33'),'ממוצע: '+M('60 : 5 = 12')+'. חציון: '+M('7'),M('4')+' מתוך 5 מתחת לממוצע!','ערך קיצוני (33) מושך את הממוצע למעלה.'],
+ reverse:['3 חברים, ממוצע '+NIS(50)+'. אחד חסר.','סכום שצריך: '+M('50 · 3 = 150'),'כבר יש: '+M('40 + 50 = 90'),'חסר: '+M('150 − 90 = 60')],
+ compare:['סניף א׳: '+M('2')+' מתוך '+M('10')+' = '+M('20%'),'סניף ב׳: '+M('15')+' מתוך '+M('100')+' = '+M('15%'),M('15')+' גדול מ־'+M('2')+', אבל '+M('20%')+' גדול מ־'+M('15%')+'.','משווים אחוזים, לא מספרים.'],
+ add0:['דמי כיס: '+M('40, 60, 80, 100')+'. ממוצע: '+M('280 : 4 = 70'),'מצטרף חבר עם '+NIS(0)+': '+M('280 : 5 = 56'),'אותו סכום, מחלקים ליותר → יורד.','החציון: '+M('70')+' → '+M('60')]
+};
+EX.mean=EX.sum;
+function showExample(key){var a=EX[key]||EX.sum;openSheet('<h2><span class="ico" style="background:var(--navy2)">?</span>דוגמה קצרה</h2><ol class="exs">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="acts"><button class="btn" data-a="close">הבנתי, חוזרים לתיק</button></div>')}
+/* ---------- מסך הבית ---------- */
+function home(){
+  S=null;$('#back').hidden=true;clearTimer();
+  var lv='';[1,2,3,4].forEach(function(n){var L=LVL[n],open=P.open[n],best=P.best[n]||0;
+    lv+='<button class="lvl'+(open?'':' lock')+'" data-lv="'+n+'"><div class="st">'+L.st+'<b>רמה '+n+'</b></div><div class="tx"><b>'+L.name+'</b><small>'+(open?L.sub:'נפתחת אחרי '+NEED+' תיקים בלי עזרה (מתוך '+PER+') ברמה '+(n-1))+'</small>'+(open?'<div class="pg"><i style="width:'+(best*10)+'%"></i></div>':'')+'</div><div class="go">'+(open?'←':'🔒')+'</div></button>'});
+  view.innerHTML='<div class="scroll fade">'+
+   '<div class="hero"><div class="k">אתם האנליסטים</div><h1>דסק השכר</h1><div class="lb">כמה הרווחתם בדסק</div><div class="amt" id="hamt">'+fmt(P.bal)+' ₪</div><div class="row2"><span>תיקים שנסגרו: <b>'+P.closed+'</b></span><span>רצף שיא: <b>'+P.bestStreak+'</b></span></div></div>'+
+   '<div class="mentors"><div class="duo"><img src="'+IMG.noa+'" alt="נועה"><img src="'+IMG.nevo+'" alt="נבו"></div><p><b>נועה ונבו</b> מהדסק: "כל מספר מספר סיפור. אנחנו בודקים אם הוא אומר אמת."</p></div>'+
+   '<h3>בחרו רמה</h3>'+lv+
+   '<h3>מה המספר בא לספר לי?</h3><div class="legend"><div class="lg" style="background:var(--cm)"><b>ממוצע</b>כמה כל אחד מקבל בחלוקה שווה</div><div class="lg" style="background:var(--cd)"><b>חציון</b>כמה מקבל מי שבאמצע</div><div class="lg" style="background:var(--co)"><b>שכיח</b>מה הכי נפוץ</div><div class="lg" style="background:var(--cr)"><b>שכיחות יחסית</b>איזה חלק מתוך כולם</div></div>'+
+   '<div class="sets"><button class="tg'+(P.timer?' on':'')+'" data-a="timer"><span>שעון מהירות</span><i></i></button><button class="tg'+(P.sound?' on':'')+'" data-a="sound"><span>צלילים</span><i></i></button></div>'+
+  '</div>';
+}
+/* ---------- משמרת ---------- */
+var S=null;
+function start(lv){
+  if(!P.open[lv]){openSheet('<h2><span class="ico" style="background:var(--mute)">🔒</span>הרמה עוד נעולה</h2><div class="body">סגרו '+NEED+' תיקים בלי עזרה (מתוך '+PER+') ב'+LVL[lv-1].st+' '+LVL[lv-1].name+', והיא תיפתח.</div><div class="acts"><button class="btn" data-a="close">הבנתי</button></div>');return}
+  S={lv:lv,qs:G.session(lv,PER,(Date.now()^Math.floor(Math.random()*1e9))>>>0),qi:0,streak:0,earned:0,clean:0,res:[]};
+  $('#back').hidden=false;loadQ();
+}
+function loadQ(){
+  var q=S.qs[S.qi];S.q=q;S.si=0;S.errs=0;S.qerr=0;S.reveal=false;S.mentor=S.qi%2?'nevo':'noa';
+  var data=q.data;
+  S.rs=null;
+  if(data.t==='rows'){
+    var list=data.rows.map(function(r){return {n:r.n,v:r.v,cur:r.v,cls:''}});
+    S.rs={list:list,order:list.map(function(_,i){return i}),sortedN:data.sorted?list.length:0,eq:null,lines:[],sorted:!!data.sorted};
+    if(data.sorted)sortOrder();
+  }
+  S.kpi=q.kpi?{mean:q.kpi.mean,median:q.kpi.median,mode:q.kpi.mode,only:q.kpi.only}:null;
+  S.chips=[];S.pctOn=false;S.pA=0;S.pB=0;S.qpts=0;
+  renderQ();showStep();
+}
+function valsNow(){return S.rs.list.filter(function(r){return r.cur!==null}).map(function(r){return r.cur})}
+function maxV(){var m=0;S.rs.list.forEach(function(r){if(r.cur>m)m=r.cur});var d=S.q.data;(d.after||[]).forEach(function(x){if(x>m)m=x});if(d.miss>m)m=d.miss;if(S.rs.eq>m)m=S.rs.eq;return m||1}
+function sortOrder(){var L=S.rs.list;S.rs.order=L.map(function(_,i){return i}).sort(function(a,b){var x=L[a].cur===null?1e12:L[a].cur,y=L[b].cur===null?1e12:L[b].cur;return x-y||a-b})}
+function renderQ(){
+  var q=S.q,L=LVL[S.lv],segs='';
+  for(var i=0;i<PER;i++)segs+='<i class="'+(i<S.qi?(S.res[i]?'d':'h'):i===S.qi?'c':'')+'"></i>';
+  var badge=q.real?'<span class="chip real">נתון אמיתי</span>':'<span class="chip">נתונים בדויים</span>';
+  var h='<div class="scroll" id="sc"><div class="prog"><div class="segs">'+segs+'</div><span class="chip'+(S.streak>=3?' fire':'')+'" id="stk">רצף '+S.streak+'</span></div>'+
+   '<div class="case fade"><div class="chips"><span class="chip">'+L.st+' '+L.name+'</span><span class="chip">תיק '+(S.qi+1)+' מתוך '+PER+'</span>'+badge+'</div>'+
+   '<h2>'+q.title+'</h2><div class="ctx">'+q.ctx+'</div>'+
+   (q.event?'<div class="event"><div class="ic">!</div><div><small>עדכון לדסק</small>'+q.event+'</div></div>':'')+
+   '<div id="kpis"></div><div class="vchips" id="vchips"></div><div id="viz"></div></div></div>'+
+   '<div class="dock" id="dock"></div>';
+  view.innerHTML=h;
+  renderKpi();renderViz();
+}
+function renderKpi(changed){
+  var el=$('#kpis');if(!el)return;if(!S.kpi){el.innerHTML='';return}
+  var k=S.kpi,t=function(c,lb,v,key){return '<div class="kpi'+(changed&&changed[key]?' ch':'')+'" style="background:var(--'+c+')"><small>'+lb+'</small><b>'+(v===null||v===undefined?'—':fmt(v)+' ₪')+'</b></div>'};
+  el.innerHTML='<div class="kpis">'+(k.only==='mean'?t('cm','ממוצע',k.mean,'mean'):t('cm','ממוצע',k.mean,'mean')+t('cd','חציון',k.median,'median')+t('co','שכיח',k.mode,'mode'))+'</div>';
+}
+function renderChips(){var el=$('#vchips');if(el)el.innerHTML=S.chips.map(function(c){return '<span class="vchip" style="background:var(--'+c[0]+')">'+c[1]+'</span>'}).join('')}
+function renderViz(){
+  var d=S.q.data,el=$('#viz');
+  if(d.t==='rows'){
+    var h='<div class="rows" id="rows">';
+    S.rs.list.forEach(function(r,i){h+='<div class="row" data-r="'+i+'" role="button"><span class="bdg"></span><span class="nm">'+r.n+'</span><span class="trk"><i class="fill"></i></span><span class="val m"></span></div>'});
+    h+='<div class="mline" id="mline"></div></div>';el.innerHTML=h;updRows();
+  } else if(d.t==='table'){
+    var tot=d.cats.reduce(function(a,c){return a+c.c},0),hiOn=S.si>=1||S.pctOn;
+    var st='<div class="stack">'+d.cats.map(function(c,i){return '<i class="'+(S.pctOn&&i===d.hi?'on':'')+'" style="width:'+(c.c*100/tot)+'%">'+(S.pctOn&&i===d.hi?Math.round(c.c*100/tot)+'%':'')+'</i>'}).join('')+'</div>';
+    var rows=d.cats.map(function(c,i){var dots='';for(var k=0;k<c.c;k++)dots+='<i></i>';return '<tr class="'+(hiOn&&i===d.hi?'hi':'')+'"><td>'+c.l+'</td><td><span class="dots">'+(tot<=25?dots:'')+'</span></td><td><span class="m">'+c.c+'</span></td></tr>'}).join('');
+    el.innerHTML=st+'<table class="tbl"><tr><th>'+d.head[0]+'</th><th></th><th>'+d.head[1]+'</th></tr>'+rows+'</table>';
+  } else if(d.t==='cmp'){
+    var card=function(g,on){var cols=g.T<=10?5:10,dots='';for(var k=0;k<g.T;k++)dots+='<i class="'+(k<g.k?'y':'')+'"></i>';return '<div><h4>'+g.l+'</h4><div class="kt">'+M(g.k+' מתוך '+g.T)+'</div><div class="grid" style="grid-template-columns:repeat('+cols+',1fr);max-width:'+(cols===5?90:150)+'px">'+dots+'</div><div class="pc'+(on?'':' q')+'">'+(on?Math.round(g.k*100/g.T)+'%':'?%')+'</div></div>'};
+    el.innerHTML='<div class="cmp">'+card(d.A,S.pA)+card(d.B,S.pB)+'</div>';
+  } else if(d.t==='real'){
+    el.innerHTML='<div class="realv"><div class="rv" style="background:var(--cm)"><small>השכר הממוצע לשכיר, לחודש</small><b>בערך <span class="m">15,000 ₪</span></b><div class="bb"><i style="width:100%"></i></div></div><div class="rv" style="background:var(--cd)"><small>השכר החציוני (מי שבאמצע), לחודש</small><b>בערך <span class="m">10,600 ₪</span></b><div class="bb"><i style="width:70%"></i></div></div><div class="src">המספרים המדויקים: '+M('15,098 ₪')+' ו־'+M('10,586 ₪')+'. מקור: המוסד לביטוח לאומי, ינואר–יוני 2025.</div></div>';
+  } else el.innerHTML='';
+}
+var RH=46;
+function updRows(){
+  var rs=S.rs,box=$('#rows');if(!box)return;var mx=maxV(),step=curStep();
+  box.style.height=(rs.list.length*RH)+'px';
+  var tapMode=step&&(step.k==='sort'||step.k==='tap')&&!S.done;
+  rs.list.forEach(function(r,i){
+    var el=box.querySelector('[data-r="'+i+'"]');if(!el)return;
+    var pos=rs.order.indexOf(i);el.style.top=(pos*RH)+'px';
+    var v=rs.eq!==null&&r.cur!==null?rs.eq:r.cur;
+    el.querySelector('.fill').style.width=(v===null?0:Math.max(v>0?2:0,v/mx*100))+'%';
+    el.querySelector('.val').textContent=r.cur===null?'? ₪':fmt(r.cur)+' ₪';
+    var b=el.querySelector('.bdg');var sortedHere=step&&step.k==='sort'&&pos<rs.sortedN;b.textContent=sortedHere?pos+1:'';
+    el.className='row'+(r.cls?' '+r.cls:'')+(sortedHere?' srt':'')+(rs.eq!==null&&r.cur!==null?' eq':'')+(tapMode?' tap':'')+(r.cur===null?' q':'');
+    var c=el.querySelector('.cnt');if(r.cnt){if(!c){c=document.createElement('span');c.className='cnt';el.appendChild(c)}c.textContent=r.cnt}else if(c)c.remove();
+  });
+  var ml=$('#mline');if(ml)ml.innerHTML=rs.lines.map(function(l){return '<i class="'+(l.g?'g':'')+'" style="right:'+(l.v/mx*100)+'%"><span>'+l.t+'</span></i>'}).join('');
+}
+function curStep(){return S&&S.q?S.q.steps[S.si]:null}
+/* ---------- צעד ---------- */
+var timer=null;
+function clearTimer(){if(timer){clearInterval(timer);timer=null}}
+function showStep(){
+  var q=S.q,st=curStep(),n=q.steps.length;S.errs=0;S.picks=[];S.done=false;S.sortErr=0;
+  if(S.rs){S.rs.eq=null;S.rs.list.forEach(function(r){r.cls='';r.cnt=''});S.rs.lines=q.data.line?[{v:q.data.line,t:'ממוצע '+NIS(q.data.line)}]:[];}
+  if(st.pre&&st.pre.add!==undefined)addRow(st.pre.add,'מצטרף');
+  if(S.rs&&st.k==='sort'){S.rs.sortedN=0}
+  var h='<div class="sh"><span>צעד '+(S.si+1)+' מתוך '+n+'</span><span>'+(P.timer?'בונוס מהירות':'')+'</span></div>'+(P.timer?'<div class="tbar"><i id="tb"></i></div>':'')+'<div class="prompt">'+st.p+'</div>';
+  if(st.k==='choice'){var lng=st.o.some(function(o){return o.t.replace(/<[^>]+>/g,'').length>16});var g2=!lng&&st.o.length===4;h+='<div class="opts'+(g2?' grid2':'')+'">'+st.o.map(function(o,i){return '<button class="opt'+(lng?' long':'')+'" data-o="'+i+'">'+o.t+'</button>'}).join('')+'</div>'}
+  else if(st.k==='sort')h+='<div class="tapnote"><span class="hand">👆</span><span>הקישו על השורות בדוח, מהקטן לגדול.</span></div>';
+  else h+='<div class="tapnote"><span class="hand">👆</span><span>הקישו על השורה בדוח.</span></div>';
+  h+='<div class="msg" id="msg"></div><div class="tip"><img src="'+IMG[S.mentor]+'" alt=""><p><b>'+(S.mentor==='noa'?'נועה':'נבו')+':</b> '+q.tip+'</p></div>'+
+     '<div class="tools"><button class="lnk" data-a="ex">הראו לי דוגמה</button>'+(st.k==='sort'?'<button class="lnk" data-a="autosort" id="auto" hidden>סדרו לי</button>':'')+'</div>';
+  var dock=$('#dock');dock.innerHTML=h;dock.scrollTop=0;
+  if(S.rs)updRows();
+  if(q.data.t==='table'&&S.si===1)renderViz();
+  S.t0=Date.now();clearTimer();
+  if(P.timer){timer=setInterval(function(){var tb=$('#tb');if(!tb){clearTimer();return}var k=Math.min(1,(Date.now()-S.t0)/20000);tb.style.transform='scaleX('+(1-k)+')';if(k>=1)clearTimer()},250)}
+}
+function addRow(v,name){var rs=S.rs;if(!rs)return;rs.list.push({n:name,v:v,cur:v,cls:'new'});var box=$('#rows');if(box){var d=document.createElement('div');d.className='row new';d.dataset.r=rs.list.length-1;d.setAttribute('role','button');d.innerHTML='<span class="bdg"></span><span class="nm">'+name+'</span><span class="trk"><i class="fill"></i></span><span class="val m"></span>';box.insertBefore(d,$('#mline'))}rs.order.push(rs.list.length-1);if(rs.sorted)sortOrder()}
+/* ---------- תשובה נכונה ---------- */
+function award(el){
+  var pts=0;
+  if(S.errs===0){pts=LVL[S.lv].pts;S.streak++;if(S.streak>=3)pts+=50;if(P.timer&&Date.now()-S.t0<20000)pts+=50;if(S.streak>P.bestStreak)P.bestStreak=S.streak}
+  else S.streak=0;
+  if(pts){P.bal+=pts;S.earned+=pts;S.qpts=(S.qpts||0)+pts;save();fly('+'+fmt(pts)+' ₪',el);setTimeout(setBal,600);sCoin()}else sGood();
+  var sk=$('#stk');if(sk){sk.textContent='רצף '+S.streak;sk.className='chip'+(S.streak>=3?' fire':'')}
+  var dock=$('#dock');dock.classList.remove('flash');void dock.offsetWidth;dock.classList.add('flash');
+}
+function stepDone(el){
+  S.done=true;clearTimer();award(el);applyFx(curStep().fx);
+  setTimeout(function(){if(!S)return;S.si++;if(S.si<S.q.steps.length){if(S.q.data.t==='rows')S.rs.eq=null;showStep()}else qDone()},S.q.steps.length===S.si+1?1100:850);
+}
+function applyFx(fx){
+  var rs=S.rs,q=S.q,d=q.data;if(!fx)return;
+  if(fx==='pool'&&rs){S.chips.push(['cm','סכום: '+NIS(G.sum(valsNow()))]);renderChips()}
+  if(fx==='equal'&&rs){var m=G.mean(valsNow());rs.eq=m;rs.lines=[{v:m,t:'ממוצע '+NIS(m)}];updRows()}
+  if((fx==='midHi'||fx==='midLine')&&rs){var o=rs.list.map(function(_,i){return i}).sort(function(a,b){return rs.list[a].cur-rs.list[b].cur||rs.order.indexOf(a)-rs.order.indexOf(b)}),n=o.length;var mids=n%2?[o[(n-1)/2]]:[o[n/2-1],o[n/2]];mids.forEach(function(i){rs.list[i].cls='mid'});if(fx==='midLine'||n%2){var md=G.median(valsNow());rs.lines=[{v:md,t:'חציון '+NIS(md),g:1}]}updRows()}
+  if(fx==='modeHi'&&rs){var mo=G.modeOf(valsNow());rs.list.forEach(function(r){r.cls=r.cur===mo?'mode':''});updRows()}
+  if(fx==='below'&&rs){rs.list.forEach(function(r){if(r.cur<d.line)r.cls='blw'});updRows()}
+  if(fx==='pctBar'){S.pctOn=true;if(d.t==='table')renderViz();else{var mv=G.modeOf(valsNow()),k=valsNow().filter(function(x){return x===mv}).length;S.chips.push(['cr','שכיחות יחסית: '+Math.round(k*100/rs.list.length)+'%']);renderChips()}}
+  if(fx==='pctA'){S.pA=1;renderViz()}if(fx==='pctB'){S.pB=1;renderViz()}
+  if(fx==='fill'&&rs){if(d.addMiss)addRow(d.miss,'החדש');else rs.list.forEach(function(r){if(r.cur===null){r.cur=d.miss;r.n='החסר';r.cls='mid'}});var box=$('#rows');if(box)box.querySelectorAll('.row .nm').forEach(function(nm,i){nm.textContent=rs.list[i].n});var nm2=G.mean(valsNow());rs.lines=[{v:nm2,t:'ממוצע '+NIS(nm2)}];if(S.kpi){var ch2={mean:S.kpi.mean!==nm2};S.kpi.mean=nm2;renderKpi(ch2)}updRows()}
+  if(fx==='after'&&rs){
+    if(d.after)rs.list.forEach(function(r,i){if(i<d.after.length)r.cur=d.after[i]});
+    if(d.add!==undefined)addRow(d.add,'מצטרף');
+    if(rs.sorted)sortOrder();rs.eq=null;rs.list.forEach(function(r){r.cls=''});
+    var v=valsNow(),old=S.kpi||{},nk={mean:G.mean(v),median:old.median===null&&old.only?null:G.median(v),mode:old.only?null:G.modeOf(v),only:old.only};
+    var ch={mean:nk.mean!==old.mean,median:nk.median!==old.median,mode:nk.mode!==old.mode};S.kpi=nk;setTimeout(function(){renderKpi(ch)},300);updRows();
+  }
+}
+/* ---------- תשובה שגויה ---------- */
+function wrong(body,el,correctText){
+  S.errs++;S.qerr++;S.streak=0;sBad();clearTimer();
+  var sk=$('#stk');if(sk){sk.textContent='רצף 0';sk.className='chip'}
+  if(el){el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');if(el.classList.contains('opt'))el.classList.add('tried')}
+  var q=S.q,two=S.errs>=2;
+  var h='<h2><span class="ico" style="background:'+(two?'var(--navy2)':'var(--bad)')+'">'+(two?'✓':'!')+'</span>'+(two?'בואו נפתור יחד':'כמעט! הנה איפה זה התפספס')+'</h2><div class="body">'+body+(two&&correctText?'<br><br>התשובה: <b class="good">'+correctText+'</b>':'')+'</div>'+
+   '<button class="lnk" data-a="why" style="width:100%;margin-bottom:8px">למה? (הרעיון)</button><div class="why" id="why" hidden>'+q.why+'</div>'+
+   '<div class="acts">'+(two?'<button class="btn ok" data-a="reveal">הבנתי, ממשיכים</button>':'<button class="btn" data-a="retry">לנסות שוב</button><button class="lnk" data-a="ex">הראו לי דוגמה</button>')+'</div>';
+  sheet.dataset.lock='1';openSheet(h);
+}
+function reveal(){
+  closeSheet();S.reveal=true;var st=curStep();
+  if(st.k==='choice'){var i=st.o.findIndex(function(o){return o.ok});var b=$('[data-o="'+i+'"]');if(b)b.classList.add('right');$('#dock').querySelectorAll('.opt').forEach(function(x){x.disabled=true})}
+  if(st.k==='tap'){var rs=S.rs;rs.list.forEach(function(r){r.cls=''});}
+  S.errs=Math.max(S.errs,1);stepDone(null);
+}
+/* ---------- הקשות על הדוח ---------- */
+function rowTap(i,el){
+  var st=curStep();if(!st||S.done)return;var rs=S.rs,r=rs.list[i];
+  if(st.k==='sort'){
+    var pos=rs.order.indexOf(i);if(pos<rs.sortedN)return;
+    var rest=rs.order.slice(rs.sortedN),mn=Math.min.apply(null,rest.map(function(j){return rs.list[j].cur}));
+    if(r.cur===mn){rs.order.splice(pos,1);rs.order.splice(rs.sortedN,0,i);rs.sortedN++;rs.list.forEach(function(x){if(x.cls==='err'||x.cls==='hint')x.cls=''});$('#msg').innerHTML='';$('#msg').className='msg';tone([660+rs.sortedN*60],.06,'triangle',.05);
+      if(rs.sortedN>=rs.list.length-1){rs.sortedN=rs.list.length;updRows();stepDone(el)}else updRows()}
+    else{S.errs++;S.qerr++;S.sortErr++;S.streak=0;sBad();var mi=rest.filter(function(j){return rs.list[j].cur===mn})[0];
+      rs.list.forEach(function(x){if(x.cls==='err'||x.cls==='hint')x.cls=''});r.cls='err';rs.list[mi].cls='hint';updRows();
+      var m=$('#msg');m.className='msg e';m.innerHTML=C('bad',S_(r.cur))+' גדול מ־'+C('good',S_(mn))+'. מחפשים את ה'+C('good','הכי קטן')+' שנשאר.';
+      if(S.sortErr>=3){var a=$('#auto');if(a)a.hidden=false}}
+    return;
+  }
+  if(st.k==='tap'){
+    var srt=rs.list.map(function(_,j){return j}).sort(function(a,b){return rs.list[a].cur-rs.list[b].cur||rs.order.indexOf(a)-rs.order.indexOf(b)}),n=srt.length,p=srt.indexOf(i);
+    if(st.want==='mode'){var mo=st.c.ans;if(r.cur===mo){stepDone(el)}else{var cn=G.counts(valsNow());rs.list.forEach(function(x){x.cnt=cn[x.cur]===1?'פעם אחת':cn[x.cur]+' פעמים'});updRows();wrong(C('bad',S_(r.cur))+' מופיע '+(cn[r.cur]===1?C('bad','פעם אחת'):C('bad',cn[r.cur]+' פעמים'))+'.<br>יש סכום שמופיע '+C('good',cn[mo]+' פעמים')+'. ספרו לפי התגיות בדוח.',el,S_(mo))}}
+    else if(st.want==='mid'){var mid=(n-1)/2;if(p===mid)stepDone(el);else{markSides(srt,p);wrong('מתחת לשורה שבחרתם: '+C(p<mid?'bad':'good',p+' שורות')+'.<br>מעליה: '+C(p>mid?'bad':'good',(n-1-p)+' שורות')+'.<br>באמצע יש '+C('good','אותו מספר')+' בשני הצדדים: '+mid+' ו־'+mid+'.',el,S_(rs.list[srt[mid]].cur))}}
+    else if(st.want==='mid2'){var ms=[n/2-1,n/2];
+      if(ms.indexOf(p)>=0){if(S.picks.indexOf(i)>=0)return;S.picks.push(i);r.cls='pick';updRows();tone([880],.06,'triangle',.05);if(S.picks.length===2)stepDone(el);else{var m2=$('#msg');m2.className='msg';m2.innerHTML='יפה! עכשיו את ה'+C('good','שני')+'.'}}
+      else{markSides(srt,p);S.picks.forEach(function(j){rs.list[j].cls='pick'});updRows();wrong('יש '+n+' שורות (זוגי). באמצע שתיים: '+C('good','ה־'+(n/2)+' וה־'+(n/2+1))+' מלמטה.<br>מתחת לשורה שבחרתם: '+C('bad',p+' שורות')+'.',el,S_(rs.list[srt[n/2-1]].cur)+' ו־'+S_(rs.list[srt[n/2]].cur))}}
+  }
+}
+function S_(v){return NIS(v)}
+function markSides(srt,p){var rs=S.rs;rs.list.forEach(function(x){if(x.cls!=='pick')x.cls=''});srt.forEach(function(j,k){if(k<p)rs.list[j].cls='s1';else if(k>p)rs.list[j].cls='s2'});rs.list[srt[p]].cls='err';updRows()}
+function autoSort(){var rs=S.rs;S.errs=Math.max(S.errs,1);sortOrder();rs.sortedN=rs.list.length;rs.list.forEach(function(x){x.cls=''});updRows();S.reveal=true;stepDone(null)}
+/* ---------- סוף תיק ---------- */
+function qDone(){
+  var q=S.q,ok=!S.reveal;S.res[S.qi]=ok;if(ok)S.clean++;P.closed++;save();
+  var pts=S.qpts||0;S.qpts=0;
+  var h='<h2><span class="ico" style="background:'+(ok?'var(--ok)':'var(--amber)')+'">'+(ok?'✓':'↺')+'</span>'+(ok?(S.qerr?'התיק נסגר':'התיק נסגר, בלי טעויות!'):'התיק נסגר בעזרה')+'</h2>'+
+    (pts?'<div class="earn">+'+fmt(pts)+' ₪</div>':'')+
+    '<div style="font-weight:800;margin:6px 0 2px">למה?</div><div class="why">'+q.why+'</div>'+
+    '<div class="acts"><button class="btn'+(ok?' ok':'')+'" data-a="next">'+(S.qi+1<PER?'לתיק הבא':'לסיכום המשמרת')+'</button></div>';
+  sheet.dataset.lock='1';openSheet(h);
+}
+function next(){closeSheet();S.qi++;if(S.qi<PER)loadQ();else summary()}
+function summary(){
+  var lv=S.lv,c=S.clean;P.best[lv]=Math.max(P.best[lv]||0,c);var unlocked=false;if(c>=NEED&&lv<4&&!P.open[lv+1]){P.open[lv+1]=1;unlocked=true}save();clearTimer();
+  view.innerHTML='<div class="scroll fade sum"><div class="hero"><div class="k">סיכום משמרת · '+LVL[lv].st+' '+LVL[lv].name+'</div><h1>'+(c>=NEED?'עבודת אנליסטים!':'עוד משמרת ותגיעו')+'</h1><div class="lb">הרווחתם במשמרת</div><div class="amt" id="samt">0 ₪</div></div>'+
+   '<div class="stat3"><div><b>'+c+'/'+PER+'</b><small>תיקים בלי עזרה</small></div><div><b>'+P.bestStreak+'</b><small>רצף שיא</small></div><div><b>'+(P.best[lv])+'</b><small>שיא ברמה</small></div></div>'+
+   (unlocked?'<div class="event"><div class="ic">★</div><div><small>רמה חדשה נפתחה</small>'+LVL[lv+1].st+' '+LVL[lv+1].name+'</div></div>':(c<NEED&&lv<4&&!P.open[lv+1]?'<div class="mentors"><div class="duo"><img src="'+IMG.nevo+'" alt="נבו"></div><p>צריך '+NEED+' תיקים בלי עזרה כדי לפתוח את הרמה הבאה. היו לכם '+c+'. עוד ניסיון!</p></div>':''))+
+   '<div class="acts" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+(unlocked||(lv<4&&P.open[lv+1])?'<button class="btn ok" data-lv="'+(lv+1)+'">לרמה הבאה: '+LVL[lv+1].name+'</button>':'')+'<button class="btn" data-lv="'+lv+'">עוד משמרת באותה רמה</button><button class="btn ghost" data-a="home">למסך הבית</button></div></div>';
+  rollTo($('#samt'),0,S.earned,1100);S=null;$('#back').hidden=true;
+}
+/* ---------- אירועים ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-a],[data-lv],[data-o],.row');if(!t)return;
+  if(t.dataset.lv){closeSheet();start(+t.dataset.lv);return}
+  var a=t.dataset.a;
+  if(a==='close'){sheet.dataset.lock='';closeSheet();return}
+  if(a==='retry'){sheet.dataset.lock='';closeSheet();if(S&&S.rs){S.rs.list.forEach(function(x){if(x.cls==='err'||x.cls==='s1'||x.cls==='s2')x.cls=''});updRows()}$('#dock').querySelectorAll('.opt.wrong').forEach(function(x){x.classList.remove('wrong')});S.t0=Date.now();return}
+  if(a==='reveal'){sheet.dataset.lock='';reveal();return}
+  if(a==='why'){var w=$('#why');if(w)w.hidden=!w.hidden;return}
+  if(a==='ex'){var st=curStep();if(sheet.classList.contains('on')){sheet.dataset.lock='';}showExample(st?st.ex:'sum');return}
+  if(a==='next'){sheet.dataset.lock='';next();return}
+  if(a==='home'){home();return}
+  if(a==='autosort'){autoSort();return}
+  if(a==='timer'){P.timer=P.timer?0:1;save();t.classList.toggle('on',!!P.timer);return}
+  if(a==='sound'){P.sound=P.sound?0:1;save();t.classList.toggle('on',!!P.sound);if(P.sound)sGood();return}
+  if(t.dataset.o!==undefined&&S&&!S.done){var st2=curStep(),o=st2.o[+t.dataset.o];if(o.ok){t.classList.add('right');$('#dock').querySelectorAll('.opt').forEach(function(x){x.disabled=true});stepDone(t)}else wrong(o.e,t,st2.o.filter(function(x){return x.ok})[0].t);return}
+  if(t.classList.contains('row')&&S&&S.rs){rowTap(+t.dataset.r,t)}
+});
+$('#back').onclick=function(){if(S&&S.qi>0&&!confirm('לצאת מהמשמרת? היתרה נשמרת.'))return;closeSheet();home()};
+home();
+window.__APP={start:start,state:function(){return S},P:P};
+})();
+</script>
+</body>
+</html>

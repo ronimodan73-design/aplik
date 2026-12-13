@@ -1,0 +1,136 @@
+{
+ "title": "מי באמת מרוויח את זה? ממוצע, חציון, שכיח ושכיחות יחסית",
+ "at": "2026-12-13T00:00:00Z",
+ "sections": {
+  "s1": {
+   "description": "פתיחה: שער, סרטון, כרטיס כניסה, מטרות ומסלול",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "החקירה: מודעת הדרושים ודוח השכר",
+   "start": "problem"
+  },
+  "s3": {
+   "description": "מה קורה אם…? שאלות חשיבה",
+   "start": "whatif1"
+  },
+  "s4": {
+   "description": "4 דוגמאות פתורות, רמה לכל אחת",
+   "start": "ex1"
+  },
+  "s5": {
+   "description": "חזרה לישראל ואוריינות",
+   "start": "israel"
+  },
+  "s6": {
+   "description": "תרגול, כרטיס יציאה ושיעורי בית",
+   "start": "practice"
+  }
+ },
+ "slides": [
+  {
+   "id": "cover",
+   "kind": "raw"
+  },
+  {
+   "id": "video",
+   "kind": "raw"
+  },
+  {
+   "id": "entry",
+   "kind": "raw"
+  },
+  {
+   "id": "goals",
+   "kind": "raw"
+  },
+  {
+   "id": "plan",
+   "kind": "raw"
+  },
+  {
+   "id": "problem",
+   "kind": "raw"
+  },
+  {
+   "id": "payroll",
+   "kind": "raw"
+  },
+  {
+   "id": "mean",
+   "kind": "raw"
+  },
+  {
+   "id": "reveal",
+   "kind": "raw"
+  },
+  {
+   "id": "median",
+   "kind": "raw"
+  },
+  {
+   "id": "mode",
+   "kind": "raw"
+  },
+  {
+   "id": "bigidea",
+   "kind": "raw"
+  },
+  {
+   "id": "whatif1",
+   "kind": "raw"
+  },
+  {
+   "id": "whatif0",
+   "kind": "raw"
+  },
+  {
+   "id": "whenmean",
+   "kind": "raw"
+  },
+  {
+   "id": "whyrel",
+   "kind": "raw"
+  },
+  {
+   "id": "ex1",
+   "kind": "raw"
+  },
+  {
+   "id": "ex2",
+   "kind": "raw"
+  },
+  {
+   "id": "ex3",
+   "kind": "raw"
+  },
+  {
+   "id": "ex4",
+   "kind": "raw"
+  },
+  {
+   "id": "israel",
+   "kind": "raw"
+  },
+  {
+   "id": "literacy",
+   "kind": "raw"
+  },
+  {
+   "id": "practice",
+   "kind": "raw"
+  },
+  {
+   "id": "exit",
+   "kind": "raw"
+  },
+  {
+   "id": "exitans",
+   "kind": "raw"
+  },
+  {
+   "id": "homework",
+   "kind": "raw"
+  }
+ ]
+}
