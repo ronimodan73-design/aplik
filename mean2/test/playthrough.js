@@ -89,7 +89,7 @@ for (let round = 0; round < 6; round++) for (let lv = 1; lv <= 4; lv++) {
     const sheetOn = $('#sheet').classList.contains('on');
     if (sheetOn) {
       const nx = $('#sheet [data-a="next"]'), rt = $('#sheet [data-a="retry"]'), rv = $('#sheet [data-a="reveal"]');
-      if (rt && rnd() < .15) { click($('#sheet [data-a="why"]')); click($('#sheet [data-a="ex"]')); scan('example'); click($('#sheet [data-a="close"]')); continue; }
+      if (rt && rnd() < .15) { click($('#sheet [data-a="why"]')); click($('#sheet [data-a="ex"]')); if (!$('#ax')) throw new Error('no animated explanation'); scan('example'); click($('#ax .x')); continue; }
       if (nx) { click(nx); continue; } if (rv) { reveals++; click(rv); continue; } if (rt) { click(rt); continue; }
       throw new Error('sheet without action');
     }
@@ -116,7 +116,7 @@ for (let round = 0; round < 6; round++) for (let lv = 1; lv <= 4; lv++) {
       else { const ms = [srt[n / 2 - 1], srt[n / 2]].filter(j => !S.picks.includes(j)); target = rnd() < .2 ? srt[n - 1] : ms[0]; }
       click($('#rows [data-r="' + target + '"]'));
     }
-    if (rnd() < .05 && !$('#sheet').classList.contains('on')) { click($('#dock [data-a="ex"]')); scan('ex2'); click($('#sheet [data-a="close"]')); }
+    if (rnd() < .05 && !$('#sheet').classList.contains('on')) { click($('#dock [data-a="ex"]')); if (!$('#ax')) throw new Error('no animated explanation'); for (let k = 0; k < 9 && $('#ax'); k++) { scan('ex2'); click($('#ax .nx')); } if ($('#ax')) throw new Error('explanation did not close'); }
   }
   if (APP.state()) throw new Error('session did not finish L' + lv);
   scan('summary'); if (!$('#view').innerHTML.includes('סיכום משמרת')) throw new Error('no summary');

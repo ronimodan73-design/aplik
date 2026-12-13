@@ -220,7 +220,8 @@ h3{font-size:17px;color:var(--mute);margin:14px 4px 8px;font-weight:700}
 </div>
 <div id="shade"></div>
 <div id="sheet" role="dialog" aria-modal="true"></div>
-<script>/*GEN*/</script>
+<script>/*GEN*/
+/*EXPLAIN*/</script>
 <script>
 (function(){
 'use strict';
@@ -270,7 +271,7 @@ var EX={
  add0:['דמי כיס: '+M('40, 60, 80, 100')+'. ממוצע: '+M('280 : 4 = 70'),'מצטרף חבר עם '+NIS(0)+': '+M('280 : 5 = 56'),'אותו סכום, מחלקים ליותר → יורד.','החציון: '+M('70')+' → '+M('60')]
 };
 EX.mean=EX.sum;
-function showExample(key){var a=EX[key]||EX.sum;openSheet('<h2><span class="ico" style="background:var(--navy2)">?</span>דוגמה קצרה</h2><ol class="exs">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="acts"><button class="btn" data-a="close">הבנתי, חוזרים לתיק</button></div>')}
+function showExample(key){if(window.AX)return AX.open(key);var a=EX[key]||EX.sum;openSheet('<h2><span class="ico" style="background:var(--navy2)">?</span>דוגמה קצרה</h2><ol class="exs">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="acts"><button class="btn" data-a="close">הבנתי, חוזרים לתיק</button></div>')}
 /* ---------- מסך הבית ---------- */
 function home(){
   S=null;$('#back').hidden=true;clearTimer();
@@ -375,7 +376,7 @@ function showStep(){
   else if(st.k==='sort')h+='<div class="tapnote"><span class="hand">👆</span><span>הקישו על השורות בדוח, מהקטן לגדול.</span></div>';
   else h+='<div class="tapnote"><span class="hand">👆</span><span>הקישו על השורה בדוח.</span></div>';
   h+='<div class="msg" id="msg"></div><div class="tip"><img src="'+IMG[S.mentor]+'" alt=""><p><b>'+(S.mentor==='noa'?'נועה':'נבו')+':</b> '+q.tip+'</p></div>'+
-     '<div class="tools"><button class="lnk" data-a="ex">הראו לי דוגמה</button>'+(st.k==='sort'?'<button class="lnk" data-a="autosort" id="auto" hidden>סדרו לי</button>':'')+'</div>';
+     '<div class="tools"><button class="lnk" data-a="ex">▶ הסבר מונפש</button>'+(st.k==='sort'?'<button class="lnk" data-a="autosort" id="auto" hidden>סדרו לי</button>':'')+'</div>';
   var dock=$('#dock');dock.innerHTML=h;dock.scrollTop=0;
   if(S.rs)updRows();
   if(q.data.t==='table'&&S.si===1)renderViz();
@@ -422,7 +423,7 @@ function wrong(body,el,correctText){
   var q=S.q,two=S.errs>=2;
   var h='<h2><span class="ico" style="background:'+(two?'var(--navy2)':'var(--bad)')+'">'+(two?'✓':'!')+'</span>'+(two?'בואו נפתור יחד':'כמעט! הנה איפה זה התפספס')+'</h2><div class="body">'+body+(two&&correctText?'<br><br>התשובה: <b class="good">'+correctText+'</b>':'')+'</div>'+
    '<button class="lnk" data-a="why" style="width:100%;margin-bottom:8px">למה? (הרעיון)</button><div class="why" id="why" hidden>'+q.why+'</div>'+
-   '<div class="acts">'+(two?'<button class="btn ok" data-a="reveal">הבנתי, ממשיכים</button>':'<button class="btn" data-a="retry">לנסות שוב</button><button class="lnk" data-a="ex">הראו לי דוגמה</button>')+'</div>';
+   '<div class="acts">'+(two?'<button class="btn ok" data-a="reveal">הבנתי, ממשיכים</button>':'<button class="btn" data-a="retry">לנסות שוב</button><button class="lnk" data-a="ex">▶ הסבר מונפש</button>')+'</div>';
   sheet.dataset.lock='1';openSheet(h);
 }
 function reveal(){

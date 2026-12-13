@@ -26,6 +26,7 @@ for f in sorted((H / 'src').glob('*.html')):
     s = f.read_text()
     s = s.replace('<!--EXPIRE-->', '')
     s = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + EXPIRE, s, count=1, flags=re.I)
+    s = s.replace('/*EXPLAIN*/', (H / 'explain/explain.js').read_text().replace('</script', '<\\/script'))
     s = s.replace('<!--FONTS-->', '<style>' + font + '</style>').replace('/*LOGO*/', logo)
     (H / f.name).write_text(s)
     print('built', f.name, len(s) // 1024, 'KB')

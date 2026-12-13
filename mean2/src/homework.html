@@ -26,6 +26,7 @@ input.num{direction:ltr;text-align:center;font-weight:700}
 .btn{display:block;width:100%;font:inherit;font-size:23px;font-weight:800;min-height:62px;border:0;border-radius:18px;background:var(--nav);color:#fff;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none;line-height:62px}
 .btn.wa{background:#1e7a45}.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);line-height:58px}
 .btn[disabled]{opacity:.4}
+.btn.axb{font-size:20px;min-height:52px;line-height:48px;margin-top:10px}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:17px;color:var(--mut);gap:8px}
 .prog{display:flex;gap:5px;flex-wrap:wrap}.prog i{width:14px;height:14px;border-radius:50%;background:#d8dce5}
 .prog i.ok{background:var(--ok)}.prog i.half{background:#e0a100}.prog i.no{background:var(--bad)}.prog i.on{outline:3px solid var(--nav)}
@@ -113,7 +114,8 @@ body.pv #pv{display:block}
 <body>
 <div class="app"><div id="main"></div><div class="foot">ערכה: רוני מודן · שחקים</div></div>
 <div id="pv"></div>
-<script>
+<script>/*EXPLAIN*/
+
 /*GEN-START*/
 /* ===== עזרים ===== */
 function M(s){return '<span class="m">'+s+'</span>'}
@@ -349,13 +351,18 @@ function stepsView(q,errAt,full,msg){var h='<ol class="steps">';
   if(i===errAt){h+='<li class="st err"><span class="n">'+(i+1)+'.</span>'+(full?s.s:'')+'<div class="why">❗ כאן זה השתבש: '+msg+'</div></li>';continue}
   h+='<li class="st '+s.c+'"><span class="n">'+(i+1)+'.</span>'+s.s+(full||i<errAt?' ✓':'')+'</li>'}
  return h+'</ol>'}
+/* איזה הסבר מונפש מתאים לשאלה */
+function axKey(q){var k=q.k,d=q.d||{};
+ if(k==='median'||k==='zeroMedian')return d.list&&d.list.length%2?'median':'median2';
+ if(k==='table')return d.variant==='mode'?'mode':'rel';
+ return {mean:'mean',fix:'mean',mode:'mode',modeCat:'mode',modeTeach:'mode',rel:'rel',total:'reverse',missing:'reverse',combined:'reverse',addZero:'whatif',addSame:'raise',change:'raise',whyRel:'compare',typical:'honest',israel:'honest',ceo:'honest',meanVsMed:'honest'}[k]||'mean'}
 function findMx(q,val){var r=null;(q.mx||[]).forEach(function(e){if(r)return;if(q.type==='num'&&e.v!==undefined&&Math.abs(val-e.v)<1e-6)r=e;if(q.type==='ch'&&e.o!==undefined&&e.o===q.opts[val])r=e});return r}
 function ask(){if(ST.i>=ST.set.length)return done();var q=ST.set[ST.i];ST.tries=0;ST.mx=null;
  var h='<div class="top">'+dots()+'<span>'+(ST.i+1)+' מתוך '+ST.set.length+'</span></div><div class="lv">'+LVN[q.lv]+'</div><div class="q">'+q.t+'</div>';
  if(q.type==='num')h+='<div class="ansrow"><input class="txt num" id="ans" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">'+(q.u||'')+'</span></div>';
  else{h+='<div class="opts">';q.opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});h+='</div>'}
- h+='<div class="fb" id="fb"></div><button class="btn" id="chk">בדיקה</button>';
- $('#main').innerHTML=h;window.scrollTo(0,0);var sel=-1;
+ h+='<div class="fb" id="fb"></div><button class="btn" id="chk">בדיקה</button><button class="btn ghost axb" id="axb">▶ הסבר מונפש</button>';
+ $('#main').innerHTML=h;$('#axb').onclick=function(){AX.open(axKey(q))};window.scrollTo(0,0);var sel=-1;
  if(q.type==='ch')[].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.remove('sel')});b.classList.add('sel');sel=+b.dataset.k}});
  else{$('#ans').addEventListener('keydown',function(e){if(e.key==='Enter')$('#chk').click()})}
  $('#chk').onclick=function(){var ok,val,fb=$('#fb');
