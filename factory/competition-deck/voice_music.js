@@ -20,7 +20,7 @@ function pick(){if(!SS)return;var vs=SS.getVoices().filter(function(v){return /^
 if(SS){pick();SS.onvoiceschanged=pick}
 var speaking=0;
 function say(t){if(!SS)return;SS.cancel();speaking=0;duck(false);if(!V.on||!V.armed||!t)return;
- if(!V.ready){pick();if(!V.ready){tell('במחשב הזה אין קול עברי. אפשר להמשיך עם מוסיקה, או לפתוח את המצגת בכרום.');return}}
+ if(!V.ready){pick();if(!V.ready){tell('בדפדפן הזה אין קול עברי. פתחו את המצגת בדפדפן Edge (אדג׳), שם יש קול עברי טבעי בחינם.');return}}
  var parts=t.replace(/…/g,'.').split(/(?<=[.?!])\s+/).filter(Boolean);
  parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p);u.lang=V.voice.lang;u.voice=V.voice;u.rate=.92;u.pitch=1;
   u.onstart=function(){speaking++;duck(true)};u.onend=u.onerror=function(){speaking=Math.max(0,speaking-1);if(!speaking)duck(false)};SS.speak(u)})}

@@ -114,3 +114,5 @@ p{font-size:32px;line-height:1.45;margin:0;color:var(--soft)}
 @media print{.s-grow,.s-count{animation:none!important}}
 
 .kx{color:#b36b00;background:#fff1dc;border-radius:10px;padding:0 8px;font-weight:900}
+.lvchip{font-family:Rubik,Arial,sans-serif;font-weight:800;font-size:19px;background:#fff1dc;color:#9a5b00;border:2px solid #c77a00;border-radius:999px;padding:2px 14px}
+.dark .lvchip{background:#3a2e10;color:#ffd38a}

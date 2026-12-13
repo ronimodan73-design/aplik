@@ -97,6 +97,14 @@
    "kind": "raw"
   },
   {
+   "id": "hire1",
+   "kind": "raw"
+  },
+  {
+   "id": "hire2",
+   "kind": "raw"
+  },
+  {
    "id": "ex1",
    "kind": "raw"
   },
@@ -118,6 +126,10 @@
   },
   {
    "id": "literacy",
+   "kind": "raw"
+  },
+  {
+   "id": "create",
    "kind": "raw"
   },
   {
