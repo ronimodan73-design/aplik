@@ -54,7 +54,7 @@ if PORTRAIT_STACK:
     s=s.replace('</body>',open('portrait.html',encoding='utf-8').read()+'</body>',1)
 if TT[1].startswith('נושא:'):  # רוני 13.12.2026: הנושא כתוב בבירור מעל כל צעד (גם בטלפון)
     s=s.replace('<div class="shead">','<div class="shead"><div id="topicchip">'+TT[1]+'</div>',1)
-    s=s.replace('</body>','<style>#topicchip{display:inline-block!important;font:800 16px "Assistant","Rubik",Arial,sans-serif;color:#fff;background:#1F2A44;border-radius:999px;padding:4px 14px;margin:0 0 6px;direction:rtl}</style></body>',1)
+    s=s.replace('</body>','<style>#topicchip{display:inline-block!important;font:800 16px "Assistant","Rubik",Arial,sans-serif;color:#fff;background:#1F2A44;border-radius:999px;padding:4px 14px;margin:0 0 6px;direction:rtl;width:max-content!important;max-width:100%;align-self:flex-start;justify-self:start}</style></body>',1)
 OUT=TT[3]
 if os.path.exists(OUT):
     m=re.search(r'<script id="edits" type="application/json">.*?</script>',open(OUT,encoding='utf-8').read(),re.S)
