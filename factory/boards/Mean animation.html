@@ -192,7 +192,7 @@ svg#svg{min-width:0!important;width:100%;height:calc(100vh - 64px - var(--hx,0px
   </header>
   <nav class="stepper" id="flow" aria-label="צעדים"></nav>
   <section class="stage">
-    <div class="shead"><span class="idx" id="idx"></span><h2 id="title"></h2><p class="key" id="key"></p></div>
+    <div class="shead"><div id="topicchip">נושא: ממוצע · מתי הממוצע משקר?</div><span class="idx" id="idx"></span><h2 id="title"></h2><p class="key" id="key"></p></div>
     <div class="scroll"><svg id="svg" viewBox="0 0 960 500" role="img" aria-label="אנימציה"><defs id="defs"></defs><g id="fg"></g></svg></div><div id="sub" aria-live="polite"></div>
     <div class="player">
       <button id="prev" aria-label="הקודם">←<span class="lbl"> הקודם</span></button>
@@ -1021,5 +1021,5 @@ mq.addEventListener("change",()=>render());
 /* קישור עם #s=מספר&t=0 (מהבוט): פותחים את הצעד ומנגנים מההתחלה */
 const m=location.hash.match(/s=(\d+)&t=0(?:\D|$)/); if(m) go(parseInt(m[1])); else render();
 })();</script>
-</body>
+<style>#topicchip{display:inline-block!important;font:800 16px "Assistant","Rubik",Arial,sans-serif;color:#fff;background:#1F2A44;border-radius:999px;padding:4px 14px;margin:0 0 6px;direction:rtl}</style></body>
 </html>
