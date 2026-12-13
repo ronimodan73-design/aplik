@@ -245,25 +245,25 @@ html,body{margin:0;height:100%;background:#14182f;overflow:hidden}
 
 <section id="lab-mean" class="foot-pad" style="padding:56px 96px 130px">
 <div class="s-top"><span class="s-desk">המעבדה החיה</span><span>ממוצע</span><span class="lvchip">לוחצים ורואים</span></div>
-<div class="lab-mount" data-lab="mean" style="position:absolute;left:96px;right:96px;top:130px;bottom:120px;font-size:34px"></div>
+<div class="lab-mount" data-lab="mean" style="position:absolute;left:96px;right:96px;top:130px;bottom:120px;font-size:28px"></div>
 <div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>8</span></div>
 </section>
 
 <section id="lab-mode" class="foot-pad" style="padding:56px 96px 130px">
 <div class="s-top"><span class="s-desk">המעבדה החיה</span><span>שכיח</span><span class="lvchip">לוחצים ורואים</span></div>
-<div class="lab-mount" data-lab="mode" style="position:absolute;left:96px;right:96px;top:130px;bottom:120px;font-size:34px"></div>
+<div class="lab-mount" data-lab="mode" style="position:absolute;left:96px;right:96px;top:130px;bottom:120px;font-size:28px"></div>
 <div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>9</span></div>
 </section>
 
 <section id="lab-rel" class="foot-pad" style="padding:56px 96px 130px">
 <div class="s-top"><span class="s-desk">המעבדה החיה</span><span>שכיחות יחסית</span><span class="lvchip">לוחצים ורואים</span></div>
-<div class="lab-mount" data-lab="rel" style="position:absolute;left:96px;right:96px;top:130px;bottom:120px;font-size:34px"></div>
+<div class="lab-mount" data-lab="rel" style="position:absolute;left:96px;right:96px;top:130px;bottom:120px;font-size:28px"></div>
 <div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>10</span></div>
 </section>
 
 <section id="lab-median" class="foot-pad" style="padding:56px 96px 130px">
 <div class="s-top"><span class="s-desk">המעבדה החיה</span><span>חציון</span><span class="lvchip">לוחצים ורואים</span></div>
-<div class="lab-mount" data-lab="median" style="position:absolute;left:96px;right:96px;top:130px;bottom:120px;font-size:34px"></div>
+<div class="lab-mount" data-lab="median" style="position:absolute;left:96px;right:96px;top:130px;bottom:120px;font-size:28px"></div>
 <div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>11</span></div>
 </section>
 
@@ -627,28 +627,28 @@ var css='\
 .lb-plot{position:relative;flex:1;min-height:5em;margin:1.4em .1em 1.6em;border-bottom:.15em solid #1F2A44}\
 .lb-bar{position:absolute;bottom:0;border-radius:.3em .3em 0 0;background:#9FB3CF;transition:height .9s ease,background .3s}\
 .lb-bar.new{background:#E8A23A}\
-.lb-v{position:absolute;transform:translate(-50%,-112%);font-weight:900;font-size:.9em;white-space:nowrap;direction:ltr;transition:bottom .9s ease}\
+.lb-v{position:absolute;background:#FDFEFF;z-index:4;padding:0 .15em;border-radius:.2em;transform:translate(-50%,-112%);font-weight:900;font-size:.9em;white-space:nowrap;direction:ltr;transition:bottom .9s ease}\
 .lb-n{position:absolute;bottom:-1.5em;transform:translateX(-50%);font-size:.75em;font-weight:700;color:#5B6B82;white-space:nowrap}\
 .lb-line{position:absolute;left:0;right:0;border-top:.2em dashed #2563C9;transition:bottom .9s ease;z-index:3}\
-.lb-line b{position:absolute;left:0;top:-1.45em;font-size:.85em;color:#2563C9;background:#FDFEFF;padding:0 .3em;white-space:nowrap}\
+.lb-line b{position:absolute;left:0;width:17%;top:-.7em;font-size:.75em;line-height:1.1;color:#2563C9;background:#FDFEFF;text-align:center;white-space:normal}\
 .lb-old{position:absolute;left:0;right:0;border-top:.14em dashed #9AA6B8;z-index:2}\
 .lb-pc{position:absolute;border-radius:.2em;transition:left 1s ease,bottom 1s ease;z-index:4}\
 .lb-pc.up{background:#E8A23A;border:.12em solid #B86E00}\
-.lb-pc.dn{background:#D93B30;border:.12em solid #9E2018}\
-.lb-gap{position:absolute;border:.12em dashed #D93B30;border-bottom:none;z-index:1}\
+.lb-pc.dn{background:#0b5fa5;border:.12em solid #073E6E}\
+.lb-gap{position:absolute;border:.12em dashed #0b5fa5;border-bottom:none;z-index:1}\
 .lb-cd{position:absolute;border-radius:.35em;background:#fff;border:.12em solid #9FB3CF;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:left .8s ease,bottom .8s ease,background .3s,border-color .3s;font-weight:900;font-size:.85em;overflow:hidden}\
-.lb-cd small{font-size:.75em;font-weight:700;color:#5B6B82}\
-.lb-cd.cov small{color:transparent;background:#5B6B82;border-radius:.2em;width:70%}\
+.lb-cd small{font-size:.85em;font-weight:700;color:#5B6B82}\
+.lb-cd.cov small{color:transparent;background:#5B6B82;border-radius:.2em;width:70%;height:.5em;overflow:hidden}\
 .lb-cd.md{background:#D93B30;border-color:#9E2018;color:#fff}\
 .lb-cd.fq{background:#2563C9;border-color:#163E86;color:#fff}\
 .lb-cd.al{border-color:#C77A00;box-shadow:0 0 0 .1em #C77A00}\
 .lb-cd.flip{animation:lbFlip .6s}\
 @keyframes lbFlip{50%{transform:rotateX(90deg)}}\
 .lb-cnt{position:absolute;transform:translate(-50%,-110%);font-weight:900;font-size:1.2em;animation:lbFlip .6s}\
-.lb-tag{position:absolute;transform:translate(-50%,-235%);color:#fff;font-weight:900;font-size:.8em;border-radius:999px;padding:.05em .6em;white-space:nowrap;z-index:6}\
-.lb-col{position:absolute;bottom:-1.55em;transform:translateX(-50%);font-weight:800;font-size:.75em;white-space:nowrap;direction:ltr}\
-.lb-pm{position:absolute;bottom:-3.6em;transform:translateX(-50%);display:flex;gap:.2em;z-index:5}\
-.lb-pm button{font:inherit;font-weight:900;font-size:1em;line-height:1.2;padding:.02em .5em;border-radius:.45em;border:.1em solid #1F2A44;background:#fff;color:#1F2A44;cursor:pointer}\
+.lb-tag{position:absolute;transform:translate(-50%,-330%);color:#fff;font-weight:900;font-size:.8em;border-radius:999px;padding:.05em .6em;white-space:nowrap;z-index:6}\
+.lb-col{position:absolute;bottom:-1.45em;transform:translateX(-50%);font-weight:800;font-size:.9em;white-space:nowrap;direction:ltr}\
+.lb-pm{position:absolute;bottom:-3.5em;transform:translateX(-50%);display:flex;gap:.2em;z-index:5}\
+.lb-pm button{font:inherit;font-weight:900;font-size:1em;line-height:1.2;min-width:1.7em;min-height:1.7em;padding:0;border-radius:.45em;border:.1em solid #1F2A44;background:#fff;color:#1F2A44;cursor:pointer}\
 .lb-ban{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:900;font-size:2.2em;white-space:nowrap;z-index:9;pointer-events:none;text-align:center;line-height:1.05;animation:lbBan 2.2s forwards}\
 .lb-ban i{display:block;font-style:normal;font-size:.45em}\
 @keyframes lbBan{0%{transform:translate(-50%,-50%) rotateY(90deg) scale(.4);opacity:0}25%{transform:translate(-50%,-50%) rotateY(0) scale(1.1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}\
@@ -666,7 +666,9 @@ var css='\
 .lb-ctl button{font:inherit;font-weight:800;font-size:.95em;border-radius:.6em;padding:.35em .7em;min-height:2.4em;cursor:pointer;border:.1em solid #1F2A44;background:#fff;color:#1F2A44}\
 .lb-ctl button.v{direction:ltr}\
 .lb-ctl button.on{background:#1F2A44;color:#fff}\
-.lb-ctl button.mk{border-color:#D93B30;color:#D93B30}\
+.lb-ctl button.mk{border-style:dashed}\
+.lb-fr:empty{display:none}\
+@media(max-width:520px){.lb-row{flex-direction:column;gap:.15em}.lb-c{display:flex;gap:.6em;justify-content:center;align-items:baseline;width:62%;padding:.1em}.lb-c small{display:inline}.lb-c.mid{transform:scale(1.06)}}\
 .lb-row{flex:1;display:flex;align-items:center;justify-content:center;gap:.3em;direction:ltr}\
 .lb-c{min-width:2.8em;padding:.35em .15em;text-align:center;border-radius:.5em;border:.12em solid #D3DBE6;background:#fff;font-weight:900;transition:all .5s;line-height:1.1}\
 .lb-c small{display:block;font-size:.7em;font-weight:700;color:#5B6B82}\
@@ -689,7 +691,7 @@ function mean(root){
  var MAXV=44000,MU=15000,REAL=[10000,12000,18000,20000],NM=['דנה','יוסי','מאיה','עומר','חדש'];
  var b=frame(root,'ממוצע','#0b5fa5','ממוצע = מחלקים שווה בין כולם');
  var plot=E('<div class="lb-plot"><\/div>');b.querySelector('.lb-body').appendChild(plot);
- var W=14,X0=3,ST=19.6;function L(i){return (X0+i*ST)+'%'}function C(i){return (X0+i*ST+W/2)+'%'}function P(v){return (100*v/MAXV)+'%'}
+ var W=12.5,X0=20,ST=16;function L(i){return (X0+i*ST)+'%'}function C(i){return (X0+i*ST+W/2)+'%'}function P(v){return (100*v/MAXV)+'%'}
  var bar=[],val=[],nm=[],ex=[];
  for(var i=0;i<5;i++){bar.push(plot.appendChild(E('<div class="lb-bar" style="left:'+L(i)+';width:'+W+'%;height:0"><\/div>')));
   val.push(plot.appendChild(E('<div class="lb-v" style="left:'+C(i)+';bottom:0"><\/div>')));
@@ -702,22 +704,22 @@ function mean(root){
  function base(eq){wipe();for(var i=0;i<4;i++)setB(i,eq?MU:REAL[i],'');setB(4,0,'');nm[4].style.visibility='hidden';setL(MU)}
  var bt;
  function sel(k){bt.forEach(function(x,j){x.classList.toggle('on',j===k)})}
- function real(){base(false);sel(0);say(b,'השכר של 4 עובדים. הממוצע: '+K('15,000'),'כי '+M('60,000 : '+K('4')+' = 15,000')+'. יש '+K('4')+' עובדים.')}
+ function real(){base(false);sel(0);say(b,'השכר של 4 עובדים. הממוצע: '+K('15,000'),'כל הכסף: '+M('60,000')+'. מחלקים ל־'+K('4')+': '+M('15,000')+'.')}
  function share(){base(true);sel(1);say(b,'מחלקים שווה: כל אחד '+K('15,000'),'כי זה הממוצע: אותו סכום, מחולק שווה.')}
  function hire(x,k){base(true);sel(k);nm[4].style.visibility='visible';setB(4,x,' new');
   var d=Math.abs(x-MU),p=d/5,nw=(4*MU+x)/5;
   if(x===MU){say(b,'נוסף עובד עם 15,000. <span class="ok">הממוצע לא זז.<\/span>','כי הוא מקבל בדיוק את הממוצע.');return}
-  if(x>MU){say(b,'נוסף עובד עם '+f(x)+'. העודף: '+K(f(d)),'כי '+M(f(x)+' − 15,000 = '+f(d))+'.');
+  if(x>MU){say(b,'נוסף עובד. יש לו יותר: '+K(f(d)),'כי '+M(f(x)+' − 15,000 = '+f(d))+'.');
    later(function(){setB(4,MU);var pc=[];for(var i=0;i<5;i++)pc.push(add('<div class="lb-pc up" style="left:'+L(4)+';width:'+W+'%;bottom:'+P(MU+i*p)+';height:'+P(p)+'"><\/div>'));
     later(function(){pc.forEach(function(e,i){e.style.left=L(i);e.style.bottom=P(MU)})},60);
-    say(b,'העודף נשפך: '+M(f(d)+' : '+K('5')+' = '+f(p)),'כי עכשיו יש '+K('5')+' עובדים. כל אחד מקבל עוד '+f(p)+'.')},1300)}
+    say(b,'נשפך על כולם: '+M(f(d)+' : '+K('5')+' = '+f(p)),'כי עכשיו יש '+K('5')+' עובדים. כל אחד מקבל עוד '+f(p)+'.')},2200)}
   else{add('<div class="lb-gap" style="left:'+L(4)+';width:'+W+'%;bottom:'+P(x)+';height:'+P(d)+'"><\/div>');
-   say(b,'נוסף עובד עם '+f(x)+'. חסר לו: '+K(f(d)),'כי '+M('15,000 − '+f(x)+' = '+f(d))+'.');
+   say(b,'נוסף עובד. חסר לו: '+K(f(d)),'כי '+M('15,000 − '+f(x)+' = '+f(d))+'.');
    later(function(){var pc=[];for(var i=0;i<4;i++){setB(i,MU-p);pc.push(add('<div class="lb-pc dn" style="left:'+L(i)+';width:'+W+'%;bottom:'+P(MU-p)+';height:'+P(p)+'"><\/div>'))}
     later(function(){pc.forEach(function(e,i){e.style.left=L(4);e.style.bottom=P(x+i*p)})},60);
-    say(b,'כולם יורדים: '+M(f(d)+' : '+K('5')+' = '+f(p)),'כי החוסר מתחלק בין '+K('5')+' העובדים.')},1300)}
+    say(b,'כל אחד נותן '+K(f(p)),'כי '+M(f(d)+' : '+K('5')+' = '+f(p))+'. החדש עולה ל־'+f(nw)+'.')},2200)}
   later(function(){wipe();for(var i=0;i<5;i++)setB(i,nw,i===4?' new':'');add('<div class="lb-old" style="bottom:'+P(MU)+'"><\/div>');setL(nw);
-   say(b,'הממוצע '+(x>MU?'<span class="ok">עלה<\/span>':'<span class="no">ירד<\/span>')+' ל־'+K(f(nw)),'בדיקה: '+M(f(4*MU+x)+' : '+K('5')+' = '+f(nw))+'.')},3300)}
+   say(b,'הממוצע '+(x>MU?'<span class="ok">עלה<\/span>':'<span class="no">ירד<\/span>')+' ל־'+K(f(nw)),'בדיקה: '+M(f(4*MU+x)+' : '+K('5')+' = '+f(nw))+'.')},4400)}
  bt=ctl(b,[['השכר',real],['חלקו שווה',share],['+ 15,000',function(){hire(15000,2)},'v'],['+ 40,000',function(){hire(40000,3)},'v'],['+ 5,000',function(){hire(5000,4)},'v']]);
  real()}
 
@@ -754,16 +756,16 @@ function mode(root){
  function sel(k){bt.forEach(function(x,j){x.classList.toggle('on',j===k)})}
  function mark(){S.cards.forEach(function(c){c.el.classList.remove('md')});[].forEach.call(S.plot.querySelectorAll('.lb-tag'),function(x){x.remove()});
   var cn=S.count(),top=Math.max.apply(null,cn),ts=[];cn.forEach(function(c,j){if(c===top)ts.push(j)});
-  if(ts.length===SAL.length){say(b,'אין שכיח.','כי כל שכר חוזר אותו מספר פעמים.');return}
+  var ne=cn.filter(function(c){return c>0}).length;if(ts.length===ne){say(b,'אין שכיח.','כי כל שכר חוזר אותו מספר פעמים.');return}
   ts.forEach(function(j){S.cards.forEach(function(c){if(c.s===SAL[j])c.el.classList.add('md')});S.tag(j,'השכיח','#D93B30')});
   if(ts.length>1)say(b,'<span class="rd">יש '+ts.length+' שכיחים.<\/span>','כי לכל אחד מהם '+K(top)+' עובדים, הכי הרבה.');
   else say(b,'<span class="rd">השכיח: '+f(SAL[ts[0]])+' ₪<\/span>','כי '+K(top)+' עובדים מקבלים '+f(SAL[ts[0]])+'. זה הכי הרבה.')}
  S.after=function(){S.layout();if(on)mark();else say(b,'השתנה מספר העובדים.','גובה העמודה = כמה עובדים מקבלים את השכר.')};
  function s0(){on=false;S.reset();sel(-1);say(b,'10 עובדים. מה השכיח?','מתחילים בשלב 1.')}
  function s1(){on=false;S.reset();S.cover();sel(0);say(b,'מכסים את השמות.','כי השכיח הוא שכר, לא בן אדם.')}
- function s2(){on=false;if(!S.cov)S.reset();S.stack();sel(1);say(b,'סופרים: כמה פעמים כל שכר?','כל עמודה = שכר אחד. הגובה = כמה עובדים.')}
+ function s2(){on=false;if(!S.cov)S.reset();S.cards.forEach(function(c){c.el.classList.remove('md')});S.stack();sel(1);say(b,'סופרים: כמה פעמים כל שכר?','כל עמודה = שכר אחד. הגובה = כמה עובדים.')}
  function s3(){if(!S.stacked)S.stack();on=true;sel(2);ban(S.plot,'שכיח','#D93B30');later(mark,500)}
- function trap(){if(!S.stacked)S.stack();on=true;mark();sel(3);var cn=S.count(),j=cn.indexOf(Math.max.apply(null,cn));
+ function trap(){if(!S.stacked)S.stack();on=true;mark();sel(3);var cn=S.count(),j=cn.indexOf(Math.max.apply(null,cn));if(cn.filter(function(c){return c===cn[j]}).length===cn.filter(function(c){return c>0}).length)return;
   say(b,'השכיח הוא דנה? <span class="no">לא!<\/span>','השכיח הוא שכר: '+M(f(SAL[j])+' ₪')+'. לא בן אדם.')}
  bt=ctl(b,[['1 מכסים שמות',s1],['2 סופרים',s2],['3 בוחרים',s3],['מוקש',trap,'mk'],['מהתחלה',s0]]);
  s0()}
@@ -781,14 +783,14 @@ function rel(root){
  function s0(){st=0;tg=1;S.reset();sel(-1);say(b,'10 עובדים. כמה מקבלים 7,000?','מתחילים בשלב 1.')}
  function s1(){if(!S.stacked)S.stack();st=1;sel(0);ban(S.plot,'שכיחות','#2563C9');later(show,500)}
  function s2(){if(!S.stacked)S.stack();st=2;sel(1);ban(S.plot,'שכיחות יחסית','#C77A00');later(show,500)}
- function trap(){if(!S.stacked)S.stack();if(!st)st=2;show();sel(2);say(b,'זה החלק של נועה? <span class="no">לא!<\/span>','זה החלק של השכר '+M(f(SAL[tg]))+' מכל העובדים.')}
+ function trap(){if(!S.stacked)S.stack();st=2;show();sel(2);var cn=S.count();say(b,cn[tg]+' חלקי '+f(SAL[tg])+'? <span class="no">לא!<\/span>','מחלקים במספר העובדים: '+cn[tg]+' מתוך '+S.cards.length+'.')}
  bt=ctl(b,[['1 שכיחות',s1],['2 שכיחות יחסית',s2],['מוקש',trap,'mk'],['מהתחלה',s0]]);
  S.plot.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.lb-col');if(!c||!st)return;tg=SAL.indexOf(+c.textContent.replace(/,/g,''));show()});
  s0()}
 
 /* ===== חציון: מסדרים, מוצאים אמצע ===== */
 function median(root){
- var P0=[['דנה',9000],['יוסי',6000],['מאיה',8000],['עומר',40000],['נועה',7000]],P=P0.slice(),sorted=false,mid=false,bt;
+ var P0=[['דנה',9000],['יוסי',6000],['עומר',40000],['נועה',7000],['מאיה',8000]],P=P0.slice(),sorted=false,mid=false,bt;
  var b=frame(root,'חציון','#178A4C','חציון = השכר שבאמצע, אחרי שמסדרים');
  var row=b.querySelector('.lb-body').appendChild(E('<div class="lb-row"><\/div>'));
  function sel(k){bt.forEach(function(x,j){x.classList.toggle('on',j===k)})}
@@ -802,7 +804,7 @@ function median(root){
  function s0(){P=P0.slice();sorted=false;mid=false;draw();sel(-1);say(b,'5 עובדים. מה החציון?','מתחילים בשלב 1.')}
  function s1(){sorted=true;mid=false;draw();sel(0);say(b,'מסדרים מהקטן לגדול.','כי בלי סדר אין אמצע.')}
  function s2(){sorted=true;mid=true;draw();sel(1);tell()}
- function addv(v,k){if(P.length>=7)return;P.push(['חדש',v]);sorted=true;mid=true;draw();sel(k);var m0=val();tell()}
+ function addv(v,k){P=P0.slice();P.push(['חדש',v]);sorted=true;mid=true;draw();sel(k);say(b,'<span class="ok">החציון: '+f(val())+' ₪<\/span>','היה 8,000. זז רק קצת, כי האמצע זז במקום אחד.')}
  function trap(){sorted=true;mid=true;draw();sel(4);var m=idx();say(b,'החציון הוא '+P[m[0]][0]+'? <span class="no">לא!<\/span>','החציון הוא השכר: '+M(f(val())+' ₪')+'. לא בן אדם.')}
  bt=ctl(b,[['1 מסדרים',s1],['2 האמצע',s2],['+ 40,000',function(){addv(40000,2)},'v'],['+ 5,000',function(){addv(5000,3)},'v'],['מוקש',trap,'mk'],['מהתחלה',s0]]);
  s0()}
