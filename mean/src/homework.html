@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#121633">
 <title>שיעורי בית · ממוצע</title>
 <!--FONTS-->
-<!--CHARS-->
 <style>
 :root{--bg1:#121633;--bg2:#1d2a52;--ink:#f6f1e6;--mut:#b9bfd6;--gold:#f2c14e;--tq:#3fd8d0;--red:#ff7a6b;--green:#7ee08a;--card:rgba(255,255,255,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -37,14 +36,13 @@ input.num{direction:ltr;text-align:center;font-weight:700}
 .code{font-size:34px;font-weight:800;letter-spacing:4px;color:var(--gold);direction:ltr;text-align:center}
 .foot{text-align:center;font-size:14px;color:var(--mut);margin-top:auto;padding-top:16px}
 table{width:100%;border-collapse:collapse;font-size:18px}td,th{border-bottom:1px solid rgba(255,255,255,.15);padding:6px;text-align:right;vertical-align:top}
-.chars{display:flex;justify-content:center;gap:14px}
+.chars{display:flex;justify-content:center;gap:14px;margin:6px 0 10px}.chars img{width:88px;height:88px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 3px 10px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
 <div class="app"><div id="main"></div><div class="foot">ערכה: רוני מודן · שחקים</div></div>
 <script>
 /* ===== הגדרות ===== */
-if(!window.charSVG)window.charSVG=function(){return ''};
 var TOPIC='ממוצע';
 var SHEET_URL=''; /* כתובת Apps Script לשליחת תוצאות לגיליון (ריק = לא נשלח) */
 var Q=new URLSearchParams(location.search), MODE=Q.get('m')==='quiz'?'quiz':(Q.get('teacher')==='1'?'teacher':'hw'), KEY=(Q.get('k')||'mean1').slice(0,20);
@@ -65,21 +63,21 @@ function sum(a){return a.reduce(function(x,y){return x+y},0)}
 /* ===== מחוללי שאלות: 3 רמות ===== */
 var GEN={
  1:[
-  function(){var n=pick([3,4,5]),m=ri(4,15),a=listWithMean(n,m,1,25);return {t:'מה הממוצע של '+L(a)+'?',type:'num',a:m,
+  function(){var n=pick([3,4,5]),m=ri(4,15),a=listWithMean(n,m,1,25);return {t:'שחקנית כדורסל קלעה במשחקים האחרונים '+L(a)+' נקודות. כמה נקודות היא קולעת בממוצע למשחק?',type:'num',a:m,
     h:'מחברים את כל המספרים ('+M(String(sum(a)))+') ומחלקים בכמה מספרים יש.',w:M(a.join(' + ')+' = '+sum(a))+', ואז '+M(sum(a)+' : '+n+' = '+m)+'.'}},
   function(){var m,a=null;while(!a){m=ri(3,9);var x=ri(2,16),y=ri(2,16),z=4*m-x-y;if(z>=1&&z<=20&&x!==y&&z!==x&&z!==y)a=shuffle([0,x,y,z])}
-    return {t:'💣 נבו שיחק ארבעה משחקים וקיבל את הנקודות האלה: '+L(a)+'. מה הממוצע שלו?',type:'num',a:m,
-    h:'גם 0 הוא תוצאה! כמה מספרים יש ברשימה?',w:M(sum(a)+' : 4 = '+m)+'. מחלקים ב־4, כי גם ה־0 נספר.'}},
+    return {t:'💣 נבו עבד 4 ימים בעבודת קיץ בקיוסק. הטיפים שקיבל בכל יום (בשקלים): '+L(a)+'. מהו הטיפ הממוצע ליום?',type:'num',a:m,
+    h:'גם יום בלי טיפים (0 ₪) הוא יום עבודה! כמה ימים יש?',w:M(sum(a)+' : 4 = '+m)+'. מחלקים ב־4, כי גם ה־0 נספר.'}},
   function(){var m=ri(5,12),a=listWithMean(3,m,2,22);var s=sum(a);var opts=shuffle([String(m),String(s),fmt(s/2)]);return {t:'נועה אספה '+M(String(a[0]))+' בקבוקים למיחזור, נבו '+M(String(a[1]))+' וגל '+M(String(a[2]))+'. כמה בקבוקים יקבל כל אחד אם יחלקו שווה בשווה?',type:'ch',opts:opts,a:opts.indexOf(String(m)),
     h:'חלוקה שווה בשווה = ממוצע. מחברים ומחלקים ב־3.',w:M(a.join(' + ')+' = '+s)+', ואז '+M(s+' : 3 = '+m)+'.'}}
  ],
  2:[
-  function(){var n=pick([4,5,6]),m=ri(6,15);if(m===n)m+=3;return {t:'הממוצע של '+n+' מספרים הוא '+m+'. מה הסכום שלהם?',type:'num',a:n*m,
-    h:'אם מחלקים שווה בשווה, לכל אחד יש '+m+'. כמה יש לכולם ביחד?',w:'הסכום = ממוצע · כמה מספרים: '+M(m+' · '+n+' = '+n*m)}},
-  function(){var m=ri(5,12),a=listWithMean(3,m,1,24),miss=a[2],k=a.slice(0,2);return {t:'הממוצע של '+L(k.concat(['?']))+' הוא '+m+'. מה המספר החסר?',type:'num',a:miss,
-    h:'כמה צריך להיות הסכום של 3 המספרים? '+M(m+' · 3')+'.',w:'הסכום הוא '+M(m+' · 3 = '+3*m)+'. כבר יש '+M(k[0]+' + '+k[1]+' = '+(k[0]+k[1]))+', לכן חסר '+M(3*m+' − '+(k[0]+k[1])+' = '+miss)+'.'}},
+  function(){var n=pick([4,5,6]),m=ri(6,15);if(m===n)m+=3;return {t:'גל עבד '+n+' ימים בעבודת קיץ. בממוצע הוא קיבל '+m+' ₪ טיפים ליום. כמה שקלים טיפים קיבל בסך הכול?',type:'num',a:n*m,
+    h:'אם מחלקים שווה בשווה, בכל יום יש '+m+' ₪. כמה יש בכל הימים ביחד?',w:'הסכום = ממוצע · מספר הימים: '+M(m+' · '+n+' = '+n*m)+' ₪.'}},
+  function(){var m=ri(5,12),a=listWithMean(3,m,1,24),miss=a[2],k=a.slice(0,2);return {t:'נועה מכרה בדוכן מיצים בשלושה ימים '+L(k.concat(['?']))+' כוסות. הממוצע הוא '+m+' כוסות ליום. כמה כוסות מכרה ביום השלישי?',type:'num',a:miss,
+    h:'כמה כוסות היא מכרה בסך הכול ב־3 הימים? '+M(m+' · 3')+'.',w:'הסכום הוא '+M(m+' · 3 = '+3*m)+'. כבר יש '+M(k[0]+' + '+k[1]+' = '+(k[0]+k[1]))+', לכן חסר '+M(3*m+' − '+(k[0]+k[1])+' = '+miss)+'.'}},
   function(){var a;do{a=[ri(2,5),ri(6,9),ri(11,16)]}while(sum(a)%3);var mn=a[0],mx=a[2];var bad=mx+ri(1,5);var opts=shuffle(['כן, הממוצע יכול להיות גדול מכל המספרים','לא, הממוצע תמיד בין המספר הקטן לגדול','רק אם יש 0 ברשימה']);
-    return {t:'גל טוען שהממוצע של '+L(a)+' הוא '+bad+'. זה אפשרי?',type:'ch',opts:opts,a:opts.indexOf('לא, הממוצע תמיד בין המספר הקטן לגדול'),
+    return {t:'שלושה תלמידים דיווחו על זמן המסך שלהם בשבוע: '+L(a)+' שעות. בכתבה נכתב שזמן המסך הממוצע שלהם הוא '+bad+' שעות. זה אפשרי?',type:'ch',opts:opts,a:opts.indexOf('לא, הממוצע תמיד בין המספר הקטן לגדול'),
     h:'חשבו על חלוקה שווה: האם אפשר שלכל אחד יהיה יותר ממה שהיה לגדול ביותר?',w:'בחלוקה שווה הגדול נותן לקטנים. לכן הממוצע תמיד בין '+mn+' ל־'+mx+'. הממוצע האמיתי: '+M(sum(a)+' : 3 = '+fmt(sum(a)/3))+'.'}},
   function SALARY(){var w=ri(4,6),base=pick([5000,6000,7000]),k=ri(3,6),boss=base+(w+1)*k*1000,mean=base+k*1000,N=function(x){return x.toLocaleString('en-US')+' ₪'};
     var good='השכר של רוב העובדים: '+N(base),opts=shuffle(['השכר הממוצע: '+N(mean),good]);
@@ -89,12 +87,12 @@ var GEN={
  3:[
   function(){var m=ri(5,10),a=listWithMean(3,m,1,20),kind=pick(['down','up','same','zero']),v=kind==='down'?ri(1,m-1):kind==='up'?ri(m+1,m+8):kind==='same'?m:0;
     var opts=['הממוצע יעלה','הממוצע ירד','הממוצע לא ישתנה'],ans=v>m?0:v<m?1:2,nm=(sum(a)+v)/4;
-    return {t:'הממוצע של '+L(a)+' הוא '+m+'. מוסיפים לרשימה את המספר '+M(String(v))+'. מה יקרה לממוצע?',type:'ch',opts:opts,a:ans,
+    return {t:'שחקן כדורסל קלע בשלושה משחקים '+L(a)+' נקודות, בממוצע '+m+' נקודות למשחק. במשחק הרביעי הוא קלע '+M(String(v))+' נקודות. מה יקרה לממוצע שלו?',type:'ch',opts:opts,a:ans,
     h:'השוו את '+v+' לממוצע '+m+': קטן, שווה או גדול?',w:'הממוצע החדש: '+M((sum(a)+v)+' : 4 = '+fmt(nm))+'. '+(ans===0?'מספר גדול מהממוצע מעלה אותו.':ans===1?'מספר קטן מהממוצע (גם 0) מוריד אותו.':'מספר ששווה לממוצע לא משנה אותו.')}},
-  function(){var m=ri(5,12),a=listWithMean(4,m,1,24);return {t:'הממוצע של '+L(a)+' הוא '+m+'. איזה מספר אפשר להוסיף בלי לשנות את הממוצע?',type:'num',a:m,
-    h:'איזה מספר לא "נותן" ולא "לוקח" מאף אחד בחלוקה השווה?',w:'מוסיפים בדיוק את הממוצע, '+m+'. בדיקה: '+M((sum(a)+m)+' : 5 = '+m)+'.'}},
-  function(){var m=ri(5,10),a=listWithMean(3,m,1,20),t=m+pick([1,2,3]),need=4*t-sum(a);return {t:'הממוצע של '+L(a)+' הוא '+m+'. איזה מספר צריך להוסיף כדי שהממוצע יהיה בדיוק '+t+'?',type:'num',a:need,
-    h:'אחרי ההוספה יהיו 4 מספרים עם ממוצע '+t+'. מה צריך להיות הסכום? '+M(t+' · 4')+'.',w:'הסכום החדש: '+M(t+' · 4 = '+4*t)+'. יש כבר '+sum(a)+', לכן מוסיפים '+M(4*t+' − '+sum(a)+' = '+need)+'.'}}
+  function(){var m=ri(5,12),a=listWithMean(4,m,1,24);return {t:'חנות פרחים מכרה בארבעה ימים '+L(a)+' זרים, בממוצע '+m+' זרים ליום. כמה זרים עליה למכור ביום החמישי כדי שהממוצע לא ישתנה?',type:'num',a:m,
+    h:'איזה מספר לא "נותן" ולא "לוקח" מאף יום בחלוקה השווה?',w:'מוסיפים בדיוק את הממוצע, '+m+'. בדיקה: '+M((sum(a)+m)+' : 5 = '+m)+'.'}},
+  function(){var m=ri(5,10),a=listWithMean(3,m,1,20),t=m+pick([1,2,3]),need=4*t-sum(a);return {t:'הציונים של נועה בשלושה בחנים קצרים (מתוך 30): '+L(a)+'. הממוצע שלה '+m+'. איזה ציון היא צריכה בבוחן הרביעי כדי שהממוצע יהיה בדיוק '+t+'?',type:'num',a:need,
+    h:'אחרי הבוחן הרביעי יהיו 4 ציונים עם ממוצע '+t+'. מה צריך להיות הסכום? '+M(t+' · 4')+'.',w:'הסכום החדש: '+M(t+' · 4 = '+4*t)+'. יש כבר '+sum(a)+', לכן מוסיפים '+M(4*t+' − '+sum(a)+' = '+need)+'.'}}
  ]};
 function makeSet(seed,per){R=rng(seed);var out=[];[1,2,3].forEach(function(lv){var g=shuffle(GEN[lv].slice()),k=0;
   if(lv===2){var sal=g.filter(function(f){return f.name==='SALARY'})[0];g=g.filter(function(f){return f!==sal}).slice(0,per-1).concat([sal])} /* שאלת השכר (קשר לחיים) תמיד נכללת */
@@ -107,7 +105,7 @@ function storeKey(){return 'hw_'+KEY+'_'+S.name}
 function home(){
  if(MODE==='teacher'){var own=false;try{own=!!localStorage.getItem('roniOwner')}catch(e){}if(!own){$('#main').innerHTML='<h1>הדף הזה מיועד למורה בלבד</h1>';return}return teacher()}
  var quiz=MODE==='quiz';
- $('#main').innerHTML='<div class="chars">'+charSVG('noa',{size:140,magic:false})+charSVG('nevo',{size:140,magic:false})+'</div>'+
+ $('#main').innerHTML='<div class="chars">'+'<img src="img/noa.webp" alt="נועה" width="96" height="96"><img src="img/nevo.webp" alt="נבו" width="96" height="96">'+'</div>'+
  '<h1>'+(quiz?'בוחן קצר · ממוצע':'שיעורי בית · ממוצע')+'</h1><div class="sub">'+(quiz?'6 שאלות, 2 בכל רמה. אין זמן ואין לחץ.':'9 תרגילים, 3 בכל רמה. לכל תלמיד יש מספרים משלו.')+'</div>'+
  (quiz?'':'<input class="txt" id="nm" placeholder="שם פרטי ושם משפחה" autocomplete="name" maxlength="40">')+
  '<button class="btn" id="go">'+(quiz?'מתחילים':'מתחילים')+'</button>';
@@ -143,14 +141,14 @@ function done(){var tot=S.score.reduce(function(a,b){return a+b},0),n=S.set.leng
  var d=new Date(),when=d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
  var line=[1,2,3].map(function(l){return '★'.repeat(l)+' '+fmt(lvScore(l))+'/'+per}).join(' · ');
  var good=tot>=n*0.8;
- var h='<div class="chars">'+charSVG('noa',{size:130})+charSVG('nevo',{size:130})+'</div><h1>'+(good?'מעולה! 🎉':'כל הכבוד שסיימתם!')+'</h1>'+
+ var h='<div class="chars">'+'<img src="img/noa.webp" alt="נועה" width="96" height="96"><img src="img/nevo.webp" alt="נבו" width="96" height="96">'+'</div><h1>'+(good?'מעולה! 🎉':'כל הכבוד שסיימתם!')+'</h1>'+
  '<div class="res">'+(S.name?'<b>'+esc(S.name)+'</b><br>':'')+'ציון: <b>'+fmt(tot)+' מתוך '+n+'</b><br>'+[1,2,3].map(function(l){return '★'.repeat(l)+' רמה '+l+': '+fmt(lvScore(l))+' מתוך '+per}).join('<br>')+'<br><span style="color:var(--mut);font-size:18px">'+when+'</span></div>';
  if(MODE==='hw'){var c=code();h+='<div class="sub" style="margin-top:12px">קוד בדיקה למורה:</div><div class="code">'+c+'</div>'+
    '<a class="btn tq" id="wa" href="https://wa.me/?text='+encodeURIComponent('שיעורי בית · ממוצע\n'+S.name+'\nציון: '+fmt(tot)+' מתוך '+n+'\n'+line+'\nקוד: '+c+'\n'+when)+'">📩 לשלוח את התוצאה למורה בוואטסאפ</a><div class="fb" id="sent"></div>';
    sendSheet({name:S.name,key:KEY,score:tot,of:n,l1:lvScore(1),l2:lvScore(2),l3:lvScore(3),code:c,when:d.toISOString()});}
  var weak=[1,2,3].filter(function(l){return lvScore(l)<per*2/3});
- if(weak.length)h+='<a class="btn ghost" href="explain.html?s='+(weak[0]===1?2:weak[0]===2?4:6)+'">לחזור על ההסבר המונפש של '+'★'.repeat(weak[0])+'</a>';
- h+='<a class="btn ghost" href="game.html">למשחק "איי האיזון"</a><div class="sub" style="text-align:center;margin-top:14px">נתראה מחר 👋</div>';
+ if(weak.length)h+='<a class="btn ghost" href="../boards/mean.html#s='+(weak[0]===1?2:weak[0]===2?5:6)+'&t=0">לחזור על ההסבר המונפש של '+'★'.repeat(weak[0])+'</a>';
+ h+='<a class="btn ghost" href="game.html">למשחק החקירה: מתי הממוצע מטעה?</a><div class="sub" style="text-align:center;margin-top:14px">נתראה מחר 👋</div>';
  $('#main').innerHTML=h;}
 function sendSheet(o){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(){var s=$('#sent');if(s){s.className='fb good';s.textContent='✅ התוצאה נשלחה למורה'}}).catch(function(){})}catch(e){}}
 function esc(s){return s.replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
