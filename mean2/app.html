@@ -813,7 +813,7 @@ var PER=10, NEED=7, KEY='mean2_analysts_v1';
 var P;
 try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){P=null}
 P=P||{};P.bal=P.bal||0;P.closed=P.closed||0;P.bestStreak=P.bestStreak||0;P.best=P.best||{};P.open=P.open||{1:1};if(P.sound===undefined)P.sound=1;P.timer=P.timer?1:0;
-if(location.hash.indexOf('open')>=0){P.open={1:1,2:1,3:1,4:1}}
+P.open={1:1,2:1,3:1,4:1};/* כל הרמות פתוחות מההתחלה (בקשת רוני 13.12) */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 save();
 /* ---------- צליל ---------- */
@@ -854,7 +854,7 @@ function showExample(key){var a=EX[key]||EX.sum;openSheet('<h2><span class="ico"
 function home(){
   S=null;$('#back').hidden=true;clearTimer();
   var lv='';[1,2,3,4].forEach(function(n){var L=LVL[n],open=P.open[n],best=P.best[n]||0;
-    lv+='<button class="lvl'+(open?'':' lock')+'" data-lv="'+n+'"><div class="st">'+L.st+'<b>רמה '+n+'</b></div><div class="tx"><b>'+L.name+'</b><small>'+(open?L.sub:'נפתחת אחרי '+NEED+' תיקים בלי עזרה (מתוך '+PER+') ברמה '+(n-1))+'</small>'+(open?'<div class="pg"><i style="width:'+(best*10)+'%"></i></div>':'')+'</div><div class="go">'+(open?'←':'🔒')+'</div></button>'});
+    lv+='<button class="lvl'+(open?'':' lock')+'" data-lv="'+n+'"><div class="st">'+L.st+'<b>רמה '+n+'</b></div><div class="tx"><b>'+L.name+'</b><small>'+(open?L.sub+(n===1?' · מומלץ להתחיל כאן':''):'נפתחת אחרי '+NEED+' תיקים בלי עזרה (מתוך '+PER+') ברמה '+(n-1))+'</small>'+(open?'<div class="pg"><i style="width:'+(best*10)+'%"></i></div>':'')+'</div><div class="go">'+(open?'←':'🔒')+'</div></button>'});
   view.innerHTML='<div class="scroll fade">'+
    '<div class="hero"><div class="k">אתם האנליסטים</div><h1>דסק השכר</h1><div class="lb">כמה הרווחתם בדסק</div><div class="amt" id="hamt">'+fmt(P.bal)+' ₪</div><div class="row2"><span>תיקים שנסגרו: <b>'+P.closed+'</b></span><span>רצף שיא: <b>'+P.bestStreak+'</b></span></div></div>'+
    '<div class="mentors"><div class="duo"><img src="'+IMG.noa+'" alt="נועה"><img src="'+IMG.nevo+'" alt="נבו"></div><p><b>נועה ונבו</b> מהדסק: "כל מספר מספר סיפור. אנחנו בודקים אם הוא אומר אמת."</p></div>'+
