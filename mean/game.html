@@ -205,7 +205,7 @@ p{margin:8px 0}
 <div id="app">
  <header id="top">
   <button class="icon" id="back" aria-label="חזרה ללוח התחקיר" hidden>📋</button>
-  <div class="ttl" id="ttl">בודקים את המספרים<small>נושא: ממוצע</small></div>
+  <div class="ttl" id="ttl">בודקים את המספרים<small>נושא: ממוצע · נוסח א׳</small></div>
   <div class="cred" id="cred">אמינות<b id="credv">10%</b><div class="mtr"><i id="credm"></i></div><span class="delta" id="delta" aria-hidden="true"></span></div>
   <button class="icon" id="snd" aria-label="צלילים">🔈</button>
  </header>
@@ -569,9 +569,9 @@ $('#back').onclick=function(){tone('tap');$('#sheet').classList.remove('on');sho
 function stars(n){return '★★★'.slice(0,n)}
 
 /* ---------- פתיחה ---------- */
-function showIntro(){TOK++;RUN=null;tHide();head('בודקים את המספרים','נושא: ממוצע',false);
+function showIntro(){TOK++;RUN=null;tHide();head('בודקים את המספרים','נושא: ממוצע · נוסח א׳',false);
  var started=S.best.some(function(b){return b!==null});
- V.innerHTML='<div class="fade"><div class="topic">נושא: ממוצע · מתי הממוצע משקר?</div><div class="kicker">🔴 דסק בדיקת עובדות</div><h1>בודקים את המספרים</h1>'+
+ V.innerHTML='<div class="fade"><div class="topic">נושא: ממוצע · נוסח א׳</div><div class="kicker">🔴 דסק בדיקת עובדות</div><h1>בודקים את המספרים</h1>'+
  '<img class="duo" src="img/duo.webp" alt="נועה ונבו" width="480" height="270">'+
  '<div class="item ad" style="animation-delay:.3s"><div class="tag">🔔 התראה חדשה · מודעת דרושים</div><div class="hl">בחברה שלנו השכר הממוצע '+N(20000)+'!</div></div>'+
  say('nevo','סמכו עליי, זה פשוט: '+N(20000)+' לכל עובד.',true,900)+say('noa','משהו פה לא מסתדר לי.',true,1700)+
@@ -580,7 +580,7 @@ function showIntro(){TOK++;RUN=null;tHide();head('בודקים את המספרי
  V.scrollTop=0;$('#go').onclick=function(){tone('tap');showBoard()}}
 
 /* ---------- לוח התחקיר ---------- */
-function showBoard(){TOK++;RUN=null;tHide();head('לוח התחקיר','נושא: ממוצע',false);
+function showBoard(){TOK++;RUN=null;tHide();head('לוח התחקיר','נושא: ממוצע · נוסח א׳',false);
  var c=cred(),nxt=-1,nDone=S.best.filter(function(b){return b!==null}).length;
  for(var i=0;i<=S.unlocked;i++)if(S.best[i]===null){nxt=i;break}
  var line=nxt<0?say('noa','סגרתם את כל התיקים! רוצים לשחק שוב ולהעלות את האמינות?'):nxt===0?say('noa','תיק ראשון: קופת טיפים. מתחילים בקטן.'):nxt===5?say('nevo','התחקיר הגדול מחכה. הפעם גם המספרים של ישראל.'):say(nxt%2?'nevo':'noa','התיק הבא פתוח. השעון מתחיל כשנכנסים.');
@@ -646,7 +646,7 @@ var KQ=[
  ['★','מה הממוצע של '+M('0, 6, 9')+'?',M('5')+'. גם 0 נספר: '+M('(0 + 6 + 9) : 3 = 15 : 3 = 5')+'.'],
  ['★★','ממוצע הציונים ב־3 מבחנים הוא 80. מה סכום הציונים?',M('80 · 3 = 240')+'.'],
  ['★★★','למה בחדשות מדווחים גם על השכר שבאמצע (השכר החציוני)?','כי כמה משכורות גבוהות מאוד מושכות את הממוצע למעלה. המספר שבאמצע כמעט לא זז בגללן.']];
-function showEnd(){TOK++;RUN=null;tHide();head('סיכום התחקיר','נושא: ממוצע',true);
+function showEnd(){TOK++;RUN=null;tHide();head('סיכום התחקיר','נושא: ממוצע · נוסח א׳',true);
  V.innerHTML='<div class="fade">'+say('noa','הדרגה שלכם נשמרה. מי בכיתה יעקוף אתכם?')+'<div class="take">ממוצע = חלוקה שווה. ערך קיצוני מושך אותו. לכן בודקים גם את האמצע.</div>'+
  '<div class="q" style="margin-top:4px">3 שאלות מפתח</div>'+KQ.map(function(k,i){return '<div class="kq" id="kq'+i+'"><div class="lv">'+k[0]+'</div>'+k[1]+'<div class="a">'+k[2]+'</div><button class="btn ghost" data-i="'+i+'">לתשובה</button></div>'}).join('')+
  '<div class="row"><a class="btn red" href="homework.html?m=quiz">לבוחן קצר</a><a class="btn ghost" href="../boards/mean.html">להסבר המונפש</a></div>'+

@@ -110,7 +110,7 @@ function home(){
  if(MODE==='teacher'){var own=false;try{own=!!localStorage.getItem('roniOwner')}catch(e){}if(!own){$('#main').innerHTML='<h1>הדף הזה מיועד למורה בלבד</h1>';return}return teacher()}
  var quiz=MODE==='quiz';
  $('#main').innerHTML='<div class="chars">'+'<img src="img/noa.webp" alt="נועה" width="96" height="96"><img src="img/nevo.webp" alt="נבו" width="96" height="96">'+'</div>'+
- '<div class="topic">נושא: ממוצע</div><h1>'+(quiz?'בוחן קצר · ממוצע':'שיעורי בית · ממוצע')+'</h1><div class="sub">'+(quiz?'6 שאלות, 2 בכל רמה. אין זמן ואין לחץ.':'9 תרגילים, 3 בכל רמה. לכל תלמיד יש מספרים משלו.')+'</div>'+
+ '<div class="topic">נושא: ממוצע · נוסח א׳</div><h1>'+(quiz?'בוחן קצר · ממוצע':'שיעורי בית · ממוצע')+'</h1><div class="sub">'+(quiz?'6 שאלות, 2 בכל רמה. אין זמן ואין לחץ.':'9 תרגילים, 3 בכל רמה. לכל תלמיד יש מספרים משלו.')+'</div>'+
  (quiz?'':'<input class="txt" id="nm" placeholder="שם פרטי ושם משפחה" autocomplete="name" maxlength="40">')+
  '<button class="btn" id="go">'+(quiz?'מתחילים':'מתחילים')+'</button>';
  $('#go').onclick=function(){
