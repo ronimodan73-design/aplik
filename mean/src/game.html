@@ -202,7 +202,7 @@ p{margin:8px 0}
 <div id="app">
  <header id="top">
   <button class="icon" id="back" aria-label="חזרה ללוח התחקיר" hidden>📋</button>
-  <div class="ttl" id="ttl">בודקים את המספרים<small>דסק הבדיקה</small></div>
+  <div class="ttl" id="ttl">בודקים את המספרים<small>נושא: ממוצע</small></div>
   <div class="cred" id="cred">אמינות<b id="credv">10%</b><div class="mtr"><i id="credm"></i></div><span class="delta" id="delta" aria-hidden="true"></span></div>
   <button class="icon" id="snd" aria-label="צלילים">🔈</button>
  </header>
@@ -357,7 +357,7 @@ TYPES.chips=function(q){var sorted=false,sel=-1,off={},order=q.vals.map(function
 /* ---------- שאלה עם כפתור בדיקה ---------- */
 function ask(m,q,k,tok){return new Promise(function(done){
  var tries=0,Tq=TYPES[q.type](q),ctx=q.ctx!==undefined?q.ctx:m.ctx;
- head(m.title,'תיק '+(MS.indexOf(m)+1)+' · '+stars(m.lvl)+' · שאלה '+(k+1)+' מתוך '+m.qs.length,true);
+ head(m.title,'ממוצע · תיק '+(MS.indexOf(m)+1)+' · '+stars(m.lvl)+' · שאלה '+(k+1)+' מתוך '+m.qs.length,true);
  V.innerHTML='<div class="fade">'+say(q.who,q.say,true)+(ctx||'')+'<div class="q">'+q.q+'</div>'+Tq.html+'<div class="act"><div class="hint" id="hint" role="status" aria-live="polite"></div><button class="btn wide" id="chk" disabled>בדיקה</button></div></div>';
  V.scrollTop=0;var chk=$('#chk'),hint=$('#hint');
  Tq.mount(function(r){chk.disabled=!r});
@@ -566,7 +566,7 @@ $('#back').onclick=function(){tone('tap');$('#sheet').classList.remove('on');sho
 function stars(n){return '★★★'.slice(0,n)}
 
 /* ---------- פתיחה ---------- */
-function showIntro(){TOK++;RUN=null;tHide();head('בודקים את המספרים','דסק הבדיקה',false);
+function showIntro(){TOK++;RUN=null;tHide();head('בודקים את המספרים','נושא: ממוצע',false);
  var started=S.best.some(function(b){return b!==null});
  V.innerHTML='<div class="fade"><div class="topic">נושא: ממוצע · מתי הממוצע משקר?</div><div class="kicker">🔴 דסק בדיקת עובדות</div><h1>בודקים את המספרים</h1>'+
  '<img class="duo" src="img/duo.webp" alt="נועה ונבו" width="480" height="270">'+
@@ -577,7 +577,7 @@ function showIntro(){TOK++;RUN=null;tHide();head('בודקים את המספרי
  V.scrollTop=0;$('#go').onclick=function(){tone('tap');showBoard()}}
 
 /* ---------- לוח התחקיר ---------- */
-function showBoard(){TOK++;RUN=null;tHide();head('לוח התחקיר','דסק הבדיקה',false);
+function showBoard(){TOK++;RUN=null;tHide();head('לוח התחקיר','נושא: ממוצע',false);
  var c=cred(),nxt=-1,nDone=S.best.filter(function(b){return b!==null}).length;
  for(var i=0;i<=S.unlocked;i++)if(S.best[i]===null){nxt=i;break}
  var line=nxt<0?say('noa','סגרתם את כל התיקים! רוצים לשחק שוב ולהעלות את האמינות?'):nxt===0?say('noa','תיק ראשון: קופת טיפים. מתחילים בקטן.'):nxt===5?say('nevo','התחקיר הגדול מחכה. הפעם גם המספרים של ישראל.'):say(nxt%2?'nevo':'noa','התיק הבא פתוח. השעון מתחיל כשנכנסים.');
@@ -595,7 +595,7 @@ function showBoard(){TOK++;RUN=null;tHide();head('לוח התחקיר','דסק �
 /* ---------- תיק ---------- */
 function waitBtn(id){return new Promise(function(r){$(id).onclick=function(){tone('tap');r()}})}
 async function playMission(i){var tok=++TOK,m=MS[i];RUN={i:i,pts:0};tHide();
- head(m.title,'תיק '+(i+1)+' · '+stars(m.lvl),true);
+ head(m.title,'ממוצע · תיק '+(i+1)+' · '+stars(m.lvl),true);
  /* מסך 1: הפריט מגיע */
  V.innerHTML='<div class="fade"><div class="kicker">ממוצע · תיק '+(i+1)+' · <span class="st">'+stars(m.lvl)+'</span></div><h2>'+m.title+'</h2>'+m.item+
   say(m.intro[0][0],m.intro[0][1],true,500)+say(m.intro[1][0],m.intro[1][1],true,1200)+
@@ -623,7 +623,7 @@ async function playMission(i){var tok=++TOK,m=MS[i];RUN={i:i,pts:0};tHide();
 /* ---------- רגע הניצחון: הכתבה עולה ---------- */
 function counter(el,from,to,ms,suf){suf=suf||'';if(RM){el.textContent=fmt(to)+suf;return}var t0=performance.now();
  (function f(now){var k=Math.min(1,Math.max(0,(now-t0)/ms)),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
-function showFinale(tok){head('הכתבה עלתה','התחקיר הגדול',true);drawCred();
+function showFinale(tok){head('הכתבה עלתה','ממוצע · התחקיר הגדול',true);drawCred();
  var c=credOf(-1),fol=1240+c*36,R=62,L=2*Math.PI*R;
  V.innerHTML='<div class="fade"><div class="item post"><div class="who"><span class="av" style="background:linear-gradient(135deg,#ff5a5f,#ffb36b)">✔</span>בודקים את המספרים · עכשיו</div>'+
   '<div class="hl" style="margin-top:6px;font-size:21px">הממוצע '+N(20000)+', אבל 8 מתוך 9 מרוויחים פחות. באמצע: '+N(12000)+'.</div>'+
@@ -643,7 +643,7 @@ var KQ=[
  ['★','מה הממוצע של '+M('0, 6, 9')+'?',M('5')+'. גם 0 נספר: '+M('(0 + 6 + 9) : 3 = 15 : 3 = 5')+'.'],
  ['★★','ממוצע הציונים ב־3 מבחנים הוא 80. מה סכום הציונים?',M('80 · 3 = 240')+'.'],
  ['★★★','למה בחדשות מדווחים גם על השכר שבאמצע (השכר החציוני)?','כי כמה משכורות גבוהות מאוד מושכות את הממוצע למעלה. המספר שבאמצע כמעט לא זז בגללן.']];
-function showEnd(){TOK++;RUN=null;tHide();head('סיכום התחקיר','דסק הבדיקה',true);
+function showEnd(){TOK++;RUN=null;tHide();head('סיכום התחקיר','נושא: ממוצע',true);
  V.innerHTML='<div class="fade">'+say('noa','הדרגה שלכם נשמרה. מי בכיתה יעקוף אתכם?')+'<div class="take">ממוצע = חלוקה שווה. ערך קיצוני מושך אותו. לכן בודקים גם את האמצע.</div>'+
  '<div class="q" style="margin-top:4px">3 שאלות מפתח</div>'+KQ.map(function(k,i){return '<div class="kq" id="kq'+i+'"><div class="lv">'+k[0]+'</div>'+k[1]+'<div class="a">'+k[2]+'</div><button class="btn ghost" data-i="'+i+'">לתשובה</button></div>'}).join('')+
  '<div class="row"><a class="btn red" href="homework.html?m=quiz">לבוחן קצר</a><a class="btn ghost" href="../boards/mean.html">להסבר המונפש</a></div>'+
