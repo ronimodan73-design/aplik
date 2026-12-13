@@ -126,10 +126,10 @@ var css='\
 @media(min-width:700px){#ax{align-items:center}#ax .bd{border-radius:20px;border-bottom:5px solid #D5DBE3}}\
 @keyframes axUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}\
 #ax .hd{display:flex;align-items:center;gap:8px;padding:10px 14px 6px}\
-#ax .chip{font-weight:800;font-size:14px;color:#fff;background:#1F2A44;border-radius:999px;padding:3px 12px}\
-#ax .ttl{flex:1;font-weight:800;font-size:18px;color:#1F2A44}\
+#ax .chip{flex:none;white-space:nowrap;font-weight:800;font-size:13px;color:#fff;background:#1F2A44;border-radius:999px;padding:3px 10px}\
+#ax .ttl{flex:1;min-width:0;font-weight:800;font-size:17px;line-height:1.2;color:#1F2A44}\
 #ax .x{border:none;background:#EEF1F6;color:#1F2A44;width:36px;height:36px;border-radius:12px;font-size:20px;cursor:pointer}\
-#ax .vis{min-height:150px;margin:2px 14px 6px;background:#F4F6F9;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 6px 6px;position:relative}\
+#ax .vis{min-height:0;flex:none;margin:2px 14px 6px;background:#F4F6F9;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px 12px;position:relative}\
 #ax .sc{flex:1;overflow-y:auto;padding:4px 14px 6px}\
 #ax .st{border-right:5px solid #2563C9;background:#fff;border-radius:12px;padding:8px 12px;margin:0 0 8px;box-shadow:0 1px 0 #E3E8F0;animation:axIn .45s ease-out}\
 #ax .st.old{display:none}\
@@ -151,10 +151,10 @@ var css='\
 #ax .mine{border:2px dashed #D93B30;background:rgba(217,59,48,.05);border-radius:12px;padding:6px 12px;margin:0 0 8px;font-size:17px;color:#1F2A44;animation:axIn .45s ease-out}\
 #ax .mine b{color:#D93B30}\
 #ax .ft{display:flex;gap:8px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #E3E8F0}\
-#ax .ft button{font:inherit;font-weight:800;font-size:18px;border-radius:14px;padding:12px 14px;cursor:pointer;border:2px solid #1F2A44;background:#fff;color:#1F2A44}\
+#ax .ft button{font:inherit;font-weight:800;font-size:17px;white-space:nowrap;border-radius:14px;padding:11px 12px;cursor:pointer;border:2px solid #1F2A44;background:#fff;color:#1F2A44}\
 #ax .ft .nx{flex:1;background:#1F2A44;color:#fff}\
 #ax .ft .nx.dn{background:#178A4C;border-color:#178A4C}\
-#ax .cnt{font-size:14px;color:#5B6B82;align-self:center}\
+#ax .cnt{flex:none;white-space:nowrap;font-size:14px;color:#5B6B82;align-self:center}\
 #ax .bars{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:118px;width:100%}\
 #ax .bar{width:40px;border-radius:8px 8px 3px 3px;background:#9FB3CF;position:relative;transform-origin:bottom;animation:axG .6s ease-out both}\
 #ax .bar.eq{background:#2563C9}\
@@ -289,7 +289,7 @@ function draw(){var e=cur.e,i=cur.i,sc=box.querySelector('.sc'),vis=box.querySel
  var last=i>=e.st.length,nx=box.querySelector('.nx');
  nx.textContent=last?'הבנתי ✓':(i===e.st.length-1?'לרעיון ▸':'הצעד הבא ▸');nx.classList.toggle('dn',last);
  box.querySelector('.cnt').textContent=last?'':(i+1)+' / '+e.st.length;
- setTimeout(function(){var l=sc.children[sc.children.length-1];l&&l.scrollIntoView&&l.scrollIntoView({behavior:'smooth',block:'end'})},60)}
+ setTimeout(function(){sc.scrollTop=sc.scrollHeight},60)}
 function close(){if(box){box.remove();box=null;cur=null;document.removeEventListener&&document.removeEventListener('keydown',key)}}
 function key(ev){if(ev.key==='Escape')close();else if(ev.key==='Enter'||ev.key===' '||ev.key==='ArrowLeft'){ev.preventDefault();box.querySelector('.nx').click()}}
 function open(k){var e=X[k]||X.mean;close();
