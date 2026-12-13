@@ -40,6 +40,7 @@ html,body{{margin:0;height:100%;background:#14182f;overflow:hidden}}
 </div></div>
 <div id="bar"><button id="prev" aria-label="הקודם">‹</button><button id="next" aria-label="הבא">›</button>
 <button id="fs">מסך מלא</button><button id="pr">הדפסה / PDF</button><span id="count"></span></div>
+<script>{lab}</script>
 <script>
 (function(){{
 var s=[].slice.call(document.querySelectorAll('#deck>section')),i=0,st=0,deck=document.getElementById('deck');
@@ -52,6 +53,7 @@ function show(n,end){{[].forEach.call(s[i].querySelectorAll('video'),function(v)
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
  frags(i).forEach(function(f){{f.classList.toggle('visible',!!end);}});
  document.getElementById('count').textContent=(i+1)+' / '+s.length;location.hash=i+1;
+ [].forEach.call(el.querySelectorAll('.lab-mount'),function(m){{if(window.LAB)LAB.mount(m,m.getAttribute('data-lab'));}});
  st=0;if(end){{if(window.__deckStop)window.__deckStop();}}else talk();}}
 function next(){{var h=frags(i).filter(function(f){{return !f.classList.contains('visible');}});
  if(h.length){{var k=h[0].getAttribute('data-f');h.forEach(function(f,j){{if(j===0||(k!==null&&f.getAttribute('data-f')===k))f.classList.add('visible');}});st++;talk();}}
@@ -61,8 +63,8 @@ function prev(){{var v=frags(i).filter(function(f){{return f.classList.contains(
  else if(i>0)show(i-1,true);if(window.__deckStop)window.__deckStop();}}
 addEventListener('keydown',function(e){{if(e.target&&e.target.tagName==='VIDEO')return;if(['ArrowLeft','PageDown',' ','Enter'].indexOf(e.key)>-1){{e.preventDefault();next();}}
  if(['ArrowRight','PageUp','Backspace'].indexOf(e.key)>-1){{e.preventDefault();prev();}}}});
-document.getElementById('stage').addEventListener('click',function(e){{if(e.target.closest&&e.target.closest('video,a,button,input,select,textarea'))return;(e.clientX<innerWidth/2?next:prev)();}});
-var x0=null;addEventListener('touchstart',function(e){{x0=(e.target.closest&&e.target.closest('video'))?null:e.touches[0].clientX;}},{{passive:true}});
+document.getElementById('stage').addEventListener('click',function(e){{if(e.target.closest&&e.target.closest('video,a,button,input,select,textarea,.lab-mount'))return;(e.clientX<innerWidth/2?next:prev)();}});
+var x0=null;addEventListener('touchstart',function(e){{x0=(e.target.closest&&e.target.closest('video,.lab-mount'))?null:e.touches[0].clientX;}},{{passive:true}});
 addEventListener('touchend',function(e){{if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)(d>0?next:prev)();x0=null;}});
 document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
 document.getElementById('fs').onclick=function(){{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){{}}).call(d);}};
@@ -87,5 +89,5 @@ if __name__ == '__main__':
     narr = open(np, encoding='utf-8').read() if os.path.isfile(np) else '{}'
     json.loads(narr)
     audio = open(os.path.join(HERE, 'voice_music.js'), encoding='utf-8').read()
-    open(path, 'w', encoding='utf-8').write(PAGE.format(title=deck['title'], css=css, slides=slides, narr=narr.replace('</', '<\\/'), audio=audio.replace('</', '<\\/')))
+    open(path, 'w', encoding='utf-8').write(PAGE.format(title=deck['title'], css=css, slides=slides, narr=narr.replace('</', '<\\/'), audio=audio.replace('</', '<\\/'), lab=open(os.path.join(ROOT, 'mean2', 'lab', 'lab.js'), encoding='utf-8').read().replace('</', '<\\/')))
     print('https://ronimodan73-design.github.io/aplik/share/competition/' + name + '.html')

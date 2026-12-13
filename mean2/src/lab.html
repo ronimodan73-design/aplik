@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>המעבדה החיה · ממוצע, שכיח, שכיחות יחסית וחציון</title>
+<!--FONTS-->
+<style>html,body{margin:0;height:100%;overflow:hidden;font-family:'OS',Arial,sans-serif;background:#F4F7FB}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:900px;margin:0 auto}
+#tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px}
+#tabs button{font:inherit;font-weight:800;font-size:clamp(13px,3.6vw,20px);color:#fff;border:0;border-radius:10px;padding:10px 2px;opacity:.55;cursor:pointer}
+#tabs button.on{opacity:1;outline:3px solid #1F2A44}
+#m{flex:1;min-height:0;font-size:clamp(15px,4.3vw,26px);padding:0 4px 4px}
+</style></head><body><div id="app"><div id="tabs"></div><div id="m"></div></div>
+<script>/*LAB*/</script>
+<script>(function(){var C={mean:'#0b5fa5',mode:'#D93B30',rel:'#C77A00',median:'#178A4C'},tb=document.getElementById('tabs');
+LAB.keys.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=LAB.names[k];b.style.background=C[k];b.onclick=function(){go(k)};b.id='t-'+k;tb.appendChild(b)});
+function go(k){[].forEach.call(tb.children,function(x){x.classList.toggle('on',x.id==='t-'+k)});LAB.mount(document.getElementById('m'),k);history.replaceState(null,'','#'+k)}
+go(LAB.keys.indexOf(location.hash.slice(1))>-1?location.hash.slice(1):'mean')})();</script>
+</body></html>

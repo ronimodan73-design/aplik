@@ -221,7 +221,8 @@ h3{font-size:17px;color:var(--mute);margin:14px 4px 8px;font-weight:700}
 <div id="shade"></div>
 <div id="sheet" role="dialog" aria-modal="true"></div>
 <script>/*GEN*/
-/*EXPLAIN*/</script>
+/*EXPLAIN*/
+/*LAB*/</script>
 <script>
 (function(){
 'use strict';
@@ -280,6 +281,7 @@ function home(){
   view.innerHTML='<div class="scroll fade">'+
    '<div class="hero"><div class="k">אתם האנליסטים</div><h1>דסק השכר</h1><div class="lb">כמה הרווחתם בדסק</div><div class="amt" id="hamt">'+fmt(P.bal)+' ₪</div><div class="row2"><span>תיקים שנסגרו: <b>'+P.closed+'</b></span><span>רצף שיא: <b>'+P.bestStreak+'</b></span></div></div>'+
    '<div class="mentors"><div class="duo"><img src="'+IMG.noa+'" alt="נועה"><img src="'+IMG.nevo+'" alt="נבו"></div><p><b>נועה ונבו</b> מהדסק: "כל מספר מספר סיפור. אנחנו בודקים אם הוא אומר אמת."</p></div>'+
+   '<h3>המעבדה החיה: לוחצים ורואים</h3><div class="labs">'+[['mean','ממוצע','#0b5fa5'],['mode','שכיח','#D93B30'],['rel','שכיחות יחסית','#C77A00'],['median','חציון','#178A4C']].map(function(x){return '<button class="labb" data-a="lab" data-k="'+x[0]+'" style="background:'+x[2]+'">'+x[1]+'</button>'}).join('')+'</div>'+
    '<h3>בחרו רמה</h3><p class="lvhint">כל הרמות פתוחות. כדאי ללכת לפי הסדר, מרמה 1.</p>'+lv+
    '<h3>מה המספר בא לספר לי?</h3><div class="legend"><div class="lg" style="background:var(--cm)"><b>ממוצע</b>כמה כל אחד מקבל בחלוקה שווה</div><div class="lg" style="background:var(--cd)"><b>חציון</b>כמה מקבל מי שבאמצע</div><div class="lg" style="background:var(--co)"><b>שכיח</b>מה הכי נפוץ</div><div class="lg" style="background:var(--cr)"><b>שכיחות יחסית</b>איזה חלק מתוך כולם</div></div>'+
    '<div class="sets"><button class="tg'+(P.timer?' on':'')+'" data-a="timer"><span>שעון מהירות</span><i></i></button><button class="tg'+(P.sound?' on':'')+'" data-a="sound"><span>צלילים</span><i></i></button></div>'+
@@ -490,6 +492,7 @@ document.addEventListener('click',function(e){
   if(a==='next'){sheet.dataset.lock='';next();return}
   if(a==='home'){home();return}
   if(a==='autosort'){autoSort();return}
+  if(a==='lab'){openLab(t.getAttribute('data-k'));return}
   if(a==='timer'){P.timer=P.timer?0:1;save();t.classList.toggle('on',!!P.timer);return}
   if(a==='sound'){P.sound=P.sound?0:1;save();t.classList.toggle('on',!!P.sound);if(P.sound)sGood();return}
   if(t.dataset.o!==undefined&&S&&!S.done){var st2=curStep(),o=st2.o[+t.dataset.o];if(o.ok){t.classList.add('right');$('#dock').querySelectorAll('.opt').forEach(function(x){x.disabled=true});stepDone(t)}else wrong(o.e,t,st2.o.filter(function(x){return x.ok})[0].t);return}
@@ -500,5 +503,13 @@ home();
 window.__APP={start:start,state:function(){return S},P:P};
 })();
 </script>
+<script>
+function openLab(k){var o=document.getElementById('labov');if(!o){o=document.createElement('div');o.id='labov';o.innerHTML='<div class="lbtop"><b id="labt"></b><button type="button" id="labx">✕ סגירה</button></div><div id="labm"></div>';document.body.appendChild(o);document.getElementById('labx').onclick=function(){o.hidden=true;document.getElementById('labm').innerHTML=''}}
+o.hidden=false;document.getElementById('labt').textContent='המעבדה החיה: '+LAB.names[k];LAB.mount(document.getElementById('labm'),k)}
+</script>
+<style>.labs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}.labb{font:inherit;font-weight:800;font-size:18px;color:#fff;border:0;border-radius:14px;padding:14px 6px;cursor:pointer}
+#labov{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;height:100dvh}#labov[hidden]{display:none}
+.lbtop{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #D3DBE6;direction:rtl}.lbtop button{font:inherit;font-weight:800;border:2px solid #1F2A44;background:#fff;border-radius:10px;padding:6px 12px}
+#labm{flex:1;min-height:0;font-size:clamp(15px,4.3vw,24px);padding:4px}</style>
 </body>
 </html>

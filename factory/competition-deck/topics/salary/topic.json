@@ -57,6 +57,22 @@
    "kind": "raw"
   },
   {
+   "id": "lab-mean",
+   "kind": "raw"
+  },
+  {
+   "id": "lab-mode",
+   "kind": "raw"
+  },
+  {
+   "id": "lab-rel",
+   "kind": "raw"
+  },
+  {
+   "id": "lab-median",
+   "kind": "raw"
+  },
+  {
    "id": "mean",
    "kind": "raw"
   },

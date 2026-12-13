@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+import subprocess as _sp, sys as _sy, pathlib as _pl
+_r=_sp.run([_sy.executable, str(_pl.Path(__file__).resolve().parent.parent/"factory/topic-kit/check_short.py"), str(_pl.Path(__file__).resolve().parent/"lab/lab.js")])
+if _r.returncode: raise SystemExit("טקסט ארוך מדי במסך. קצרו ובנו שוב.")
 """בונה את נוסח ב׳ של שיעורי הבית: mean2/src/homework.html -> mean2/homework.html
 מכניס לקובץ: גופן Open Sans (כמו בבחנים המודפסים), סמל שחקים, ותוקף (כמו ב־mean/build.py).
 לא נוגע בנוסח א׳ (mean/)."""
@@ -27,6 +30,7 @@ for f in sorted((H / 'src').glob('*.html')):
     s = s.replace('<!--EXPIRE-->', '')
     s = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + EXPIRE, s, count=1, flags=re.I)
     s = s.replace('/*EXPLAIN*/', (H / 'explain/explain.js').read_text().replace('</script', '<\\/script'))
+    s = s.replace('/*LAB*/', (H / 'lab/lab.js').read_text().replace('</script', '<\\/script'))
     s = s.replace('<!--FONTS-->', '<style>' + font + '</style>').replace('/*LOGO*/', logo)
     (H / f.name).write_text(s)
     print('built', f.name, len(s) // 1024, 'KB')
