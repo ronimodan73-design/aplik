@@ -15,13 +15,13 @@
   function talk(on){ if(ava) ava.classList.toggle("talking",!!on); }
   btn.onclick=function(){ if(!window.speechSynthesis && !Object.keys(MY).length){ btn.textContent="אין הקראה במכשיר"; return; }
     ON=!ON; btn.classList.toggle("on",ON); document.body.classList.toggle("subs",ON); if(sub) sub.textContent=""; btn.textContent=ON?"🔊 הקראה פועלת":"🔊 הקראה"; last=""; if(!ON){ speechSynthesis.cancel(); if(wait){wait=false; if(was) playing=true;} } else { var u=new SpeechSynthesisUtterance(" "); speechSynthesis.speak(u); } };
-  function say(txt){ showSub(txt); if(MY[txt]){ if(window.__au) window.__au.pause(); var au=new Audio(MY[txt]); window.__au=au; au.onplay=function(){talk(1)}; au.onended=function(){ talk(0); if(wait){ wait=false; if(was) playing=true; } }; au.play().catch(function(){}); setTimeout(function(){ if(ON && !au.ended && playing){ was=true; wait=true; playing=false; } },2600); return; }
+  function say(txt){ showSub(SUBS[txt]||txt); if(MY[txt]){ if(window.__au) window.__au.pause(); var au=new Audio(MY[txt]); window.__au=au; au.onplay=function(){talk(1)}; au.onended=function(){ talk(0); if(wait){ wait=false; if(was) playing=true; } }; au.play().catch(function(){}); setTimeout(function(){ if(ON && !au.ended && playing){ was=true; wait=true; playing=false; } },2600); return; }
     speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(heb(txt)); u.lang="he-IL"; if(heVoice) u.voice=heVoice; u.rate=0.95;
     u.onstart=function(){talk(1)}; u.onend=function(){ talk(0); if(wait){ wait=false; if(was) playing=true; } };
     speechSynthesis.speak(u);
     setTimeout(function(){ if(ON && speechSynthesis.speaking && playing){ was=true; wait=true; playing=false; } },2600); }
-  var MY={}, NAME=(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
-  try{ fetch("audio/"+NAME+"/voice.json").then(function(r){return r.ok?r.json():[]}).then(function(a){ (a||[]).forEach(function(it){ MY[it.text]="audio/"+NAME+"/"+it.file; }); if(Object.keys(MY).length){ btn.textContent="🔊 בקול של רוני"; btn.style.display=""; } }).catch(function(){}); }catch(e){}
+  var SUBS={}, MY={}, NAME=(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
+  try{ fetch("audio/"+NAME+"/voice.json").then(function(r){return r.ok?r.json():[]}).then(function(a){ (a||[]).forEach(function(it){ MY[it.text]="audio/"+NAME+"/"+it.file; if(it.say) SUBS[it.text]=it.say; }); if(Object.keys(MY).length){ btn.textContent="🔊 בקול של רוני"; btn.style.display=""; } }).catch(function(){}); }catch(e){}
   var _r=render; window.__rawRender=_r; render=function(){ window.__say=[]; _r(); if(!ON) return; var a=window.__say, k=a.join("|"); if(a.length && k!==last){ var nw=a[a.length-1]; last=k; say(nw); } };
   var _g=go; go=function(i){ if(window.speechSynthesis) speechSynthesis.cancel(); wait=false; last=""; _g(i); };
 })();
