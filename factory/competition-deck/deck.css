@@ -24,7 +24,7 @@ p{font-size:32px;line-height:1.45;margin:0;color:var(--soft)}
 .num.far{border:4px dashed var(--gold);color:var(--gold-ink)}
 .mode-t{color:var(--mode)}.median-t{color:var(--median)}.mean-t{color:var(--mean)}.gold-t{color:var(--gold-ink)}
 .dark .gold-t{color:var(--gold-soft)}
-.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Rubik',Arial,sans-serif;font-weight:700}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Rubik',Arial,sans-serif;font-weight:700;white-space:nowrap}
 .big{font-family:'Rubik',Arial,sans-serif;font-weight:900;font-size:120px;line-height:1;margin:0}
 .lvl{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:24px;border:3px solid var(--ink);border-radius:12px;padding:4px 16px;align-self:flex-start}
 .foot{position:absolute;bottom:64px;right:128px;width:1664px;display:flex;justify-content:space-between;font-size:24px;color:var(--soft)}
