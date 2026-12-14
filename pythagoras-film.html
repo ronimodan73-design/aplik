@@ -20,6 +20,7 @@ video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 #q{display:none;background:var(--card);border-radius:16px;margin-top:10px;padding:clamp(10px,3vw,34px);overflow:auto;flex-direction:column;justify-content:center;gap:clamp(8px,2vw,18px)}
 #q.on{display:flex}
 @media (min-width:760px) and (min-height:520px){#q{position:absolute;inset:0;margin:0;background:rgba(7,9,13,.93)}}
+@media (orientation:landscape) and (max-height:519px){body{padding:4px 8px}h1{display:none}#stage{max-width:calc((100dvh - 62px)*16/9)}#q{position:absolute;inset:0;margin:0;background:rgba(7,9,13,.93);padding:8px 12px;justify-content:flex-start}#qt{font-size:20px}#qh{font-size:15px}.op{font-size:18px;padding:6px 10px;min-height:44px}}
 #stage.asking #wrap{opacity:.45}
 #qh{color:var(--gold);font-weight:800;font-size:clamp(14px,2.6vw,24px);text-align:center}
 #qt{font-weight:800;font-size:clamp(17px,3.6vw,38px);text-align:center;line-height:1.3}
