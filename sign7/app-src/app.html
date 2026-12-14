@@ -96,7 +96,9 @@ function PS(v){return v<0?'('+n(v)+')':'(+'+v+')';}        /* עם סימן מפ
 function sg(){return R()<.5?-1:1;}
 function L(lab,ex){return lab+'<br>'+M(ex);}                /* שורת צמצום: הסבר, ומתחת התרגיל */
 var GO='../go.html?t=sign7', B1='../boards/mul-div-1.html', B2='../boards/mul-div-2.html', B3='../boards/mul-div-3.html';
-var DIRECT=/^#(practice|test)$/.test(location.hash);
+var DIRECT=/^#(jan-)?(practice|test)$/.test(location.hash);
+/* 28.12: כפל, חילוק וסדר פעולות פשוט. חזקות ושורשים רק במבחן 17.1 (#jan-practice / #jan-test) */
+var JAN=/^#jan-/.test(location.hash);
 
 /* ---------- קול (כבוי עד שלוחצים) ---------- */
 var VO=false, heV=null;
@@ -157,7 +159,7 @@ var G={
    ['בדיקה: '+M(PS(r)+' · '+PS(d)+' = '+n(D))+' ✓',[]]]); },
  /* ★ שלושה גורמים וחזקות */
  three:function(){
-  if(R()<.55){ var k=ri(1,3), ng=shuf([0,1,2]).slice(0,k), v=[ri(2,5),ri(2,5),ri(2,5)].map(function(x,i){return ng.indexOf(i)>=0?-x:x;});
+  if(!JAN||R()<.55){ var k=ri(1,3), ng=shuf([0,1,2]).slice(0,k), v=[ri(2,5),ri(2,5),ri(2,5)].map(function(x,i){return ng.indexOf(i)>=0?-x:x;});
    var r1=v[0]*v[1], r=r1*v[2], e=P(v[0])+' · '+P(v[1])+' · '+P(v[2]);
    return mkN('three',Q(e),r,[-r,r1,-r1],[
     ['סופרים מינוסים: '+k+'. '+(k%2?'מספר אי־זוגי של מינוסים: התוצאה שלילית.':'מספר זוגי של מינוסים: התוצאה חיובית.'),[]],
@@ -210,7 +212,12 @@ var G={
    [L('כפל לפני חיסור:','= '+ra+' − '+X(P(p))),[]],
    [L('חיסור של מספר שלילי הוא חיבור:','= '+ra+' + '+(rb*c)+' = '+X(res)),[]]],{bd:B2+'#s=6&t=0'}); },
  /* ★★★ המספר החסר */
- missing:function(){ var t=ri(0,2), T='מה המספר במשבצת?';
+ missing:function(){ var t=JAN?ri(0,2):pick([0,3]), T='מה המספר במשבצת?';
+  if(t===3){ var k=ri(2,9),m=sg()*ri(2,9),x=m*(-k),e='□ : (−'+k+') = '+n(m);
+   return mkN('missing',Q(e,T),x,[-x,m,-m],[
+    [L('חילוק הפוך לכפל. כדי למצוא את המחולק כופלים:','□ = '+P(m)+' · (−'+k+')'),[]],
+    [L(same(m,-k)?'שני מספרים עם אותו סימן: התוצאה חיובית.':'סימנים שונים: התוצאה שלילית.','□ = '+X(n(x))),[]],
+    ['בדיקה: '+M(P(x)+' : (−'+k+') = '+n(m))+' ✓',[]]],{bd:B3+'#s=0&t=0'}); }
   if(t===0){ var k=ri(2,9),x=sg()*ri(2,9),m=x*(-k),e='□ · (−'+k+') = '+n(m);
    return mkN('missing',Q(e,T),x,[-x,k,-k],[
     [L('מה כפול '+M('(−'+k+')')+' נותן '+M(n(m))+'? מחלקים:','□ = '+n(m)+' : (−'+k+')'),[]],
@@ -259,7 +266,7 @@ var G={
    [L('מוסיפים לטמפרטורה של הבוקר:',T0+' + '+P(-h*d)+' = '+X(n(res)+'°')),[]],
    [res<0?'התוצאה שלילית: '+M(n(res)+'°')+' זה מתחת לאפס.':res===0?'בדיוק 0 מעלות: נקודת הקיפאון.':'התוצאה חיובית: עדיין מעל האפס.',[]]],{ex:T0+' + '+h+' · (−'+d+')'},'°'); }
 };
-var SK={mulsign:['חוק הסימנים בכפל',B1+'#s=1&t=0'],divsign:['חוק הסימנים בחילוק',B1+'#s=3&t=0'],three:['שלושה גורמים וחזקות',B1+'#s=4&t=0'],
+var SK={mulsign:['חוק הסימנים בכפל',B1+'#s=1&t=0'],divsign:['חוק הסימנים בחילוק',B1+'#s=3&t=0'],three:[JAN?'שלושה גורמים וחזקות':'שלושה גורמים',B1+'#s=4&t=0'],
  order:['סדר פעולות',B2+'#s=2&t=0'],frac:['קו שבר',B2+'#s=4&t=0'],power:['חזקה בתוך תרגיל',B2+'#s=5&t=0'],
  missing:['המספר החסר',B3+'#s=1&t=0'],line:['טענות על ציר המספרים',B3+'#s=3&t=0'],story:['שאלה מילולית',B3+'#s=6&t=0']};
 var LV={mulsign:1,divsign:1,three:1,order:2,frac:2,power:2,missing:3,line:3,story:3};
@@ -267,8 +274,10 @@ var LV={mulsign:1,divsign:1,three:1,order:2,frac:2,power:2,missing:3,line:3,stor
 /* ---------- סבב ---------- */
 var LIST=[],I=0,CUR=null,TRY=0,RES=[],MODE='';
 function build(mode){ MODE=mode; I=0; RES=[];
-  var ks=mode==='practice'?['mulsign','divsign','three','order','frac','power','missing',pick(['line','story'])]
-                          :[pick(['mulsign','divsign']),'three','order',pick(['frac','power']),'missing','line','story'];
+  var ks=JAN?(mode==='practice'?['mulsign','divsign','three','order','frac','power','missing',pick(['line','story'])]
+                          :[pick(['mulsign','divsign']),'three','order',pick(['frac','power']),'missing','line','story'])
+           :(mode==='practice'?['mulsign','divsign','three','order','frac','missing','line','story']
+                          :[pick(['mulsign','divsign']),'three','order',pick(['order','frac']),'missing','line','story']);
   LIST=ks.map(function(k){ var q=gen(k); q.lv=LV[k]; return q; }); show(); }
 function dots(){ return '<div class="dots">'+LIST.map(function(q,i){ return '<i class="'+(i<I?(RES[i]?'d':'w'):i===I?'c':'')+'"></i>'; }).join('')+'</div>'; }
 function show(){ hush(); CUR=LIST[I]; TRY=0; var q=CUR;
@@ -313,7 +322,7 @@ function home(){ hush(); $('#view').innerHTML='<div class="card home"><p class="
   $('#h1').onclick=function(){ build('practice'); }; $('#h2').onclick=function(){ build('test'); }; }
 function gen(k){ for(var t=0;t<50;t++){ var q=G[k](); if(q&&q.ans>=0&&q.opts.length===(q.one?3:4)) return q; } return q; }
 window.__GEN=G; window.__SK=SK; window.__heb=mh;
-if(location.hash==='#practice') build('practice'); else if(location.hash==='#test') build('test'); else home();
+if(/practice$/.test(location.hash)) build('practice'); else if(/test$/.test(location.hash)) build('test'); else home();
 })();
 </script>
 </body>
