@@ -122,7 +122,7 @@ var VO=false, heV=null;
 function pv(){ if(!window.speechSynthesis) return; var v=speechSynthesis.getVoices().filter(function(x){return /^(he|iw)/i.test(x.lang);}); heV=v[0]||null; }
 if(window.speechSynthesis){ pv(); speechSynthesis.onvoiceschanged=pv; }
 function mh(s){ return s.replace(/□/g,' משבצת ').replace(/:/g,' חלקי ').replace(/·/g,' כפול '); }
-function heb(s){ return mh(s.replace(/:(?=\s*[(\d□])/g,' חלקי ').replace(/:/g,'. ')).replace(/−/g,' מינוס ').replace(/\+/g,' פלוס ').replace(/=/g,' שווה ').replace(/₪/g,' שקלים ').replace(/%/g,' אחוז ').replace(/ס״מ/g,'סנטימטר').replace(/[✓✗()"👀⬅👆⚠🎉👏🏆]/g,' ').replace(/\s+/g,' '); }
+function heb(s){ return s.replace(/:/g,'. ').replace(/□/g,' משבצת ').replace(/·/g,' ').replace(/−/g,' מינוס ').replace(/\+/g,' פלוס ').replace(/=/g,' שווה ').replace(/₪/g,' שקלים ').replace(/%/g,' אחוז ').replace(/ס״מ/g,'סנטימטר').replace(/[✓✗★↗()"👀⬅👆⚠🎉👏🏆]/g,' ').replace(/\s+/g,' '); }
 function speakText(h){ var d=document.createElement('div'); d.innerHTML=h;
   Array.prototype.forEach.call(d.querySelectorAll('.fr'),function(f){ var c=f.children; f.textContent=' '+c[0].textContent+' חלקי '+c[1].textContent+' '; });
   Array.prototype.forEach.call(d.querySelectorAll('.m'),function(m){ m.textContent=' '+mh(m.textContent)+' '; });
@@ -178,7 +178,7 @@ var PH=[
 function lead(c,n,ask){ return 'לפניכם '+c.p(n)+'.<br><b>'+ask+'</b>'; }
 var TB=[
  {lab:'אחים ואחיות',q:'שאלנו תלמידים כמה אחים ואחיות יש להם. התשובות בטבלה.',rel:function(v){return 'לאיזה אחוז מהתלמידים יש בדיוק '+v+' אחים ואחיות?';},claim:function(k){return 'כי '+k+' תלמידים ענו כך.';},N:[20,25,40,50]},
- {lab:'שערים במשחק',q:'בטבלה: כמה שערים הבקיעה הקבוצה של נבו במשחקים של העונה.',rel:function(v){return 'באיזה אחוז מהמשחקים הקבוצה הבקיעה בדיוק '+v+' שערים?';},claim:function(k){return 'כי היו '+k+' משחקים כאלה.';},N:[20,25]}];
+ {lab:'שערים במשחק',q:'הטבלה מראה כמה שערים הבקיעה הקבוצה של נבו בכל משחק בעונה.',rel:function(v){return 'באיזה אחוז מהמשחקים הקבוצה הבקיעה בדיוק '+v+' שערים?';},claim:function(k){return 'כי היו '+k+' משחקים כאלה.';},N:[20,25]}];
 /* טבלה עם שכיח יחיד: עמודה j, שכיחות k */
 function modeTable(){ for(var g=0;g<500;g++){ var c=[ri(1,9),ri(1,9),ri(1,9),ri(1,9),ri(1,9)], k=Math.max.apply(null,c), j=c.indexOf(k);
   if(c.filter(function(x){return x===k;}).length>1||k===j||j===4) continue;
@@ -213,10 +213,10 @@ var G={
    {b:'הנקודות של נבו ב־5 משחקים במחשב',lo:3,hi:20,z:'במשחק השישי נבו קיבל 0 נקודות.',big:function(E){return 'במשחק השישי נבו קיבל '+E+' נקודות, שיא חדש!';},E:function(){return ri(80,99);}},
    {b:'דמי הכיס של 5 חברים לשבוע, בשקלים',lo:10,hi:40,z:'לחבורה הצטרף חבר שלא מקבל דמי כיס: 0 ₪.',big:function(E){return 'לחבורה הצטרף חבר שמקבל '+E+' ₪ לשבוע.';},E:function(){return 10*ri(15,30);}}]);
   var s=rdist(5,C.lo,C.hi),zero=R()<.5,x=zero?0:C.E(),a=zero?s[1]:s[2],b=zero?s[2]:s[3],nm=(a+b)/2,nmean=(sum(s)+x)/6,v=s.concat([x]);
-  if(zero&&s[0]===0) continue;
+  if(zero&&s[0]===0) continue; if(Math.abs(nm-s[2])>2) continue;
   return mkN('med_add','לפניכם '+C.b+'.<br>'+(zero?C.z:C.big(x))+'<br><b>מהו החציון עכשיו?</b>',nm,[s[2],zero?a:b,good(nmean)?nmean:a+b],[
    ['מוסיפים את '+M(x)+' ומסדרים מחדש. עכשיו יש 6 נתונים.',{hide:[],sort:true,nw:5}],
-   ['6 זה מספר זוגי. באמצע יש שני נתונים: '+M(a)+' ו־'+M(b)+'.',{out:outs(6),mid:[2,3]}],
+   ['זה מספר זוגי, ולכן באמצע יש שני נתונים: '+M(a)+' ו־'+M(b)+'.',{out:outs(6),mid:[2,3]}],
    [L('החציון החדש:','('+a+' + '+b+') : 2 = '+X(fm(nm))),{}],
    ['החציון זז רק קצת: לפני הוא היה '+M(s[2])+'. ערך קיצוני כמעט לא מזיז את החציון.',{}]],{vis:{t:'ch',v:v,s0:{hide:[5]}},data:v,kind:'median'}); } },
  /* ★★★ אחורה: מהחציון לנתון החסר */
@@ -230,7 +230,7 @@ var G={
  /* ★★★ איזה מספר לא יכול להיות החציון? */
  med_not:function(){ var a=ri(2,6),b=a+ri(8,14),n,x,st,q,ins=shuf((function(){var p=[];for(var t=a+1;t<b;t++)p.push(t);return p;})()).slice(0,3);
   if(R()<.5){ n=pick([5,7]); x=R()<.5?b+ri(1,5):a-ri(1,a);
-   q='נבו שיחק '+n+' משחקים במחשב. הכי מעט נקודות היו לו '+a+', והכי הרבה '+b+'.<br><b>איזה מספר לא יכול להיות החציון?</b>';
+   q='נבו שיחק '+n+' משחקים במחשב. במשחק הכי חלש הוא קיבל '+a+' נקודות, ובמשחק הכי טוב '+b+'.<br><b>איזה מספר לא יכול להיות החציון?</b>';
    st=[['החציון הוא הנתון שבאמצע, אחרי שמסדרים מהקטן לגדול.',{}],
     ['לכן החציון תמיד בין הקטן ביותר ('+a+') לגדול ביותר ('+b+').',{}],
     ['המספר '+X(x)+(x>b?' גדול מ־'+b:' קטן מ־'+a)+', ולכן הוא לא יכול להיות החציון.',{}]]; }
@@ -263,7 +263,7 @@ var G={
   var p=c*100/N,rest=N-c,cnt=[0,0,0,0,0]; cnt[val]=c; var oth=[0,1,2,3,4].filter(function(i){return i!==val;});
   oth.forEach(function(i){ cnt[i]=1; }); rest-=4; if(rest<0) continue; while(rest>0){ cnt[pick(oth)]++; rest--; }
   if(Math.max.apply(null,cnt)>18) continue;
-  var gc=(function f(x,y){return y?f(y,x%y):x;})(c,N), w=c*100%(N-c)?null:c*100/(N-c);
+  var gc=(function f(x,y){return y?f(y,x%y):x;})(c,N), w=c*100%(N-c)||2*c>N?null:c*100/(N-c);
   return mkN('rel',T.q+'<br><b>'+T.rel(val)+'</b>',p,[c,100-p,w,p*2<=100?p*2:p+10],[
    ['מחברים את כל השורה "כמה פעמים": '+M(cnt.join(' + ')+' = '+X(N))+'.',{tot:true}],
    [L('בעמודה של '+val+': '+c+' מתוך '+N+'.',fr(c,N)+(gc>1?' = '+fr(c/gc,N/gc):'')),{col:val}],
@@ -281,7 +281,7 @@ var G={
    {q:function(p,k){return 'נבו ניצח ב־'+p+'% מהמשחקים שלו. אלה '+k+' משחקים.<br><b>כמה משחקים הוא שיחק בסך הכול?</b>';},u:'משחקים'}]);
   var p=pick([10,20,25,50]),d=100/p,k=ri(Math.max(2,Math.ceil(20/d)),Math.floor(40/d)),N=k*d;
   return mkN('mode_rev',C.q(p,k),N,[k*p,100-p,k+p,2*N],[
-   [L(p+'% זה חלק אחד מתוך '+d+' חלקים שווים:',fr(p,100)+' = '+fr(1,d)),{}],
+   [L('מתחילים מהאחוז: '+p+'% זה חלק אחד מתוך '+d+' חלקים שווים:',fr(p,100)+' = '+fr(1,d)),{}],
    ['בכל חלק יש '+k+' '+C.u+'. יש '+d+' חלקים: '+M(k+' · '+d+' = '+X(N))+'.',{}],
    ['בדיקה: '+M(fr(k,N)+' = '+fr(1,d)+' = '+p+'%')+' ✓',{}]],{pk:[p,k],kind:'N'}); } },
  /* ★★★ שני שכיחים, או אין שכיח */
@@ -292,7 +292,7 @@ var G={
    ok='יש שני שכיחים: '+a+' ו־'+b+'.'; o2='השכיח הוא '+a+' בלבד.'; o3='אין שכיח, כי יש תיקו.';
    st=[['סופרים כמה פעמים מופיע כל ערך.',{sort:true}],
     ['גם '+M(a)+' וגם '+M(b)+' מופיעים '+times(k)+', יותר מכל השאר.',{eq:[a,b]}],
-    ['לכן יש שני שכיחים: '+X(a)+' ו־'+X(b)+'. אפשר שיהיו שני שכיחים.',{}]]; }
+    ['לכן יש שני שכיחים: '+X(a)+' ו־'+X(b)+'. זה מותר: לפעמים יש שני שכיחים.',{}]]; }
   else { var n2=ri(5,7); list=shuf(rdist(n2,c.lo,c.hi)); var mx=Math.max.apply(null,list); if(list.indexOf(1)>=0) continue;
    ok='אין שכיח: כל ערך מופיע פעם אחת.'; o2='השכיח הוא '+mx+', כי הוא הגדול ביותר.'; o3='השכיח הוא 1, כי כל ערך מופיע פעם אחת.';
    st=[['סופרים כמה פעמים מופיע כל ערך.',{sort:true}],
@@ -322,7 +322,7 @@ var G={
    {b:'דמי הכיס של 5 חברים לשבוע, בשקלים',lo:10,hi:40,big:function(E){return 'לחבורה הצטרף חבר שמקבל '+E+' ₪ לשבוע.';},E:function(){return 10*ri(15,30);}}]);
   var s=rdist(5,C.lo,C.hi),S=sum(s),E=C.E(); if(S%5||(S+E)%3) continue;
   var A=S/5,m=s[2],A2=(S+E)/6,m2=(s[2]+s[3])/2,v=s.concat([E]);
-  var ok='הממוצע משתנה יותר.';
+  if(m2-m>2) continue; var ok='הממוצע משתנה יותר.';
   return mk('diff_ext','לפניכם '+C.b+'.<br>'+C.big(E)+'<br><b>מה משתנה יותר: הממוצע או החציון?</b>',[ok,'החציון משתנה יותר.','שניהם משתנים באותה מידה.'],ok,[
    ['לפני: הממוצע '+M(A)+' והחציון '+M(m)+'.',{mid:[2]}],
    ['אחרי: הממוצע '+M((S+E)+' : 6 = '+fm(A2))+', והחציון '+M(fm(m2))+'.',{hide:[],sort:true,nw:5,mid:[2,3]}],
@@ -334,17 +334,17 @@ var G={
   var u=money?' ₪':' נקודות', ok='החציון, '+m+u+': רוב הנתונים קרובים אליו.';
   var q=money?'לפניכם דמי הכיס של '+n+' חברים לשבוע, בשקלים. אחד מהם מקבל הרבה מאוד.<br><b>איזה מספר מתאר טוב יותר כמה מקבל חבר רגיל בחבורה?</b>'
    :'לפניכם הנקודות של נבו ב־'+n+' משחקים במחשב. במשחק אחד הוא קיבל הרבה מאוד.<br><b>איזה מספר מתאר טוב יותר משחק רגיל של נבו?</b>';
-  return mk('diff_typ',q,[ok,'הממוצע, '+A+u+': הוא מחשב את כולם.','הערך הגדול ביותר, '+E+u+': הוא בולט.'],ok,[
+  return mk('diff_typ',q,[ok,'הממוצע, '+A+u+': הוא לוקח בחשבון את כולם.','הערך הגדול ביותר, '+E+u+': הוא בולט.'],ok,[
    ['מסדרים: החציון הוא '+X(m)+'.',{sort:true,mid:[k]}],
    ['הממוצע: '+M(S+' : '+n+' = '+A)+'. הוא גדול מכל הנתונים, חוץ מאחד!',{}],
    ['הערך '+M(E)+' מושך את הממוצע למעלה. לכן החציון מתאר טוב יותר '+(money?'חבר רגיל':'משחק רגיל')+'.',{}]],{one:true,vis:{t:'ch',v:v},data:v,kind:'typ'}); } },
  /* ★★★ השכר בישראל: למה הממוצע גבוה מהחציון? */
  diff_sal:function(){ var ok='מעט משכורות גבוהות מאוד מושכות את הממוצע למעלה.';
-  return mk('diff_sal','השכר הממוצע במשק בישראל הוא '+M('15,098 ₪')+'. אבל השכר החציוני, השכר שבאמצע, הוא רק '+M('10,586 ₪')+'.<br><b>למה הממוצע גבוה יותר?</b>',
+  return mk('diff_sal','לפי ביטוח לאומי (2025), השכר הממוצע בישראל הוא '+M('15,098 ₪')+'. אבל השכר החציוני, השכר שבאמצע, הוא רק '+M('10,586 ₪')+'.<br><b>למה הממוצע גבוה יותר?</b>',
    [ok,'רוב העובדים מרוויחים יותר מ־'+M('15,098 ₪')+'.','החציון תמיד קטן מהממוצע.'],ok,[
    ['הממוצע: מחברים את כל המשכורות ומחלקים במספר העובדים.',{}],
    ['מעט אנשים מרוויחים מאות אלפי ₪ בחודש. הם מגדילים מאוד את הסכום, וכך הממוצע עולה.',{}],
-   ['החציון רק בודק מי באמצע, ולכן הוא לא זז. חצי מהעובדים מרוויחים פחות מ־'+M('10,586 ₪')+'.',{}]],{one:true,kind:'sal'}); },
+   ['החציון רק בודק מי באמצע, ולכן המשכורות הגבוהות לא מזיזות אותו. חצי מהעובדים מרוויחים פחות מ־'+M('10,586 ₪')+'.',{}]],{one:true,kind:'sal'}); },
  /* ★★★ בונים רשימה לפי ממוצע וחציון */
  diff_build:function(){
   function li(md,mn){ for(var t=0;t<300;t++){ var x0=ri(1,md-2),x1=ri(x0+1,md-1),x3=ri(md+1,md+6),x4=5*mn-x0-x1-md-x3; if(x4>x3&&x4<=25) return [x0,x1,md,x3,x4]; } return null; }
@@ -352,18 +352,18 @@ var G={
    var d2=ok.slice(); d2[4]+=ri(1,4); var L4=[ok,d1,d2,d3].map(function(a){return a.join(', ');});
    if(L4.filter(function(s,i){return L4.indexOf(s)===i;}).length<4) continue;
    var f=function(s){return M(s);};
-   return mk('diff_build','נועה מחפשת 5 תוצאות במשחק, שהממוצע שלהן '+A+' והחציון שלהן '+m+'.<br><b>איזו רשימה מתאימה?</b>',L4.map(f),f(L4[0]),[
+   return mk('diff_build','לנועה יש 5 תוצאות במשחק. הממוצע שלהן '+A+' והחציון שלהן '+m+'.<br><b>איזו רשימה יכולה להיות התוצאות של נועה?</b>',L4.map(f),f(L4[0]),[
     ['החציון: בכל רשימה בודקים את המספר האמצעי. הוא צריך להיות '+M(m)+'.',{}],
     ['הממוצע '+A+' פירושו שהסכום הוא '+M('5 · '+A+' = '+(5*A))+'.',{}],
     ['רק ברשימה '+M(X(L4[0]))+' גם האמצעי '+m+' וגם הסכום '+(5*A)+'.',{}]],{ls:true,tg:[A,m],kind:'build'}); } }
 };
 var SK={
- med_odd:['החציון: הנתון שבאמצע',B_MED+'#s=1&t=0'], med_uns:['מסדרים לפני החציון',B_MED+'#s=2&t=0'], med_even:['חציון כשיש מספר זוגי',B_MED+'#s=3&t=0'],
+ med_odd:['החציון: הנתון שבאמצע',B_MED+'#s=1&t=0'], med_uns:['מסדרים לפני החציון',B_MED+'#s=2&t=0'], med_even:['חציון כשמספר הנתונים זוגי',B_MED+'#s=3&t=0'],
  med_add:['מוסיפים נתון: מה קורה לחציון',B_MED+'#s=5&t=0'], med_rev:['אחורה: מהחציון לנתון',B_MED+'#s=6&t=0'], med_not:['איפה החציון יכול להיות',B_MED+'#s=7&t=0'],
  mode_list:['מוצאים את השכיח',B_FRQ+'#s=1&t=0'], mode_tab:['שכיח מטבלה',B_FRQ+'#s=2&t=0'], rel:['שכיחות יחסית',B_FRQ+'#s=3&t=0'],
  mode_trap:['השכיח הוא הערך',B_FRQ+'#s=2&t=0'], mode_rev:['אחורה: מהאחוז לכל הקבוצה',B_FRQ+'#s=6&t=0'], mode_two:['שני שכיחים או אין שכיח',B_FRQ+'#s=7&t=0'],
  diff_mean:['מחשבים ממוצע',B_MEAN+'#s=2&t=0'], diff_cmp:['ממוצע מול חציון',B_MED+'#s=0&t=0'], diff_ext:['ערך קיצוני מושך את הממוצע',B_MEAN+'#s=6&t=0'],
- diff_typ:['מה מתאר ילד רגיל',B_MEAN+'#s=7&t=0'], diff_sal:['השכר בישראל: ממוצע וחציון',B_MEAN+'#s=8&t=0'], diff_build:['בונים נתונים לפי ממוצע וחציון',B_MEAN+'#s=5&t=0']};
+ diff_typ:['מה מתאר מקרה רגיל',B_MEAN+'#s=7&t=0'], diff_sal:['השכר בישראל: ממוצע וחציון',B_MEAN+'#s=8&t=0'], diff_build:['בונים נתונים לפי ממוצע וחציון',B_MEAN+'#s=5&t=0']};
 var TP={
  median:{ic:'🎯',name:'חציון',go:'med',L:[['med_odd','med_uns'],['med_even','med_add'],['med_rev','med_not']]},
  mode:{ic:'🔁',name:'שכיח ושכיחות יחסית',go:'mode',L:[['mode_list','mode_tab'],['rel','mode_trap'],['mode_rev','mode_two']]},
