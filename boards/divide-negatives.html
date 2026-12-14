@@ -434,7 +434,7 @@ const STEPS = [
  note:"",
  draw(t){ const X1=nline(810,200,36,-21,1,pop(t,.1),5);
    M(480,62,[["(−20)",NEG],[" : ",INK],["4",MUL],[" = ",INK],t>=5?["−5",OK]:["?",XC]],40,{opacity:pop(t,.2)});
-   [[0,-5,1],[-5,-10,1.9],[-10,-15,2.8],[-15,-20,3.7]].forEach(([a,b,t0],k)=>{ hop(X1,200,a,b,t,t0,NEG,"− 5"); if(t>=t0+.9) HC((X1(a)+X1(b))/2,268,""+(k+1),{"font-size":24,"font-weight":700,fill:MUL,opacity:pop(t,t0+.9)}); });
+   [[0,-5,1],[-5,-10,1.9],[-10,-15,2.8],[-15,-20,3.7]].forEach(([a,b,t0],k)=>{ hop(X1,200,a,b,t,t0,NEG,"− 5"); if(t>=t0+.9) HC((X1(a)+X1(b))/2,172,""+(k+1),{"font-size":24,"font-weight":700,fill:MUL,opacity:pop(t,t0+.9)}); });
    ball(X1,200,t,[[0,0],[1,-5],[1.9,-10],[2.8,-15],[3.7,-20]],NEG);
    if(t>=8){ const X2=nline(810,420,36,-21,1,pop(t,8),6);
      M(480,300,[["(−18)",NEG],[" : ",INK],["(−6)",NEG],[" = ",INK],t>=12.5?["3",OK]:["?",XC]],40,{opacity:pop(t,8)});
