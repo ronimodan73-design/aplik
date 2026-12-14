@@ -8,7 +8,8 @@ if _r.returncode: raise SystemExit("טקסט ארוך מדי במסך. קצרו 
 import base64, glob, pathlib, re
 H = pathlib.Path(__file__).resolve().parent
 R = H.parent
-EXPIRE = '''<script id="roni-expire">(function(){var E="2027-03-13";try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(new Date()<=new Date(E+"T23:59:59"))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";document.documentElement.style.visibility="visible";});})();</script>'''
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'tools'))
+import add_expiry  # נעילה אחרי 3 חודשים: שומרת על התאריך של הדף שכבר פורסם (כלל של רוני)
 
 
 def open_sans_b64():
@@ -28,7 +29,7 @@ logo = 'data:image/png;base64,' + base64.b64encode((R / 'exams/factory/logo_s.pn
 for f in sorted((H / 'src').glob('*.html')):
     s = f.read_text()
     s = s.replace('<!--EXPIRE-->', '')
-    s = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + EXPIRE, s, count=1, flags=re.I)
+    s = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + add_expiry.tag_for(H / f.name), s, count=1, flags=re.I)
     s = s.replace('/*EXPLAIN*/', (H / 'explain/explain.js').read_text().replace('</script', '<\\/script'))
     s = s.replace('/*LAB*/', (H / 'lab/lab.js').read_text().replace('</script', '<\\/script'))
     s = s.replace('<!--FONTS-->', '<style>' + font + '</style>').replace('/*LOGO*/', logo)

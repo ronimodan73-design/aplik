@@ -4,7 +4,9 @@ import pathlib,re
 H=pathlib.Path(__file__).resolve().parent; R=H.parent
 fonts=(R/'apps/factory/fonts.css').read_text()
 chars=(H/'src/chars.js').read_text()
-EXPIRE='''<script id="roni-expire">(function(){var E="2027-03-13";try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(new Date()<=new Date(E+"T23:59:59"))return;document.documentElement.style.visibility="hidden";document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";document.documentElement.style.visibility="visible";});})();</script>'''
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'tools'))
+import add_expiry
+EXPIRE=add_expiry.snippet('2027-03-13').rstrip()
 for f in sorted((H/'src').glob('*.html')):
     s=f.read_text()
     import re as _re

@@ -5,6 +5,7 @@
 פלט: share/competition/<נושא>.html בשורש aplik, כלומר קישור קבוע ב־GitHub Pages.
 בדף: חיצים / הקשה / החלקה לדפדוף, לחיצה חושפת שלב, מסך מלא, הדפסה או שמירה כ־PDF.
 """
+from pathlib import Path
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -89,5 +90,9 @@ if __name__ == '__main__':
     narr = open(np, encoding='utf-8').read() if os.path.isfile(np) else '{}'
     json.loads(narr)
     audio = open(os.path.join(HERE, 'voice_music.js'), encoding='utf-8').read()
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import add_expiry  # נעילה אחרי 3 חודשים (כלל של רוני). בנייה מחדש שומרת על התאריך הקיים
+    _until = add_expiry.until_for(path)
     open(path, 'w', encoding='utf-8').write(PAGE.format(title=deck['title'], css=css, slides=slides, narr=narr.replace('</', '<\\/'), audio=audio.replace('</', '<\\/'), lab=open(os.path.join(ROOT, 'mean2', 'lab', 'lab.js'), encoding='utf-8').read().replace('</', '<\\/')))
+    add_expiry.stamp(Path(path), _until, True)
     print('https://ronimodan73-design.github.io/aplik/share/competition/' + name + '.html')
