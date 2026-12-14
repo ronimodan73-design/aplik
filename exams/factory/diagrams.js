@@ -8,6 +8,7 @@
        L = ['line',X,Y] | ['ray',P,Q,R,deg] (מ־P, מתחיל בכיוון PQ ומסתובב לעבר PR; deg='bis' = חצי הזווית) | ['perp',P,X,Y]
    ar  מלבן על משבצות שמחולק לשניים: {t:'ar', h:4, w:[5,2]}
    cw  תשבץ מספרים: {t:'cw', c:[['-3','×','6','=','□'], ...]}
+   tb  טבלה (מותר כיתוב בעברית): {t:'tb', r:[['x','1','2','3'],['y','5','□','15']]} – העמודה הראשונה כותרת, □ = תא ריק להשלמה
    multi  כמה שרטוטים זה לצד זה, עם א׳ ב׳ ג׳ ד׳ מתחתם: {t:'multi', items:[...]} */
 const INK='#1f2433',ACC='#1a4d45',GRID='#cfd8d6',MINUS='−';
 const fmtN=v=>String(Math.round(v*100)/100).replace('-',MINUS);
@@ -19,6 +20,7 @@ function D(d){
   if(!d)return '';
   if(d.t==='multi')return '<div class="fig multi">'+d.items.map((it,i)=>'<div><div>'+D1(it)+'</div><span>'+'אבגדהו'[i]+'.</span></div>').join('')+'</div>';
   if(d.t==='cw')return '<div class="fig">'+cw(d)+'</div>';
+  if(d.t==='tb')return '<div class="fig">'+tb(d)+'</div>';
   return '<div class="fig">'+D1(d)+'</div>';
 }
 function D1(d){return {pl:plane,nl:numline,g:geo,ar:area}[d.t](d)}
@@ -115,3 +117,5 @@ function area(d){const c=11,W=(d.w[0]+d.w[1])*c+20,H=d.h*c+20;let s='';
 
 // ---------- תשבץ מספרים ----------
 function cw(d){return '<table class="cw" dir="ltr">'+d.c.map(r=>'<tr>'+r.map(v=>{const op=/^[×:=+]$/.test(v),bl=v==='',box=/^-?\d|□/.test(v);return'<td class="'+(op?'op':bl?'bl':'nb')+'">'+(v==='□'?'':esc(v.replace('-',MINUS)))+'</td>'}).join('')+'</tr>').join('')+'</table>'}
+
+function tb(d){return '<table class="tb" dir="rtl">'+d.r.map(r=>'<tr>'+r.map((v,j)=>{const c=j?'td':'th';return '<'+c+'>'+(v==='□'?'':esc(String(v).replace(/^-/,MINUS)))+'</'+c+'>'}).join('')+'</tr>').join('')+'</table>'}
