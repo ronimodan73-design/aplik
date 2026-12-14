@@ -141,7 +141,7 @@ function shk(v){ return M(n(v)+' ₪'); }
 var G={
  A:function(){ var s=stand(); return mk('vertex',story(s)+'<br>באיזה מחיר נכנס <b>הכי הרבה</b> כסף?', opts(shk(s.h),[shk(s.h+1),shk(s.h-1),shk(s.Z)]), shk(s.h),
    [['מחפשים את הנקודה הכי גבוהה בקשת. זה הקודקוד.',[{t:'pt',x:s.h}]],['יורדים ממנה ישר למטה, אל ציר המחיר.',[{t:'v',x:s.h,y1:s.Y}]],['המחיר: '+shk(s.h)+'. שם נכנסים '+shk(s.Y)+'.',[{t:'lab',x:s.h,y:s.Y,s:'('+s.h+', '+s.Y+')'}]]],{g:s.sp}); },
- B:function(){ var s=stand(); return mk('vertex',story(s)+'<br>כמה כסף נכנס לקופה <b>לכל היותר</b>?', opts(shk(s.Y),[shk(s.f(s.h-1)),shk(s.h),shk(s.Z)]), shk(s.Y),
+ B:function(){ var s=stand(), hv=s.Y/2, d1=(hv===Math.round(hv)&&hv!==s.h&&hv!==s.Z)?hv:s.Y+s.sp.ys; return mk('vertex',story(s)+'<br>הכלל: '+M('y = x · ('+s.N+' − '+s.k+'x)')+'<br>כמה כסף נכנס לקופה <b>לכל היותר</b>?', opts(shk(s.Y),[shk(d1),shk(s.h),shk(s.Z)]), shk(s.Y),
    [['מחפשים את הנקודה הכי גבוהה: הקודקוד.',[{t:'pt',x:s.h}]],['הולכים ממנה ישר שמאלה, אל ציר הכסף.',[{t:'h',y:s.Y,xb:s.h}]],['לכל היותר נכנסים '+shk(s.Y)+'.',[]]],{g:s.sp}); },
  C:function(){ var s=stand(); return mk('zeros',story(s)+'<br>באיזה מחיר <b>אף אחד</b> לא קונה, והקופה ריקה?', opts(shk(s.Z),[shk(s.h),shk(s.Z-2),shk(s.Y)]), shk(s.Z),
    [['קופה ריקה: הכסף הוא 0. מחפשים איפה הקשת פוגשת את ציר המחיר.',[{t:'pt',x:0,c:'#d93025'},{t:'pt',x:s.Z,c:'#d93025'}]],['ב־'+shk(0)+' זה בחינם. אנחנו מחפשים את הנקודה השנייה.',[]],['במחיר '+shk(s.Z)+' אף אחד לא קונה: '+M(s.N+' − '+s.k+' · '+s.Z+' = 0')+'.',[]]],{g:s.sp}); },
@@ -152,7 +152,7 @@ var G={
    [['קודם: כמה ילדים קונים? '+M(s.N+' − '+s.k+' · '+a+' = '+b),[]],['כסף = מחיר כפול מספר הקונים.',[]],[M(a+' · '+b+' = '+y)+'. בקופה '+shk(y)+'.',[]]]); },
  F:function(){ var s=stand(), d; do{ d=ri(1,s.h-1); }while(2*d===s.h); var p=s.h-d,q=s.h+d,y=s.f(p);
    return mk('axis','בדוכן '+s.it+' נכנס אותו סכום, '+shk(y)+', במחיר '+shk(p)+' וגם במחיר '+shk(q)+'.<br>מה <b>ציר הסימטריה</b>?', opts(M('x = '+s.h),[M('y = '+y),M('x = '+(q-p)),M('x = '+(p+q))]), M('x = '+s.h),
-   [['שתי נקודות באותו גובה. ציר הסימטריה בדיוק באמצע ביניהן.',[{t:'pt',x:p},{t:'pt',x:q},{t:'h',y:y,xa:p,xb:q}]],['האמצע: '+M('('+p+' + '+q+') : 2 = '+s.h)+'.',[{t:'v',x:s.h,y1:s.Y,c:'#0f9d58'}]],['הציר הוא קו עומד: '+M('x = '+s.h)+'. לא '+M('y = '+y)+'.',[{t:'lab',x:s.h,y:s.Y*.45,s:'x = '+s.h,c:'#0f9d58'}]]],{g:s.sp}); },
+   [['שתי נקודות באותו גובה. ציר הסימטריה בדיוק באמצע ביניהן.',[{t:'pt',x:p},{t:'pt',x:q},{t:'h',y:y,xa:p,xb:q}]],['האמצע: '+M('('+p+' + '+q+') : 2 = '+s.h)+'.',[{t:'v',x:s.h,y1:s.Y,c:'#0f9d58'}]],['הציר הוא קו אנכי: '+M('x = '+s.h)+'. לא '+M('y = '+y)+'.',[{t:'lab',x:s.h,y:s.Y*.45,s:'x = '+s.h,c:'#0f9d58'}]]],{g:s.sp}); },
  G:function(){ var m=pick([1,3]); var xs=[-3,-2,-1,0,1,2,3]; return mk('sq','בטבלה הכלל '+M('y = x²')+'. מה חסר במקום סימן השאלה?', opts(M(String(m*m)),[M(n(-m*m)),M(String(2*m)),M(n(-2*m))]), M(String(m*m)),
    [[M('('+n(-m)+')² = ('+n(-m)+') · ('+n(-m)+')'),[]],['מינוס כפול מינוס זה פלוס: '+M(String(m*m))+'.',[]],['רואים בטבלה: כמו ב־'+M('x = '+m)+'. הטבלה סימטרית, כמו הפרבולה.',[]]],{table:{xs:xs,miss:-m}}); },
  H:function(){ var s=stand(), a=ri(1,s.h-1), b=s.Z-a, y=s.f(a);
@@ -163,9 +163,9 @@ var G={
    [['ציר הסימטריה עובר בדיוק באמצע בין שתי נקודות החיתוך.',[{t:'pt',x:p,y:0,c:'#d93025'},{t:'pt',x:q,y:0,c:'#d93025'}]],['האמצע: '+M('('+n(p)+' + '+n(q)+') : 2 = '+n(m))+'.',[{t:'v',x:m,y1:amp,c:'#0f9d58'}]],['לכן הציר הוא '+M('x = '+n(m))+'.',[]]],{g:{f:f,x0:p-1,x1:q+1,ys:ys,ymin:-ys*Math.ceil((1+2*d)/ys),ymax:ys*Math.ceil(amp/ys)}}); },
  J:function(){ var a=pick([-3,-2,-1,1,2,3]), b=pick([2,4,6,8])*(R()<.5?1:-1), up=a>0;
    var ex='y = '+(a===1?'':a===-1?'−':n(a))+'x² '+(b>0?'+ ':'− ')+Math.abs(b)+'x';
-   var MX='מקסימום: פונה למטה ⌒', MN='מינימום: פונה למעלה ⌣';
+   var MX='מקסימום: פונה למטה', MN='מינימום: פונה למעלה';
    return mk('dir','לפרבולה '+M(ex)+' יש מקסימום או מינימום?', [MX,MN,'אי אפשר לדעת בלי גרף'], up?MN:MX,
-   [['מסתכלים רק על המספר שלפני '+M('x²')+': '+M(a===1?'1':a===-1?'−1':n(a))+'.',[]],[(up?'המספר חיובי. ':'המספר שלילי. ')+'הפרבולה פונה '+(up?'למעלה ⌣':'למטה ⌒')+'.',[]],[up?'הנקודה הכי נמוכה היא הקודקוד: יש מינימום.':'הנקודה הכי גבוהה היא הקודקוד: יש מקסימום.',[]]],{one:true}); }
+   [['מסתכלים רק על המספר שלפני '+M('x²')+': '+M(a===1?'1':a===-1?'−1':n(a))+'.',[]],[(up?'המספר חיובי. ':'המספר שלילי. ')+'הפרבולה פונה '+(up?'למעלה':'למטה')+'.',[]],[up?'הנקודה הכי נמוכה היא הקודקוד: יש מינימום.':'הנקודה הכי גבוהה היא הקודקוד: יש מקסימום.',[]]],{one:true}); }
 };
 var SK={vertex:['הקודקוד: הנקודה הכי גבוהה',3],zeros:['נקודות החיתוך עם ציר x',5],calc:['חישוב לפי הכלל',1],axis:['ציר הסימטריה',4],rev:['שאלה הפוכה: שתי תשובות',7],dir:['מקסימום או מינימום',6],sq:['ריבוע של מספר שלילי',6]};
 
@@ -200,10 +200,10 @@ function showMe(){ var q=CUR; hush(); $('#showme').classList.remove('show'); $('
       if(k===q.show.length-1){ var c=document.querySelectorAll('.opt')[q.ans]; if(c) c.classList.add('ok'); next(); } p.scrollIntoView({block:'nearest',behavior:'smooth'}); },300+k*1700); }); }
 function next(){ var last=I===LIST.length-1; $('#act').innerHTML='<button class="big go" id="nx" type="button">'+(last?'לסיכום ⬅':'הבא ⬅')+'</button>'; $('#nx').onclick=function(){ if(last) end(); else { I++; show(); } }; }
 function end(){ hush(); var ok=RES.filter(Boolean).length, tot=LIST.length, h='';
-  if(MODE==='practice'){ h='<div class="card end"><h2>'+(ok>=4?'כל הכבוד! 🎉':'סיימתם את התרגול 👏')+'</h2><div class="sc">'+ok+' / '+tot+'</div><p>'+(ok>=4?'אתם מוכנים לבחני את עצמך.':'מה שעוד קשה, נראה שוב ב"בחני את עצמך", עם "הראה לי".')+'</p></div>';
-    $('#act').innerHTML=DIRECT?'<a class="big go" href="'+GO+'">המשך ⬅</a>':'<button class="big go" id="tt" type="button">לבחני את עצמך ⬅</button>'; }
+  if(MODE==='practice'){ h='<div class="card end"><h2>'+(ok>=4?'כל הכבוד! 🎉':'סיימתם את התרגול 👏')+'</h2><div class="sc">'+ok+' / '+tot+'</div><p>'+(ok>=4?'אתם מוכנים ל"בחני את עצמך".':'מה שעוד קשה, נראה שוב ב"בחני את עצמך", עם "הראה לי".')+'</p></div>';
+    $('#act').innerHTML=DIRECT?'<a class="big go" href="'+GO+'">המשך ⬅</a>':'<button class="big go" id="tt" type="button">ל"בחני את עצמך" ⬅</button>'; }
   else { var weak={}, good={}; LIST.forEach(function(q,i){ (RES[i]?good:weak)[q.skill]=1; });
-    h='<div class="card end"><h2>'+(ok===tot?'מושלם! 🏆':ok>=4?'כל הכבוד! 🎉':'עשיתם את זה 👏')+'</h2><div class="sc">'+ok+' / '+tot+'</div>';
+    h='<div class="card end"><h2>'+(ok===tot?'מושלם! 🏆':ok>=4?'כל הכבוד! 🎉':'סיימתם! 👏')+'</h2><div class="sc">'+ok+' / '+tot+'</div>';
     var wk=Object.keys(weak);
     if(wk.length){ h+='<p><b>עוד צריך לחזק:</b></p>'+wk.map(function(k){ return '<div class="sk"><span class="tx">✗ '+SK[k][0]+'</span><a href="'+BOARD+'#s='+SK[k][1]+'&t=0">להסבר ↗</a></div>'; }).join(''); }
     var gk=Object.keys(good).filter(function(k){return !weak[k];}); if(gk.length) h+='<p><b>יודעים כבר:</b></p>'+gk.map(function(k){ return '<div class="sk"><span class="tx okc">✓ '+SK[k][0]+'</span></div>'; }).join('');
