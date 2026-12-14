@@ -233,7 +233,7 @@ var G=GEN, fmt=G.fmt, M=G.M, NIS=G.S, C=G.C;
 var $=function(s,r){return (r||document).querySelector(s)};
 var view=$('#view'), sheet=$('#sheet'), shade=$('#shade');
 var LVL={1:{st:'★',name:'ידע',sub:'מחשבים ממוצע, שכיח וחציון',pts:100},2:{st:'★★',name:'יישום',sub:'חציון כשיש מספר זוגי, שכיחות יחסית מטבלה',pts:150},3:{st:'★★★',name:'הבנה ונימוק',sub:'מה קורה לממוצע אם…? קוראים מודעות וכתבות',pts:200},4:{st:'★★★★',name:'חשיבה',sub:'שאלות הפוכות, משווים בין קבוצות',pts:250}};
-var PER=5, NEED=4, KEY='mean2_analysts_v1';
+var DIRECT=/^#lv[1-4]$/.test(location.hash);var PER=5, NEED=4, KEY='mean2_analysts_v1';
 /* ---------- שמירה ---------- */
 var P;
 try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){P=null}
@@ -293,7 +293,7 @@ var S=null;
 function start(lv){
   if(!P.open[lv]){openSheet('<h2><span class="ico" style="background:var(--mute)">🔒</span>הרמה עוד נעולה</h2><div class="body">סגרו '+NEED+' תיקים בלי עזרה (מתוך '+PER+') ב'+LVL[lv-1].st+' '+LVL[lv-1].name+', והיא תיפתח.</div><div class="acts"><button class="btn" data-a="close">הבנתי</button></div>');return}
   S={lv:lv,qs:G.session(lv,PER,(Date.now()^Math.floor(Math.random()*1e9))>>>0),qi:0,streak:0,earned:0,clean:0,res:[]};
-  $('#back').hidden=false;loadQ();
+  $('#back').hidden=DIRECT;loadQ();
 }
 function loadQ(){
   var q=S.qs[S.qi];S.q=q;S.si=0;S.errs=0;S.qerr=0;S.reveal=false;S.mentor=S.qi%2?'nevo':'noa';
@@ -315,7 +315,7 @@ function renderQ(){
   var q=S.q,L=LVL[S.lv],segs='';
   for(var i=0;i<PER;i++)segs+='<i class="'+(i<S.qi?(S.res[i]?'d':'h'):i===S.qi?'c':'')+'"></i>';
   var badge=q.real?'<span class="chip real">נתון אמיתי</span>':'<span class="chip">נתונים בדויים</span>';
-  var h='<div class="scroll" id="sc"><div class="prog"><div class="segs">'+segs+'</div><span class="chip'+(S.streak>=3?' fire':'')+'" id="stk">רצף '+S.streak+'</span></div>'+
+  var h='<div class="scroll" id="sc"><div class="prog"><div class="segs">'+segs+'</div><span class="chip'+(S.streak>=3?' fire':'')+'" id="stk"'+(DIRECT?' style="display:none"':'')+'>רצף '+S.streak+'</span></div>'+
    '<div class="case fade">'+
    '<h2>'+q.title+'</h2><div class="ctx">'+q.ctx+'</div>'+
    (q.event?'<div class="event"><div class="ic">!</div><div><small>עדכון לדסק</small>'+q.event+'</div></div>':'')+
@@ -379,7 +379,7 @@ function showStep(){
   else if(st.k==='sort')h+='<div class="tapnote"><span class="hand">👆</span><span>הקישו על השורות בדוח, מהקטן לגדול.</span></div>';
   else h+='<div class="tapnote"><span class="hand">👆</span><span>הקישו על השורה בדוח.</span></div>';
   h+='<div class="msg" id="msg"></div>'+
-     '<div class="tools"><button class="lnk show" data-a="ex">👀 הראה לי</button>'+(st.k==='sort'?'<button class="lnk" data-a="autosort" id="auto" hidden>סדרו לי</button>':'')+'</div>';
+     '<div class="tools"><button class="lnk" data-a="ex" id="showme">👀 הראה לי</button>'+(st.k==='sort'?'<button class="lnk" data-a="autosort" id="auto" hidden>סדרו לי</button>':'')+'</div>';
   var dock=$('#dock');dock.innerHTML=h;dock.scrollTop=0;
   if(S.rs)updRows();
   if(q.data.t==='table'&&S.si===1)renderViz();
@@ -420,7 +420,7 @@ function applyFx(fx){
 }
 /* ---------- תשובה שגויה ---------- */
 function wrong(body,el,correctText){
-  S.errs++;S.qerr++;S.streak=0;sBad();clearTimer();
+  S.errs++;S.qerr++;S.streak=0;sBad();clearTimer();var sm=$('#showme');if(sm)sm.classList.add('show');
   var sk=$('#stk');if(sk){sk.textContent='רצף 0';sk.className='chip'}
   if(el){el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');if(el.classList.contains('opt'))el.classList.add('tried')}
   var q=S.q,two=S.errs>=2;
@@ -477,7 +477,7 @@ function summary(){
   view.innerHTML='<div class="scroll fade sum"><div class="hero"><div class="k">סיכום משמרת · '+LVL[lv].st+' '+LVL[lv].name+'</div><h1>'+(c>=NEED?'עבודת אנליסטים!':'עוד משמרת ותגיעו')+'</h1><div class="lb">הרווחתם במשמרת</div><div class="amt" id="samt">0 ₪</div></div>'+
    '<div class="stat3"><div><b>'+c+'/'+PER+'</b><small>תיקים בלי עזרה</small></div><div><b>'+P.bestStreak+'</b><small>רצף שיא</small></div><div><b>'+(P.best[lv])+'</b><small>שיא ברמה</small></div></div>'+
    (unlocked?'<div class="event"><div class="ic">★</div><div><small>רמה חדשה נפתחה</small>'+LVL[lv+1].st+' '+LVL[lv+1].name+'</div></div>':(c<NEED&&lv<4&&!P.open[lv+1]?'<div class="mentors"><div class="duo"><img src="'+IMG.nevo+'" alt="נבו"></div><p>צריך '+NEED+' תיקים בלי עזרה כדי לפתוח את הרמה הבאה. היו לכם '+c+'. עוד ניסיון!</p></div>':''))+
-   '<div class="acts" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+(unlocked||(lv<4&&P.open[lv+1])?'<button class="btn ok" data-lv="'+(lv+1)+'">לרמה הבאה: '+LVL[lv+1].name+'</button>':'')+'<button class="btn" data-lv="'+lv+'">עוד משמרת באותה רמה</button><button class="btn ghost" data-a="home">למסך הבית</button></div></div>';
+   (DIRECT?'<div class="acts" style="margin-top:14px"><a class="btn ok" style="display:block;text-align:center;text-decoration:none;font-size:22px;padding:18px" href="../go.html?t=mean">סיימתי ✓ חזרה לשיעור</a></div></div>':'<div class="acts" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">'+(unlocked||(lv<4&&P.open[lv+1])?'<button class="btn ok" data-lv="'+(lv+1)+'">לרמה הבאה: '+LVL[lv+1].name+'</button>':'')+'<button class="btn" data-lv="'+lv+'">עוד משמרת באותה רמה</button><button class="btn ghost" data-a="home">למסך הבית</button></div></div>');
   rollTo($('#samt'),0,S.earned,1100);S=null;$('#back').hidden=true;
 }
 /* ---------- אירועים ---------- */
