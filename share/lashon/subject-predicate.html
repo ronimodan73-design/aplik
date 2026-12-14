@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<script id="roni-expire">(function(){var E="2027-03-14";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נושא ונשוא במשפט הפשוט</title>
+<meta name="claude:search" content="דף לימוד מונפש לתלמידים על נושא ונשוא במשפט הפשוט. התלמיד צופה בהסבר על לוח גיר, לוחץ על מילים במשפט כדי לסמן נשוא ונושא, ובסוף בוחן את עצמו. צבעים קבועים: כחול לנושא, כתום לנשוא.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15302b;--chalk:#f3efe2;--card:#fff;--ink:#1d2433;--s:#1e6fd9;--sl:#dbe9fd;--p:#f08a00;--pl:#ffe8c7;--ok:#1a9e5c;--bad:#d62839;--soft:#eef1f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,Assistant,Arial,sans-serif;min-height:100vh;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:620px;margin:0 auto;padding:10px 14px 30px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.dots i{width:40px;height:8px;border-radius:6px;background:#ffffff33}.dots i.on{background:var(--p)}.dots i.done{background:#ffffff99}
+.anchor{display:flex;gap:6px;justify-content:center;margin:6px 0 10px;font-size:14px;font-weight:600}
+.anchor span{padding:6px 10px;border-radius:20px;white-space:nowrap}
+.aS{background:var(--sl);color:var(--s)}.aP{background:var(--pl);color:#a85d00}
+.card{background:var(--card);border-radius:22px;padding:20px 18px;box-shadow:0 10px 30px #0005}
+h1{color:#fff;text-align:center;font-size:28px;margin:10px 0 0;line-height:1.15}
+h2{margin:0 0 8px;font-size:22px}
+.todo{background:#fff4dd;border-radius:12px;padding:10px 12px;font-weight:600;margin:0 0 14px}
+.btn{display:block;width:100%;font:inherit;font-size:20px;font-weight:800;padding:15px;border:0;border-radius:16px;background:var(--p);color:#1d1300;cursor:pointer;margin-top:14px;min-height:56px}
+.btn.alt{background:var(--soft);color:var(--ink);font-size:17px;font-weight:600}
+.btn:disabled{opacity:.4}
+/* לוח */
+.board{background:#1f4a3f;border:10px solid #6b4a2b;border-radius:14px;padding:18px 14px;color:var(--chalk);min-height:250px}
+.bs{font-size:27px;font-weight:800;text-align:center;margin:6px 0 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bs b{padding:2px 8px;border-radius:8px;transition:all .5s;border:3px solid transparent}
+.bs b.P{background:var(--p);color:#1d1300}.bs b.S{background:var(--s);color:#fff}.bs b.dim{opacity:.45}
+.bl{min-height:92px;font-size:18px}
+.bl p{margin:4px 0;animation:in .6s both}
+.why{color:#9be7b5}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.trap{color:#ffb3b3;font-weight:600}
+/* שאלות */
+.lvl{font-size:14px;font-weight:600;color:#a85d00;margin-bottom:4px}
+.sent{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 6px}
+.sent button{font:inherit;font-size:22px;font-weight:600;padding:10px 14px;border-radius:12px;border:2px solid #cfd6e4;background:var(--soft);cursor:pointer;min-height:52px;color:var(--ink)}
+.sent button.P{background:var(--p);border-color:var(--p);color:#1d1300}
+.sent button.S{background:var(--s);border-color:var(--s);color:#fff}
+.sent button.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts button{font:inherit;font-size:19px;text-align:right;padding:13px 16px;border-radius:14px;border:2px solid #cfd6e4;background:var(--soft);cursor:pointer;min-height:52px;color:var(--ink)}
+.opts button.ok{background:#dff5e9;border-color:var(--ok)}.opts button.bad{background:#fde2e4;border-color:var(--bad)}
+.msg{min-height:28px;margin-top:10px;font-weight:600;font-size:18px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.show{background:#fff;border:2px dashed var(--p);color:#a85d00;font:inherit;font-weight:700;padding:8px 14px;border-radius:12px;cursor:pointer;margin-top:6px}
+.show.flash{animation:fl 1s 3}
+@keyframes fl{50%{background:var(--pl)}}
+.big{font-size:60px;font-weight:800;text-align:center;color:var(--p);margin:4px 0}
+.life{display:grid;gap:10px;margin:8px 0}
+.life div{background:var(--soft);border-radius:14px;padding:12px;font-size:20px;font-weight:600;animation:in .6s both}
+footer{text-align:center;color:#fff;opacity:.6;font-size:13px;padding:12px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="wrap">
+<h1>נושא ונשוא</h1>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+<div class="anchor"><span class="aP">נשוא ← מה קורה / נאמר?</span><span class="aS">נושא ← מי / מה?</span></div>
+
+<!-- 1 מהחיים -->
+<section class="card" id="s0">
+<h2>איפה פוגשים את זה?</h2>
+<p class="todo">קראו את הכותרות. בכל כותרת יש <b style="color:var(--s)">מי או מה</b>, ו<b style="color:#a85d00">מה קורה</b>.</p>
+<div class="life" id="life"></div>
+<button class="btn" id="b0">הבנתי, להסבר ←</button>
+</section>
+
+<!-- 2 לוח -->
+<section class="card" id="s1" hidden>
+<h2>מורה על הלוח</h2>
+<p class="todo" id="btodo">לחצו "הצעד הבא" וצפו.</p>
+<div class="board"><div class="bs" id="bs"></div><div class="bl" id="bl"></div></div>
+<button class="btn" id="bn">הצעד הבא ←</button>
+</section>
+
+<!-- 3 תרגול -->
+<section class="card" id="s2" hidden>
+<div class="lvl" id="lv"></div>
+<p class="todo" id="qtodo"></p>
+<div id="qa"></div>
+<div class="msg" id="qm"></div>
+<button class="show" id="sh">הראו לי</button>
+<button class="btn" id="qn" hidden>הבא ←</button>
+</section>
+
+<!-- 4 בוחן -->
+<section class="card" id="s3" hidden>
+<div id="fin"></div>
+</section>
+</div>
+<footer>ערכה: רוני מודן · שחקים</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const dots=[...$('dots').children];
+function go(n){['s0','s1','s2','s3'].forEach((s,k)=>$(s).hidden=k!==n);dots.forEach((d,k)=>d.className=k<n?'done':k===n?'on':'');scrollTo(0,0)}
+
+/* 1 */
+const L=[['השוער','תפס',' את הכדור!'],['הרכבת','מתעכבת',' ב־20 דקות'],['הגשם','יגיע',' מחר בבוקר']];
+$('life').innerHTML=L.map((x,k)=>'<div style="animation-delay:'+k*.5+'s"><b style="color:var(--s)">'+x[0]+'</b> <b style="color:#a85d00">'+x[1]+'</b>'+x[2]+'</div>').join('');
+$('b0').onclick=()=>{go(1);bstep()};
+
+/* 2 לוח: [משפט, נשוא, נושא, שלבים] */
+const B=[
+{w:['הכלב','נבח','על','הדוור'],p:1,s:0,st:[
+['1. מוצאים את הנשוא: מה קורה במשפט?','נבח – כי זו הפעולה.','P'],
+['2. שואלים: מי נבח?','הכלב – הוא זה שנבח.','S'],
+['3. בודקים התאמה:','הכלב (זכר, יחיד) ← נבח (זכר, יחיד) ✓','']]},
+{w:['אתמול','בערב','הגיעו','האורחים'],p:2,s:3,st:[
+['מוקש! הנושא לא תמיד בהתחלה.','',''],
+['1. מה קרה?','הגיעו – זה הנשוא.','P'],
+['2. מי הגיעו?','האורחים – זה הנושא. "אתמול" הוא לא נושא!','S']]},
+{w:['הים','כחול'],p:1,s:0,st:[
+['ולפעמים אין פעולה בכלל.','',''],
+['1. מה נאמר במשפט?','כחול – זה הנשוא.','P'],
+['2. מה כחול?','הים – זה הנושא.','S']]},
+{w:['הלכנו','לים'],p:0,s:-1,st:[
+['ולפעמים הנושא לא כתוב.','',''],
+['1. מה קרה?','הלכנו – זה הנשוא.','P'],
+['2. מי הלכנו? הנושא לא כתוב!','הפועל מגלה אותו: אנחנו – נושא סמוי.','']]}];
+let bi=0,bj=-1;
+function bdraw(){const b=B[bi];$('bs').innerHTML=b.w.map((w,k)=>'<b id="w'+k+'">'+w+(k===b.w.length-1?'.':'')+'</b>').join('')}
+function bstep(){
+ const b=B[bi];
+ if(bj<0){bdraw();$('bl').innerHTML='';bj=0;return}
+ if(bj<b.st.length){const s=b.st[bj];
+  $('bl').innerHTML+='<p'+(s[0].startsWith('מוקש')?' class="trap"':'')+'>'+s[0]+'</p>'+(s[1]?'<p class="why" style="animation-delay:.4s">'+s[1]+'</p>':'');
+  if(s[2]==='P')$('w'+b.p).className='P';if(s[2]==='S'&&b.s>=0)$('w'+b.s).className='S';
+  bj++;if(bj===b.st.length)$('bn').textContent=bi<B.length-1?'לדוגמה הבאה ←':'עכשיו אני! ←';return}
+ bi++;bj=-1;$('bn').textContent='הצעד הבא ←';
+ if(bi<B.length){bstep();bstep()}else{go(2);qshow()}
+}
+$('bn').onclick=bstep;
+
+/* 3 תרגול: t:'tap' לוחצים על מילים | t:'mc' */
+const P=[
+{l:'★',t:'tap',w:['הילדה','שרה'],p:1,s:0},
+{l:'★',t:'tap',w:['המורה','נכנסה','לכיתה'],p:1,s:0},
+{l:'★',t:'tap',w:['התלמידים','כתבו','חיבור'],p:1,s:0},
+{l:'★★',t:'tap',w:['בבוקר','יצא','האוטובוס','מהתחנה'],p:1,s:2},
+{l:'★★',t:'tap',w:['לפני','המשחק','התאמנה','הקבוצה'],p:2,s:3},
+{l:'★★',t:'mc',q:'איזה משפט כתוב נכון?',o:['הבנות שיחקו בחצר.','הבנות שיחקה בחצר.','הבנות שיחק בחצר.'],c:0,why:'הבנות – רבות, ולכן גם הנשוא ברבות: שיחקו.'},
+{l:'★★★',t:'tap',w:['אחי','רופא'],p:1,s:0},
+{l:'★★★',t:'mc',q:'"הלכנו לים." מה הנושא?',o:['אנחנו – נושא סמוי','לים','הלכנו','אין נושא'],c:0,why:'הנושא לא כתוב, אבל הפועל "הלכנו" מגלה אותו: אנחנו.'},
+{l:'★★★ שאלה הפוכה',t:'mc',q:'הנושא: הגשם. הנשוא: פסק. איזה משפט מתאים?',o:['הגשם פסק.','פסקנו מהגשם.','בגשם פסקו.'],c:0,why:'מה קרה? פסק. מה פסק? הגשם.'}];
+const T=[
+{t:'tap',w:['השמש','שקעה','מאחורי','ההרים'],p:1,s:0},
+{t:'tap',w:['בחצר','שיחקו','הילדים','כדורגל'],p:1,s:2},
+{t:'tap',w:['העוגה','טעימה'],p:1,s:0},
+{t:'mc',q:'"קראנו את הסיפור." מה הנושא?',o:['אנחנו – נושא סמוי','הסיפור','קראנו'],c:0,why:'"קראנו" מגלה את הנושא: אנחנו.'},
+{t:'mc',q:'מה חסר? "____ הגיעו לטיול."',o:['התלמידות','התלמידה','התלמיד'],c:0,why:'"הגיעו" ברבים, ולכן גם הנושא ברבים.'}];
+let mode='p',qi=0,stage=0,score=0,errs=0;
+function cur(){return mode==='p'?P[qi]:T[qi]}
+function qshow(){
+ const q=cur();stage=0;errs=0;$('qm').textContent='';$('qm').className='msg';$('qn').hidden=true;
+ $('sh').hidden=mode==='t';$('sh').className='show';
+ $('lv').textContent=mode==='p'?'תרגול · '+q.l+' · '+(qi+1)+'/'+P.length:'בוחן עצמי · '+(qi+1)+'/'+T.length;
+ if(q.t==='tap'){
+  $('qtodo').innerHTML='1. לחצו על <b style="color:#a85d00">הנשוא</b> – מה קורה? מה נאמר?';
+  $('qa').innerHTML='<div class="sent">'+q.w.map((w,k)=>'<button data-k="'+k+'">'+w+(k===q.w.length-1?'.':'')+'</button>').join('')+'</div>';
+  [...$('qa').querySelectorAll('button')].forEach(b=>b.onclick=()=>tap(+b.dataset.k,b));
+ }else{
+  $('qtodo').textContent=q.q;
+  const ord=q.o.map((_,k)=>k).sort(()=>Math.random()-.5);
+  $('qa').innerHTML='<div class="opts">'+ord.map(k=>'<button data-k="'+k+'">'+q.o[k]+'</button>').join('')+'</div>';
+  [...$('qa').querySelectorAll('button')].forEach(b=>b.onclick=()=>mc(+b.dataset.k,b));
+ }
+}
+function wrong(t){errs++;$('qm').className='msg bad';$('qm').textContent=t;if(mode==='p')$('sh').className='show flash'}
+function tap(k,b){
+ const q=cur();if(stage>1)return;
+ if(stage===0){
+  if(k===q.p){b.className='P';stage=1;$('qm').className='msg ok';$('qm').textContent='נכון! זה הנשוא.';
+   $('qtodo').innerHTML='2. שאלו: מי או מה '+q.w[q.p]+'? לחצו על <b style="color:var(--s)">הנושא</b>.'}
+  else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);wrong('עוד לא. מה קורה? מה נאמר במשפט?')}
+ }else{
+  if(k===q.s){b.className='S';stage=2;done(true,'מצוין! '+q.w[q.s]+' – הנושא. '+q.w[q.p]+' – הנשוא.')}
+  else if(k!==q.p){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);wrong('עוד לא. מי או מה '+q.w[q.p]+'?')}
+ }
+}
+function mc(k,b){
+ const q=cur();if(stage)return;
+ if(k===q.c){b.className='ok';stage=2;done(true,'נכון! '+q.why)}
+ else{b.className='bad';wrong('לא נכון. נסו שוב.');if(mode==='t'){stage=2;[...$('qa').querySelectorAll('button')].forEach(x=>{if(+x.dataset.k===q.c)x.className='ok'});done(false,q.why)}}
+}
+function done(ok,t){
+ if(mode==='t'&&ok&&errs===0)score++;
+ $('qm').className='msg '+(ok?'ok':'bad');$('qm').textContent=t;$('sh').className='show';$('qn').hidden=false;
+ const last=mode==='p'?qi===P.length-1:qi===T.length-1;
+ $('qn').textContent=last?(mode==='p'?'לבוחן העצמי ←':'לתוצאה ←'):'הבא ←';
+}
+$('sh').onclick=()=>{
+ const q=cur();if(stage===2)return;
+ if(q.t==='tap'){const bs=[...$('qa').querySelectorAll('button')];
+  bs[q.p].className='P';setTimeout(()=>{bs[q.s].className='S'},900);stage=2;
+  $('qtodo').textContent='צפו: קודם הנשוא, ואז שואלים מי או מה.';
+  setTimeout(()=>done(true,'הנשוא: '+q.w[q.p]+' (מה קורה? מה נאמר?). הנושא: '+q.w[q.s]+' (מי או מה '+q.w[q.p]+'?).'),1000)}
+ else{[...$('qa').querySelectorAll('button')].forEach(x=>{if(+x.dataset.k===q.c)x.className='ok'});stage=2;done(true,q.why)}
+};
+$('qn').onclick=()=>{
+ qi++;
+ if(mode==='p'&&qi===P.length){mode='t';qi=0;go(2);dots.forEach((d,k)=>d.className=k<3?'done':'on')}
+ if(mode==='t'&&qi===T.length){fin();return}
+ qshow();scrollTo(0,0);
+};
+function fin(){go(3);const n=score;
+ $('fin').innerHTML='<h2 style="text-align:center">'+(n>=4?'כל הכבוד!':n>=3?'יפה מאוד!':'כדאי לצפות שוב בלוח.')+'</h2><div class="big">'+n+'/'+T.length+'</div>'+
+ '<p class="todo">זכרו: <b style="color:#a85d00">נשוא = מה קורה? מה נאמר?</b> ואז <b style="color:var(--s)">מי? מה?</b> = נושא.</p>'+
+ '<button class="btn alt" id="again">לצפות שוב בלוח</button><button class="btn" id="end">סיימתי ✓ חזרה לשיעור</button>';
+ $('again').onclick=()=>{bi=0;bj=-1;$('bn').textContent='הצעד הבא ←';go(1);bstep()};
+ $('end').onclick=()=>{$('fin').innerHTML='<h2 style="text-align:center">סיימתם! ✓</h2><p style="text-align:center">אפשר לסגור את הדף ולחזור לשיעור.</p>'};
+}
+}
+</script></body></html>
