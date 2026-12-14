@@ -60,7 +60,8 @@ def card(c, dark):
 def slide(s, n):
     kind = s.get('kind', 'cards')
     if kind == 'raw':
-        body = open(os.path.join(TOPIC, 'raw', s['id'] + '.html'), encoding='utf-8').read()
+        # גם בשקופית raw אפשר לכתוב {{ביטוי}} (משמאל לימין). לא בתוך SVG: שם direction="ltr".
+        body = t(open(os.path.join(TOPIC, 'raw', s['id'] + '.html'), encoding='utf-8').read())
         return re.sub(r'(<div class="foot">.*?</span><span>)\d*(</span></div>)',
                       lambda m: m.group(1) + str(n) + m.group(2), body, flags=re.S)
     dark = s.get('dark', False)

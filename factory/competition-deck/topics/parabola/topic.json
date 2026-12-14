@@ -1,0 +1,68 @@
+{
+ "title": "פרבולה: באיזה מחיר מרוויחים הכי הרבה?",
+ "at": "2026-12-14T00:00:00Z",
+ "sections": {
+  "s1": {
+   "description": "פתיחה: שער ושאלת הדוכן",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "החקירה: חישוב, טבלה וגרף",
+   "start": "calc"
+  },
+  "s3": {
+   "description": "המושגים: קודקוד, ציר סימטריה, נקודות חיתוך, למה בריבוע",
+   "start": "vertex"
+  },
+  "s4": {
+   "description": "שאלה הפוכה וסיכום",
+   "start": "reverse"
+  }
+ },
+ "slides": [
+  {
+   "id": "cover",
+   "kind": "raw"
+  },
+  {
+   "id": "question",
+   "kind": "raw"
+  },
+  {
+   "id": "calc",
+   "kind": "raw"
+  },
+  {
+   "id": "table",
+   "kind": "raw"
+  },
+  {
+   "id": "graph",
+   "kind": "raw"
+  },
+  {
+   "id": "vertex",
+   "kind": "raw"
+  },
+  {
+   "id": "symmetry",
+   "kind": "raw"
+  },
+  {
+   "id": "intercepts",
+   "kind": "raw"
+  },
+  {
+   "id": "squared",
+   "kind": "raw"
+  },
+  {
+   "id": "reverse",
+   "kind": "raw"
+  },
+  {
+   "id": "summary",
+   "kind": "raw"
+  }
+ ]
+}

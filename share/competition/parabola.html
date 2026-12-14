@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<script id="roni-expire">(function(){var E="2027-03-14";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרבולה: באיזה מחיר מרוויחים הכי הרבה?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{--paper:#fffaf0;--ink:#22264a;--soft:#4a4f75;--gold:#c9881a;--gold-soft:#f3c96b;--gold-ink:#8a5a0c;--line:#f4e4c1;--mode:#c2185b;--median:#1e7a45;--mean:#0b5fa5;--card:#fffdf8}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Heebo',Arial,sans-serif;direction:rtl;text-align:right}
+section.dark{background:var(--ink);color:var(--paper)}
+section.foot-pad{padding:128px 128px 160px}
+h1{font-family:'Rubik',Arial,sans-serif;font-weight:900;font-size:120px;line-height:1;margin:0}
+h2{font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:72px;line-height:1.1;margin:0}
+h3{font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:44px;line-height:1.15;margin:0}
+p{font-size:32px;line-height:1.45;margin:0;color:var(--soft)}
+.dark p{color:#f4e4c1}
+.eyebrow{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:28px;color:var(--gold-ink);margin:0 0 20px}
+.dark .eyebrow{color:var(--gold-soft)}
+.lead{font-size:44px;line-height:1.35;color:var(--ink)}
+.dark .lead{color:var(--paper)}
+.col{display:flex;flex-direction:column;gap:32px}
+.row{display:flex;gap:32px;align-items:stretch}
+.card{background:var(--card);border:3px solid var(--line);border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:16px;flex:1}
+.card.gold{background:var(--gold-soft);border-color:var(--gold-soft)}
+.card.gold p{color:var(--ink)}
+.chip{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:24px;border-radius:999px;padding:6px 22px;background:var(--gold-soft);color:var(--ink)}
+.nums{display:flex;gap:16px;direction:ltr;justify-content:flex-end}
+.num{width:132px;height:132px;border-radius:28px;background:var(--card);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:56px;color:var(--ink)}
+.num.hi-mode{background:var(--mode);border-color:var(--mode);color:#fffaf0}
+.num.hi-median{background:var(--median);border-color:var(--median);color:#fffaf0}
+.num.far{border:4px dashed var(--gold);color:var(--gold-ink)}
+.mode-t{color:var(--mode)}.median-t{color:var(--median)}.mean-t{color:var(--mean)}.gold-t{color:var(--gold-ink)}
+.dark .gold-t{color:var(--gold-soft)}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Rubik',Arial,sans-serif;font-weight:700;white-space:nowrap}
+.big{font-family:'Rubik',Arial,sans-serif;font-weight:900;font-size:120px;line-height:1;margin:0}
+.lvl{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:24px;border:3px solid var(--ink);border-radius:12px;padding:4px 16px;align-self:flex-start}
+.foot{position:absolute;bottom:64px;right:128px;width:1664px;display:flex;justify-content:space-between;font-size:24px;color:var(--soft)}
+.dark .foot{color:#f4e4c1}
+.rise{animation:rise .7s ease-out both}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.fragment{opacity:0;transition:opacity .5s}
+.fragment.visible{opacity:1}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mini{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:24px 28px;display:flex;flex-direction:column;gap:8px}
+.mini .tiny{font-size:28px;line-height:1.3}
+.tag{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:24px;color:var(--gold-ink)}
+.tag.next{color:var(--mean)}
+.step{font-size:28px;line-height:1.4;color:var(--ink);margin:0}
+.why{font-size:28px;line-height:1.35;color:var(--soft);margin:0}
+.eq{display:flex;align-items:center;gap:14px;direction:ltr;justify-content:flex-end}
+.eq p{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:44px;line-height:1.1;color:var(--ink);margin:0}
+.fr{display:flex;flex-direction:column;align-items:center}
+.fr p:first-child{border-bottom:4px solid var(--ink);padding:0 10px}
+.eq.gold p{color:var(--gold-ink)}
+.eq.gold .fr p:first-child{border-bottom-color:var(--gold-ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.now{font-size:28px;line-height:1.35;color:var(--ink);background:var(--gold-soft);border-radius:16px;padding:8px 18px;margin:6px 0 0}
+.verdict{font-family:'Rubik',Arial,sans-serif;font-weight:800;color:var(--ink)}
+.hub{font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:40px;background:var(--ink);color:var(--paper);border-radius:999px;padding:14px 40px;align-self:center}
+/* ===== נושא "שכר" – דסק הנתונים (מחלקות s- בלבד, לא משנות נושאים אחרים) ===== */
+.s-top{position:absolute;top:44px;left:128px;display:flex;gap:14px;align-items:center;font-family:'Heebo',Arial,sans-serif;font-size:22px;font-weight:500;color:var(--soft);direction:rtl}
+.dark .s-top{color:#cfd3ea}
+.s-desk{font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:19px;background:var(--ink);color:var(--gold-soft);border-radius:6px;padding:3px 12px;letter-spacing:.5px}
+.dark .s-desk{background:var(--gold-soft);color:var(--ink)}
+.s-face{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
+.s-face img{width:170px;height:170px;border-radius:28px;object-fit:cover;box-shadow:0 12px 30px rgba(20,24,47,.22);display:block}
+.s-face.lg img{width:400px;height:400px;border-radius:36px}
+.s-face span{font:700 22px 'Rubik',Arial,sans-serif;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 18px}
+.dark .s-face span{background:var(--paper);color:var(--ink)}
+.s-say{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:22px 30px;font-size:36px;line-height:1.35;color:var(--ink);align-self:center}
+.dark .s-say{background:#2e3466;border-color:#2e3466;color:var(--paper)}
+.s-stat{font-family:'Rubik',Arial,sans-serif;font-weight:900;font-size:150px;line-height:1;direction:rtl;unicode-bidi:isolate;display:inline-block;margin:0}
+.s-unit{font-size:.5em;font-weight:800}
+.s-pay{width:150px;height:100px;border-radius:22px;background:var(--card);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Rubik',Arial,sans-serif;font-weight:800;font-size:36px;color:var(--ink);flex:none;box-sizing:border-box}
+.s-pay.ceo{border:4px dashed var(--ink);color:var(--ink);position:relative}
+.s-pay.ceo::after{content:'ערך קיצוני';position:absolute;top:-40px;left:0;right:0;text-align:center;font:700 22px 'Heebo',Arial,sans-serif;color:var(--ink);direction:rtl}
+.s-strip{direction:ltr;width:1608px;position:relative}
+.s-strip .s-row{display:flex;gap:12px;justify-content:flex-start}
+.s-hl{position:absolute;top:-12px;height:124px;border:6px solid var(--mode);border-radius:28px;box-sizing:border-box}
+.s-hl.median{border-color:var(--median)}
+.s-hl b{position:absolute;top:-46px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 28px 'Rubik',Arial,sans-serif;color:var(--mode);direction:rtl}
+.s-hl.median b{color:var(--median)}
+.s-ad{background:#fffdf8;border:3px solid var(--ink);border-radius:20px;padding:44px 56px;box-shadow:14px 14px 0 var(--ink);display:flex;flex-direction:column;gap:18px;position:relative}
+.s-ad .tagline{font:800 30px 'Rubik',Arial,sans-serif;color:var(--gold-ink)}
+.s-ad h3{font-size:84px}
+.s-ad .fake{position:absolute;top:-20px;left:32px;font:700 20px 'Heebo',Arial,sans-serif;background:var(--gold-soft);color:var(--ink);border-radius:999px;padding:4px 16px}
+.s-tbl{width:100%;border-collapse:separate;border-spacing:0 14px;font-size:34px}
+.s-tbl th{font:700 26px 'Rubik',Arial,sans-serif;color:var(--soft);text-align:right;padding:0 28px}
+.s-tbl td{background:var(--card);padding:20px 28px;color:var(--ink);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+.s-tbl td:first-child{border-right:12px solid var(--c);border-radius:0 20px 20px 0;font:800 40px 'Rubik',Arial,sans-serif;color:var(--c)}
+.s-tbl td:last-child{border-left:3px solid var(--line);border-radius:20px 0 0 20px;font:800 40px 'Rubik',Arial,sans-serif;color:var(--c);text-align:center}
+.s-solve{display:flex;flex-direction:column}
+.s-st{display:grid;grid-template-columns:minmax(0,1fr) 600px}
+.s-st>div{padding:14px 28px;display:flex;align-items:center;gap:14px}
+.s-st>div:last-child{display:block;align-self:stretch;background:#f6ecd6;font-size:28px;line-height:1.35;color:var(--ink)}
+.s-st.h>div{font:800 26px 'Rubik',Arial,sans-serif;color:var(--soft);padding-top:8px;padding-bottom:8px}
+.s-st.h>div:last-child{border-radius:24px 0 0 0;color:var(--gold-ink)}
+.s-st:last-child>div:last-child{border-radius:0 0 0 24px}
+.s-st .step{font-size:36px}
+.s-q{font-size:38px;line-height:1.35;color:var(--ink);margin:0}
+.s-ans{font:800 36px 'Rubik',Arial,sans-serif;color:var(--ink);background:var(--gold-soft);border-radius:16px;padding:8px 22px;display:inline-block}
+.s-path{display:flex;gap:18px;align-items:stretch}
+.s-path .card{padding:32px 28px;gap:12px;position:relative}
+.s-path .n{font:900 64px 'Rubik',Arial,sans-serif;color:var(--gold)}
+.s-grow{transform-box:fill-box;transform-origin:50% 100%;animation:s-grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes s-grow{from{transform:scaleY(0)}}
+.fragment .s-grow{animation:none}
+.fragment.visible .s-grow{animation:s-grow 1s cubic-bezier(.2,.8,.2,1) both}
+.s-share.visible ~ .s-orig rect{fill-opacity:.16;stroke:#9fb3cf;stroke-width:3;stroke-dasharray:8 6}
+.s-share.visible ~ .s-orig text{opacity:.35}
+@property --s-n{syntax:'<integer>';inherits:false;initial-value:0}
+.s-count{--s-n:var(--to);counter-reset:s-n var(--s-n);animation:s-count 1.6s ease-out both}
+.s-count::after{content:counter(s-n)}
+@keyframes s-count{from{--s-n:0}}
+.fragment .s-count{animation:none}
+.fragment.visible .s-count{animation:s-count 1.6s ease-out both}
+.s-video{width:1120px;height:630px;border-radius:28px;background:#0e1124;box-shadow:0 24px 60px rgba(0,0,0,.45);display:block;flex:none;object-fit:cover}
+.s-link{font:700 30px 'Rubik',Arial,sans-serif;color:var(--mean);direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.dark .s-link{color:#8fd0ff}
+@media print{.s-grow,.s-count{animation:none!important}}
+
+.kx{color:#b36b00;background:#fff1dc;border-radius:10px;padding:0 8px;font-weight:900}
+.lvchip{font-family:Rubik,Arial,sans-serif;font-weight:800;font-size:19px;background:#fff1dc;color:#9a5b00;border:2px solid #c77a00;border-radius:999px;padding:2px 14px}
+.dark .lvchip{background:#3a2e10;color:#ffd38a}
+
+/* ===== נושא "פרבולה" – דוכן העוגיות (מחלקות pb- בלבד, לא משנות נושאים אחרים) ===== */
+.axis-t{color:#6a3fb5}.vx-t{color:#b36b00}.int-t{color:#c2185b}.up-t{color:#1e7a45}
+.pb-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pb-pop .55s cubic-bezier(.2,.8,.3,1.3) both}
+@keyframes pb-pop{from{transform:scale(0);opacity:0}}
+.fragment .pb-pop{animation:none}
+.fragment.visible .pb-pop{animation:pb-pop .55s cubic-bezier(.2,.8,.3,1.3) both}
+.pb-draw{stroke-dasharray:1;animation:pb-draw 1.4s ease-out both}
+@keyframes pb-draw{from{stroke-dashoffset:1}}
+.fragment .pb-draw{animation:none}
+.fragment.visible .pb-draw{animation:pb-draw 1.4s ease-out both}
+.pb-strip{direction:ltr;position:relative;display:flex;flex-direction:column;gap:14px}
+.pb-strip .pb-r{display:flex;gap:8px}
+.pb-cell{width:108px;height:96px;border-radius:20px;background:var(--card);border:3px solid var(--line);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 42px 'Rubik',Arial,sans-serif;color:var(--ink);flex:none}
+.pb-cell.y{color:var(--mean)}
+.pb-head{height:96px;width:330px;border-radius:20px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font:800 32px 'Rubik',Arial,sans-serif;box-sizing:border-box}
+.pb-box{position:absolute;top:-14px;bottom:-14px;border:6px solid #c9881a;border-radius:26px;box-sizing:border-box}
+.pb-box b{position:absolute;bottom:-52px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 30px 'Rubik',Arial,sans-serif;color:var(--gold-ink);direction:rtl}
+.pb-tile{width:250px;height:150px;border-radius:28px;background:var(--card);border:4px dashed var(--gold);display:flex;align-items:center;justify-content:center;font:900 64px 'Rubik',Arial,sans-serif;color:var(--ink);direction:rtl}
+.pb-pair{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 26px}
+.pb-pair p{font-size:32px;color:var(--ink)}
+.pb-pair b{font:800 40px 'Rubik',Arial,sans-serif;white-space:nowrap}
+@media print{.pb-pop,.pb-draw{animation:none!important}}
+
+html,body{margin:0;height:100%;background:#14182f;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;display:none;overflow:hidden}
+#deck>section.on{display:block}
+#deck>section aside{display:none}
+#bar{position:fixed;bottom:10px;left:10px;display:flex;gap:8px;z-index:9;direction:ltr}
+#bar button{font:600 16px Heebo,Arial,sans-serif;border:0;border-radius:10px;padding:10px 14px;background:#fffaf0;color:#22264a;cursor:pointer;opacity:.85}
+@media (max-width:600px){#bar{left:6px;right:6px;gap:6px;justify-content:center}#bar button{font-size:15px;padding:10px 10px;white-space:nowrap}#pr,#fs,#count{display:none}}
+#count{font:600 16px Heebo,Arial;color:#fffaf0;align-self:center;opacity:.8}
+#deck .foot span:last-child{visibility:hidden}
+#rot{display:none}
+@media (orientation:portrait) and (max-width:820px){#rot{display:flex;position:fixed;inset:0;z-index:30;background:#14182f;color:#fffaf0;align-items:center;justify-content:center;flex-direction:column;gap:16px;font:800 28px Rubik,Heebo,Arial,sans-serif;text-align:center;direction:rtl;padding:24px}#rot small{font-weight:400;font-size:18px;opacity:.85}}
+@media print{
+ @page{size:1920px 1080px;margin:0}
+ html,body{height:auto;overflow:visible;background:none}
+ #stage{position:static;display:block} #deck{transform:none!important;width:auto;height:auto}
+ #deck>section{display:block!important;position:relative;page-break-after:always}
+ #deck .fragment{opacity:1!important} .rise{animation:none!important} #bar{display:none}
+}
+</style></head><body>
+<div id="stage"><div id="deck">
+<section id="cover" class="dark foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span></div>
+<svg aria-hidden="true" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px">
+<path d="M 80 1040 Q 560 -40 1040 1040" fill="none" stroke="#c9881a" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+<g fill="#f3c96b" opacity=".6"><circle cx="176" cy="824" r="12"/><circle cx="368" cy="534" r="12"/><circle cx="560" cy="440" r="12"/><circle cx="752" cy="534" r="12"/><circle cx="944" cy="824" r="12"/></g></svg>
+<div class="row" style="align-items:center;gap:72px;margin-top:40px;position:relative">
+<div class="col" style="flex:1;gap:26px">
+<p class="eyebrow rise" style="margin:0">כיתה ט׳: פונקציה ריבועית</p>
+<p class="lead rise d1">נועה ונבו פותחים דוכן עוגיות ביריד בית הספר.</p>
+<h1 class="rise d2" style="font-size:96px;line-height:1.1"><span class="gold-t">פרבולה:</span><br>באיזה מחיר מרוויחים הכי הרבה?</h1>
+<p class="rise d3" style="font-size:34px"><span style="color:#5ec8ff">פרבולה</span> | <span class="gold-t">קודקוד</span> | <span style="color:#c9a8ff">ציר סימטריה</span> | <span style="color:#ff7a9a">נקודות חיתוך</span></p>
+</div>
+<div class="rise d2"><div class="s-face lg"><img src="../../mean/img/duo.webp" alt="נועה ונבו"><span>נועה ונבו, בדוכן העוגיות</span></div></div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>1</span></div>
+<aside>שער. לא מסבירים כלום. שואלים: מי פעם מכר משהו ביריד או בדוכן? כמה הייתם מבקשים על עוגייה אחת? כותבים על הלוח שניים־שלושה ניחושים.</aside>
+</section>
+
+<section id="question" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: ניבוי</span></div>
+<p class="eyebrow">השאלה</p>
+<h2>באיזה מחיר נכנס <span class="gold-t">הכי הרבה כסף</span> לקופה?</h2>
+<div class="row" style="margin-top:44px;gap:48px;align-items:center">
+<div class="col" style="flex:1;gap:28px">
+<div class="row" style="gap:28px">
+<div class="card" style="padding:26px 34px;gap:8px"><span class="chip" style="align-self:flex-start">במחיר 0 ₪</span><p class="big" style="color:#0b5fa5;font-size:110px">20</p><p class="s-q">ילדים לוקחים עוגייה</p></div>
+<div class="card" style="padding:26px 34px;gap:8px"><span class="chip" style="align-self:flex-start">כל שקל נוסף במחיר</span><p class="big" style="color:#c2185b;font-size:110px">2</p><p class="s-q">ילדים פחות קונים</p></div>
+</div>
+<p class="lead fragment" data-f="1">מחיר גבוה: יותר כסף על כל עוגייה. <b>אבל פחות קונים.</b></p>
+</div>
+<div class="col" style="width:520px;gap:22px;align-items:center">
+<div class="s-face"><img src="../../mean/img/noa.webp" alt="נועה"><span>נועה</span></div>
+<p class="s-say">אפינו בבית, אז כל שקל שנכנס הוא רווח!</p>
+</div>
+</div>
+<div class="row fragment" data-f="2" style="margin-top:36px;gap:28px;align-items:center"><p class="lead"><b>נחשו:</b></p><div class="pb-tile">1 ₪?</div><div class="pb-tile">5 ₪?</div><div class="pb-tile">10 ₪?</div></div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>2</span></div>
+<aside>קוראים יחד את הכלל. בודקים שהבינו: במחיר 1 ₪, כמה ילדים קונים? (18). הצבעה בידיים: מי חושב 1 ₪? 5 ₪? 10 ₪? לא חושפים תשובה. כל תלמיד כותב ניחוש במחברת, ונחזור אליו בסוף.</aside>
+</section>
+
+<section id="calc" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: ידע והבנה</span></div>
+<p class="eyebrow">חישוב אחד, צעד אחר צעד</p>
+<h2>נבדוק: מחיר של 4 ₪</h2>
+<div class="grid3" style="margin-top:48px">
+<div class="card" style="gap:16px"><span class="chip" style="align-self:flex-start">שלב 1</span><p class="s-q">המחיר של עוגייה:</p><p class="big" style="color:#22264a">4 ₪</p></div>
+<div class="card fragment" data-f="1" style="gap:16px"><span class="chip" style="align-self:flex-start">שלב 2</span><p class="s-q">כמה ילדים קונים?</p><p class="s-q"><span class="math">20 − <span class="kx">8</span> = 12</span></p><p class="why">כל שקל מוריד 2 ילדים. ארבעה שקלים מורידים 8.</p><p><span class="s-ans">קונים: 12 ילדים</span></p></div>
+<div class="card fragment" data-f="2" style="gap:16px"><span class="chip" style="align-self:flex-start">שלב 3</span><p class="s-q">כמה כסף בקופה?</p><p class="s-q"><span class="math">4 · 12 = 48</span></p><p class="why">מחיר כפול מספר הקונים.</p><p><span class="s-ans">בקופה: 48 ₪</span></p></div>
+</div>
+<p class="lead fragment" data-f="3" style="margin-top:40px"><b>במחיר 4 ₪ נכנסים 48 ₪.</b> זה הכי הרבה? נבדוק עוד מחירים.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>3</span></div>
+<aside>עוצרים אחרי כל שלב ושואלים: למה מורידים 8? (4 שקלים, ובכל שקל 2 ילדים פחות). למה כופלים? (כל ילד משלם 4 ₪). מוקש: לשכוח שגם מספר הקונים משתנה, ולכפול 4 · 20 = 80.</aside>
+</section>
+
+<section id="table" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: יישום</span></div>
+<p class="eyebrow">הטבלה</p>
+<h2>כמה כסף נכנס בכל מחיר?</h2>
+<p class="lead" style="margin-top:24px">הכלל: מחיר כפול מספר הקונים. <span class="math">y = x · (20 − 2x)</span></p>
+<p style="margin-top:6px">המחיר: <span class="math">x</span> &nbsp;|&nbsp; הכסף בקופה: <span class="math">y</span></p>
+<div class="row" style="margin-top:44px;gap:16px;align-items:flex-start">
+<div class="col" style="gap:14px"><div class="pb-head">מחיר (₪)</div><div class="pb-head" style="background:#0b5fa5">כסף בקופה (₪)</div></div>
+<div class="pb-strip"><div class="pb-r"><div class="pb-cell">0</div><div class="pb-cell">1</div><div class="pb-cell">2</div><div class="pb-cell">3</div><div class="pb-cell">4</div><div class="pb-cell">5</div><div class="pb-cell">6</div><div class="pb-cell">7</div><div class="pb-cell">8</div><div class="pb-cell">9</div><div class="pb-cell">10</div></div><div class="pb-r fragment" data-f="1"><div class="pb-cell y pb-pop" style="animation-delay:0.00s">0</div><div class="pb-cell y pb-pop" style="animation-delay:0.07s">18</div><div class="pb-cell y pb-pop" style="animation-delay:0.14s">32</div><div class="pb-cell y pb-pop" style="animation-delay:0.21s">42</div><div class="pb-cell y pb-pop" style="animation-delay:0.28s">48</div><div class="pb-cell y pb-pop" style="animation-delay:0.35s">50</div><div class="pb-cell y pb-pop" style="animation-delay:0.42s">48</div><div class="pb-cell y pb-pop" style="animation-delay:0.49s">42</div><div class="pb-cell y pb-pop" style="animation-delay:0.56s">32</div><div class="pb-cell y pb-pop" style="animation-delay:0.63s">18</div><div class="pb-cell y pb-pop" style="animation-delay:0.70s">0</div></div>
+<div class="pb-box fragment" data-f="2" style="left:570px;width:128px"><b>הכי הרבה!</b></div></div>
+</div>
+<p class="lead fragment" data-f="2" style="margin-top:84px">הכסף עולה, עולה… <b>ואז יורד!</b></p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>4</span></div>
+<aside>מחלקים לזוגות: כל זוג מחשב 2 מחירים במחברת לפי שלושת השלבים, ורק אז חושפים. שואלים: מה קורה לכסף כשהמחיר עולה? (עולה עד 5 ₪, ואז יורד). מה מפתיע? (מחירים שונים נותנים אותו כסף, למשל 4 ₪ ו־6 ₪).</aside>
+</section>
+
+<section id="graph" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: ייצוג</span></div>
+<p class="eyebrow">מהטבלה לגרף</p>
+<h2>כל מחיר הוא נקודה</h2>
+<div class="row" style="margin-top:16px;gap:56px;align-items:center">
+<div class="col" style="flex:1;gap:30px">
+<p class="lead">כל עמודה בטבלה היא נקודה בגרף.</p>
+<p class="lead fragment" data-f="1">מחברים בקו עגול וחלק:</p>
+<p class="s-stat fragment" data-f="1" style="font-size:110px;color:#0b5fa5">פרבולה</p>
+<p class="lead fragment" data-f="2">הנקודות <b class="up-t">עולות</b>, ואז <b class="int-t">יורדות</b>.</p>
+</div>
+<svg role="img" aria-label="11 נקודות של מחיר וכסף בקופה, מ־0 עד 10 שקלים. בלחיצה הן מתחברות לפרבולה" width="900" height="597" viewBox="0 0 980 650" style="width:900px;height:597px;flex:none"><line x1="100" y1="470" x2="948.0" y2="470" stroke="#efe3c8" stroke-width="2"/><text x="66" y="478" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">10</text><line x1="100" y1="380" x2="948.0" y2="380" stroke="#efe3c8" stroke-width="2"/><text x="66" y="388" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">20</text><line x1="100" y1="290" x2="948.0" y2="290" stroke="#efe3c8" stroke-width="2"/><text x="66" y="298" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">30</text><line x1="100" y1="200" x2="948.0" y2="200" stroke="#efe3c8" stroke-width="2"/><text x="66" y="208" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">40</text><line x1="100" y1="110" x2="948.0" y2="110" stroke="#efe3c8" stroke-width="2"/><text x="66" y="118" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">50</text><line x1="180" y1="560" x2="180" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="260" y1="560" x2="260" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="340" y1="560" x2="340" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="420" y1="560" x2="420" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="500" y1="560" x2="500" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="580" y1="560" x2="580" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="660" y1="560" x2="660" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="740" y1="560" x2="740" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="820" y1="560" x2="820" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="900" y1="560" x2="900" y2="65" stroke="#f4ead6" stroke-width="2"/><text x="100" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">0</text><text x="180" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">1</text><text x="260" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">2</text><text x="340" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">3</text><text x="420" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">4</text><text x="500" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">5</text><text x="580" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">6</text><text x="660" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">7</text><text x="740" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">8</text><text x="820" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">9</text><text x="900" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">10</text><line x1="100" y1="560" x2="964.0" y2="560" stroke="#22264a" stroke-width="4"/><line x1="100" y1="560" x2="100" y2="56" stroke="#22264a" stroke-width="4"/><text x="250" y="34" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">כסף בקופה (₪)</text><text x="868.0" y="636" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">מחיר (₪)</text><g class="fragment" data-f="1"><path class="pb-draw" pathLength="1" d="M 100 560 Q 500 -340 900 560" fill="none" stroke="#0b5fa5" stroke-width="7" stroke-linecap="round"/><text x="812.0" y="164" text-anchor="middle" font-family="Heebo,Arial" font-weight="800" font-size="34" fill="#0b5fa5">פרבולה</text></g><circle class="pb-pop" style="animation-delay:0.00s" cx="100" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="124" y="536" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">0</text><circle class="pb-pop" style="animation-delay:0.09s" cx="180" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="180" y="374" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">18</text><circle class="pb-pop" style="animation-delay:0.18s" cx="260" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="260" y="248" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">32</text><circle class="pb-pop" style="animation-delay:0.27s" cx="340" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="340" y="158" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">42</text><circle class="pb-pop" style="animation-delay:0.36s" cx="420" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="420" y="104" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">48</text><circle class="pb-pop" style="animation-delay:0.45s" cx="500" cy="110" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="500" y="86" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">50</text><circle class="pb-pop" style="animation-delay:0.54s" cx="580" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="580" y="104" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">48</text><circle class="pb-pop" style="animation-delay:0.63s" cx="660" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="660" y="158" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">42</text><circle class="pb-pop" style="animation-delay:0.72s" cx="740" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="740" y="248" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">32</text><circle class="pb-pop" style="animation-delay:0.81s" cx="820" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="820" y="374" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">18</text><circle class="pb-pop" style="animation-delay:0.90s" cx="900" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><text x="900" y="536" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#0b5fa5">0</text></svg>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>5</span></div>
+<aside>מראים נקודה אחת: (4, 48). הולכים 4 ימינה ו־48 למעלה. שואלים: למה מחברים בקו עגול ולא בקווים ישרים? (גם מחיר כמו 4.5 ₪ אפשרי: 4.5 · 11 = 49.5 ₪, והקו עובר בכל המחירים שביניהם). פרבולה: גרף בצורת קשת.</aside>
+</section>
+
+<section id="vertex" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: ידע והבנה</span></div>
+<p class="eyebrow vx-t">הקודקוד</p>
+<h2>הנקודה הכי גבוהה: <span class="vx-t">הקודקוד</span></h2>
+<div class="row" style="margin-top:16px;gap:56px;align-items:center">
+<div class="col" style="flex:1;gap:26px">
+<p class="lead">איפה הפרבולה הכי גבוהה?</p>
+<p class="s-stat fragment" data-f="1" style="font-size:110px;color:#b36b00"><span class="math">(5, 50)</span></p>
+<p class="lead fragment" data-f="1">במחיר 5 ₪ נכנס הכי הרבה כסף: <b>50 ₪</b>.</p>
+<div class="pb-pair fragment" data-f="2"><p>עד 5: הפרבולה</p><b class="up-t">עולה</b></div>
+<div class="pb-pair fragment" data-f="2"><p>אחרי 5: הפרבולה</p><b class="int-t">יורדת</b></div>
+</div>
+<svg role="img" aria-label="הפרבולה, ובלחיצה הקודקוד (5, 50): משמאל לקודקוד היא עולה, מימין יורדת" width="900" height="597" viewBox="0 0 980 650" style="width:900px;height:597px;flex:none"><line x1="100" y1="470" x2="948.0" y2="470" stroke="#efe3c8" stroke-width="2"/><text x="66" y="478" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">10</text><line x1="100" y1="380" x2="948.0" y2="380" stroke="#efe3c8" stroke-width="2"/><text x="66" y="388" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">20</text><line x1="100" y1="290" x2="948.0" y2="290" stroke="#efe3c8" stroke-width="2"/><text x="66" y="298" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">30</text><line x1="100" y1="200" x2="948.0" y2="200" stroke="#efe3c8" stroke-width="2"/><text x="66" y="208" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">40</text><line x1="100" y1="110" x2="948.0" y2="110" stroke="#efe3c8" stroke-width="2"/><text x="66" y="118" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">50</text><line x1="180" y1="560" x2="180" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="260" y1="560" x2="260" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="340" y1="560" x2="340" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="420" y1="560" x2="420" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="500" y1="560" x2="500" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="580" y1="560" x2="580" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="660" y1="560" x2="660" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="740" y1="560" x2="740" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="820" y1="560" x2="820" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="900" y1="560" x2="900" y2="65" stroke="#f4ead6" stroke-width="2"/><text x="100" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">0</text><text x="180" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">1</text><text x="260" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">2</text><text x="340" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">3</text><text x="420" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">4</text><text x="500" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">5</text><text x="580" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">6</text><text x="660" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">7</text><text x="740" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">8</text><text x="820" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">9</text><text x="900" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">10</text><line x1="100" y1="560" x2="964.0" y2="560" stroke="#22264a" stroke-width="4"/><line x1="100" y1="560" x2="100" y2="56" stroke="#22264a" stroke-width="4"/><text x="250" y="34" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">כסף בקופה (₪)</text><text x="868.0" y="636" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">מחיר (₪)</text><path d="M 100 560 Q 500 -340 900 560" fill="none" stroke="#0b5fa5" stroke-width="7" stroke-linecap="round" opacity=".9"/><g class="fragment" data-f="2"><path d="M 100 560 Q 300.0 110 500 110" fill="none" stroke="#1e7a45" stroke-width="12" stroke-linecap="round" opacity=".85"/><path d="M 500 110 Q 700.0 110 900 560" fill="none" stroke="#c2185b" stroke-width="12" stroke-linecap="round" opacity=".85"/><text x="228.0" y="200" text-anchor="middle" font-family="Heebo,Arial" font-weight="800" font-size="34" fill="#1e7a45">עולה</text><text x="780.0" y="200" text-anchor="middle" font-family="Heebo,Arial" font-weight="800" font-size="34" fill="#c2185b">יורדת</text></g><g class="fragment" data-f="1"><line x1="500" y1="560" x2="500" y2="110" stroke="#c9881a" stroke-width="4" stroke-dasharray="10 8"/><circle class="pb-pop" cx="500" cy="110" r="24" fill="#c9881a" stroke="#fffaf0" stroke-width="5"/><text x="500" y="46" text-anchor="middle" font-family="Heebo,Arial" font-weight="800" font-size="32" fill="#8a5a0c">קודקוד</text><text x="500" y="78" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="28" fill="#8a5a0c">(5, 50)</text></g><circle cx="100" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="180" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="260" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="340" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="420" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="500" cy="110" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="580" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="660" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="740" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="820" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="900" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/></svg>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>6</span></div>
+<aside>קוראים את הגרף משמאל לימין, כמו שהמחיר גדל. שואלים: איך מוצאים את הקודקוד בטבלה? (הכסף הכי גדול: 50). מה כותבים קודם בנקודה? (קודם x, המחיר, ואז y, הכסף). מוקש: לכתוב (50, 5).</aside>
+</section>
+
+<section id="symmetry" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: ניתוח</span></div>
+<p class="eyebrow axis-t">ציר הסימטריה</p>
+<h2>מחירים שונים, <span class="axis-t">אותו כסף</span></h2>
+<div class="row" style="margin-top:16px;gap:48px;align-items:center">
+<div class="col" style="flex:1;gap:16px">
+<div class="pb-pair fragment" data-f="1"><p>מחיר 4 ומחיר 6</p><b class="axis-t">48 ₪</b></div>
+<div class="pb-pair fragment" data-f="2"><p>מחיר 3 ומחיר 7</p><b class="axis-t">42 ₪</b></div>
+<div class="pb-pair fragment" data-f="2"><p>מחיר 2 ומחיר 8</p><b class="axis-t">32 ₪</b></div>
+<p class="lead fragment" data-f="3">האמצע תמיד 5: <span class="math">(4 + 6) : 2 = 5</span></p>
+<p class="lead fragment" data-f="3">ציר הסימטריה: <b class="axis-t"><span class="math">x = 5</span></b></p>
+<div class="card fragment" data-f="4" style="flex:none;padding:20px 28px;gap:4px;border-color:#c2185b"><p class="verdict" style="font-size:30px">מוקש!</p><p style="font-size:28px">הציר הוא קו אנכי דרך הקודקוד: <span class="math">x = 5</span>. לא <span class="math">y = 50</span>.</p></div>
+</div>
+<svg role="img" aria-label="זוגות מחירים עם אותו כסף בקופה, והקו האנכי x = 5 שעובר באמצע" width="860" height="570" viewBox="0 0 980 650" style="width:860px;height:570px;flex:none"><line x1="100" y1="470" x2="948.0" y2="470" stroke="#efe3c8" stroke-width="2"/><text x="66" y="478" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">10</text><line x1="100" y1="380" x2="948.0" y2="380" stroke="#efe3c8" stroke-width="2"/><text x="66" y="388" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">20</text><line x1="100" y1="290" x2="948.0" y2="290" stroke="#efe3c8" stroke-width="2"/><text x="66" y="298" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">30</text><line x1="100" y1="200" x2="948.0" y2="200" stroke="#efe3c8" stroke-width="2"/><text x="66" y="208" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">40</text><line x1="100" y1="110" x2="948.0" y2="110" stroke="#efe3c8" stroke-width="2"/><text x="66" y="118" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">50</text><line x1="180" y1="560" x2="180" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="260" y1="560" x2="260" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="340" y1="560" x2="340" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="420" y1="560" x2="420" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="500" y1="560" x2="500" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="580" y1="560" x2="580" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="660" y1="560" x2="660" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="740" y1="560" x2="740" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="820" y1="560" x2="820" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="900" y1="560" x2="900" y2="65" stroke="#f4ead6" stroke-width="2"/><text x="100" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">0</text><text x="180" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">1</text><text x="260" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">2</text><text x="340" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">3</text><text x="420" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">4</text><text x="500" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">5</text><text x="580" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">6</text><text x="660" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">7</text><text x="740" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">8</text><text x="820" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">9</text><text x="900" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">10</text><line x1="100" y1="560" x2="964.0" y2="560" stroke="#22264a" stroke-width="4"/><line x1="100" y1="560" x2="100" y2="56" stroke="#22264a" stroke-width="4"/><text x="250" y="34" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">כסף בקופה (₪)</text><text x="868.0" y="636" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">מחיר (₪)</text><path d="M 100 560 Q 500 -340 900 560" fill="none" stroke="#0b5fa5" stroke-width="7" stroke-linecap="round" opacity=".9"/><g class="fragment" data-f="1"><line x1="420" y1="128" x2="580" y2="128" stroke="#6a3fb5" stroke-width="4" stroke-dasharray="12 8"/><circle class="pb-pop" cx="420" cy="128" r="16" fill="#6a3fb5" stroke="#fffaf0" stroke-width="5"/><circle class="pb-pop" cx="580" cy="128" r="16" fill="#6a3fb5" stroke="#fffaf0" stroke-width="5"/><text x="626" y="137" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="26" fill="#6a3fb5">48</text></g><g class="fragment" data-f="2"><line x1="340" y1="182" x2="660" y2="182" stroke="#6a3fb5" stroke-width="4" stroke-dasharray="12 8"/><circle class="pb-pop" cx="340" cy="182" r="16" fill="#6a3fb5" stroke="#fffaf0" stroke-width="5"/><circle class="pb-pop" cx="660" cy="182" r="16" fill="#6a3fb5" stroke="#fffaf0" stroke-width="5"/><text x="706" y="191" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="26" fill="#6a3fb5">42</text></g><g class="fragment" data-f="2"><line x1="260" y1="272" x2="740" y2="272" stroke="#6a3fb5" stroke-width="4" stroke-dasharray="12 8"/><circle class="pb-pop" cx="260" cy="272" r="16" fill="#6a3fb5" stroke="#fffaf0" stroke-width="5"/><circle class="pb-pop" cx="740" cy="272" r="16" fill="#6a3fb5" stroke="#fffaf0" stroke-width="5"/><text x="786" y="281" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="26" fill="#6a3fb5">32</text></g><g class="fragment" data-f="3"><line x1="500" y1="560" x2="500" y2="56" stroke="#6a3fb5" stroke-width="6" stroke-dasharray="18 10"/><text x="570" y="68" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="30" fill="#6a3fb5">x = 5</text></g><circle cx="100" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="180" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="260" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="340" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="420" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="500" cy="110" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="580" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="660" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="740" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="820" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="900" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/></svg>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>7</span></div>
+<aside>שואלים: איזה מחיר נותן אותו כסף כמו 4 ₪? מחפשים בטבלה ובגרף. אחרי שלושה זוגות: מה האמצע של כל זוג? תמיד 5. אם מקפלים את הגרף לאורך הקו x = 5, שני הצדדים נופלים זה על זה. מוקש: לכתוב y = 50. זה קו אופקי, ולא הציר.</aside>
+</section>
+
+<section id="intercepts" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: ניתוח</span></div>
+<p class="eyebrow int-t">נקודות החיתוך עם ציר x</p>
+<h2>מתי אין כסף בקופה?</h2>
+<div class="row" style="margin-top:16px;gap:48px;align-items:center">
+<div class="col" style="flex:1;gap:20px">
+<p class="lead">כשהפרבולה פוגשת את ציר x. שם <span class="math">y = 0</span>.</p>
+<div class="pb-pair fragment" data-f="1"><p>מחיר 0 ₪: נותנים בחינם.</p><b class="int-t"><span class="math">(0, 0)</span></b></div>
+<div class="pb-pair fragment" data-f="2"><p>מחיר 10 ₪: אף אחד לא קונה.</p><b class="int-t"><span class="math">(10, 0)</span></b></div>
+<p class="fragment" data-f="2" style="font-size:30px;color:#22264a">קונים: <span class="math">20 − 2 · 10 = 0</span></p>
+<div class="card gold fragment" data-f="3" style="flex:none;padding:22px 30px;gap:6px"><p class="verdict" style="font-size:32px">קיצור דרך: הקודקוד בדיוק באמצע.</p><p style="font-size:32px"><span class="math">(0 + 10) : 2 = 5</span></p></div>
+</div>
+<svg role="img" aria-label="נקודות החיתוך עם ציר x: (0, 0) ו־(10, 0), והקודקוד באמצע ביניהן" width="860" height="570" viewBox="0 0 980 650" style="width:860px;height:570px;flex:none"><line x1="100" y1="470" x2="948.0" y2="470" stroke="#efe3c8" stroke-width="2"/><text x="66" y="478" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">10</text><line x1="100" y1="380" x2="948.0" y2="380" stroke="#efe3c8" stroke-width="2"/><text x="66" y="388" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">20</text><line x1="100" y1="290" x2="948.0" y2="290" stroke="#efe3c8" stroke-width="2"/><text x="66" y="298" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">30</text><line x1="100" y1="200" x2="948.0" y2="200" stroke="#efe3c8" stroke-width="2"/><text x="66" y="208" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">40</text><line x1="100" y1="110" x2="948.0" y2="110" stroke="#efe3c8" stroke-width="2"/><text x="66" y="118" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">50</text><line x1="180" y1="560" x2="180" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="260" y1="560" x2="260" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="340" y1="560" x2="340" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="420" y1="560" x2="420" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="500" y1="560" x2="500" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="580" y1="560" x2="580" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="660" y1="560" x2="660" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="740" y1="560" x2="740" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="820" y1="560" x2="820" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="900" y1="560" x2="900" y2="65" stroke="#f4ead6" stroke-width="2"/><text x="100" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">0</text><text x="180" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">1</text><text x="260" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">2</text><text x="340" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">3</text><text x="420" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">4</text><text x="500" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">5</text><text x="580" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">6</text><text x="660" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">7</text><text x="740" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">8</text><text x="820" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">9</text><text x="900" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">10</text><line x1="100" y1="560" x2="964.0" y2="560" stroke="#22264a" stroke-width="4"/><line x1="100" y1="560" x2="100" y2="56" stroke="#22264a" stroke-width="4"/><text x="250" y="34" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">כסף בקופה (₪)</text><text x="868.0" y="636" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">מחיר (₪)</text><path d="M 100 560 Q 500 -340 900 560" fill="none" stroke="#0b5fa5" stroke-width="7" stroke-linecap="round" opacity=".9"/><g class="fragment" data-f="1"><circle class="pb-pop" cx="100" cy="560" r="20" fill="#c2185b" stroke="#fffaf0" stroke-width="5"/><text x="156" y="534" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="28" fill="#c2185b">(0, 0)</text></g><g class="fragment" data-f="2"><circle class="pb-pop" cx="900" cy="560" r="20" fill="#c2185b" stroke="#fffaf0" stroke-width="5"/><text x="840" y="534" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="28" fill="#c2185b">(10, 0)</text></g><g class="fragment" data-f="3"><line x1="500" y1="560" x2="500" y2="110" stroke="#c9881a" stroke-width="4" stroke-dasharray="10 8"/><circle class="pb-pop" cx="500" cy="110" r="22" fill="#c9881a" stroke="#fffaf0" stroke-width="5"/><circle class="pb-pop" cx="500" cy="560" r="12" fill="#c9881a" stroke="#fffaf0" stroke-width="5"/><text x="500" y="78" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="28" fill="#8a5a0c">(5, 50)</text><text x="300.0" y="542" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="26" fill="#8a5a0c">5</text><text x="700.0" y="542" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="26" fill="#8a5a0c">5</text></g><circle cx="100" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="180" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="260" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="340" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="420" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="500" cy="110" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="580" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="660" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="740" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="820" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="900" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/></svg>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>8</span></div>
+<aside>שואלים: איפה הגרף פוגש את ציר x? מה זה אומר בדוכן? (0 ₪: נותנים בחינם, ואין כסף. 10 ₪: יקר מדי, אף אחד לא קונה). קיצור הדרך עובד בכל פרבולה: הקודקוד באמצע בין שתי נקודות החיתוך. בדיקה: 5 · (20 − 10) = 50.</aside>
+</section>
+
+<section id="squared" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: הסקה</span></div>
+<p class="eyebrow">למה בריבוע?</p>
+<h2>למה הגרף לא קו ישר?</h2>
+<div class="row" style="margin-top:40px;gap:48px;align-items:flex-start">
+<div class="col" style="flex:1;gap:22px">
+<p class="lead">המחיר <span class="math">x</span> מופיע <b>פעמיים</b>: במחיר, ובמספר הקונים.</p>
+<p class="s-stat" style="font-size:76px;color:#22264a"><span class="math">y = <span class="kx">x</span> · (20 − 2<span class="kx">x</span>)</span></p>
+<p class="lead fragment" data-f="1">פותחים סוגריים: <span class="math">y = 20x − 2x²</span></p>
+<p class="fragment" data-f="1" style="font-size:32px;color:#22264a">כי <span class="math">x · x</span> נותן <span class="math">x²</span>. ובסדר הרגיל: <b><span class="math">y = −2x² + 20x</span></b></p>
+<p class="lead fragment" data-f="2"><b>בגלל <span class="math">x²</span> הגרף מתעקם.</b> לא יוצא קו ישר.</p>
+</div>
+<div class="col fragment" data-f="3" style="width:620px;gap:22px">
+<div class="card" style="flex:none;padding:22px 28px;gap:6px;border-color:#c2185b"><div class="row" style="gap:20px;align-items:center"><svg aria-label="פרבולה שפונה למטה" width="150" height="110" viewBox="0 0 150 110" style="flex:none"><path d="M 15 100 Q 75 -60 135 100" fill="none" stroke="#c2185b" stroke-width="9" stroke-linecap="round"/><circle cx="75" cy="20" r="10" fill="#c9881a"/></svg><div class="col" style="gap:4px"><p style="font-size:30px;color:#22264a">המספר לפני <span class="math">x²</span> שלילי:</p><p class="s-q">כאן <b class="int-t"><span class="math">−2</span></b>: פונה למטה.</p><p class="s-q">יש <b>מקסימום</b>.</p></div></div></div>
+<div class="card" style="flex:none;padding:22px 28px;gap:6px;border-color:#1e7a45"><div class="row" style="gap:20px;align-items:center"><svg aria-label="פרבולה שפונה למעלה" width="150" height="110" viewBox="0 0 150 110" style="flex:none"><path d="M 15 10 Q 75 170 135 10" fill="none" stroke="#1e7a45" stroke-width="9" stroke-linecap="round"/><circle cx="75" cy="90" r="10" fill="#c9881a"/></svg><div class="col" style="gap:4px"><p style="font-size:30px;color:#22264a">המספר לפני <span class="math">x²</span> חיובי:</p><p class="s-q">פונה למעלה.</p><p class="s-q">יש <b>מינימום</b>.</p></div></div></div>
+</div>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>9</span></div>
+<aside>מסמנים בצבע את שני ה־x בנוסחה. שואלים: בגרף של קו ישר, כמה פעמים מופיע x? (פעם אחת, למשל y = 2x + 1). כאן x כפול x, ולכן x². המספר לפני x² כאן הוא −2, שלילי: הפרבולה פונה למטה ויש לה נקודה הכי גבוהה (מקסימום). בדיקה: x · (20 − 2x) = 20x − 2x².</aside>
+</section>
+
+<section id="reverse" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span><span class="lvchip">רמת חשיבה: חשיבה הפוכה</span></div>
+<p class="eyebrow">שאלה הפוכה</p>
+<h2>באיזה מחיר נכנסו 42 ₪?</h2>
+<div class="row" style="margin-top:16px;gap:48px;align-items:center">
+<div class="col" style="flex:1;gap:22px">
+<div class="row" style="gap:22px;align-items:center"><div class="s-face"><img src="../../mean/img/nevo.webp" alt="נבו" style="width:120px;height:120px;border-radius:22px"><span>נבו</span></div><p class="s-say">מצאתי! במחיר 3 ₪.</p></div>
+<p class="lead fragment" data-f="1">מותחים קו בגובה 42.</p>
+<div class="row fragment" data-f="2" style="gap:20px;align-items:center"><p style="font:800 38px Rubik,Arial,sans-serif;color:#22264a;flex:none">שתי תשובות!</p><div class="mini" style="flex:1"><span class="s-ans">מחיר 3 ₪</span><p style="font-size:30px;color:#22264a"><span class="math">3 · 14 = 42</span></p></div><div class="mini" style="flex:1"><span class="s-ans">מחיר 7 ₪</span><p style="font-size:30px;color:#22264a"><span class="math">7 · 6 = 42</span></p></div></div>
+<div class="card fragment" data-f="3" style="flex:none;padding:20px 28px;gap:4px;border-color:#c2185b"><p class="verdict" style="font-size:30px">מוקש!</p><p style="font-size:28px">לעצור אחרי תשובה אחת. בודקים גם את הצד השני.</p></div>
+</div>
+<svg role="img" aria-label="קו אופקי בגובה 42 פוגש את הפרבולה בשתי נקודות: במחיר 3 ובמחיר 7" width="860" height="570" viewBox="0 0 980 650" style="width:860px;height:570px;flex:none"><line x1="100" y1="470" x2="948.0" y2="470" stroke="#efe3c8" stroke-width="2"/><text x="66" y="478" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">10</text><line x1="100" y1="380" x2="948.0" y2="380" stroke="#efe3c8" stroke-width="2"/><text x="66" y="388" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">20</text><line x1="100" y1="290" x2="948.0" y2="290" stroke="#efe3c8" stroke-width="2"/><text x="66" y="298" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">30</text><line x1="100" y1="200" x2="948.0" y2="200" stroke="#efe3c8" stroke-width="2"/><text x="66" y="208" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">40</text><line x1="100" y1="110" x2="948.0" y2="110" stroke="#efe3c8" stroke-width="2"/><text x="66" y="118" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="22" fill="#4a4f75">50</text><line x1="180" y1="560" x2="180" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="260" y1="560" x2="260" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="340" y1="560" x2="340" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="420" y1="560" x2="420" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="500" y1="560" x2="500" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="580" y1="560" x2="580" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="660" y1="560" x2="660" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="740" y1="560" x2="740" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="820" y1="560" x2="820" y2="65" stroke="#f4ead6" stroke-width="2"/><line x1="900" y1="560" x2="900" y2="65" stroke="#f4ead6" stroke-width="2"/><text x="100" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">0</text><text x="180" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">1</text><text x="260" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">2</text><text x="340" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">3</text><text x="420" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">4</text><text x="500" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">5</text><text x="580" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">6</text><text x="660" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">7</text><text x="740" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">8</text><text x="820" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">9</text><text x="900" y="598" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="24" fill="#4a4f75">10</text><line x1="100" y1="560" x2="964.0" y2="560" stroke="#22264a" stroke-width="4"/><line x1="100" y1="560" x2="100" y2="56" stroke="#22264a" stroke-width="4"/><text x="250" y="34" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">כסף בקופה (₪)</text><text x="868.0" y="636" text-anchor="middle" font-family="Heebo,Arial" font-weight="700" font-size="26" fill="#22264a">מחיר (₪)</text><path d="M 100 560 Q 500 -340 900 560" fill="none" stroke="#0b5fa5" stroke-width="7" stroke-linecap="round" opacity=".9"/><g class="fragment" data-f="1"><line x1="100" y1="182" x2="916.0" y2="182" stroke="#c2185b" stroke-width="5" stroke-dasharray="14 9"/><text x="950.0" y="191" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="28" fill="#c2185b">42</text></g><g class="fragment" data-f="2"><line x1="340" y1="560" x2="340" y2="182" stroke="#c9881a" stroke-width="4" stroke-dasharray="8 7"/><line x1="660" y1="560" x2="660" y2="182" stroke="#c9881a" stroke-width="4" stroke-dasharray="8 7"/><circle class="pb-pop" cx="340" cy="182" r="20" fill="#c9881a" stroke="#fffaf0" stroke-width="5"/><circle class="pb-pop" cx="660" cy="182" r="20" fill="#c9881a" stroke="#fffaf0" stroke-width="5"/><circle cx="340" cy="560" r="26" fill="none" stroke="#c9881a" stroke-width="5"/><circle cx="660" cy="560" r="26" fill="none" stroke="#c9881a" stroke-width="5"/></g><circle cx="100" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="180" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="260" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="340" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="420" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="500" cy="110" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="580" cy="128" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="660" cy="182" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="740" cy="272" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="820" cy="398" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/><circle cx="900" cy="560" r="12" fill="#0b5fa5" stroke="#fffaf0" stroke-width="4"/></svg>
+</div>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>10</span></div>
+<aside>קודם נבו עונה 3 ₪. שואלים: הוא צודק? יש עוד תשובה? בודקים בטבלה ובגרף. בדיקה: 3 · (20 − 6) = 3 · 14 = 42, וגם 7 · (20 − 14) = 7 · 6 = 42. ציר הסימטריה עוזר: 3 רחוק מ־5 בשניים, ולכן גם 7. שאלת המשך: באיזה מחיר נכנסו 50 ₪? (רק 5 ₪, תשובה אחת: הקודקוד). ו־60 ₪? (אין מחיר כזה).</aside>
+</section>
+
+<section id="summary" class="foot-pad" data-transition="fade">
+<div class="s-top"><span class="s-desk">דוכן העוגיות</span><span>נושא: פרבולה</span></div>
+<p class="eyebrow">סיכום</p>
+<h2>ארבע מילים לזכור</h2>
+<div class="grid2" style="margin-top:40px">
+<div class="card fragment" data-f="1" style="padding:26px 34px;gap:8px;border-color:#0b5fa5"><h3 style="color:#0b5fa5">פרבולה</h3><p class="s-q">הגרף בצורת קשת. <span class="math">y = −2x² + 20x</span></p></div>
+<div class="card fragment" data-f="2" style="padding:26px 34px;gap:8px;border-color:#c9881a"><h3 class="vx-t">קודקוד</h3><p class="s-q">הנקודה הכי גבוהה: <span class="math">(5, 50)</span></p></div>
+<div class="card fragment" data-f="3" style="padding:26px 34px;gap:8px;border-color:#6a3fb5"><h3 class="axis-t">ציר סימטריה</h3><p class="s-q">קו אנכי דרך הקודקוד: <span class="math">x = 5</span></p></div>
+<div class="card fragment" data-f="4" style="padding:26px 34px;gap:8px;border-color:#c2185b"><h3 class="int-t">נקודות חיתוך עם ציר x</h3><p class="s-q">שם <span class="math">y = 0</span>: <span class="math">(0, 0)</span> ו־<span class="math">(10, 0)</span></p></div>
+</div>
+<p class="lead fragment" data-f="5" style="margin-top:36px">התשובה לנועה ונבו: מוכרים ב־5 ₪, ומקבלים <b>50 ₪</b>.</p>
+<div class="foot"><span>ערכה: רוני מודן · שחקים</span><span>11</span></div>
+<aside>כל תלמיד כותב במחברת את ארבע המילים, ולידן דוגמה מהדוכן. חוזרים לניחוש מהשקופית השנייה: מי ניחש 5 ₪? שאלת יציאה בעל פה: מה הקודקוד אומר על הדוכן? (באיזה מחיר מרוויחים הכי הרבה, וכמה).</aside>
+</section>
+
+</div></div>
+<div id="rot"><div style="font-size:72px">↻</div>סובבו את הטלפון לרוחב<small>המצגת בנויה למסך רחב, כמו בכיתה</small><button onclick="this.parentNode.remove()" style="font:800 22px Rubik,Heebo,Arial,sans-serif;padding:14px 28px;border-radius:16px;border:0;background:#fbbf24;color:#14182f;margin-top:10px">להמשיך לאורך</button></div>
+<div id="bar"><button id="prev" aria-label="הקודם">‹</button><button id="next" aria-label="הבא">›</button>
+<button id="fs">מסך מלא</button><button id="pr">הדפסה / PDF</button><span id="count"></span></div>
+<script>/* ---- המעבדה החיה (נוסח ב׳) · ערכה: רוני מודן · שחקים ----
+   מסך אחד קבוע לכל מדד. כל לחיצה משנה את הגרף, הצבע והמשפט באותו מסך. בלי מעבר מסכים, בלי גלילה.
+   LAB.mount(el,'mean'|'mode'|'rel'|'median'). הגודל לפי font-size של el (טלפון 16px, מצגת 34px).
+   משפט: עד 40 תווים. למה: עד 60 תווים. משפט ארוך יותר נכשל בבדיקה (LAB.long). */
+(function(){
+var LIM={say:40,why:60},LONG=[];
+var css='\
+.lb{direction:rtl;height:100%;display:flex;flex-direction:column;gap:.35em;color:#1F2A44;box-sizing:border-box;padding:.45em .55em;background:#FDFEFF;border-radius:.8em;overflow:hidden;position:relative;font-family:inherit}\
+.lb *{box-sizing:border-box}\
+.lb-hd{display:flex;align-items:center;gap:.5em;flex:none}\
+.lb-chip{font-weight:900;font-size:.85em;color:#fff;border-radius:999px;padding:.12em .8em}\
+.lb-rule{font-weight:800;font-size:.9em}\
+.lb-plot{position:relative;flex:1;min-height:5em;margin:1.4em .1em 1.6em;border-bottom:.15em solid #1F2A44}\
+.lb-bar{position:absolute;bottom:0;border-radius:.3em .3em 0 0;background:#9FB3CF;transition:height .9s ease,background .3s}\
+.lb-bar.new{background:#E8A23A}\
+.lb-v{position:absolute;background:#FDFEFF;z-index:4;padding:0 .15em;border-radius:.2em;transform:translate(-50%,-112%);font-weight:900;font-size:.9em;white-space:nowrap;direction:ltr;transition:bottom .9s ease}\
+.lb-n{position:absolute;bottom:-1.5em;transform:translateX(-50%);font-size:.75em;font-weight:700;color:#5B6B82;white-space:nowrap}\
+.lb-line{position:absolute;left:0;right:0;border-top:.2em dashed #2563C9;transition:bottom .9s ease;z-index:3}\
+.lb-line b{position:absolute;left:0;width:17%;top:-.7em;font-size:.75em;line-height:1.1;color:#2563C9;background:#FDFEFF;text-align:center;white-space:normal}\
+.lb-old{position:absolute;left:0;right:0;border-top:.14em dashed #9AA6B8;z-index:2}\
+.lb-pc{position:absolute;border-radius:.2em;transition:left 1s ease,bottom 1s ease;z-index:4}\
+.lb-pc.up{background:#E8A23A;border:.12em solid #B86E00}\
+.lb-pc.dn{background:#0b5fa5;border:.12em solid #073E6E}\
+.lb-gap{position:absolute;border:.12em dashed #0b5fa5;border-bottom:none;z-index:1}\
+.lb-cd{position:absolute;border-radius:.35em;background:#fff;border:.12em solid #9FB3CF;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:left .8s ease,bottom .8s ease,background .3s,border-color .3s;font-weight:900;font-size:.85em;overflow:hidden}\
+.lb-cd small{font-size:.85em;font-weight:700;color:#5B6B82}\
+.lb-cd.cov small{color:transparent;background:#5B6B82;border-radius:.2em;width:70%;height:.5em;overflow:hidden}\
+.lb-cd.md{background:#D93B30;border-color:#9E2018;color:#fff}\
+.lb-cd.fq{background:#2563C9;border-color:#163E86;color:#fff}\
+.lb-cd.al{border-color:#C77A00;box-shadow:0 0 0 .1em #C77A00}\
+.lb-cd.flip{animation:lbFlip .6s}\
+@keyframes lbFlip{50%{transform:rotateX(90deg)}}\
+.lb-cnt{position:absolute;transform:translate(-50%,-110%);font-weight:900;font-size:1.2em;animation:lbFlip .6s}\
+.lb-tag{position:absolute;transform:translate(-50%,-330%);color:#fff;font-weight:900;font-size:.8em;border-radius:999px;padding:.05em .6em;white-space:nowrap;z-index:6}\
+.lb-col{position:absolute;bottom:-1.45em;transform:translateX(-50%);font-weight:800;font-size:.9em;white-space:nowrap;direction:ltr}\
+.lb-pm{position:absolute;bottom:-3.5em;transform:translateX(-50%);display:flex;gap:.2em;z-index:5}\
+.lb-pm button{font:inherit;font-weight:900;font-size:1em;line-height:1.2;min-width:1.7em;min-height:1.7em;padding:0;border-radius:.45em;border:.1em solid #1F2A44;background:#fff;color:#1F2A44;cursor:pointer}\
+.lb-ban{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:900;font-size:2.2em;white-space:nowrap;z-index:9;pointer-events:none;text-align:center;line-height:1.05;animation:lbBan 2.2s forwards}\
+.lb-ban i{display:block;font-style:normal;font-size:.45em}\
+@keyframes lbBan{0%{transform:translate(-50%,-50%) rotateY(90deg) scale(.4);opacity:0}25%{transform:translate(-50%,-50%) rotateY(0) scale(1.1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}\
+.lb-fr{flex:none;text-align:center;font-weight:900;font-size:1.5em;direction:ltr;min-height:1.3em}\
+.lb-fr .f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}\
+.lb-fr .f span:first-child{border-bottom:.08em solid #1F2A44;padding:0 .2em}\
+.lb-txt{flex:none;min-height:2.9em}\
+.lb-say{font-size:1.15em;font-weight:900;line-height:1.3}\
+.lb-why{font-size:.9em;line-height:1.3}\
+.lb-why b{color:#178A4C}\
+.lb .m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}\
+.lb .k{color:#C77A00;font-weight:900}\
+.lb .ok{color:#178A4C}.lb .no{color:#D93B30}.lb .bl{color:#2563C9}.lb .rd{color:#D93B30}\
+.lb-ctl{flex:none;display:flex;flex-wrap:wrap;gap:.35em;justify-content:center}\
+.lb-ctl button{font:inherit;font-weight:800;font-size:.95em;border-radius:.6em;padding:.35em .7em;min-height:2.4em;cursor:pointer;border:.1em solid #1F2A44;background:#fff;color:#1F2A44}\
+.lb-ctl button.v{direction:ltr}\
+.lb-ctl button.on{background:#1F2A44;color:#fff}\
+.lb-ctl button.mk{border-style:dashed}\
+.lb-fr:empty{display:none}\
+@media(max-width:520px){.lb-row{flex-direction:column;gap:.15em}.lb-c{display:flex;gap:.6em;justify-content:center;align-items:baseline;width:62%;padding:.1em}.lb-c small{display:inline}.lb-c.mid{transform:scale(1.06)}}\
+.lb-row{flex:1;display:flex;align-items:center;justify-content:center;gap:.3em;direction:ltr}\
+.lb-c{min-width:2.8em;padding:.35em .15em;text-align:center;border-radius:.5em;border:.12em solid #D3DBE6;background:#fff;font-weight:900;transition:all .5s;line-height:1.1}\
+.lb-c small{display:block;font-size:.7em;font-weight:700;color:#5B6B82}\
+.lb-c.mid{border-color:#178A4C;background:#E7F6EC;color:#178A4C;transform:scale(1.15)}\
+.lb-c.fade{opacity:.35}\
+';
+function f(n){return Math.round(n).toLocaleString('en-US')}
+function M(s){return '<span class="m">'+s+'<\/span>'}
+function K(s){return '<span class="k">'+s+'<\/span>'}
+function E(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function plain(h){return String(h||'').replace(/<[^>]*>/g,'')}
+var T=[];function later(fn,ms){T.push(setTimeout(fn,ms))}function stop(){T.forEach(clearTimeout);T=[]}
+function frame(root,chip,col,rule){root.innerHTML='';var b=E('<div class="lb"><div class="lb-hd"><span class="lb-chip" style="background:'+col+'">'+chip+'<\/span><span class="lb-rule">'+rule+'<\/span><\/div><div class="lb-body" style="flex:1;display:flex;flex-direction:column;min-height:0"><\/div><div class="lb-txt"><div class="lb-say"><\/div><div class="lb-why"><\/div><\/div><div class="lb-ctl"><\/div><\/div>');root.appendChild(b);return b}
+function say(b,s,w){var a=plain(s),c=plain(w);if(a.length>LIM.say||c.length>LIM.why)LONG.push(a+' | '+c);b.querySelector('.lb-say').innerHTML=s||'';b.querySelector('.lb-why').innerHTML=w?'<b>למה? <\/b>'+w:''}
+function ctl(b,list){var c=b.querySelector('.lb-ctl');c.innerHTML='';var out=[];list.forEach(function(x){var t=document.createElement('button');t.type='button';t.innerHTML=x[0];if(x[2])t.className=x[2];t.onclick=function(){stop();x[1](t)};c.appendChild(t);out.push(t)});return out}
+function ban(plot,txt,col){var o=plot.querySelector('.lb-ban');if(o)o.remove();plot.appendChild(E('<div class="lb-ban" style="color:'+col+'"><i>שימו לב!<\/i>'+txt+'<\/div>'))}
+
+/* ===== ממוצע: מסך אחד. מוסיפים עובד, והעודף נשפך על כולם ===== */
+function mean(root){
+ var MAXV=44000,MU=15000,REAL=[10000,12000,18000,20000],NM=['דנה','יוסי','מאיה','עומר','חדש'];
+ var b=frame(root,'ממוצע','#0b5fa5','ממוצע = מחלקים שווה בין כולם');
+ var plot=E('<div class="lb-plot"><\/div>');b.querySelector('.lb-body').appendChild(plot);
+ var W=12.5,X0=20,ST=16;function L(i){return (X0+i*ST)+'%'}function C(i){return (X0+i*ST+W/2)+'%'}function P(v){return (100*v/MAXV)+'%'}
+ var bar=[],val=[],nm=[],ex=[];
+ for(var i=0;i<5;i++){bar.push(plot.appendChild(E('<div class="lb-bar" style="left:'+L(i)+';width:'+W+'%;height:0"><\/div>')));
+  val.push(plot.appendChild(E('<div class="lb-v" style="left:'+C(i)+';bottom:0"><\/div>')));
+  nm.push(plot.appendChild(E('<div class="lb-n" style="left:'+C(i)+'">'+NM[i]+'<\/div>')))}
+ var line=plot.appendChild(E('<div class="lb-line"><b><\/b><\/div>'));
+ function wipe(){ex.forEach(function(x){x.remove()});ex=[]}
+ function add(h){var e=plot.appendChild(E(h));ex.push(e);return e}
+ function setB(i,v,cls){bar[i].style.height=P(v);val[i].style.bottom=P(v);val[i].textContent=v?f(v):'';if(cls!=null)bar[i].className='lb-bar'+cls}
+ function setL(v){line.style.bottom=P(v);line.firstChild.textContent='ממוצע '+f(v)}
+ function base(eq){wipe();for(var i=0;i<4;i++)setB(i,eq?MU:REAL[i],'');setB(4,0,'');nm[4].style.visibility='hidden';setL(MU)}
+ var bt;
+ function sel(k){bt.forEach(function(x,j){x.classList.toggle('on',j===k)})}
+ function real(){base(false);sel(0);say(b,'השכר של 4 עובדים. הממוצע: '+K('15,000'),'כל הכסף: '+M('60,000')+'. מחלקים ל־'+K('4')+': '+M('15,000')+'.')}
+ function share(){base(true);sel(1);say(b,'מחלקים שווה: כל אחד '+K('15,000'),'כי זה הממוצע: אותו סכום, מחולק שווה.')}
+ function hire(x,k){base(true);sel(k);nm[4].style.visibility='visible';setB(4,x,' new');
+  var d=Math.abs(x-MU),p=d/5,nw=(4*MU+x)/5;
+  if(x===MU){say(b,'נוסף עובד עם 15,000. <span class="ok">הממוצע לא זז.<\/span>','כי הוא מקבל בדיוק את הממוצע.');return}
+  if(x>MU){say(b,'נוסף עובד. יש לו יותר: '+K(f(d)),'כי '+M(f(x)+' − 15,000 = '+f(d))+'.');
+   later(function(){setB(4,MU);var pc=[];for(var i=0;i<5;i++)pc.push(add('<div class="lb-pc up" style="left:'+L(4)+';width:'+W+'%;bottom:'+P(MU+i*p)+';height:'+P(p)+'"><\/div>'));
+    later(function(){pc.forEach(function(e,i){e.style.left=L(i);e.style.bottom=P(MU)})},60);
+    say(b,'נשפך על כולם: '+M(f(d)+' : '+K('5')+' = '+f(p)),'כי עכשיו יש '+K('5')+' עובדים. כל אחד מקבל עוד '+f(p)+'.')},2200)}
+  else{add('<div class="lb-gap" style="left:'+L(4)+';width:'+W+'%;bottom:'+P(x)+';height:'+P(d)+'"><\/div>');
+   say(b,'נוסף עובד. חסר לו: '+K(f(d)),'כי '+M('15,000 − '+f(x)+' = '+f(d))+'.');
+   later(function(){var pc=[];for(var i=0;i<4;i++){setB(i,MU-p);pc.push(add('<div class="lb-pc dn" style="left:'+L(i)+';width:'+W+'%;bottom:'+P(MU-p)+';height:'+P(p)+'"><\/div>'))}
+    later(function(){pc.forEach(function(e,i){e.style.left=L(4);e.style.bottom=P(x+i*p)})},60);
+    say(b,'כל אחד נותן '+K(f(p)),'כי '+M(f(d)+' : '+K('5')+' = '+f(p))+'. החדש עולה ל־'+f(nw)+'.')},2200)}
+  later(function(){wipe();for(var i=0;i<5;i++)setB(i,nw,i===4?' new':'');add('<div class="lb-old" style="bottom:'+P(MU)+'"><\/div>');setL(nw);
+   say(b,'הממוצע '+(x>MU?'<span class="ok">עלה<\/span>':'<span class="no">ירד<\/span>')+' ל־'+K(f(nw)),'בדיקה: '+M(f(4*MU+x)+' : '+K('5')+' = '+f(nw))+'.')},4400)}
+ bt=ctl(b,[['השכר',real],['חלקו שווה',share],['+ 15,000',function(){hire(15000,2)},'v'],['+ 40,000',function(){hire(40000,3)},'v'],['+ 5,000',function(){hire(5000,4)},'v']]);
+ real()}
+
+/* ===== ערימות: שכיח ושכיחות יחסית (עובד = כרטיס, שכר = עמודה) ===== */
+var PEOPLE=[['דנה',7000],['יוסי',9000],['מאיה',7000],['עומר',10000],['נועה',8000],['איתי',7000],['שירה',6000],['רון',8000],['טל',9000],['גיל',10000]];
+var SAL=[6000,7000,8000,9000,10000],MX=6;
+function stacks(root,chip,col,rule){
+ var b=frame(root,chip,col,rule),body=b.querySelector('.lb-body');
+ var fr=body.appendChild(E('<div class="lb-fr"><\/div>'));
+ var plot=body.appendChild(E('<div class="lb-plot" style="margin-bottom:4.2em;border-bottom-color:transparent"><\/div>'));
+ var W=16,X0=2,ST=19.5,H=100/7.6;function L(i){return (X0+i*ST)+'%'}function C(i){return (X0+i*ST+W/2)+'%'}
+ var S={plot:plot,fr:fr,b:b,cards:[],stacked:false,cov:false,mark:null};
+ S.reset=function(){plot.innerHTML='';fr.innerHTML='';S.cards=[];S.stacked=false;S.cov=false;
+  PEOPLE.forEach(function(p){S.addCard(p[0],p[1])});S.layout()};
+ S.addCard=function(n,s){var c=plot.appendChild(E('<div class="lb-cd'+(S.cov?' cov':'')+'"><small>'+n+'<\/small>'+f(s)+'<\/div>'));c.style.width=W+'%';c.style.height=(H*0.92)+'%';c.style.left='40%';c.style.bottom='0';S.cards.push({el:c,s:s,n:n});return c};
+ S.count=function(){return SAL.map(function(s){return S.cards.filter(function(c){return c.s===s}).length})};
+ S.layout=function(){var k={};S.cards.forEach(function(c,i){var e=c.el;
+   if(S.stacked){var j=SAL.indexOf(c.s);k[j]=(k[j]||0);e.style.left=L(j);e.style.bottom=(k[j]*H)+'%';k[j]++}
+   else{var r=Math.floor(i/5),q=i%5;e.style.left=L(q);e.style.bottom=((3.6-r*1.4)*H)+'%'}});
+  [].forEach.call(plot.querySelectorAll('.lb-cnt,.lb-col,.lb-pm,.lb-tag'),function(x){x.remove()});
+  if(!S.stacked)return;var cn=S.count();
+  SAL.forEach(function(s,j){plot.appendChild(E('<div class="lb-col" style="left:'+C(j)+'">'+f(s)+'<\/div>'));
+   plot.appendChild(E('<div class="lb-cnt" style="left:'+C(j)+';bottom:'+(cn[j]*H)+'%">'+cn[j]+'<\/div>'));
+   var pm=plot.appendChild(E('<div class="lb-pm" style="left:'+C(j)+'"><button type="button" aria-label="פחות עובד">−<\/button><button type="button" aria-label="עוד עובד">+<\/button><\/div>'));
+   pm.children[0].onclick=function(){var i=-1;for(var x=S.cards.length-1;x>=0;x--)if(S.cards[x].s===s){i=x;break}if(i<0||S.cards.length<2)return;S.cards[i].el.remove();S.cards.splice(i,1);S.layout();S.after&&S.after(j,-1)};
+   pm.children[1].onclick=function(){if(cn[j]>=MX)return;S.addCard('חדש',s);S.layout();S.after&&S.after(j,1)}})};
+ S.cover=function(){S.cov=true;S.cards.forEach(function(c){c.el.classList.add('cov')})};
+ S.stack=function(){S.cover();S.stacked=true;S.layout();S.cards.forEach(function(c){c.el.classList.remove('flip');void c.el.offsetWidth;c.el.classList.add('flip')})};
+ S.tag=function(j,txt,col){var cn=S.count();plot.appendChild(E('<div class="lb-tag" style="left:'+C(j)+';bottom:'+(cn[j]*H)+'%;background:'+col+'">'+txt+'<\/div>'))};
+ return S}
+
+function mode(root){
+ var S=stacks(root,'שכיח','#D93B30','שכיח = השכר שחוזר הכי הרבה פעמים'),b=S.b,on=false,bt;
+ function sel(k){bt.forEach(function(x,j){x.classList.toggle('on',j===k)})}
+ function mark(){S.cards.forEach(function(c){c.el.classList.remove('md')});[].forEach.call(S.plot.querySelectorAll('.lb-tag'),function(x){x.remove()});
+  var cn=S.count(),top=Math.max.apply(null,cn),ts=[];cn.forEach(function(c,j){if(c===top)ts.push(j)});
+  var ne=cn.filter(function(c){return c>0}).length;if(ts.length===ne){say(b,'אין שכיח.','כי כל שכר חוזר אותו מספר פעמים.');return}
+  ts.forEach(function(j){S.cards.forEach(function(c){if(c.s===SAL[j])c.el.classList.add('md')});S.tag(j,'השכיח','#D93B30')});
+  if(ts.length>1)say(b,'<span class="rd">יש '+ts.length+' שכיחים.<\/span>','כי לכל אחד מהם '+K(top)+' עובדים, הכי הרבה.');
+  else say(b,'<span class="rd">השכיח: '+f(SAL[ts[0]])+' ₪<\/span>','כי '+K(top)+' עובדים מקבלים '+f(SAL[ts[0]])+'. זה הכי הרבה.')}
+ S.after=function(){S.layout();if(on)mark();else say(b,'השתנה מספר העובדים.','גובה העמודה = כמה עובדים מקבלים את השכר.')};
+ function s0(){on=false;S.reset();sel(-1);say(b,'10 עובדים. מה השכיח?','מתחילים בשלב 1.')}
+ function s1(){on=false;S.reset();S.cover();sel(0);say(b,'מכסים את השמות.','כי השכיח הוא שכר, לא בן אדם.')}
+ function s2(){on=false;if(!S.cov)S.reset();S.cards.forEach(function(c){c.el.classList.remove('md')});S.stack();sel(1);say(b,'סופרים: כמה פעמים כל שכר?','כל עמודה = שכר אחד. הגובה = כמה עובדים.')}
+ function s3(){if(!S.stacked)S.stack();on=true;sel(2);ban(S.plot,'שכיח','#D93B30');later(mark,500)}
+ function trap(){if(!S.stacked)S.stack();on=true;mark();sel(3);var cn=S.count(),j=cn.indexOf(Math.max.apply(null,cn));if(cn.filter(function(c){return c===cn[j]}).length===cn.filter(function(c){return c>0}).length)return;
+  say(b,'השכיח הוא דנה? <span class="no">לא!<\/span>','השכיח הוא שכר: '+M(f(SAL[j])+' ₪')+'. לא בן אדם.')}
+ bt=ctl(b,[['1 מכסים שמות',s1],['2 סופרים',s2],['3 בוחרים',s3],['מוקש',trap,'mk'],['מהתחלה',s0]]);
+ s0()}
+
+function rel(root){
+ var S=stacks(root,'שכיחות יחסית','#C77A00','כמה פעמים? ומתוך כמה?'),b=S.b,st=0,tg=1,bt;
+ function sel(k){bt.forEach(function(x,j){x.classList.toggle('on',j===k)})}
+ function show(){S.cards.forEach(function(c){c.el.classList.toggle('fq',st>0&&c.s===SAL[tg]);c.el.classList.toggle('al',st>1)});
+  [].forEach.call(S.plot.querySelectorAll('.lb-tag'),function(x){x.remove()});if(st)S.tag(tg,'שכיחות','#2563C9');
+  var cn=S.count(),a=cn[tg],n=S.cards.length,pc=100*a/n,ex=Math.abs(pc-Math.round(pc))<1e-9;
+  if(st===1){S.fr.innerHTML='';say(b,'השכיחות של '+f(SAL[tg])+': <span class="bl">'+a+' עובדים<\/span>','כי '+a+' עובדים מקבלים '+f(SAL[tg])+'. סופרים.')}
+  if(st===2){S.fr.innerHTML='<span class="f"><span class="bl">'+a+'<\/span><span class="k">'+n+'<\/span><\/span> = '+(ex?'':'≈ ')+Math.round(pc)+'%';
+   say(b,'<span class="bl">'+a+'<\/span> מתוך <span class="k">'+n+'<\/span> עובדים','מחלקים ב־'+K(n)+', כי שואלים: מתוך כל העובדים.')}}
+ S.after=function(){S.layout();if(st)show();else say(b,'השתנה מספר העובדים.','')};
+ function s0(){st=0;tg=1;S.reset();sel(-1);say(b,'10 עובדים. כמה מקבלים 7,000?','מתחילים בשלב 1.')}
+ function s1(){if(!S.stacked)S.stack();st=1;sel(0);ban(S.plot,'שכיחות','#2563C9');later(show,500)}
+ function s2(){if(!S.stacked)S.stack();st=2;sel(1);ban(S.plot,'שכיחות יחסית','#C77A00');later(show,500)}
+ function trap(){if(!S.stacked)S.stack();st=2;show();sel(2);var cn=S.count();say(b,cn[tg]+' חלקי '+f(SAL[tg])+'? <span class="no">לא!<\/span>','מחלקים במספר העובדים: '+cn[tg]+' מתוך '+S.cards.length+'.')}
+ bt=ctl(b,[['1 שכיחות',s1],['2 שכיחות יחסית',s2],['מוקש',trap,'mk'],['מהתחלה',s0]]);
+ S.plot.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.lb-col');if(!c||!st)return;tg=SAL.indexOf(+c.textContent.replace(/,/g,''));show()});
+ s0()}
+
+/* ===== חציון: מסדרים, מוצאים אמצע ===== */
+function median(root){
+ var P0=[['דנה',9000],['יוסי',6000],['עומר',40000],['נועה',7000],['מאיה',8000]],P=P0.slice(),sorted=false,mid=false,bt;
+ var b=frame(root,'חציון','#178A4C','חציון = השכר שבאמצע, אחרי שמסדרים');
+ var row=b.querySelector('.lb-body').appendChild(E('<div class="lb-row"><\/div>'));
+ function sel(k){bt.forEach(function(x,j){x.classList.toggle('on',j===k)})}
+ function idx(){var n=P.length;return n%2?[(n-1)/2,(n-1)/2]:[n/2-1,n/2]}
+ function draw(){if(sorted)P.sort(function(a,c){return a[1]-c[1]});var m=idx();row.innerHTML='';
+  P.forEach(function(p,i){var on=mid&&sorted&&(i===m[0]||i===m[1]);row.appendChild(E('<div class="lb-c'+(on?' mid':(mid&&sorted?' fade':''))+'">'+f(p[1])+'<small>'+p[0]+'<\/small><\/div>'))})}
+ function val(){var m=idx();return (P[m[0]][1]+P[m[1]][1])/2}
+ function tell(){var m=idx(),n=P.length;
+  if(n%2)say(b,'<span class="ok">החציון: '+f(val())+' ₪<\/span>','לפניו '+K((n-1)/2)+' ואחריו '+K((n-1)/2)+'.');
+  else say(b,'<span class="ok">החציון: '+f(val())+' ₪<\/span>',M('('+f(P[m[0]][1])+' + '+f(P[m[1]][1])+') : '+K('2'))+', כי יש '+K('2')+' באמצע.')}
+ function s0(){P=P0.slice();sorted=false;mid=false;draw();sel(-1);say(b,'5 עובדים. מה החציון?','מתחילים בשלב 1.')}
+ function s1(){sorted=true;mid=false;draw();sel(0);say(b,'מסדרים מהקטן לגדול.','כי בלי סדר אין אמצע.')}
+ function s2(){sorted=true;mid=true;draw();sel(1);tell()}
+ function addv(v,k){P=P0.slice();P.push(['חדש',v]);sorted=true;mid=true;draw();sel(k);say(b,'<span class="ok">החציון: '+f(val())+' ₪<\/span>','היה 8,000. זז רק קצת, כי האמצע זז במקום אחד.')}
+ function trap(){sorted=true;mid=true;draw();sel(4);var m=idx();say(b,'החציון הוא '+P[m[0]][0]+'? <span class="no">לא!<\/span>','החציון הוא השכר: '+M(f(val())+' ₪')+'. לא בן אדם.')}
+ bt=ctl(b,[['1 מסדרים',s1],['2 האמצע',s2],['+ 40,000',function(){addv(40000,2)},'v'],['+ 5,000',function(){addv(5000,3)},'v'],['מוקש',trap,'mk'],['מהתחלה',s0]]);
+ s0()}
+
+var LABS={mean:mean,mode:mode,rel:rel,median:median};
+function mount(root,k){if(!document.getElementById('lbcss')){var s=document.createElement('style');s.id='lbcss';s.textContent=css;(document.head||document.body).appendChild(s)}stop();(LABS[k]||mean)(root)}
+window.LAB={mount:mount,keys:['mean','mode','rel','median'],names:{mean:'ממוצע',mode:'שכיח',rel:'שכיחות יחסית',median:'חציון'},long:LONG,LIM:LIM};
+})();
+</script>
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('#deck>section')),i=0,st=0,deck=document.getElementById('deck');
+function talk(){if(window.__deckSay)window.__deckSay(s[i].id,st);}
+window.__deckHere=talk;
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+k+')';}
+function fk(f){return +(f.getAttribute('data-f')||0);}
+function frags(x){return [].slice.call(s[x].querySelectorAll('.fragment')).sort(function(a,b){return fk(a)-fk(b);});}
+function show(n,end){[].forEach.call(s[i].querySelectorAll('video'),function(v){try{v.pause();}catch(e){}});s[i].classList.remove('on');i=Math.max(0,Math.min(s.length-1,n));var el=s[i];
+ el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+ frags(i).forEach(function(f){f.classList.toggle('visible',!!end);});
+ document.getElementById('count').textContent=(i+1)+' / '+s.length;location.hash=i+1;
+ [].forEach.call(el.querySelectorAll('.lab-mount'),function(m){if(window.LAB)LAB.mount(m,m.getAttribute('data-lab'));});
+ st=0;if(end){if(window.__deckStop)window.__deckStop();}else talk();}
+function next(){var h=frags(i).filter(function(f){return !f.classList.contains('visible');});
+ if(h.length){var k=h[0].getAttribute('data-f');h.forEach(function(f,j){if(j===0||(k!==null&&f.getAttribute('data-f')===k))f.classList.add('visible');});st++;talk();}
+ else if(i<s.length-1)show(i+1);}
+function prev(){var v=frags(i).filter(function(f){return f.classList.contains('visible');});
+ if(v.length){var l=v[v.length-1],k=l.getAttribute('data-f');v.forEach(function(f){if(f===l||(k!==null&&f.getAttribute('data-f')===k))f.classList.remove('visible');});}
+ else if(i>0)show(i-1,true);if(window.__deckStop)window.__deckStop();}
+addEventListener('keydown',function(e){if(e.target&&e.target.tagName==='VIDEO')return;if(['ArrowLeft','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}
+ if(['ArrowRight','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
+document.getElementById('stage').addEventListener('click',function(e){if(e.target.closest&&e.target.closest('video,a,button,input,select,textarea,.lab-mount'))return;(e.clientX<innerWidth/2?next:prev)();});
+var x0=null;addEventListener('touchstart',function(e){x0=(e.target.closest&&e.target.closest('video,.lab-mount'))?null:e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)(d>0?next:prev)();x0=null;});
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('fs').onclick=function(){var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);};
+document.getElementById('pr').onclick=function(){window.print();};
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script>
+<script>window.__NARR={
+ "_": "קריינות למצגת דוכן העוגיות (פרבולה). לכל שקופית: שורה בכניסה, ואז שורה אחרי כל לחיצה (לפי סדר data-f). בלי סימנים מתמטיים: הקול קורא מילים.",
+ "cover": [
+  "נועה ונבו פותחים דוכן עוגיות ביריד של בית הספר. השאלה של היום: באיזה מחיר מרוויחים הכי הרבה?"
+ ],
+ "question": [
+  "העוגיות נאפו בבית, אז כל שקל שנכנס הוא רווח. במחיר אפס, עשרים ילדים לוקחים עוגייה. כל שקל שמוסיפים למחיר, שני ילדים פחות קונים.",
+  "מחיר גבוה נותן יותר כסף על כל עוגייה. אבל פחות ילדים קונים.",
+  "נחשו: שקל אחד? חמישה שקלים? עשרה שקלים? כתבו ניחוש במחברת."
+ ],
+ "calc": [
+  "נבדוק מחיר אחד: ארבעה שקלים לעוגייה.",
+  "כמה ילדים קונים? כל שקל מוריד שני ילדים. ארבעה שקלים מורידים שמונה. עשרים פחות שמונה: שנים עשר ילדים.",
+  "כמה כסף בקופה? מחיר כפול מספר הקונים. ארבע כפול שתים עשרה: ארבעים ושמונה שקלים.",
+  "במחיר ארבעה שקלים נכנסים ארבעים ושמונה שקלים. זה הכי הרבה? נבדוק עוד מחירים."
+ ],
+ "table": [
+  "זה הכלל: מחיר כפול מספר הקונים. בכל זוג, חשבו שני מחירים במחברת.",
+  "הנה כל התוצאות. מה קורה לכסף כשהמחיר עולה?",
+  "הכסף עולה, עולה, ואז יורד. הכי הרבה: חמישים שקלים, במחיר חמישה שקלים."
+ ],
+ "graph": [
+  "כל עמודה בטבלה היא נקודה בגרף. למשל, מחיר ארבעה שקלים, וארבעים ושמונה שקלים בקופה.",
+  "מחברים את הנקודות בקו עגול וחלק. לקו הזה קוראים פרבולה.",
+  "הנקודות עולות, ואז יורדות. כמו קשת."
+ ],
+ "vertex": [
+  "איפה הפרבולה הכי גבוהה?",
+  "זה הקודקוד: חמש, חמישים. במחיר חמישה שקלים נכנס הכי הרבה כסף: חמישים שקלים.",
+  "עד חמש, הפרבולה עולה. אחרי חמש, הפרבולה יורדת."
+ ],
+ "symmetry": [
+  "מחירים שונים, ואותו כסף בקופה? בואו נחפש בטבלה ובגרף.",
+  "מחיר ארבעה ומחיר שישה נותנים אותו כסף: ארבעים ושמונה שקלים.",
+  "גם שלוש ושבע: ארבעים ושניים שקלים. וגם שתיים ושמונה: שלושים ושניים שקלים.",
+  "האמצע של כל זוג הוא תמיד חמש. הקו האנכי שעובר בחמש נקרא ציר הסימטריה.",
+  "מוקש! הציר הוא קו אנכי דרך הקודקוד: איקס שווה חמש. לא וואי שווה חמישים."
+ ],
+ "intercepts": [
+  "מתי אין כסף בקופה? כשהפרבולה פוגשת את ציר איקס. שם וואי שווה אפס.",
+  "במחיר אפס: נותנים בחינם, ואין כסף.",
+  "במחיר עשרה שקלים: עשרים פחות עשרים, אף אחד לא קונה.",
+  "קיצור דרך: הקודקוד בדיוק באמצע. אפס ועוד עשר, חלקי שתיים: חמש."
+ ],
+ "squared": [
+  "למה הגרף לא קו ישר? המחיר, איקס, מופיע פעמיים: פעם במחיר, ופעם במספר הקונים.",
+  "פותחים סוגריים. איקס כפול איקס נותן איקס בריבוע. וואי שווה מינוס שתיים איקס בריבוע, ועוד עשרים איקס.",
+  "בגלל האיקס בריבוע, הגרף מתעקם, ולא יוצא קו ישר.",
+  "המספר לפני איקס בריבוע הוא מינוס שתיים, מספר שלילי. לכן הפרבולה פונה למטה, ויש לה נקודה הכי גבוהה. עם מספר חיובי, הפרבולה פונה למעלה, ויש לה נקודה הכי נמוכה."
+ ],
+ "reverse": [
+  "שאלה הפוכה: באיזה מחיר נכנסו ארבעים ושניים שקלים? נבו אומר: שלושה שקלים. הוא צודק?",
+  "מותחים קו בגובה ארבעים ושתיים, ומחפשים איפה הוא פוגש את הפרבולה.",
+  "שתי תשובות: שלושה שקלים, או שבעה שקלים. שלוש כפול ארבע עשרה, ושבע כפול שש. בשניהם ארבעים ושניים שקלים.",
+  "מוקש! לא עוצרים אחרי תשובה אחת. בודקים גם את הצד השני של הפרבולה."
+ ],
+ "summary": [
+  "ארבע מילים לזכור.",
+  "פרבולה: הגרף בצורת קשת.",
+  "קודקוד: הנקודה הכי גבוהה. חמש, חמישים.",
+  "ציר הסימטריה: קו אנכי דרך הקודקוד. איקס שווה חמש.",
+  "נקודות החיתוך עם ציר איקס: שם וואי שווה אפס. באפס, ובעשר.",
+  "התשובה לנועה ונבו: מוכרים בחמישה שקלים, ומקבלים חמישים שקלים. כל הכבוד!"
+ ]
+};</script>
+<script>/* קול ומוסיקה למצגת (מפעל המצגות · ערכה: רוני מודן · שחקים)
+   קול: הקול העברי של המחשב (speechSynthesis), שורה בכל כניסה לשקופית ואחרי כל לחיצה. עובד גם בלי אינטרנט אם במחשב מותקן קול עברי.
+   מוסיקה: מנגינת רקע שקטה שנוצרת בדפדפן (Web Audio). אין קובץ ואין זכויות יוצרים, ולכן עובדת גם בעותק בלי אינטרנט.
+   כפתורים: "קול" ו"מוסיקה" בסרגל למטה. ההגדרה נשמרת במחשב. */
+(function(){
+var NARR=window.__NARR||{}, LS=window.localStorage, V={on:true,mu:true,voice:null,ready:false,armed:false};
+try{if(LS.getItem('deckVoice')==='0')V.on=false;if(LS.getItem('deckMusic')==='0')V.mu=false}catch(e){}
+var bar=document.getElementById('bar');
+function mk(id,txt){var b=document.createElement('button');b.id=id;b.textContent=txt;bar.insertBefore(b,bar.children[2]);return b}
+var bv=mk('bvoice',''),bm=mk('bmusic','');
+function label(){bv.textContent=(V.on?'🔊':'🔇')+' קול';bm.textContent=(V.mu?'🎵':'🔕')+' מוסיקה';bv.style.opacity=V.on?.95:.6;bm.style.opacity=V.mu?.95:.6}
+label();
+var toast=document.createElement('div');toast.style.cssText='position:fixed;bottom:64px;left:10px;max-width:60vw;font:600 17px Heebo,Arial,sans-serif;background:#fffaf0;color:#22264a;border-radius:12px;padding:10px 14px;z-index:10;direction:rtl;display:none';document.body.appendChild(toast);
+function tell(t){toast.textContent=t;toast.style.display='block';clearTimeout(tell.t);tell.t=setTimeout(function(){toast.style.display='none'},6000)}
+/* ---- קול ---- */
+var SS=window.speechSynthesis;
+function pick(){if(!SS)return;var vs=SS.getVoices().filter(function(v){return /^(he|iw)/i.test(v.lang)});if(!vs.length)return;
+ var rank=function(v){var n=v.name;return /natural|online|neural/i.test(n)?0:/google/i.test(n)?1:/hila|asaf|avri|carmit/i.test(n)?2:3};
+ vs.sort(function(a,b){return rank(a)-rank(b)});V.voice=vs[0];V.ready=true}
+if(SS){pick();SS.onvoiceschanged=pick}
+var speaking=0;
+function say(t){if(!SS)return;SS.cancel();speaking=0;duck(false);if(!V.on||!V.armed||!t)return;
+ if(!V.ready){pick();if(!V.ready){tell('בדפדפן הזה אין קול עברי. פתחו את המצגת בדפדפן Edge (אדג׳), שם יש קול עברי טבעי בחינם.');return}}
+ var parts=t.replace(/…/g,'.').split(/(?<=[.?!])\s+/).filter(Boolean);
+ parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p);u.lang=V.voice.lang;u.voice=V.voice;u.rate=.92;u.pitch=1;
+  u.onstart=function(){speaking++;duck(true)};u.onend=u.onerror=function(){speaking=Math.max(0,speaking-1);if(!speaking)duck(false)};SS.speak(u)})}
+window.__deckSay=function(sid,step){var a=NARR[sid];say(a&&a[step])};
+window.__deckStop=function(){if(SS)SS.cancel();duck(false)};
+/* ---- מוסיקה: אקורדים רכים בלולאה (לה מינור, פה, דו, סול) ---- */
+var AC=null,master=null,timer=null,hold=false;
+var CH=[[57,60,64],[53,57,60],[48,55,64],[55,59,62]],ci=0,LEN=6.4;
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+function chord(t){var c=CH[ci++%CH.length];c.concat([c[0]-12]).forEach(function(m,k){[0,4].forEach(function(det){var o=AC.createOscillator(),g=AC.createGain();o.type=k===3?'sine':'triangle';o.frequency.value=hz(m);o.detune.value=det;
+  var pk=k===3?.22:.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+1.8);g.gain.setValueAtTime(pk,t+LEN-1.2);g.gain.linearRampToValueAtTime(0,t+LEN+1.4);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+LEN+1.6)})})}
+function music(on){try{if(on){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;master=AC.createGain();master.gain.value=0;master.connect(lp);lp.connect(AC.destination)}
+  AC.resume();if(!timer){var t0=AC.currentTime+.1;chord(t0);timer=setInterval(function(){chord(AC.currentTime+.05)},LEN*1000)}duck(speaking>0)}
+ else if(AC){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(0,AC.currentTime,.3);clearInterval(timer);timer=null}}catch(e){}}
+function duck(d){if(!AC||!master||!timer)return;var g=hold?0:(d?.018:.06);master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(g,AC.currentTime,.4)}
+/* ---- סרטון: מוסיקה וקול עוצרים ---- */
+[].forEach.call(document.querySelectorAll('#deck video'),function(v){v.addEventListener('play',function(){if(SS)SS.cancel();hold=true;duck(false)});
+ ['pause','ended'].forEach(function(e){v.addEventListener(e,function(){hold=false;duck(false)})})});
+/* ---- הפעלה: דפדפנים מאשרים קול רק אחרי לחיצה, ולכן מסך פתיחה אחד ---- */
+var gate=document.createElement('button');gate.id='gate';gate.textContent='▶ מתחילים (עם קול ומוסיקה)';
+gate.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:20;font:800 20px Rubik,Heebo,Arial,sans-serif;background:#fffaf0;color:#22264a;border:4px solid #f2b705;border-radius:18px;padding:10px 22px;white-space:nowrap;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.4);direction:rtl';
+document.body.appendChild(gate);
+function arm(ev){if(V.armed)return;V.armed=true;gate.remove();if(V.mu)music(true);if(window.__deckHere)window.__deckHere();if(ev){ev.preventDefault();ev.stopPropagation()}}
+gate.addEventListener('click',arm);
+addEventListener('pointerdown',function(e){if(!V.armed&&e.target!==gate){V.armed=true;gate.remove();if(V.mu)music(true);}},true);
+addEventListener('keydown',function(e){if(!V.armed&&['ArrowLeft','PageDown',' ','Enter'].indexOf(e.key)>-1){arm();e.preventDefault();e.stopImmediatePropagation()}},true);
+bv.onclick=function(e){e.stopPropagation();V.on=!V.on;try{LS.setItem('deckVoice',V.on?'1':'0')}catch(_){}label();if(!V.on&&SS)SS.cancel();else if(window.__deckHere)window.__deckHere()};
+bm.onclick=function(e){e.stopPropagation();V.mu=!V.mu;try{LS.setItem('deckMusic',V.mu?'1':'0')}catch(_){}label();if(V.armed)music(V.mu)};
+})();
+</script>
+</body></html>

@@ -6,7 +6,7 @@
   if(window.speechSynthesis){ pick(); speechSynthesis.onvoiceschanged=pick; }
   function heb(s){ return s.replace(/(\d)\s*:\s*(\d)/g,"$1 חלקי $2").replace(/:/g,",").replace(/[−-]/g," מינוס ").replace(/\+/g," פלוס ")
      .replace(/=/g," שווה ").replace(/·/g," כפול ").replace(/½/g," וחצי").replace(/¼/g," ורבע").replace(/⅔/g," שני שלישים")
-     .replace(/x/g," איקס ").replace(/b(?![a-z])/g," בי ").replace(/[✓⇐()⚠—]/g," ").replace(/\s+/g," "); }
+     .replace(/x²/g," איקס בריבוע ").replace(/x/g," איקס ").replace(/y/g," וואי ").replace(/²/g," בריבוע ").replace(/b(?![a-z])/g," בי ").replace(/[✓⇐()⚠—]/g," ").replace(/\s+/g," "); }
   var btn=document.createElement("button"); btn.id="voice"; btn.type="button"; btn.textContent="🔊 הקראה";
   var pl=document.querySelector(".player"); pl.insertBefore(btn,pl.firstChild); btn.style.display="none";
   var ava=document.getElementById("ava"), sub=document.getElementById("sub");

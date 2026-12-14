@@ -116,3 +116,26 @@ p{font-size:32px;line-height:1.45;margin:0;color:var(--soft)}
 .kx{color:#b36b00;background:#fff1dc;border-radius:10px;padding:0 8px;font-weight:900}
 .lvchip{font-family:Rubik,Arial,sans-serif;font-weight:800;font-size:19px;background:#fff1dc;color:#9a5b00;border:2px solid #c77a00;border-radius:999px;padding:2px 14px}
 .dark .lvchip{background:#3a2e10;color:#ffd38a}
+
+/* ===== נושא "פרבולה" – דוכן העוגיות (מחלקות pb- בלבד, לא משנות נושאים אחרים) ===== */
+.axis-t{color:#6a3fb5}.vx-t{color:#b36b00}.int-t{color:#c2185b}.up-t{color:#1e7a45}
+.pb-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pb-pop .55s cubic-bezier(.2,.8,.3,1.3) both}
+@keyframes pb-pop{from{transform:scale(0);opacity:0}}
+.fragment .pb-pop{animation:none}
+.fragment.visible .pb-pop{animation:pb-pop .55s cubic-bezier(.2,.8,.3,1.3) both}
+.pb-draw{stroke-dasharray:1;animation:pb-draw 1.4s ease-out both}
+@keyframes pb-draw{from{stroke-dashoffset:1}}
+.fragment .pb-draw{animation:none}
+.fragment.visible .pb-draw{animation:pb-draw 1.4s ease-out both}
+.pb-strip{direction:ltr;position:relative;display:flex;flex-direction:column;gap:14px}
+.pb-strip .pb-r{display:flex;gap:8px}
+.pb-cell{width:108px;height:96px;border-radius:20px;background:var(--card);border:3px solid var(--line);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 42px 'Rubik',Arial,sans-serif;color:var(--ink);flex:none}
+.pb-cell.y{color:var(--mean)}
+.pb-head{height:96px;width:330px;border-radius:20px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font:800 32px 'Rubik',Arial,sans-serif;box-sizing:border-box}
+.pb-box{position:absolute;top:-14px;bottom:-14px;border:6px solid #c9881a;border-radius:26px;box-sizing:border-box}
+.pb-box b{position:absolute;bottom:-52px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 30px 'Rubik',Arial,sans-serif;color:var(--gold-ink);direction:rtl}
+.pb-tile{width:250px;height:150px;border-radius:28px;background:var(--card);border:4px dashed var(--gold);display:flex;align-items:center;justify-content:center;font:900 64px 'Rubik',Arial,sans-serif;color:var(--ink);direction:rtl}
+.pb-pair{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 26px}
+.pb-pair p{font-size:32px;color:var(--ink)}
+.pb-pair b{font:800 40px 'Rubik',Arial,sans-serif;white-space:nowrap}
+@media print{.pb-pop,.pb-draw{animation:none!important}}
