@@ -181,6 +181,7 @@ h3{font-size:17px;color:var(--mute);margin:14px 4px 8px;font-weight:700}
 .tip p b{color:var(--ink)}
 .tools{display:flex;gap:8px;margin-top:8px}
 .lnk{flex:1;min-height:46px;border-radius:14px;background:#eef3fa;color:var(--navy2);font-weight:700;font-size:16px}
+.lnk.show{background:var(--navy2);color:#fff;font-size:18px;font-weight:800;animation:shw 2.4s ease-in-out infinite}@keyframes shw{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .tbar{height:6px;border-radius:3px;background:#e4e9f1;overflow:hidden;margin:2px 0 6px}
 .tbar i{display:block;height:100%;background:var(--amber);transform-origin:right;transition:transform .25s linear}
 .btn{min-height:56px;width:100%;border-radius:16px;background:var(--navy);color:#fff;font-weight:800;font-size:20px;padding:8px 16px}
@@ -303,7 +304,7 @@ var GEN = (function () {
     var nzI = []; vals.forEach(function (v, i) { if (v > 0) nzI.push(i); });
     var mi = pick(nzI), dl = nzI.filter(function (i) { return vals[i] !== vals[mi]; }), di = dl.length ? pick(dl) : mi;
     var hasZero = vals.indexOf(0) >= 0;
-    var st1 = { k: 'choice', p: 'קודם מחברים את כל המשכורות. כמה יוצא?', c: { op: 'sum', a: vals }, fx: 'pool', ex: 'sum', o: opts([
+    var st1 = { k: 'choice', p: 'מחברים הכול. כמה?', c: { op: 'sum', a: vals }, fx: 'pool', ex: 'sum', o: opts([
       { v: s, t: S(s), ok: 1 },
       { v: s - vals[mi], t: S(s - vals[mi]), e: 'חסר סכום אחד: ' + C('bad', S(vals[mi])) + ' לא נכנס לחיבור.<br>' + plusLine(vals, mi, 'bad') },
       { v: s + vals[di], t: S(s + vals[di]), e: 'את ' + C('bad', S(vals[di])) + ' חיברתם פעמיים. כל סכום נכנס פעם אחת:<br>' + plusLine(vals, di, 'good') }
@@ -338,7 +339,7 @@ var GEN = (function () {
     var key = pick(ALLCX), cx = CX[key], n = pick([5, 6, 7]), k = pick([2, 3]);
     var pool = distinctVals(n - k + 1, cx), mv = pool[0], vals = shuf(pool.slice(1).concat(Array(k).fill(mv)));
     return { tpl: 'mode', kind: 'mode', title: cx.title, ctx: cx.line(n), data: { t: 'rows', rows: rows(vals) }, steps: [
-      { k: 'tap', want: 'mode', p: 'איזה סכום מופיע הכי הרבה פעמים? הקישו עליו.', c: { op: 'mode', a: vals, ans: mv }, fx: 'modeHi', ex: 'mode' },
+      { k: 'tap', want: 'mode', p: 'איזה שכר חוזר הכי הרבה?', c: { op: 'mode', a: vals, ans: mv }, fx: 'modeHi', ex: 'mode' },
       { k: 'choice', p: 'ה' + MODE + ' הוא ' + S(mv) + '. מה הוא מלמד אותנו?', c: { op: 'fixed' }, ex: 'mode', o: opts([
         { v: 'a', t: 'זה הסכום הכי נפוץ', ok: 1 },
         { v: 'b', t: 'זה מה שכל אחד היה מקבל בחלוקה שווה', e: 'חלוקה שווה = ' + MEAN + '.<br>' + MODE + ' = מה שמופיע הכי הרבה פעמים.' },
@@ -349,8 +350,8 @@ var GEN = (function () {
   T.medOdd = function () {
     var key = pick(ALLCX), cx = CX[key], n = pick([5, 7]), vals = distinctVals(n, cx), md = median(vals);
     return { tpl: 'medOdd', kind: 'median', title: cx.title, ctx: cx.line(n), data: { t: 'rows', rows: rows(vals) }, steps: [
-      { k: 'sort', p: 'קודם מסדרים מהקטן לגדול. הקישו על הסכום הכי קטן.', ex: 'sort' },
-      { k: 'tap', want: 'mid', p: 'איזה סכום באמצע? הקישו עליו.', c: { op: 'median', a: vals, ans: md }, fx: 'midHi', ex: 'median' }],
+      { k: 'sort', p: 'הקישו על הכי קטן.', ex: 'sort' },
+      { k: 'tap', want: 'mid', p: 'הקישו על האמצע.', c: { op: 'median', a: vals, ans: md }, fx: 'midHi', ex: 'median' }],
       why: MED + ' = השכר שבאמצע, אחרי שמסדרים. בכל צד שלו יש אותו מספר ' + cx.who + '.', tip: pick(['בלי סידור, אין אמצע!', 'חציון: אותו מספר שורות מעל ומתחת.']), sig: key + vals.join(',') };
   };
   T.which = function () {
@@ -385,7 +386,7 @@ var GEN = (function () {
     if (!vals) throw new Error('medEven');
     var mid = (a + b) / 2;
     return { tpl: 'medEven', kind: 'median', title: cx.title, ctx: cx.line(n) + (zero ? '. אחד מהם קיבל 0 ₪.' : ''), data: { t: 'rows', rows: rows(shuf(vals)) }, steps: [
-      { k: 'sort', p: 'מסדרים מהקטן לגדול. הקישו על הסכום הכי קטן.', ex: 'sort' },
+      { k: 'sort', p: 'הקישו על הכי קטן.', ex: 'sort' },
       { k: 'tap', want: 'mid2', p: 'יש ' + n + ' שורות. באמצע יש שתיים. הקישו על שתיהן.', c: { op: 'mid2', a: vals, ans: [a, b] }, fx: 'midHi', ex: 'median2' },
       { k: 'choice', p: 'ה' + MED + ' באמצע בין ' + S(a) + ' ל־' + S(b) + '. כמה זה?', c: { op: 'median', a: vals }, fx: 'midLine', ex: 'median2', o: opts([
         { v: mid, t: S(mid), ok: 1 },
@@ -1201,7 +1202,7 @@ var G=GEN, fmt=G.fmt, M=G.M, NIS=G.S, C=G.C;
 var $=function(s,r){return (r||document).querySelector(s)};
 var view=$('#view'), sheet=$('#sheet'), shade=$('#shade');
 var LVL={1:{st:'★',name:'ידע',sub:'מחשבים ממוצע, שכיח וחציון',pts:100},2:{st:'★★',name:'יישום',sub:'חציון כשיש מספר זוגי, שכיחות יחסית מטבלה',pts:150},3:{st:'★★★',name:'הבנה ונימוק',sub:'מה קורה לממוצע אם…? קוראים מודעות וכתבות',pts:200},4:{st:'★★★★',name:'חשיבה',sub:'שאלות הפוכות, משווים בין קבוצות',pts:250}};
-var PER=10, NEED=7, KEY='mean2_analysts_v1';
+var PER=5, NEED=4, KEY='mean2_analysts_v1';
 /* ---------- שמירה ---------- */
 var P;
 try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){P=null}
@@ -1247,12 +1248,11 @@ function showExample(key){if(window.AX)return AX.open(key);var a=EX[key]||EX.sum
 function home(){
   S=null;$('#back').hidden=true;clearTimer();
   var lv='';[1,2,3,4].forEach(function(n){var L=LVL[n],open=P.open[n],best=P.best[n]||0;
-    lv+='<button class="lvl'+(open?'':' lock')+'" data-lv="'+n+'"><div class="st">'+L.st+'<b>רמה '+n+'</b></div><div class="tx"><b>'+L.name+(n===1?' <span class="start">מתחילים כאן</span>':'')+'</b><small>'+(open?L.sub+'':'נפתחת אחרי '+NEED+' תיקים בלי עזרה (מתוך '+PER+') ברמה '+(n-1))+'</small>'+(open?'<div class="pg"><i style="width:'+(best*10)+'%"></i></div>':'')+'</div><div class="go">'+(open?'←':'🔒')+'</div></button>'});
+    lv+='<button class="lvl'+(open?'':' lock')+'" data-lv="'+n+'"><div class="st">'+L.st+'<b>רמה '+n+'</b></div><div class="tx"><b>'+L.name+(n===1?' <span class="start">מתחילים כאן</span>':'')+'</b><small>'+(open?L.sub+'':'נפתחת אחרי '+NEED+' תיקים בלי עזרה (מתוך '+PER+') ברמה '+(n-1))+'</small>'+(open?'<div class="pg"><i style="width:'+Math.min(100,best*100/PER)+'%"></i></div>':'')+'</div><div class="go">'+(open?'←':'🔒')+'</div></button>'});
   view.innerHTML='<div class="scroll fade">'+
-   '<div class="hero"><div class="k">אתם האנליסטים</div><h1>דסק השכר</h1><div class="lb">כמה הרווחתם בדסק</div><div class="amt" id="hamt">'+fmt(P.bal)+' ₪</div><div class="row2"><span>תיקים שנסגרו: <b>'+P.closed+'</b></span><span>רצף שיא: <b>'+P.bestStreak+'</b></span></div></div>'+
-   '<div class="mentors"><div class="duo"><img src="'+IMG.noa+'" alt="נועה"><img src="'+IMG.nevo+'" alt="נבו"></div><p><b>נועה ונבו</b> מהדסק: "כל מספר מספר סיפור. אנחנו בודקים אם הוא אומר אמת."</p></div>'+
+   '<div class="hero"><div class="k">אתם האנליסטים</div><h1>דסק השכר</h1><div class="lb">כמה הרווחתם בדסק</div><div class="amt" id="hamt">'+fmt(P.bal)+' ₪</div></div>'+
    '<h3>המעבדה החיה: לוחצים ורואים</h3><div class="labs">'+[['mean','ממוצע','#0b5fa5'],['mode','שכיח','#D93B30'],['rel','שכיחות יחסית','#C77A00'],['median','חציון','#178A4C']].map(function(x){return '<button class="labb" data-a="lab" data-k="'+x[0]+'" style="background:'+x[2]+'">'+x[1]+'</button>'}).join('')+'</div>'+
-   '<h3>בחרו רמה</h3><p class="lvhint">כל הרמות פתוחות. כדאי ללכת לפי הסדר, מרמה 1.</p>'+lv+
+   '<h3>בחרו רמה</h3>'+lv+
    '<h3>מה המספר בא לספר לי?</h3><div class="legend"><div class="lg" style="background:var(--cm)"><b>ממוצע</b>כמה כל אחד מקבל בחלוקה שווה</div><div class="lg" style="background:var(--cd)"><b>חציון</b>השכר שבאמצע הרשימה</div><div class="lg" style="background:var(--co)"><b>שכיח</b>מה הכי נפוץ</div><div class="lg" style="background:var(--cr)"><b>שכיחות יחסית</b>איזה חלק מתוך כולם</div></div>'+
    '<div class="sets"><button class="tg'+(P.timer?' on':'')+'" data-a="timer"><span>שעון מהירות</span><i></i></button><button class="tg'+(P.sound?' on':'')+'" data-a="sound"><span>צלילים</span><i></i></button></div>'+
   '</div>';
@@ -1285,7 +1285,7 @@ function renderQ(){
   for(var i=0;i<PER;i++)segs+='<i class="'+(i<S.qi?(S.res[i]?'d':'h'):i===S.qi?'c':'')+'"></i>';
   var badge=q.real?'<span class="chip real">נתון אמיתי</span>':'<span class="chip">נתונים בדויים</span>';
   var h='<div class="scroll" id="sc"><div class="prog"><div class="segs">'+segs+'</div><span class="chip'+(S.streak>=3?' fire':'')+'" id="stk">רצף '+S.streak+'</span></div>'+
-   '<div class="case fade"><div class="chips"><span class="chip">'+L.st+' '+L.name+'</span><span class="chip">תיק '+(S.qi+1)+' מתוך '+PER+'</span>'+badge+'</div>'+
+   '<div class="case fade">'+
    '<h2>'+q.title+'</h2><div class="ctx">'+q.ctx+'</div>'+
    (q.event?'<div class="event"><div class="ic">!</div><div><small>עדכון לדסק</small>'+q.event+'</div></div>':'')+
    '<div id="kpis"></div><div class="vchips" id="vchips"></div><div id="viz"></div></div></div>'+
@@ -1343,12 +1343,12 @@ function showStep(){
   if(S.rs){S.rs.eq=null;S.rs.list.forEach(function(r){r.cls='';r.cnt=''});S.rs.lines=q.data.line?[{v:q.data.line,t:'ממוצע '+NIS(q.data.line)}]:[];}
   if(st.pre&&st.pre.add!==undefined)addRow(st.pre.add,'מצטרף');
   if(S.rs&&st.k==='sort'){S.rs.sortedN=0}
-  var h='<div class="sh"><span>צעד '+(S.si+1)+' מתוך '+n+'</span><span>'+(P.timer?'בונוס מהירות':'')+'</span></div>'+(P.timer?'<div class="tbar"><i id="tb"></i></div>':'')+'<div class="prompt">'+st.p+'</div>';
+  var h=(P.timer?'<div class="sh"><span></span><span>בונוס מהירות</span></div>':'')+(P.timer?'<div class="tbar"><i id="tb"></i></div>':'')+'<div class="prompt">'+st.p+'</div>';
   if(st.k==='choice'){var lng=st.o.some(function(o){return o.t.replace(/<[^>]+>/g,'').length>16});var g2=!lng&&st.o.length===4;h+='<div class="opts'+(g2?' grid2':'')+'">'+st.o.map(function(o,i){return '<button class="opt'+(lng?' long':'')+'" data-o="'+i+'">'+o.t+'</button>'}).join('')+'</div>'}
   else if(st.k==='sort')h+='<div class="tapnote"><span class="hand">👆</span><span>הקישו על השורות בדוח, מהקטן לגדול.</span></div>';
   else h+='<div class="tapnote"><span class="hand">👆</span><span>הקישו על השורה בדוח.</span></div>';
-  h+='<div class="msg" id="msg"></div><div class="tip"><img src="'+IMG[S.mentor]+'" alt=""><p><b>'+(S.mentor==='noa'?'נועה':'נבו')+':</b> '+q.tip+'</p></div>'+
-     '<div class="tools"><button class="lnk" data-a="ex">▶ הסבר מונפש</button>'+(st.k==='sort'?'<button class="lnk" data-a="autosort" id="auto" hidden>סדרו לי</button>':'')+'</div>';
+  h+='<div class="msg" id="msg"></div>'+
+     '<div class="tools"><button class="lnk show" data-a="ex">👀 הראה לי</button>'+(st.k==='sort'?'<button class="lnk" data-a="autosort" id="auto" hidden>סדרו לי</button>':'')+'</div>';
   var dock=$('#dock');dock.innerHTML=h;dock.scrollTop=0;
   if(S.rs)updRows();
   if(q.data.t==='table'&&S.si===1)renderViz();
@@ -1374,7 +1374,7 @@ function applyFx(fx){
   if(fx==='pool'&&rs){S.chips.push(['cm','סכום: '+NIS(G.sum(valsNow()))]);renderChips()}
   if(fx==='equal'&&rs){var m=G.mean(valsNow());rs.eq=m;rs.lines=[{v:m,t:'ממוצע '+NIS(m)}];updRows()}
   if((fx==='midHi'||fx==='midLine')&&rs){var o=rs.list.map(function(_,i){return i}).sort(function(a,b){return rs.list[a].cur-rs.list[b].cur||rs.order.indexOf(a)-rs.order.indexOf(b)}),n=o.length;var mids=n%2?[o[(n-1)/2]]:[o[n/2-1],o[n/2]];mids.forEach(function(i){rs.list[i].cls='mid'});if(fx==='midLine'||n%2){var md=G.median(valsNow());rs.lines=[{v:md,t:'חציון '+NIS(md),g:1}]}updRows()}
-  if(fx==='modeHi'&&rs){var mo=G.modeOf(valsNow());rs.list.forEach(function(r){r.cls=r.cur===mo?'mode':''});updRows()}
+  if(fx==='modeHi'&&rs){var mo=G.modeOf(valsNow());rs.list.forEach(function(r){r.cls=r.cur===mo?'mode':''});updRows();S.chips.push(['co','שכיח = '+NIS(mo)+' (שכר, לא שם)']);renderChips()}
   if(fx==='below'&&rs){rs.list.forEach(function(r){if(r.cur<d.line)r.cls='blw'});updRows()}
   if(fx==='pctBar'){S.pctOn=true;if(d.t==='table')renderViz();else{var mv=G.modeOf(valsNow()),k=valsNow().filter(function(x){return x===mv}).length;S.chips.push(['cr','שכיחות יחסית: '+Math.round(k*100/rs.list.length)+'%']);renderChips()}}
   if(fx==='pctA'){S.pA=1;renderViz()}if(fx==='pctB'){S.pB=1;renderViz()}
@@ -1395,7 +1395,7 @@ function wrong(body,el,correctText){
   var q=S.q,two=S.errs>=2;
   var h='<h2><span class="ico" style="background:'+(two?'var(--navy2)':'var(--bad)')+'">'+(two?'✓':'!')+'</span>'+(two?'בואו נפתור יחד':'כמעט! הנה איפה זה התפספס')+'</h2><div class="body">'+body+(two&&correctText?'<br><br>התשובה: <b class="good">'+correctText+'</b>':'')+'</div>'+
    '<button class="lnk" data-a="why" style="width:100%;margin-bottom:8px">למה? (הרעיון)</button><div class="why" id="why" hidden>'+q.why+'</div>'+
-   '<div class="acts">'+(two?'<button class="btn ok" data-a="reveal">הבנתי, ממשיכים</button>':'<button class="btn" data-a="retry">לנסות שוב</button><button class="lnk" data-a="ex">▶ הסבר מונפש</button>')+'</div>';
+   '<div class="acts">'+(two?'<button class="btn ok" data-a="reveal">הבנתי, ממשיכים</button>':'<button class="btn" data-a="retry">לנסות שוב</button><button class="lnk" data-a="ex">👀 הראה לי</button>')+'</div>';
   sheet.dataset.lock='1';openSheet(h);
 }
 function reveal(){
@@ -1436,7 +1436,7 @@ function qDone(){
   var pts=S.qpts||0;S.qpts=0;
   var h='<h2><span class="ico" style="background:'+(ok?'var(--ok)':'var(--amber)')+'">'+(ok?'✓':'↺')+'</span>'+(ok?(S.qerr?'התיק נסגר':'התיק נסגר, בלי טעויות!'):'התיק נסגר בעזרה')+'</h2>'+
     (pts?'<div class="earn">+'+fmt(pts)+' ₪</div>':'')+
-    '<div style="font-weight:800;margin:6px 0 2px">למה?</div><div class="why">'+q.why+'</div>'+
+    (S.qerr||!ok?'<div style="font-weight:800;margin:6px 0 2px">למה?</div><div class="why">'+q.why+'</div>':'')+
     '<div class="acts"><button class="btn'+(ok?' ok':'')+'" data-a="next">'+(S.qi+1<PER?'לתיק הבא':'לסיכום המשמרת')+'</button></div>';
   sheet.dataset.lock='1';openSheet(h);
 }

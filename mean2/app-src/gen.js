@@ -78,7 +78,7 @@ var GEN = (function () {
     var nzI = []; vals.forEach(function (v, i) { if (v > 0) nzI.push(i); });
     var mi = pick(nzI), dl = nzI.filter(function (i) { return vals[i] !== vals[mi]; }), di = dl.length ? pick(dl) : mi;
     var hasZero = vals.indexOf(0) >= 0;
-    var st1 = { k: 'choice', p: 'קודם מחברים את כל המשכורות. כמה יוצא?', c: { op: 'sum', a: vals }, fx: 'pool', ex: 'sum', o: opts([
+    var st1 = { k: 'choice', p: 'מחברים הכול. כמה?', c: { op: 'sum', a: vals }, fx: 'pool', ex: 'sum', o: opts([
       { v: s, t: S(s), ok: 1 },
       { v: s - vals[mi], t: S(s - vals[mi]), e: 'חסר סכום אחד: ' + C('bad', S(vals[mi])) + ' לא נכנס לחיבור.<br>' + plusLine(vals, mi, 'bad') },
       { v: s + vals[di], t: S(s + vals[di]), e: 'את ' + C('bad', S(vals[di])) + ' חיברתם פעמיים. כל סכום נכנס פעם אחת:<br>' + plusLine(vals, di, 'good') }
@@ -113,7 +113,7 @@ var GEN = (function () {
     var key = pick(ALLCX), cx = CX[key], n = pick([5, 6, 7]), k = pick([2, 3]);
     var pool = distinctVals(n - k + 1, cx), mv = pool[0], vals = shuf(pool.slice(1).concat(Array(k).fill(mv)));
     return { tpl: 'mode', kind: 'mode', title: cx.title, ctx: cx.line(n), data: { t: 'rows', rows: rows(vals) }, steps: [
-      { k: 'tap', want: 'mode', p: 'איזה סכום מופיע הכי הרבה פעמים? הקישו עליו.', c: { op: 'mode', a: vals, ans: mv }, fx: 'modeHi', ex: 'mode' },
+      { k: 'tap', want: 'mode', p: 'איזה שכר חוזר הכי הרבה?', c: { op: 'mode', a: vals, ans: mv }, fx: 'modeHi', ex: 'mode' },
       { k: 'choice', p: 'ה' + MODE + ' הוא ' + S(mv) + '. מה הוא מלמד אותנו?', c: { op: 'fixed' }, ex: 'mode', o: opts([
         { v: 'a', t: 'זה הסכום הכי נפוץ', ok: 1 },
         { v: 'b', t: 'זה מה שכל אחד היה מקבל בחלוקה שווה', e: 'חלוקה שווה = ' + MEAN + '.<br>' + MODE + ' = מה שמופיע הכי הרבה פעמים.' },
@@ -124,8 +124,8 @@ var GEN = (function () {
   T.medOdd = function () {
     var key = pick(ALLCX), cx = CX[key], n = pick([5, 7]), vals = distinctVals(n, cx), md = median(vals);
     return { tpl: 'medOdd', kind: 'median', title: cx.title, ctx: cx.line(n), data: { t: 'rows', rows: rows(vals) }, steps: [
-      { k: 'sort', p: 'קודם מסדרים מהקטן לגדול. הקישו על הסכום הכי קטן.', ex: 'sort' },
-      { k: 'tap', want: 'mid', p: 'איזה סכום באמצע? הקישו עליו.', c: { op: 'median', a: vals, ans: md }, fx: 'midHi', ex: 'median' }],
+      { k: 'sort', p: 'הקישו על הכי קטן.', ex: 'sort' },
+      { k: 'tap', want: 'mid', p: 'הקישו על האמצע.', c: { op: 'median', a: vals, ans: md }, fx: 'midHi', ex: 'median' }],
       why: MED + ' = השכר שבאמצע, אחרי שמסדרים. בכל צד שלו יש אותו מספר ' + cx.who + '.', tip: pick(['בלי סידור, אין אמצע!', 'חציון: אותו מספר שורות מעל ומתחת.']), sig: key + vals.join(',') };
   };
   T.which = function () {
@@ -160,7 +160,7 @@ var GEN = (function () {
     if (!vals) throw new Error('medEven');
     var mid = (a + b) / 2;
     return { tpl: 'medEven', kind: 'median', title: cx.title, ctx: cx.line(n) + (zero ? '. אחד מהם קיבל 0 ₪.' : ''), data: { t: 'rows', rows: rows(shuf(vals)) }, steps: [
-      { k: 'sort', p: 'מסדרים מהקטן לגדול. הקישו על הסכום הכי קטן.', ex: 'sort' },
+      { k: 'sort', p: 'הקישו על הכי קטן.', ex: 'sort' },
       { k: 'tap', want: 'mid2', p: 'יש ' + n + ' שורות. באמצע יש שתיים. הקישו על שתיהן.', c: { op: 'mid2', a: vals, ans: [a, b] }, fx: 'midHi', ex: 'median2' },
       { k: 'choice', p: 'ה' + MED + ' באמצע בין ' + S(a) + ' ל־' + S(b) + '. כמה זה?', c: { op: 'median', a: vals }, fx: 'midLine', ex: 'median2', o: opts([
         { v: mid, t: S(mid), ok: 1 },
