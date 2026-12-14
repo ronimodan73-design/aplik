@@ -22,13 +22,13 @@ function mineB(t,t0,wrong,why){ if(t<t0) return; const o=pop(t,t0);
   HR(615,364,why,{"font-size":window.__P?27:22,"font-family":window.__P?"Assistant,Rubik,Arial":null,fill:INK,opacity:pop(t,t0+1)}); }
 
 /* שורת כרטיסי מספרים (משמאל לימין, כמו במודל). x מרכז הכרטיס ה־i */
-const TW=62, TG=8;
+const TW=70, TG=8;
 function tx0(n){ return 340-(n*TW+(n-1)*TG)/2; }
 function tX(n,i){ return tx0(n)+i*(TW+TG)+TW/2; }
 /* מציירים כרטיס; st: "on" רגיל, "out" נמחק, "mid" אמצע */
 function tile(x,y,v,st,o){ const mid=st==="mid", out=st==="out";
-  el("rect",{x:x-TW/2,y:y-30,width:TW,height:46,rx:10,fill:mid?"rgba(23,138,76,.15)":"#fff",stroke:mid?OK:"var(--grid)","stroke-width":mid?3:2,opacity:(out?.35:1)*o});
-  M(x,y+4,[[String(v),mid?OK:INK]],String(v).length>3?22:28,{opacity:(out?.35:1)*o});
+  el("rect",{x:x-TW/2,y:y-34,width:TW,height:54,rx:10,fill:mid?"rgba(23,138,76,.15)":"#fff",stroke:mid?OK:"var(--grid)","stroke-width":mid?3:2,opacity:(out?.35:1)*o});
+  M(x,y+4,[[String(v),mid?OK:INK]],String(v).length>3?27:34,{opacity:(out?.35:1)*o});
   if(out) el("line",{x1:x-TW/2+8,y1:y-24,x2:x+TW/2-8,y2:y+10,stroke:"var(--bad)","stroke-width":3,opacity:o}); }
 /* סידור מונפש: כל מספר עובר מהמקום שלו למקום שלו ברשימה המסודרת */
 function sortRow(t,t0,vals,y){ const n=vals.length, s=[...vals].sort((a,b)=>a-b), used=[];
