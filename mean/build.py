@@ -6,7 +6,7 @@ fonts=(R/'apps/factory/fonts.css').read_text()
 chars=(H/'src/chars.js').read_text()
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'tools'))
 import add_expiry
-EXPIRE=add_expiry.snippet('2027-03-13').rstrip()
+EXPIRE=add_expiry.snippet('2027-03-14').rstrip()
 for f in sorted((H/'src').glob('*.html')):
     s=f.read_text()
     import re as _re
