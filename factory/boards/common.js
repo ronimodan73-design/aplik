@@ -1,9 +1,22 @@
 /* ---- עזרים ---- */
+/* רוני 14.12.2026 (ברירת מחדל לכל הלוחות): המילה שמסבירים מודגשת ובצבע אחר.
+   כל לוח יכול להגדיר KEY=["ממוצע","סכום",...] בראש קובץ ה-steps. בלי KEY — רשימת המונחים הכללית. */
+var KEYC="#0B5FA5";
+var KEY_DEFAULT=["שכיחות יחסית","ערך קיצוני","חלוקה שווה","שכיחות","ממוצע","חציון","שכיח","סכום","האמצע","חילוק","כפל","סימן","חיובי","שלילי","פעולה הפוכה","משוואה","אגף","יחס","שיפוע","פונקציה","היתר","ניצב","זווית"];
+function kwMark(e){ try{ if(!e||e.childElementCount) return e; const s=e.textContent; if(!/[א-ת]/.test(s)) return e;
+  const f=e.getAttribute("fill"); if(f&&f!==INK) return e;
+  const K=(typeof KEY!=="undefined"&&KEY&&KEY.length?KEY:KEY_DEFAULT).slice().sort((a,b)=>b.length-a.length);
+  const esc=K.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"); if(!esc) return e;
+  const re=new RegExp("((?:^|[^א-ת])(?:[והבלמשכ]{0,2}))("+esc+")(?![א-ת]{2})","g");
+  let m,last=0,parts=[]; while((m=re.exec(s))){ const st=m.index+m[1].length-(m[1].replace(/^[^א-ת]/,"").length); const en=m.index+m[0].length; if(st>last) parts.push([s.slice(last,st),0]); parts.push([s.slice(st,en),1]); last=en; }
+  if(!parts.length) return e; if(last<s.length) parts.push([s.slice(last),0]);
+  e.textContent=""; parts.forEach(([p,k])=>{ const sp=document.createElementNS("http://www.w3.org/2000/svg","tspan"); sp.textContent=p; if(k){ sp.setAttribute("class","kw"); sp.setAttribute("fill",KEYC); sp.setAttribute("font-weight","800"); } e.appendChild(sp); });
+ }catch(_){ } return e; }
 const XC="var(--ele)", OPC="var(--bad)", OK="var(--good)", INK="var(--ink)", MU="var(--muted)", MUL="var(--det)";
 const SVGM=/[+\-−]?[0-9xyma-zA-Z²₁₂½¼√(](?:[0-9xyma-zA-Z²₁₂½¼√\s+\-−·:=(),/.°]*[0-9xyma-zA-Z²₁₂½¼)°])?/g;
 function heb(s){ s=String(s); return /[א-ת]/.test(s)?s.replace(SVGM,m=>/[+\-−·:=½¼]/.test(m)?"\u202A"+m+"\u202C":m):s; }
-function HC(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{})); }
-function HR(x,y,s,a){ s=heb(s); return tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{})); }
+function HC(x,y,s,a){ s=heb(s); return kwMark(tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"middle","font-size":22,fill:INK},a||{}))); }
+function HR(x,y,s,a){ s=heb(s); return kwMark(tx(x,y,s,Object.assign({direction:/[א-ת]/.test(s)?"rtl":"ltr","text-anchor":"start","font-size":22,fill:INK},a||{}))); }
 function fillT(sp,s){ const F={"½":["1","2"],"¼":["1","4"],"¾":["3","4"]}; const bits=String(s).split(/([½¼¾])/);
   if(bits.length===1){ sp.textContent=s; return; }
   bits.forEach(b=>{ if(!b) return; if(!F[b]){ const q=el("tspan",{},sp); q.textContent=b; return; }
