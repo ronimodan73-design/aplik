@@ -26,6 +26,7 @@ html,body{{margin:0;height:100%;background:#14182f;overflow:hidden}}
 #deck>section aside{{display:none}}
 #bar{{position:fixed;bottom:10px;left:10px;display:flex;gap:8px;z-index:9;direction:ltr}}
 #bar button{{font:600 16px Heebo,Arial,sans-serif;border:0;border-radius:10px;padding:10px 14px;background:#fffaf0;color:#22264a;cursor:pointer;opacity:.85}}
+@media (max-width:600px){{#bar{{left:6px;right:6px;gap:6px;justify-content:center}}#bar button{{font-size:15px;padding:10px 10px;white-space:nowrap}}#pr,#fs,#count{{display:none}}}}
 #count{{font:600 16px Heebo,Arial;color:#fffaf0;align-self:center;opacity:.8}}
 #deck .foot span:last-child{{visibility:hidden}}
 #rot{{display:none}}
