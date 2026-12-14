@@ -441,7 +441,7 @@ function axes(t,t0){ if(t<t0) return; const o=pop(t,t0);
   el("line",{x1:GX(0),y1:GY(0),x2:GX(0),y2:GY(50)-26,stroke:INK,"stroke-width":3,"stroke-linecap":"round",opacity:o});
   for(let v=0;v<=10;v++){ el("line",{x1:GX(v),y1:GY(0)-5,x2:GX(v),y2:GY(0)+5,stroke:INK,"stroke-width":2,opacity:o}); M(GX(v),GY(0)+26,[[String(v),MU]],18,{opacity:o}); }
   for(let v=10;v<=50;v+=10){ el("line",{x1:GX(0)-5,y1:GY(v),x2:GX(10),y2:GY(v),stroke:"var(--grid)","stroke-width":1,opacity:o}); M(GX(0)-22,GY(v)+6,[[String(v),MU]],17,{opacity:o}); }
-  HC(GX(10)+10,GY(0)+52,"מחיר (₪)",{"font-size":19,"font-weight":700,fill:MU,opacity:o});
+  HC(GX(10)+56,GY(0)+26,"מחיר (₪)",{"font-size":19,"font-weight":700,fill:MU,opacity:o});
   HC(GX(0)+4,GY(50)-34,"כסף בקופה (₪)",{"font-size":19,"font-weight":700,fill:MU,opacity:o}); }
 function curve(t,t0,t1,col,a,b,w){ if(t<t0) return; a=a==null?0:a; b=b==null?10:b; const u=E(t,t0,t1), e=a+(b-a)*u; let d="";
   for(let x=a;x<=e+1e-9;x+=.1) d+=(d?"L":"M")+GX(x).toFixed(1)+","+GY(f(x)).toFixed(1);
