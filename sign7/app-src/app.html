@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<title>כפל וחילוק · מספרים מכוונים</title>
+<!--FONTS-->
+<style>
+:root{--bg:#eef1f6;--ink:#0f1b2d;--mute:#5b6b82;--line:#dde3ec;--navy:#0f1b2d;--x:#c77a00;--ok:#0f9d58;--bad:#d93025;--blue:#2563c9;--amber:#f2a900}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Rubik','Heebo',system-ui,Arial,sans-serif;font-size:19px;line-height:1.4;color:var(--ink);background:#dfe4ec;overflow:hidden}
+button,a.btn{font-family:inherit;color:inherit;font-size:inherit;border:0;background:none;padding:0;cursor:pointer;text-decoration:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:var(--bg)}
+#top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--navy);color:#fff}
+#ttl{flex:1;min-width:0;font-weight:800;font-size:19px;line-height:1.15}
+#ttl small{display:block;font-weight:400;font-size:14px;color:#b9c7da}
+#vo{flex:none;min-width:52px;height:48px;border-radius:14px;background:rgba(255,255,255,.12);font-size:22px;padding:0 10px}
+#vo.on{background:#178A4C}
+#view{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 8px}
+#act{flex:none;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+#act:empty{display:none}
+.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.xc{color:var(--x);font-weight:800}.okc{color:var(--ok);font-weight:800}.bdc{color:var(--bad);font-weight:800}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#c9d3e0}.dots i.d{background:var(--ok)}.dots i.w{background:var(--bad)}.dots i.c{background:var(--navy);transform:scale(1.25)}
+.lv{font-size:15px;color:var(--mute);text-align:center;margin-bottom:4px}
+.card{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(15,27,45,.07)}
+.q{font-size:21px;font-weight:700;margin:0 0 6px}
+.now{font-size:16px;color:var(--blue);font-weight:700;margin:10px 2px 6px}
+svg.nl{display:block;width:100%;height:auto;max-height:30vh;margin:6px auto 0}
+.ex{display:block;text-align:center;font-size:28px;font-weight:800;margin:10px 0 2px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 8px}.fr .nu{border-bottom:3px solid var(--ink)}
+.sm .m{font-size:21px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:62px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:21px;font-weight:700;padding:8px;box-shadow:0 2px 6px rgba(15,27,45,.06)}
+.opt.wide{grid-column:1/-1}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#e6f6ec;border-color:var(--ok);color:#0b6b3c}
+.opt.no{background:#fdecea;border-color:var(--bad);color:#a3221a;animation:sh .35s}
+.opt[disabled]{cursor:default}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin:10px 2px 0;font-size:19px;font-weight:700;min-height:1px}
+#showme{display:none;width:100%;margin-top:10px;min-height:56px;border-radius:16px;background:#fff6e0;border:2px solid var(--amber);font-size:20px;font-weight:800}
+#showme.show{display:block;animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(242,169,0,.35)}}
+.sm{margin-top:10px;background:#fffdf5;border:2px dashed var(--amber);border-radius:16px;padding:8px 12px}
+.sm p{margin:6px 0;font-size:19px;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.sm p.in{opacity:1;transform:none}
+.big{display:block;width:100%;min-height:60px;border-radius:16px;background:var(--navy);color:#fff;font-size:21px;font-weight:800;text-align:center;line-height:60px}
+.big.go{animation:pl 1.4s ease-in-out infinite}
+.end h2{margin:4px 0 8px;font-size:26px}
+.end .sc{font-size:44px;font-weight:800;color:var(--ok);direction:ltr;text-align:center}
+.sk{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:18px}
+.sk:last-child{border-bottom:0}
+.sk .tx{flex:1}
+.sk a{flex:none;color:var(--blue);font-weight:700;font-size:16px;padding:8px 10px;border:2px solid var(--blue);border-radius:12px}
+.home .big{margin-top:12px}
+.credit{text-align:center;font-size:13px;color:var(--mute);margin-top:12px}
+@media (orientation:landscape) and (max-height:520px){
+ #app{max-width:none}
+ #top{padding:4px 12px}#ttl small{display:none}#vo{height:40px}
+ .qa{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:auto 1fr;column-gap:14px;align-items:start}
+ .qa>div:first-child{display:contents}
+ .qa .q{grid-column:1;grid-row:1}
+ .qa>div:last-child{grid-column:1;grid-row:2}
+ .qa #vis{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:0}
+ .qa .now{margin-top:2px}
+ svg.nl{max-height:calc(100vh - 150px)}
+ .qa.nov{display:block}
+ .ex{font-size:24px;margin:4px 0}
+  .q{font-size:19px}.opt{min-height:50px;font-size:19px}
+ #act{padding:6px 12px calc(6px + env(safe-area-inset-bottom))}.big{min-height:48px;line-height:48px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top"><div id="ttl">כפל וחילוק · מספרים מכוונים<small>ערכה: רוני מודן · שחקים</small></div><button id="vo" type="button" aria-label="הקראה">🔊</button></div>
+ <div id="view"></div>
+ <div id="act"></div>
+</div>
+<script>
+/* כפל וחילוק מספרים מכוונים · תרגול ובחני את עצמך · ערכה: רוני מודן · שחקים */
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);};
+var R=Math.random, ri=function(a,b){return a+Math.floor(R()*(b-a+1));}, pick=function(a){return a[Math.floor(R()*a.length)];};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function n(v){return (v<0?'−':'')+Math.abs(v);}
+function M(s){return '<span class="m">'+s+'</span>';}
+function X(s){return '<span class="xc">'+s+'</span>';}
+function P(v){return v<0?'('+n(v)+')':String(v);}          /* שלילי בסוגריים */
+function PS(v){return v<0?'('+n(v)+')':'(+'+v+')';}        /* עם סימן מפורש */
+function sg(){return R()<.5?-1:1;}
+function L(lab,ex){return lab+'<br>'+M(ex);}                /* שורת צמצום: הסבר, ומתחת התרגיל */
+var GO='../go.html?t=sign7', B1='../boards/mul-div-1.html', B2='../boards/mul-div-2.html', B3='../boards/mul-div-3.html';
+var DIRECT=/^#(practice|test)$/.test(location.hash);
+
+/* ---------- קול (כבוי עד שלוחצים) ---------- */
+var VO=false, heV=null;
+function pv(){ if(!window.speechSynthesis) return; var v=speechSynthesis.getVoices().filter(function(x){return /^(he|iw)/i.test(x.lang);}); heV=v[0]||null; }
+if(window.speechSynthesis){ pv(); speechSynthesis.onvoiceschanged=pv; }
+function plain(h){ var d=document.createElement('div'); d.innerHTML=h; return d.textContent; }
+function mh(s){ return s.replace(/√/g,' שורש ').replace(/³/g,' בשלישית ').replace(/²/g,' בריבוע ').replace(/□/g,' משבצת ').replace(/:/g,' חלקי ').replace(/·/g,' כפול '); }
+function heb(s){ return mh(s.replace(/:(?=\s*[(\d□√−])/g,' חלקי ').replace(/:/g,'. ')).replace(/[−-]/g,' מינוס ').replace(/\+/g,' פלוס ').replace(/=/g,' שווה ').replace(/₪/g,' שקלים ').replace(/°/g,' מעלות ').replace(/[✓✗()👀⬅👆⚠🎉👏🏆]/g,' ').replace(/\s+/g,' '); }
+function speakText(h){ var d=document.createElement('div'); d.innerHTML=h;
+  Array.prototype.forEach.call(d.querySelectorAll('.fr'),function(f){ var c=f.children; f.textContent=' ('+c[0].textContent+') חלקי ('+c[1].textContent+') '; });
+  Array.prototype.forEach.call(d.querySelectorAll('.m'),function(m){ m.textContent=' '+mh(m.textContent)+' '; });
+  return heb(d.textContent); }
+function say(h){ if(!VO||!window.speechSynthesis) return; var u=new SpeechSynthesisUtterance(speakText(h)); u.lang='he-IL'; if(heV) u.voice=heV; u.rate=.95; speechSynthesis.speak(u); }
+function hush(){ if(window.speechSynthesis) speechSynthesis.cancel(); }
+$('#vo').onclick=function(){ if(!window.speechSynthesis){ this.textContent='🔇'; return; } VO=!VO; this.classList.toggle('on',VO); this.textContent=VO?'🔊 פועל':'🔊'; hush(); if(VO&&CUR) say(CUR.q); };
+
+/* ---------- ציר המספרים: a שלילי, b חיובי ---------- */
+/* hl: [{t:'pt',w:'a'|'b',c}, {t:'word'}, {t:'arr',f,to}, {t:'num'}] */
+var BLU='#2563c9', GRN='#0f9d58', ORG='#c77a00';
+function nline(sp,hl){
+  var W=520,H=126,Lx=30,Y=70, gx=function(v){return Lx+(v+8)*(W-2*Lx)/16;};
+  var s='<svg class="nl" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ציר המספרים"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+ORG+'"/></marker></defs>';
+  s+='<line x1="'+(Lx-14)+'" x2="'+(W-Lx+14)+'" y1="'+Y+'" y2="'+Y+'" stroke="#0f1b2d" stroke-width="3"/>';
+  for(var v=-8;v<=8;v++) s+='<line x1="'+gx(v)+'" x2="'+gx(v)+'" y1="'+(Y-(v===0?11:7))+'" y2="'+(Y+(v===0?11:7))+'" stroke="#0f1b2d" stroke-width="'+(v===0?3:1.5)+'"/>';
+  s+='<text x="'+gx(0)+'" y="'+(Y+30)+'" font-size="19" font-weight="700" text-anchor="middle" fill="#0f1b2d">0</text>';
+  var col={a:'#0f1b2d',b:'#0f1b2d'}, big={}, word=false, num=false, arr=[];
+  (hl||[]).forEach(function(h){ if(h.t==='pt'){ col[h.w]=h.c; big[h.w]=1; } if(h.t==='word') word=true; if(h.t==='num') num=true; if(h.t==='arr') arr.push(h); });
+  arr.forEach(function(h){ var x1=gx(sp[h.f]),x2=gx(sp[h.to]); s+='<line x1="'+x1+'" x2="'+(x2+(x2>x1?-4:4))+'" y1="112" y2="112" stroke="'+ORG+'" stroke-width="4" marker-end="url(#ah)"/>'; });
+  ['a','b'].forEach(function(w){ var x=gx(sp[w]);
+    s+='<circle cx="'+x+'" cy="'+Y+'" r="'+(big[w]?11:7)+'" fill="'+col[w]+'" stroke="#fff" stroke-width="'+(big[w]?3:0)+'"/>';
+    s+='<text x="'+x+'" y="'+(Y-20)+'" font-size="24" font-style="italic" font-weight="800" text-anchor="middle" fill="'+col[w]+'">'+w+'</text>';
+    if(word) s+='<text x="'+x+'" y="20" font-size="16" font-weight="700" text-anchor="middle" direction="rtl" fill="'+col[w]+'">'+(sp[w]<0?'שלילי':'חיובי')+'</text>';
+    if(num) s+='<text x="'+x+'" y="'+(Y+30)+'" font-size="19" font-weight="800" text-anchor="middle" direction="ltr" fill="'+ORG+'">'+n(sp[w])+'</text>'; });
+  return s+'</svg>';
+}
+
+/* ---------- עזרים לשאלות ---------- */
+function nums(c,d){ var o=[c],seen={}; seen[c]=1; d.concat([-c,c+1,c-1,c+2,c-2,-c+1,-c-1,c+3,c-3]).forEach(function(v){ if(o.length<4&&v!=null&&isFinite(v)&&v===Math.round(v)&&!seen[v]){ seen[v]=1; o.push(v);} }); return o; }
+function mk(skill,q,list,ansText,show,extra){ var o=shuf(list); return Object.assign({skill:skill,q:q,opts:o,ans:o.indexOf(ansText),show:show},extra||{}); }
+function mkN(skill,q,c,dist,show,extra,unit){ unit=unit||''; var f=function(v){return M(n(v)+unit);}; return mk(skill,q,nums(c,dist).map(f),f(c),show,Object.assign({val:c},extra||{})); }
+function Q(e,t){ return (t||'כמה זה?')+'<span class="ex">'+M(e)+'</span>'; }
+function same(x,y){ return (x<0)===(y<0); }
+var SAMEW='אותו סימן: התוצאה חיובית.', DIFW='סימנים שונים: התוצאה שלילית.';
+
+var G={
+ /* ★ חוק הסימנים בכפל */
+ mulsign:function(){ var a=ri(2,9),b=ri(2,9),x=sg()*a,y=sg()*b,r=x*y,e=PS(x)+' · '+PS(y);
+  return mkN('mulsign',Q(e),r,[-r,x+y,-(x+y)],[
+   [same(x,y)?(x<0?'שני מינוסים: אותו סימן, ולכן התוצאה חיובית.':'שני מספרים חיוביים: התוצאה חיובית.'):'שני סימנים שונים: התוצאה שלילית.',[]],
+   ['כופלים בלי הסימנים: '+M(a+' · '+b+' = '+(a*b)),[]],
+   [L('לכן:',e+' = '+X(n(r))),[]]]); },
+ /* ★ חוק הסימנים בחילוק */
+ divsign:function(){ var b=ri(2,9),q=ri(2,9),D=sg()*q*b,d=sg()*b,r=D/d,e=PS(D)+' : '+PS(d),w=r+(r>0?1:-1);
+  return mkN('divsign',Q(e),r,[-r,w,-w],[
+   ['חילוק הוא ההפך של כפל, ולכן חוקי הסימנים הם כמו בכפל.',[]],
+   [same(D,d)?SAMEW:DIFW,[]],
+   [L('מחלקים בלי הסימנים: '+M(Math.abs(D)+' : '+b+' = '+q)+'. לכן:',e+' = '+X(n(r))),[]],
+   ['בדיקה: '+M(PS(r)+' · '+PS(d)+' = '+n(D))+' ✓',[]]]); },
+ /* ★ שלושה גורמים וחזקות */
+ three:function(){
+  if(R()<.55){ var k=ri(1,3), ng=shuf([0,1,2]).slice(0,k), v=[ri(2,5),ri(2,5),ri(2,5)].map(function(x,i){return ng.indexOf(i)>=0?-x:x;});
+   var r1=v[0]*v[1], r=r1*v[2], e=P(v[0])+' · '+P(v[1])+' · '+P(v[2]);
+   return mkN('three',Q(e),r,[-r,r1,-r1],[
+    ['סופרים מינוסים: '+k+'. '+(k%2?'מספר אי־זוגי של מינוסים: התוצאה שלילית.':'מספר זוגי של מינוסים: התוצאה חיובית.'),[]],
+    [L('כופלים משמאל לימין, קודם שני הראשונים:','= '+X(P(r1))+' · '+P(v[2])),[]],
+    [L('ועכשיו את השלישי:','= '+X(n(r))),[]]]); }
+  var a=ri(2,5), t=ri(0,2), a2=a*a, a3=a*a*a;
+  if(t===0) return mkN('three',Q('(−'+a+')³'),-a3,[a3,-3*a,3*a],[
+    ['חזקה 3: כופלים את '+M('(−'+a+')')+' בעצמו 3 פעמים.',[]],
+    ['שלושה מינוסים: אי־זוגי, ולכן התוצאה שלילית.',[]],
+    [L('לכן:','(−'+a+') · (−'+a+') · (−'+a+') = '+X(n(-a3))),[]]],{bd:B1+'#s=5&t=0'});
+  if(t===1) return mkN('three',Q('(−'+a+')²'),a2,[-a2,-2*a,2*a],[
+    ['חזקה 2: כופלים את '+M('(−'+a+')')+' בעצמו פעמיים.',[]],
+    ['שני מינוסים: זוגי, ולכן התוצאה חיובית.',[]],
+    [L('לכן:','(−'+a+') · (−'+a+') = '+X(a2)),[]]],{bd:B1+'#s=5&t=0'});
+  return mkN('three',Q('−'+a+'²'),-a2,[a2,-2*a,2*a],[
+    ['אין סוגריים: החזקה רק על '+M(a)+'. המינוס נשאר בחוץ.',[]],
+    ['קודם החזקה: '+M(a+'² = '+a+' · '+a+' = '+a2),[]],
+    [L('ואז המינוס:','−'+a+'² = −('+a+' · '+a+') = '+X(n(-a2))),[]]],{bd:B1+'#s=5&t=0'}); },
+ /* ★★ סדר פעולות */
+ order:function(){
+  if(R()<.5){ var B=ri(2,5),C=ri(2,4),q=ri(1,3),A=sg()*q*B*C,r1=A/(-B),r2=r1*C,E=sg()*ri(1,9),res=r2-E,tail=' − '+P(E),e=n(A)+' : (−'+B+') · '+C+tail;
+   return mkN('order',Q(e),res,[A/(-B*C)-E,r2+E,r1*(C-E)],[
+    [L('חילוק וכפל הולכים משמאל לימין. החילוק משמאל, אז הוא קודם:','= '+X(P(r1))+' · '+C+tail),[]],
+    [L('עכשיו הכפל, ורק אחריו החיסור:','= '+X(P(r2))+tail),[]],
+    [E<0?L('חיסור של מספר שלילי הוא חיבור:','= '+n(r2)+' + '+(-E)+' = '+X(n(res))):L('בסוף החיסור:','= '+n(r2)+' − '+E+' = '+X(n(res))),[]]]); }
+  var B=ri(2,6),q=ri(1,6),A=sg()*q*B,r1=A/(-B),C=ri(2,5),D=ri(2,6),p=-C*D,res=r1-p,e=n(A)+' : (−'+B+') − '+C+' · (−'+D+')';
+  return mkN('order',Q(e),res,[(r1-C)*(-D),r1-C*D,-res],[
+   [L('קודם חילוק וכפל, ורק בסוף חיסור. החילוק:','= '+X(P(r1))+' − '+C+' · (−'+D+')'),[]],
+   [L('הכפל, לפני החיסור:','= '+P(r1)+' − '+X(P(p))),[]],
+   [L('חיסור של מספר שלילי הוא חיבור:','= '+n(r1)+' + '+(C*D)+' = '+X(n(res))),[]]]); },
+ /* ★★ קו שבר */
+ frac:function(){ for(var g=0;g<200;g++){ var k=sg()*ri(1,6), den=sg()*ri(2,6), N=k*den, p=sg()*ri(2,6), q=ri(2,9), pq=p*q, r=N-pq; if(r===0||Math.abs(r)>20) continue;
+   var s=ri(-3,9), t=s-den; if(t===0||s===0) continue;
+   var num=P(p)+' · '+q+(r>0?' + '+r:' − '+(-r)), dn=n(s)+' − '+P(t), part=pq%den===0?pq/den+r:null;
+   var e='<span class="fr"><span class="nu">'+num+'</span><span class="de">'+dn+'</span></span>';
+   return mkN('frac',Q(e),k,[part,-k,N],[
+    [L('קו שבר הוא חילוק. קודם כל המונה, כולו:',num+' = '+n(pq)+(r>0?' + '+r:' − '+(-r))+' = '+X(n(N))),[]],
+    [L('אחר כך המכנה:',dn+' = '+X(n(den))),[]],
+    [L('רק עכשיו מחלקים. '+(same(N,den)?SAMEW:DIFW),P(N)+' : '+P(den)+' = '+X(n(k))),[]]]); } },
+ /* ★★ חזקה בתוך תרגיל */
+ power:function(){
+  if(R()<.5){ var c=ri(2,4),a=ri(2,5),b=ri(2,5),res=c*a*a-b*b,e=c+' · (−'+a+')² − '+b+'²';
+   return mkN('power',Q(e),res,[-c*a*a-b*b,c*c*a*a-b*b,c*a*a+b*b],[
+    [L('קודם החזקות, לפני הכפל. '+M('(−'+a+')²')+' חיובי, כי מינוס כפול מינוס:','= '+c+' · '+X(a*a)+' − '+X(b*b)),[]],
+    [L('עכשיו הכפל:','= '+X(c*a*a)+' − '+(b*b)),[]],
+    [L('בסוף החיסור:','= '+X(n(res))),[]]]); }
+  var ra=ri(2,10),rb=ri(2,10),c=ri(2,5),p=-rb*c,res=ra+rb*c,e='√'+(ra*ra)+' − √'+(rb*rb)+' · (−'+c+')';
+  return mkN('power',Q(e),res,[(ra-rb)*(-c),ra-rb*c,-res],[
+   [L('קודם השורשים:','= '+X(ra)+' − '+X(rb)+' · (−'+c+')'),[]],
+   [L('כפל לפני חיסור:','= '+ra+' − '+X(P(p))),[]],
+   [L('חיסור של מספר שלילי הוא חיבור:','= '+ra+' + '+(rb*c)+' = '+X(res)),[]]],{bd:B2+'#s=5&t=0'}); },
+ /* ★★★ המספר החסר */
+ missing:function(){ var t=ri(0,2), T='מה המספר במשבצת?';
+  if(t===0){ var k=ri(2,9),x=sg()*ri(2,9),m=x*(-k),e='□ · (−'+k+') = '+n(m);
+   return mkN('missing',Q(e,T),x,[-x,k,-k],[
+    [L('מה כפול '+M('(−'+k+')')+' נותן '+M(n(m))+'? מחלקים:','□ = '+n(m)+' : (−'+k+')'),[]],
+    [L(same(m,-k)?SAMEW:DIFW,'□ = '+X(n(x))),[]],
+    ['בדיקה: '+M(P(x)+' · (−'+k+') = '+n(m))+' ✓',[]]],{bd:B3+'#s=0&t=0'}); }
+  if(t===1){ var a=ri(2,6),x=sg()*ri(1,9),c=a*a-x,e='(−'+a+')² − □ = '+n(c);
+   return mkN('missing',Q(e,T),x,[-a*a-c,a*a+c,-x],[
+    [L('קודם החזקה. מינוס כפול מינוס זה פלוס:',X(a*a)+' − □ = '+n(c)),[]],
+    [L('מה מורידים מ־'+M(a*a)+' כדי לקבל '+M(n(c))+'?','□ = '+(a*a)+' − '+P(c)+' = '+X(n(x))),[]],
+    ['בדיקה: '+M((a*a)+' − '+P(x)+' = '+n(c))+' ✓',[]]],{bd:B3+'#s=1&t=0'}); }
+  var b=pick([2,3]),s=b*b,x=sg()*ri(1,6),d=ri(1,9),r=s*x-d,e='(−'+b+')² · □ − '+d+' = '+n(r),wd=(r-d)%s===0?(r-d)/s:null;
+  return mkN('missing',Q(e,T),x,[-x,wd,x+(x>0?1:-1)],[
+   [L('קודם החזקה:',X(s)+' · □ − '+d+' = '+n(r)),[]],
+   [L('הולכים אחורה: מוסיפים '+d+' לשני הצדדים:',s+' · □ = '+X(n(r+d))),[]],
+   [L('מחלקים ב־'+s+':','□ = '+n(r+d)+' : '+s+' = '+X(n(x))),[]],
+   ['בדיקה: '+M(s+' · '+P(x)+' − '+d+' = '+n(r))+' ✓',[]]],{bd:B3+'#s=2&t=0'}); },
+ /* ★★★ טענות על ציר המספרים */
+ line:function(){ var op=pick(['a · b','b · a','a : b','b : a','b − a','a − b','a · a']), a,b;
+  if(op==='a : b'){ b=ri(2,4); a=-b*ri(1,2); } else if(op==='b : a'){ a=-ri(2,4); b=-a*ri(1,2); } else { a=-ri(2,7); b=ri(2,7); }
+  var ex={'a · b':[P(a)+' · '+b,a*b],'b · a':[b+' · '+P(a),b*a],'a : b':[P(a)+' : '+b,a/b],'b : a':[b+' : '+P(a),b/a],'b − a':[b+' − '+P(a)+' = '+b+' + '+(-a),b-a],'a − b':[n(a)+' − '+b,a-b],'a · a':[P(a)+' · '+P(a),a*a]}[op];
+  var GT='גדול מ־0 (חיובי)', LT='קטן מ־0 (שלילי)', EQ='שווה ל־0', ans=ex[1]>0?GT:LT;
+  var why={'a · b':['שלילי כפול חיובי: סימנים שונים, ולכן התוצאה שלילית.',[]],'b · a':['חיובי כפול שלילי: סימנים שונים, ולכן התוצאה שלילית.',[]],
+   'a : b':['שלילי חלקי חיובי: סימנים שונים, ולכן התוצאה שלילית.',[]],'b : a':['חיובי חלקי שלילי: סימנים שונים, ולכן התוצאה שלילית.',[]],
+   'a · a':['שלילי כפול שלילי: אותו סימן, ולכן התוצאה חיובית.',[]],
+   'b − a':['החיסור '+M('b − a')+' הוא המרחק מ־'+M('a')+' עד '+M('b')+': הולכים ימינה, ולכן חיובי.',[{t:'arr',f:'a',to:'b'}]],
+   'a − b':['החיסור '+M('a − b')+': מ־'+M('b')+' הולכים שמאלה עד '+M('a')+', ולכן שלילי.',[{t:'arr',f:'b',to:'a'}]]}[op];
+  return mk('line','לפי ציר המספרים, מה נכון על '+M(op)+'?',[GT,LT,EQ],ans,[
+   ['מסתכלים על הציור: '+M('a')+' משמאל ל־0, ולכן שלילי. '+M('b')+' מימין ל־0, ולכן חיובי.',[{t:'pt',w:'a',c:BLU},{t:'pt',w:'b',c:GRN},{t:'word'}]],
+   why,
+   [L('בדיקה עם המספרים שבציור:',ex[0]+' = '+X(n(ex[1]))),[{t:'num'}]]],{one:true,nl:{a:a,b:b},op:op,val:ex[1]}); },
+ /* ★★★ שאלה מילולית */
+ story:function(){ var t=ri(0,2);
+  if(t===0){ var P0=ri(5,20),d=ri(3,6),r=ri(3,7),res=P0+r*(-d);
+   return mkN('story','במשחק של נבו, כל פסילה מורידה '+d+' נקודות. בהתחלה היו לו '+P0+' נקודות, והוא נפסל '+r+' פעמים. כמה נקודות יש לו עכשיו?',res,[P0+r*d,-r*d,P0-d],[
+    [L('כל פסילה היא '+M('(−'+d+')')+'. יש '+r+' פסילות:',r+' · (−'+d+') = '+X(n(-r*d))),[]],
+    [L('מוסיפים לנקודות של ההתחלה:',P0+' + '+P(-r*d)+' = '+X(n(res))),[]],
+    [res<0?'התוצאה שלילית: נבו במינוס '+(-res)+' נקודות.':res===0?'התוצאה 0: לא נשארו לנבו נקודות.':'התוצאה חיובית: נשארו לנבו '+res+' נקודות.',[]]],{ex:P0+' + '+r+' · (−'+d+')'}); }
+  if(t===1){ var B=ri(5,30),m=pick([8,10,12,15]),k=ri(2,5),res=B+k*(-m);
+   return mkN('story','בכרטיס הטלפון של נועה יש '+M(B+' ₪')+'. כל חודש יורדים ממנו '+M(m+' ₪')+'. מה היתרה אחרי '+k+' חודשים?',res,[B+k*m,-k*m,B-m],[
+    [L('כל חודש הוא '+M('(−'+m+')')+'. יש '+k+' חודשים:',k+' · (−'+m+') = '+X(n(-k*m))),[]],
+    [L('מוסיפים ליתרה של ההתחלה:',B+' + '+P(-k*m)+' = '+X(n(res)+' ₪')),[]],
+    [res<0?'יתרה של '+M(n(res)+' ₪')+' פירושה חוב: נועה חייבת '+M((-res)+' ₪')+'.':res===0?'היתרה 0: הכרטיס ריק.':'היתרה חיובית: נשארו '+M(res+' ₪')+'.',[]]],{ex:B+' + '+k+' · (−'+m+')'},' ₪'); }
+  var T0=ri(1,9),d=ri(2,4),h=ri(3,6),res=T0+h*(-d);
+  return mkN('story','בבוקר בחרמון היו '+M(T0+'°')+'. כל שעה הטמפרטורה יורדת ב־'+M(d+'°')+'. כמה מעלות יהיו אחרי '+h+' שעות?',res,[T0+h*d,-h*d,T0-d],[
+   [L('כל שעה היא '+M('(−'+d+')')+'. יש '+h+' שעות:',h+' · (−'+d+') = '+X(n(-h*d))),[]],
+   [L('מוסיפים לטמפרטורה של הבוקר:',T0+' + '+P(-h*d)+' = '+X(n(res)+'°')),[]],
+   [res<0?'התוצאה שלילית: '+M(n(res)+'°')+' זה מתחת לאפס.':res===0?'בדיוק 0 מעלות: נקודת הקיפאון.':'התוצאה חיובית: עדיין מעל האפס.',[]]],{ex:T0+' + '+h+' · (−'+d+')'},'°'); }
+};
+var SK={mulsign:['חוק הסימנים בכפל',B1+'#s=1&t=0'],divsign:['חוק הסימנים בחילוק',B1+'#s=3&t=0'],three:['שלושה גורמים וחזקות',B1+'#s=4&t=0'],
+ order:['סדר פעולות',B2+'#s=1&t=0'],frac:['קו שבר',B2+'#s=3&t=0'],power:['חזקה בתוך תרגיל',B2+'#s=4&t=0'],
+ missing:['המספר החסר',B3+'#s=1&t=0'],line:['טענות על ציר המספרים',B3+'#s=3&t=0'],story:['שאלה מילולית',B3+'#s=6&t=0']};
+var LV={mulsign:1,divsign:1,three:1,order:2,frac:2,power:2,missing:3,line:3,story:3};
+
+/* ---------- סבב ---------- */
+var LIST=[],I=0,CUR=null,TRY=0,RES=[],MODE='';
+function build(mode){ MODE=mode; I=0; RES=[];
+  var ks=mode==='practice'?['mulsign','divsign','three','order','frac','power','missing',pick(['line','story'])]
+                          :[pick(['mulsign','divsign']),'three','order',pick(['frac','power']),'missing','line','story'];
+  LIST=ks.map(function(k){ var q=gen(k); q.lv=LV[k]; return q; }); show(); }
+function dots(){ return '<div class="dots">'+LIST.map(function(q,i){ return '<i class="'+(i<I?(RES[i]?'d':'w'):i===I?'c':'')+'"></i>'; }).join('')+'</div>'; }
+function show(){ hush(); CUR=LIST[I]; TRY=0; var q=CUR;
+  var stars=['','★ זוכרים','★★ מיישמים','★★★ מבינים ומסבירים'][q.lv];
+  var vis=q.nl?nline(q.nl,[]):'';
+  $('#view').innerHTML=dots()+'<div class="lv">'+(MODE==='test'?'בחני את עצמך · ':'')+'שאלה '+(I+1)+' מתוך '+LIST.length+' · '+stars+'</div>'+
+   '<div class="card"><div class="qa'+(vis?'':' nov')+'"><div><p class="q">'+q.q+'</p><div id="vis">'+vis+'</div></div><div><div class="now">👆 מה עושים עכשיו? בוחרים תשובה</div><div class="opts">'+
+   q.opts.map(function(o,i){ return '<button class="opt'+(q.one?' wide':'')+'" data-i="'+i+'">'+o+'</button>'; }).join('')+
+   '</div><div class="fb" id="fb"></div><button type="button" id="showme">👀 הראה לי איך פותרים</button><div id="sm"></div></div></div></div>';
+  $('#act').innerHTML='';
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){ b.onclick=function(){ answer(+b.getAttribute('data-i'),b); }; });
+  $('#showme').onclick=showMe; $('#view').scrollTop=0; say(q.q); }
+function lock(){ Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){ b.disabled=true; }); }
+function answer(i,b){ var q=CUR; hush();
+  if(i===q.ans){ if(TRY===0) RES[I]=true; b.classList.add('ok'); lock(); $('#fb').innerHTML='<span class="okc">נכון! ✓</span>'; $('#showme').classList.remove('show'); say('נכון'); next(); }
+  else { TRY++; RES[I]=false; b.classList.add('no'); b.disabled=true; $('#fb').innerHTML='<span class="bdc">עוד לא.</span> '+(MODE==='test'?'לחצו "הראה לי" כדי לראות איך פותרים.':'נסו שוב, או לחצו "הראה לי".'); $('#showme').classList.add('show'); setTimeout(function(){ $('#showme').scrollIntoView({block:'nearest',behavior:'smooth'}); },60);
+    if(MODE==='test'){ lock(); } say('עוד לא. אפשר ללחוץ הראה לי'); } }
+function showMe(){ var q=CUR; hush(); $('#showme').classList.remove('show'); $('#showme').style.display='none'; lock();
+  if(!matchMedia('(orientation:landscape) and (max-height:520px)').matches||!q.nl){ var vis=$('#vis'); vis.parentNode.insertBefore($('#sm'),vis.nextSibling); setTimeout(function(){ (q.nl?vis:$('.q')).scrollIntoView({block:'start',behavior:'smooth'}); },30); }
+  var box=document.createElement('div'); box.className='sm'; $('#sm').appendChild(box); var hl=[];
+  q.show.forEach(function(st,k){ var p=document.createElement('p'); p.innerHTML=(k+1)+'. '+st[0]; box.appendChild(p);
+    setTimeout(function(){ p.classList.add('in'); hl=hl.concat(st[1]); if(q.nl) $('#vis').innerHTML=nline(q.nl,hl); say(st[0]);
+      if(k===q.show.length-1){ var c=document.querySelectorAll('.opt')[q.ans]; if(c) c.classList.add('ok'); next(); } p.scrollIntoView({block:'nearest',behavior:'smooth'}); },300+k*1700); }); }
+function next(){ var last=I===LIST.length-1; $('#act').innerHTML='<button class="big go" id="nx" type="button">'+(last?'לסיכום ⬅':'הבא ⬅')+'</button>'; $('#nx').onclick=function(){ if(last) end(); else { I++; show(); } }; }
+function end(){ hush(); var ok=RES.filter(Boolean).length, tot=LIST.length, h='';
+  if(MODE==='practice'){ h='<div class="card end"><h2>'+(ok>=6?'כל הכבוד! 🎉':'סיימתם את התרגול 👏')+'</h2><div class="sc">'+ok+' / '+tot+'</div><p>'+(ok>=6?'אתם מוכנים לבחני את עצמך.':'מה שעוד קשה, נראה שוב ב"בחני את עצמך", עם "הראה לי".')+'</p></div>';
+    $('#act').innerHTML=DIRECT?'<a class="big go" href="'+GO+'">המשך ⬅</a>':'<button class="big go" id="tt" type="button">לבחני את עצמך ⬅</button>'; }
+  else { var weak={}, good={}; LIST.forEach(function(q,i){ if(RES[i]) good[q.skill]=good[q.skill]||1; else if(!weak[q.skill]) weak[q.skill]=q.bd||SK[q.skill][1]; });
+    h='<div class="card end"><h2>'+(ok===tot?'מושלם! 🏆':ok>=5?'כל הכבוד! 🎉':'עשיתם את זה 👏')+'</h2><div class="sc">'+ok+' / '+tot+'</div>';
+    var wk=Object.keys(weak);
+    if(wk.length){ h+='<p><b>עוד צריך לחזק:</b></p>'+wk.map(function(k){ return '<div class="sk"><span class="tx">✗ '+SK[k][0]+'</span><a href="'+weak[k]+'">להסבר ↗</a></div>'; }).join(''); }
+    var gk=Object.keys(good).filter(function(k){return !weak[k];}); if(gk.length) h+='<p><b>יודעים כבר:</b></p>'+gk.map(function(k){ return '<div class="sk"><span class="tx okc">✓ '+SK[k][0]+'</span></div>'; }).join('');
+    h+='</div>'; $('#act').innerHTML='<a class="big go" href="'+(DIRECT?GO:'#')+'" id="dn">סיימתי ✓ '+(DIRECT?'חזרה לשיעור':'לתפריט')+'</a>'; }
+  $('#view').innerHTML=h+'<div class="credit">ערכה: רוני מודן · שחקים</div>'; $('#view').scrollTop=0;
+  var tt=$('#tt'); if(tt) tt.onclick=function(){ build('test'); };
+  var dn=$('#dn'); if(dn&&!DIRECT) dn.onclick=function(e){ e.preventDefault(); home(); };
+  say($('#view').innerHTML); }
+function home(){ hush(); $('#view').innerHTML='<div class="card home"><p class="q">כפל וחילוק במספרים מכוונים: מה הסימן, ומה התוצאה?</p><p>8 שאלות קצרות, מהקל לקשה. בכל שאלה אפשר ללחוץ "הראה לי".</p></div><div class="credit">ערכה: רוני מודן · שחקים</div>';
+  $('#act').innerHTML='<button class="big go" id="h1" type="button">✍️ מתרגלים ⬅</button><button class="big" id="h2" type="button" style="margin-top:8px;background:#163a63">🏁 בחני את עצמך</button>';
+  $('#h1').onclick=function(){ build('practice'); }; $('#h2').onclick=function(){ build('test'); }; }
+function gen(k){ for(var t=0;t<50;t++){ var q=G[k](); if(q&&q.ans>=0&&q.opts.length===(q.one?3:4)) return q; } return q; }
+window.__GEN=G; window.__SK=SK; window.__heb=mh;
+if(location.hash==='#practice') build('practice'); else if(location.hash==='#test') build('test'); else home();
+})();
+</script>
+</body>
+</html>
