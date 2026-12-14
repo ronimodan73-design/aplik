@@ -1470,7 +1470,7 @@ document.addEventListener('click',function(e){
   if(t.classList.contains('row')&&S&&S.rs){rowTap(+t.dataset.r,t)}
 });
 $('#back').onclick=function(){if(S&&S.qi>0&&!confirm('לצאת מהמשמרת? היתרה נשמרת.'))return;closeSheet();home()};
-home();
+(function(){var m=/^#lv([1-4])$/.exec(location.hash);if(m){start(+m[1])}else{home()}})();/* קישור ישיר לתלמיד: app.html#lv1 נפתח ישר בשאלה הראשונה */
 window.__APP={start:start,state:function(){return S},P:P};
 })();
 </script>
