@@ -1,0 +1,10 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>בדיקת טלפון</title><style>body{margin:0;background:#334155;font-family:Arial;color:#fff}
+.w{display:flex;gap:16px;padding:10px;align-items:flex-start}
+.p{background:#000;border-radius:22px;padding:8px}.p span{display:block;font-size:12px;text-align:center}
+iframe{border:0;background:#fff;display:block}</style></head><body><div class="w" id="w"></div>
+<script>var q=new URLSearchParams(location.search),u=q.get('u')||'',s=(q.get('s')||'360x640').split(',');
+if(!/^[\w\-\/\.]+(\?[\w=&\-\.]*)?(#[\w\-]*)?$/.test(u))u='';
+s.forEach(function(x){var d=x.split('x'),f=document.createElement('div');f.className='p';
+f.innerHTML='<span>'+x+'</span>';var i=document.createElement('iframe');i.width=d[0];i.height=d[1];
+if(u)i.src='../'+u;f.appendChild(i);document.getElementById('w').appendChild(f)});</script></body></html>
