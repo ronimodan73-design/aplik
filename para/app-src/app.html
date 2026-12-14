@@ -62,8 +62,14 @@ table.t td.qm{background:#fff6e0;color:var(--x);font-weight:800}
 @media (orientation:landscape) and (max-height:520px){
  #app{max-width:none}
  #top{padding:4px 12px}#ttl small{display:none}#vo{height:40px}
- .qa{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:start}
- svg.g{max-height:60vh}
+ .qa{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:auto 1fr;column-gap:14px;align-items:start}
+ .qa>div:first-child{display:contents}
+ .qa .q{grid-column:1;grid-row:1}
+ .qa>div:last-child{grid-column:1;grid-row:2}
+ .qa #vis{grid-column:2;grid-row:1/3;align-self:center}
+ .qa .now{margin-top:2px}
+ svg.g{max-height:calc(100vh - 118px)}
+ table.t{font-size:17px}table.t td{padding:4px 7px;min-width:34px}
  .q{font-size:19px}.opt{min-height:50px;font-size:19px}
  #act{padding:6px 12px calc(6px + env(safe-area-inset-bottom))}.big{min-height:48px;line-height:48px}
 }
