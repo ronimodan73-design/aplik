@@ -41,7 +41,7 @@ html,body{{margin:0;height:100%;background:#14182f;overflow:hidden}}
 <div id="stage"><div id="deck">
 {slides}
 </div></div>
-<div id="rot"><div style="font-size:72px">↻</div>סובבו את הטלפון לרוחב<small>המצגת בנויה למסך רחב, כמו בכיתה</small></div>
+<div id="rot"><div style="font-size:72px">↻</div>סובבו את הטלפון לרוחב<small>המצגת בנויה למסך רחב, כמו בכיתה</small><button onclick="this.parentNode.remove()" style="font:800 22px Rubik,Heebo,Arial,sans-serif;padding:14px 28px;border-radius:16px;border:0;background:#fbbf24;color:#14182f;margin-top:10px">להמשיך לאורך</button></div>
 <div id="bar"><button id="prev" aria-label="הקודם">‹</button><button id="next" aria-label="הבא">›</button>
 <button id="fs">מסך מלא</button><button id="pr">הדפסה / PDF</button><span id="count"></span></div>
 <script>{lab}</script>
