@@ -175,6 +175,9 @@ var PH=[
  {p:function(n){return 'דמי הכיס של '+n+' חברים לשבוע, בשקלים';},lo:10,hi:40},
  {p:function(n){return 'מספר השערים של הקבוצה של נבו ב־'+n+' משחקים';},lo:0,hi:6},
  {p:function(n){return 'הגבהים של '+n+' ילדים בכיתה, בס״מ';},lo:140,hi:165}];
+/* לא אותו הקשר פעמיים ברצף */
+var USED=[];
+function pickC(a){ var c=a[0]; for(var i=0;i<30;i++){ c=pick(a); if(USED.indexOf(c)<0) break; } USED.unshift(c); USED=USED.slice(0,2); return c; }
 function lead(c,n,ask){ return 'לפניכם '+c.p(n)+'.<br><b>'+ask+'</b>'; }
 var TB=[
  {lab:'אחים ואחיות',q:'שאלנו תלמידים כמה אחים ואחיות יש להם. התשובות בטבלה.',rel:function(v){return 'לאיזה אחוז מהתלמידים יש בדיוק '+v+' אחים ואחיות?';},claim:function(k){return 'כי '+k+' תלמידים ענו כך.';},N:[20,25,40,50]},
@@ -188,21 +191,21 @@ function modeTable(){ for(var g=0;g<500;g++){ var c=[ri(1,9),ri(1,9),ri(1,9),ri(
 var G={
  /* ===== חציון ===== */
  /* ★ אי־זוגי ומסודר */
- med_odd:function(){ for(var g=0;g<500;g++){ var c=pick(PH),n=pick([5,7]),s=srt(rl(n,c.lo,c.hi)),k=(n-1)/2,m=s[k];
+ med_odd:function(){ for(var g=0;g<500;g++){ var c=pickC(PH),n=pick([5,7]),s=srt(rl(n,c.lo,c.hi)),k=(n-1)/2,m=s[k];
   if(!(s[k-1]<m&&m<s[k+1])||m===k+1) continue;
   return mkN('med_odd',lead(c,n,'מהו החציון?'),m,[s[k-1],s[k+1],k+1],[
    ['סופרים: '+n+' נתונים. זה מספר אי־זוגי, ולכן יש נתון אחד באמצע.',{}],
    ['הנתונים כבר מסודרים מהקטן לגדול. מוחקים אחד מכל צד, עד שנשאר אחד.',{out:outs(n),mid:[k]}],
    ['החציון הוא '+X(m)+': הערך שבאמצע, ולא המקום שלו ('+(k+1)+').',{}]],{vis:{t:'ch',v:s},data:s,kind:'median'}); } },
  /* ★ אי־זוגי ולא מסודר */
- med_uns:function(){ for(var g=0;g<500;g++){ var c=pick(PH),n=pick([5,7]),v=rl(n,c.lo,c.hi),s=srt(v),k=(n-1)/2,m=s[k],u=v[k];
+ med_uns:function(){ for(var g=0;g<500;g++){ var c=pickC(PH),n=pick([5,7]),v=rl(n,c.lo,c.hi),s=srt(v),k=(n-1)/2,m=s[k],u=v[k];
   if(u===m||!(s[k-1]<m&&m<s[k+1])) continue;
   return mkN('med_uns',lead(c,n,'מהו החציון?'),m,[u,s[k-1],s[k+1]],[
    ['קודם מסדרים את הנתונים מהקטן לגדול.',{sort:true}],
    ['יש '+n+' נתונים, מספר אי־זוגי. מוחקים אחד מכל צד, עד שנשאר אחד.',{out:outs(n),mid:[k]}],
    ['החציון הוא '+X(m)+'. בלי לסדר היינו מקבלים '+M(u)+', וזו טעות.',{}]],{vis:{t:'ch',v:v},data:v,kind:'median'}); } },
  /* ★★ זוגי */
- med_even:function(){ for(var g=0;g<500;g++){ var c=pick(PH.slice(0,3).concat([PH[4]])),n=pick([6,8]),un=R()<.5,v=rl(n,c.lo,c.hi),s=srt(v),h=n/2,a=s[h-1],b=s[h],m=(a+b)/2;
+ med_even:function(){ for(var g=0;g<500;g++){ var c=pickC(PH.slice(0,3).concat([PH[4]])),n=pick([6,8]),un=R()<.5,v=rl(n,c.lo,c.hi),s=srt(v),h=n/2,a=s[h-1],b=s[h],m=(a+b)/2;
   if(!(a<b)) continue; if(!un) v=s; var w=(v[h-1]+v[h])/2; if(un&&(w===m||v.join()===s.join())) continue;
   var st=(un?[['קודם מסדרים את הנתונים מהקטן לגדול.',{sort:true}]]:[]).concat([
    ['יש '+n+' נתונים, מספר זוגי. באמצע יש שני נתונים: '+M(a)+' ו־'+M(b)+'.',{sort:true,out:outs(n),mid:[h-1,h]}],
@@ -244,7 +247,7 @@ var G={
 
  /* ===== שכיח ושכיחות יחסית ===== */
  /* ★ שכיח מרשימה */
- mode_list:function(){ for(var g=0;g<500;g++){ var c=pick([PH[0],PH[1],PH[3]]),n=ri(7,9),k=pick([3,4]),cn=[k],r=n-k,s2=Math.min(k-1,r);
+ mode_list:function(){ for(var g=0;g<500;g++){ var c=pickC([PH[0],PH[1],PH[3]]),n=ri(7,9),k=pick([3,4]),cn=[k],r=n-k,s2=Math.min(k-1,r);
   cn.push(s2); r-=s2; while(r>0){ cn.push(1); r--; } if(cn.length>c.hi-c.lo+1) continue;
   var vals=shuf(rdist(cn.length,c.lo,c.hi)),list=[]; cn.forEach(function(t,i){ for(var e=0;e<t;e++) list.push(vals[i]); });
   var mo=vals[0],mx=Math.max.apply(null,list); if(mo===k||mx===mo) continue; list=shuf(list);
@@ -285,7 +288,7 @@ var G={
    ['בכל חלק יש '+k+' '+C.u+'. יש '+d+' חלקים: '+M(k+' · '+d+' = '+X(N))+'.',{}],
    ['בדיקה: '+M(fr(k,N)+' = '+fr(1,d)+' = '+p+'%')+' ✓',{}]],{pk:[p,k],kind:'N'}); } },
  /* ★★★ שני שכיחים, או אין שכיח */
- mode_two:function(){ for(var g=0;g<500;g++){ var c=pick(PH.slice(0,3)),list,st,ok,o2,o3;
+ mode_two:function(){ for(var g=0;g<500;g++){ var c=pickC(PH.slice(0,3)),list,st,ok,o2,o3;
   if(R()<.55){ var k=pick([2,3]),n=ri(7,9),ones=n-2*k; if(ones<1) continue;
    var vals=shuf(rdist(ones+2,c.lo,c.hi)),a=Math.min(vals[0],vals[1]),b=Math.max(vals[0],vals[1]); list=[];
    for(var e=0;e<k;e++){ list.push(a); list.push(b); } vals.slice(2).forEach(function(x){ list.push(x); }); list=shuf(list);
@@ -302,14 +305,14 @@ var G={
 
  /* ===== ממוצע מול חציון ===== */
  /* ★ מחשבים ממוצע */
- diff_mean:function(){ for(var g=0;g<500;g++){ var c=pick(PH.slice(0,3)),n=pick([5,6]),v=rl(n,c.lo,c.hi),S=sum(v),A=S/n,m=med(v);
+ diff_mean:function(){ for(var g=0;g<500;g++){ var c=pickC(PH.slice(0,3)),n=pick([5,6]),v=rl(n,c.lo,c.hi),S=sum(v),A=S/n,m=med(v);
   if(S%n||A===m) continue;
   return mkN('diff_mean',lead(c,n,'מהו הממוצע?'),A,[S,m,S%(n-1)?null:S/(n-1)],[
    [L('מחברים את כל הנתונים:',v.join(' + ')+' = '+X(S)),{eq:v}],
    [L('מחלקים במספר הנתונים, '+n+':',S+' : '+n+' = '+X(A)),{}],
    ['הממוצע הוא '+X(A)+'. הסכום '+S+' הוא רק השלב הראשון.',{eq:[]}]],{vis:{t:'ch',v:v},data:v,kind:'mean'}); } },
  /* ★ מחשבים את שניהם ומשווים */
- diff_cmp:function(){ var want=pick(['gt','lt','eq']); for(var g=0;g<4000;g++){ var c=pick(PH.slice(0,3)),v=rl(5,c.lo,c.hi),S=sum(v),A=S/5,s=srt(v),m=s[2];
+ diff_cmp:function(){ var want=pick(['gt','lt','eq']); for(var g=0;g<4000;g++){ var c=pickC(PH.slice(0,3)),v=rl(5,c.lo,c.hi),S=sum(v),A=S/5,s=srt(v),m=s[2];
   if(S%5) continue; var rel=A>m?'gt':A<m?'lt':'eq'; if(rel!==want&&g<3000) continue;
   var T={gt:'הממוצע גדול מהחציון.',lt:'הממוצע קטן מהחציון.',eq:'הממוצע שווה לחציון.'};
   return mk('diff_cmp',lead(c,5,'מה נכון?'),[T.gt,T.lt,T.eq],T[rel],[
