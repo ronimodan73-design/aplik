@@ -28,6 +28,8 @@ html,body{{margin:0;height:100%;background:#14182f;overflow:hidden}}
 #bar button{{font:600 16px Heebo,Arial,sans-serif;border:0;border-radius:10px;padding:10px 14px;background:#fffaf0;color:#22264a;cursor:pointer;opacity:.85}}
 #count{{font:600 16px Heebo,Arial;color:#fffaf0;align-self:center;opacity:.8}}
 #deck .foot span:last-child{{visibility:hidden}}
+#rot{{display:none}}
+@media (orientation:portrait) and (max-width:820px){{#rot{{display:flex;position:fixed;inset:0;z-index:30;background:#14182f;color:#fffaf0;align-items:center;justify-content:center;flex-direction:column;gap:16px;font:800 28px Rubik,Heebo,Arial,sans-serif;text-align:center;direction:rtl;padding:24px}}#rot small{{font-weight:400;font-size:18px;opacity:.85}}}}
 @media print{{
  @page{{size:1920px 1080px;margin:0}}
  html,body{{height:auto;overflow:visible;background:none}}
@@ -39,6 +41,7 @@ html,body{{margin:0;height:100%;background:#14182f;overflow:hidden}}
 <div id="stage"><div id="deck">
 {slides}
 </div></div>
+<div id="rot"><div style="font-size:72px">↻</div>סובבו את הטלפון לרוחב<small>המצגת בנויה למסך רחב, כמו בכיתה</small></div>
 <div id="bar"><button id="prev" aria-label="הקודם">‹</button><button id="next" aria-label="הבא">›</button>
 <button id="fs">מסך מלא</button><button id="pr">הדפסה / PDF</button><span id="count"></span></div>
 <script>{lab}</script>

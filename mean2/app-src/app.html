@@ -264,7 +264,7 @@ var EX={
  mode:['סכומים: '+M('30, 50, 30, 70'),M('30')+' מופיע פעמיים. כל השאר פעם אחת.','ה'+C('co','שכיח')+': '+NIS(30)+'. זה הסכום הכי נפוץ.'],
  rel:['בכיתה '+M('10')+' תלמידים. '+M('3')+' עובדים בחופש.','כשבר: '+G.FR(3,10),'באחוזים: '+M('3/10 = 30/100 = 30%')],
  pct:['שבר: '+G.FR(4,20),'כמה פעמים 20 נכנס ב־100? '+M('5'),'מרחיבים ב־5: '+M('4 · 5 = 20')+' → '+M('20/100 = 20%')],
- which:[C('cm','ממוצע')+': כמה כל אחד מקבל בחלוקה שווה?',C('cd','חציון')+': כמה מקבל מי שבאמצע?',C('co','שכיח')+': מה הכי נפוץ?',C('cr','שכיחות יחסית')+': איזה חלק מתוך כולם?'],
+ which:[C('cm','ממוצע')+': כמה כל אחד מקבל בחלוקה שווה?',C('cd','חציון')+': מה השכר שבאמצע הרשימה?',C('co','שכיח')+': מה הכי נפוץ?',C('cr','שכיחות יחסית')+': איזה חלק מתוך כולם?'],
  whatif:['סכומים: '+M('20, 40, 60')+'. ממוצע: '+M('120 : 3 = 40'),'מוסיפים 0: '+M('120 : 4 = 30')+' → יורד','מוסיפים 40 (בדיוק הממוצע): '+M('160 : 4 = 40')+' → לא משתנה','לכולם עוד 10: הממוצע '+M('50')+' → עולה ב־10'],
  honest:['שכר (באלפי ₪): '+M('6, 6, 7, 8, 33'),'ממוצע: '+M('60 : 5 = 12')+'. חציון: '+M('7'),M('4')+' מתוך 5 מתחת לממוצע!','ערך קיצוני (33) מושך את הממוצע למעלה.'],
  reverse:['3 חברים, ממוצע '+NIS(50)+'. אחד חסר.','סכום שצריך: '+M('50 · 3 = 150'),'כבר יש: '+M('40 + 50 = 90'),'חסר: '+M('150 − 90 = 60')],
@@ -283,7 +283,7 @@ function home(){
    '<div class="mentors"><div class="duo"><img src="'+IMG.noa+'" alt="נועה"><img src="'+IMG.nevo+'" alt="נבו"></div><p><b>נועה ונבו</b> מהדסק: "כל מספר מספר סיפור. אנחנו בודקים אם הוא אומר אמת."</p></div>'+
    '<h3>המעבדה החיה: לוחצים ורואים</h3><div class="labs">'+[['mean','ממוצע','#0b5fa5'],['mode','שכיח','#D93B30'],['rel','שכיחות יחסית','#C77A00'],['median','חציון','#178A4C']].map(function(x){return '<button class="labb" data-a="lab" data-k="'+x[0]+'" style="background:'+x[2]+'">'+x[1]+'</button>'}).join('')+'</div>'+
    '<h3>בחרו רמה</h3><p class="lvhint">כל הרמות פתוחות. כדאי ללכת לפי הסדר, מרמה 1.</p>'+lv+
-   '<h3>מה המספר בא לספר לי?</h3><div class="legend"><div class="lg" style="background:var(--cm)"><b>ממוצע</b>כמה כל אחד מקבל בחלוקה שווה</div><div class="lg" style="background:var(--cd)"><b>חציון</b>כמה מקבל מי שבאמצע</div><div class="lg" style="background:var(--co)"><b>שכיח</b>מה הכי נפוץ</div><div class="lg" style="background:var(--cr)"><b>שכיחות יחסית</b>איזה חלק מתוך כולם</div></div>'+
+   '<h3>מה המספר בא לספר לי?</h3><div class="legend"><div class="lg" style="background:var(--cm)"><b>ממוצע</b>כמה כל אחד מקבל בחלוקה שווה</div><div class="lg" style="background:var(--cd)"><b>חציון</b>השכר שבאמצע הרשימה</div><div class="lg" style="background:var(--co)"><b>שכיח</b>מה הכי נפוץ</div><div class="lg" style="background:var(--cr)"><b>שכיחות יחסית</b>איזה חלק מתוך כולם</div></div>'+
    '<div class="sets"><button class="tg'+(P.timer?' on':'')+'" data-a="timer"><span>שעון מהירות</span><i></i></button><button class="tg'+(P.sound?' on':'')+'" data-a="sound"><span>צלילים</span><i></i></button></div>'+
   '</div>';
 }
@@ -344,7 +344,7 @@ function renderViz(){
     var card=function(g,on){var cols=g.T<=10?5:10,dots='';for(var k=0;k<g.T;k++)dots+='<i class="'+(k<g.k?'y':'')+'"></i>';return '<div><h4>'+g.l+'</h4><div class="kt">'+M(g.k+' מתוך '+g.T)+'</div><div class="grid" style="grid-template-columns:repeat('+cols+',1fr);max-width:'+(cols===5?90:150)+'px">'+dots+'</div><div class="pc'+(on?'':' q')+'">'+(on?Math.round(g.k*100/g.T)+'%':'?%')+'</div></div>'};
     el.innerHTML='<div class="cmp">'+card(d.A,S.pA)+card(d.B,S.pB)+'</div>';
   } else if(d.t==='real'){
-    el.innerHTML='<div class="realv"><div class="rv" style="background:var(--cm)"><small>השכר הממוצע לשכיר, לחודש</small><b>בערך <span class="m">15,000 ₪</span></b><div class="bb"><i style="width:100%"></i></div></div><div class="rv" style="background:var(--cd)"><small>השכר החציוני (מי שבאמצע), לחודש</small><b>בערך <span class="m">10,600 ₪</span></b><div class="bb"><i style="width:70%"></i></div></div><div class="src">המספרים המדויקים: '+M('15,098 ₪')+' ו־'+M('10,586 ₪')+'. מקור: המוסד לביטוח לאומי, ינואר–יוני 2025.</div></div>';
+    el.innerHTML='<div class="realv"><div class="rv" style="background:var(--cm)"><small>השכר הממוצע לשכיר, לחודש</small><b>בערך <span class="m">15,000 ₪</span></b><div class="bb"><i style="width:100%"></i></div></div><div class="rv" style="background:var(--cd)"><small>השכר החציוני (השכר שבאמצע), לחודש</small><b>בערך <span class="m">10,600 ₪</span></b><div class="bb"><i style="width:70%"></i></div></div><div class="src">המספרים המדויקים: '+M('15,098 ₪')+' ו־'+M('10,586 ₪')+'. מקור: המוסד לביטוח לאומי, ינואר–יוני 2025.</div></div>';
   } else el.innerHTML='';
 }
 var RH=46;

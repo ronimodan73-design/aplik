@@ -78,7 +78,7 @@ var GEN = (function () {
     var nzI = []; vals.forEach(function (v, i) { if (v > 0) nzI.push(i); });
     var mi = pick(nzI), dl = nzI.filter(function (i) { return vals[i] !== vals[mi]; }), di = dl.length ? pick(dl) : mi;
     var hasZero = vals.indexOf(0) >= 0;
-    var st1 = { k: 'choice', p: 'קודם מחברים את כל הסכומים. כמה יוצא?', c: { op: 'sum', a: vals }, fx: 'pool', ex: 'sum', o: opts([
+    var st1 = { k: 'choice', p: 'קודם מחברים את כל המשכורות. כמה יוצא?', c: { op: 'sum', a: vals }, fx: 'pool', ex: 'sum', o: opts([
       { v: s, t: S(s), ok: 1 },
       { v: s - vals[mi], t: S(s - vals[mi]), e: 'חסר סכום אחד: ' + C('bad', S(vals[mi])) + ' לא נכנס לחיבור.<br>' + plusLine(vals, mi, 'bad') },
       { v: s + vals[di], t: S(s + vals[di]), e: 'את ' + C('bad', S(vals[di])) + ' חיברתם פעמיים. כל סכום נכנס פעם אחת:<br>' + plusLine(vals, di, 'good') }
@@ -117,7 +117,7 @@ var GEN = (function () {
       { k: 'choice', p: 'ה' + MODE + ' הוא ' + S(mv) + '. מה הוא מלמד אותנו?', c: { op: 'fixed' }, ex: 'mode', o: opts([
         { v: 'a', t: 'זה הסכום הכי נפוץ', ok: 1 },
         { v: 'b', t: 'זה מה שכל אחד היה מקבל בחלוקה שווה', e: 'חלוקה שווה = ' + MEAN + '.<br>' + MODE + ' = מה שמופיע הכי הרבה פעמים.' },
-        { v: 'c', t: 'זה הסכום של מי שבאמצע', e: 'מי שבאמצע = ' + MED + '.<br>' + MODE + ' = מה שמופיע הכי הרבה פעמים.' }
+        { v: 'c', t: 'זה השכר שבאמצע הרשימה', e: 'האמצע = ' + MED + '.<br>' + MODE + ' = מה שמופיע הכי הרבה פעמים.' }
       ]) }],
       why: MODE + ' = הכי נפוץ. אם תצטרפו לקבוצה הזו, זה הסכום שהכי סביר שתקבלו.', tip: pick(['מחפשים סכום שחוזר על עצמו.', 'שכיח = הכי הרבה פעמים.']), sig: key + vals.join(',') };
   };
@@ -126,7 +126,7 @@ var GEN = (function () {
     return { tpl: 'medOdd', kind: 'median', title: cx.title, ctx: cx.line(n), data: { t: 'rows', rows: rows(vals) }, steps: [
       { k: 'sort', p: 'קודם מסדרים מהקטן לגדול. הקישו על הסכום הכי קטן.', ex: 'sort' },
       { k: 'tap', want: 'mid', p: 'איזה סכום באמצע? הקישו עליו.', c: { op: 'median', a: vals, ans: md }, fx: 'midHi', ex: 'median' }],
-      why: MED + ' = מי שבאמצע, אחרי שמסדרים. בכל צד שלו יש אותו מספר ' + cx.who + '.', tip: pick(['בלי סידור, אין אמצע!', 'חציון: אותו מספר שורות מעל ומתחת.']), sig: key + vals.join(',') };
+      why: MED + ' = השכר שבאמצע, אחרי שמסדרים. בכל צד שלו יש אותו מספר ' + cx.who + '.', tip: pick(['בלי סידור, אין אמצע!', 'חציון: אותו מספר שורות מעל ומתחת.']), sig: key + vals.join(',') };
   };
   T.which = function () {
     var key = pick(['salary', 'tips', 'shift', 'pocket']), cx = CX[key], st = cx.step, vals, m, md, mo;
@@ -137,15 +137,15 @@ var GEN = (function () {
     }
     if (!vals) throw new Error('which');
     var ask = pick(['mode', 'median', 'mean']);
-    var QS = { mode: '"איזה סכום הכי נפוץ?"', median: '"כמה מקבל מי שבאמצע?"', mean: '"כמה כל אחד היה מקבל, אם מחלקים שווה בשווה?"' };
+    var QS = { mode: '"איזה שכר הכי נפוץ?"', median: '"מה השכר שבאמצע הרשימה?"', mean: '"כמה כל אחד היה מקבל, אם מחלקים שווה בשווה?"' };
     var NAME = { mode: MODE, median: MED, mean: MEAN }, VAL = { mode: mo, median: md, mean: m };
-    var ANS = { mode: 'הכי נפוץ', median: 'מי שבאמצע', mean: 'חלוקה שווה' };
+    var ANS = { mode: 'הכי נפוץ', median: 'השכר שבאמצע', mean: 'חלוקה שווה' };
     var o1 = ['mean', 'median', 'mode'].map(function (k) { return k === ask ? { v: k, t: NAME[k], ok: 1 } : { v: k, t: NAME[k], e: NAME[k] + ' = ' + ANS[k] + '.<br>השאלה היא ' + QS[ask] + ', וזה ' + NAME[ask] + ' (' + ANS[ask] + ').' }; });
     var o2 = ['mean', 'median', 'mode'].map(function (k) { return k === ask ? { v: VAL[k], t: S(VAL[k]), ok: 1 } : { v: VAL[k], t: S(VAL[k]), e: 'זה ה' + NAME[k] + ' (' + ANS[k] + ').<br>צריך את ה' + NAME[ask] + ' (' + ANS[ask] + ').' }; });
     return { tpl: 'which', kind: 'which', title: cx.title, ctx: cx.line(5) + ' (כבר מסודר)', data: { t: 'rows', rows: rows(vals), sorted: true }, steps: [
       { k: 'choice', p: 'בדסק שאלו: ' + QS[ask] + '<br>איזה מדד עונה על זה?', c: { op: 'fixed' }, o: shuf(o1), ex: 'which' },
       { k: 'choice', p: 'ומה התשובה בדוח הזה?', c: { op: 'stat', s: ask, a: vals }, o: shuf(o2), fx: ask === 'mean' ? 'equal' : ask === 'median' ? 'midHi' : 'modeHi', ex: 'which' }],
-      why: MEAN + ' = חלוקה שווה. ' + MED + ' = מי שבאמצע. ' + MODE + ' = הכי נפוץ.', tip: 'כל מדד עונה על שאלה אחרת.', sig: key + ask + vals.join(',') };
+      why: MEAN + ' = חלוקה שווה. ' + MED + ' = השכר שבאמצע. ' + MODE + ' = הכי נפוץ.', tip: 'כל מדד עונה על שאלה אחרת.', sig: key + ask + vals.join(',') };
   };
 
   /* ================= רמה 2: יישום ================= */
@@ -277,7 +277,7 @@ var GEN = (function () {
         { k: 'choice', p: 'מה קורה ל' + MEAN + '?', c: { op: 'dir', s: 'mean', a: v, b: w }, o: dirOpts(mean(v), mean(w), exMean), ex: 'whatif' },
         { k: 'choice', p: 'ומה קורה ל' + L2 + '?', c: { op: 'dir', s: ask2, a: v, b: w }, o: dirOpts(1, 1, ask2 === 'median' ? exMed : exMode), ex: 'whatif' },
         { k: 'choice', p: 'למה?', c: { op: 'fixed' }, fx: 'after', ex: 'whatif', o: opts([
-          { v: 'a', t: 'השתנה רק הסכום הגבוה. הסכום של כולם גדל, אבל מי שבאמצע (וגם הכי נפוץ) לא זז.', ok: 1 },
+          { v: 'a', t: 'השתנה רק הסכום הגבוה. הסכום של כולם גדל, אבל השכר שבאמצע (וגם הכי נפוץ) לא זז.', ok: 1 },
           { v: 'b', t: 'כשמשהו משתנה, כל המדדים זזים יחד.', e: 'לא תמיד! ' + MEAN + ' תלוי ב' + C('good', 'כל') + ' הסכומים. ' + MED + ' ו' + MODE + ' לא תמיד זזים.' },
           { v: 'c', t: 'הממוצע לא מושפע מהמשכורת הכי גבוהה.', e: 'הוא כן! כל שקל נכנס לסכום, ולכן ' + C('bad', 'ערך קיצוני') + ' מושך את ה' + MEAN + '.' }
         ]) }],
@@ -386,7 +386,7 @@ var GEN = (function () {
         { k: 'choice', p: 'למה?', c: { op: 'fixed' }, ex: 'honest', o: opts([
           { v: 'a', t: 'ממוצע = חלוקה שווה, לא מה שרוב האנשים מקבלים.', ok: 1 },
           { v: 'b', t: 'הממוצע הוא תמיד השכר הכי נפוץ.', e: 'הכי נפוץ = ' + MODE + '. כאן השכיח ' + S(v[0]) + ', ולא ' + S(m) + '.' },
-          { v: 'c', t: 'הממוצע הוא תמיד מי שבאמצע.', e: 'מי שבאמצע = ' + MED + '. כאן החציון ' + S(median(v)) + '.' }
+          { v: 'c', t: 'הממוצע הוא תמיד השכר שבאמצע.', e: 'האמצע = ' + MED + '. כאן החציון ' + S(median(v)) + '.' }
         ]) }],
       why: MEAN + ', ' + MED + ' ו' + MODE + ' עונים על שאלות שונות. כתבה טובה אומרת איזה מדד היא נותנת.', tip: 'מה הכתבה באמת אומרת?', sig: 'mc' + v.join(',') };
   };
@@ -421,10 +421,10 @@ var GEN = (function () {
   ];
   T.which2 = function () {
     var i1 = ri(0, SCEN.length - 1), i2; do { i2 = ri(0, SCEN.length - 1); } while (SCEN[i2].a === SCEN[i1].a);
-    var NM = { mean: MEAN, median: MED, mode: MODE, rel: REL }, Q = { mean: 'חלוקה שווה', median: 'מי שבאמצע', mode: 'הכי נפוץ', rel: 'איזה חלק מתוך כולם' };
+    var NM = { mean: MEAN, median: MED, mode: MODE, rel: REL }, Q = { mean: 'חלוקה שווה', median: 'השכר שבאמצע', mode: 'הכי נפוץ', rel: 'איזה חלק מתוך כולם' };
     function st(sc, first) { return { k: 'choice', p: (first ? '' : 'ועכשיו: ') + sc.t + '<br>איזה מדד מתאים?', c: { op: 'fixed' }, ex: 'which', o: shuf(['mean', 'median', 'mode', 'rel'].map(function (k) { return k === sc.a ? { v: k, t: NM[k], ok: 1 } : { v: k, t: NM[k], e: NM[k] + ' = ' + Q[k] + '.<br>כאן צריך ' + C('good', Q[sc.a]) + ' → ' + NM[sc.a] + '.' }; })) }; }
     return { tpl: 'which2', kind: 'which', title: 'איזה מדד?', ctx: 'בדסק מקבלים שאלות. לכל שאלה מתאים מדד אחר.', data: { t: 'none' }, steps: [st(SCEN[i1], 1), st(SCEN[i2], 0)],
-      why: MEAN + ' = חלוקה שווה. ' + MED + ' = מי שבאמצע. ' + MODE + ' = הכי נפוץ. ' + REL + ' = איזה חלק מתוך כולם.', tip: 'מה השאלה באמת שואלת?', sig: 'w2' + i1 + '-' + i2 };
+      why: MEAN + ' = חלוקה שווה. ' + MED + ' = השכר שבאמצע. ' + MODE + ' = הכי נפוץ. ' + REL + ' = איזה חלק מתוך כולם.', tip: 'מה השאלה באמת שואלת?', sig: 'w2' + i1 + '-' + i2 };
   };
 
   /* ================= רמה 4: חשיבה ================= */
