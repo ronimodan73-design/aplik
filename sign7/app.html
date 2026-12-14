@@ -285,7 +285,9 @@ function show(){ hush(); CUR=LIST[I]; TRY=0; var q=CUR;
    '</div><div class="fb" id="fb"></div><button type="button" id="showme">👀 הראה לי איך פותרים</button><div id="sm"></div></div></div></div>';
   $('#act').innerHTML='';
   Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){ b.onclick=function(){ answer(+b.getAttribute('data-i'),b); }; });
-  $('#showme').onclick=showMe; $('#view').scrollTop=0; say(q.q); }
+  $('#showme').onclick=showMe; fitEx(); $('#view').scrollTop=0; say(q.q); }
+function fitEx(){ Array.prototype.forEach.call(document.querySelectorAll('.ex'),function(e){ var fs=parseFloat(getComputedStyle(e).fontSize); e.style.fontSize=''; fs=parseFloat(getComputedStyle(e).fontSize); var w=e.clientWidth; for(var k=0;k<12&&e.scrollWidth>w+1&&fs>15;k++){ fs-=2; e.style.fontSize=fs+'px'; } }); }
+window.addEventListener('resize',fitEx);
 function lock(){ Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){ b.disabled=true; }); }
 function answer(i,b){ var q=CUR; hush();
   if(i===q.ans){ if(TRY===0) RES[I]=true; b.classList.add('ok'); lock(); $('#fb').innerHTML='<span class="okc">נכון! ✓</span>'; $('#showme').classList.remove('show'); say('נכון'); next(); }
