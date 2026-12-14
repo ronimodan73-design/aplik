@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <script id="roni-expire">(function(){var E="2027-03-14";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
 
-
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f1b2d">
 <title>פרבולה · דוכן העוגיות</title>
@@ -72,9 +71,9 @@ table.t td.qm{background:#fff6e0;color:var(--x);font-weight:800}
  .qa>div:first-child{display:contents}
  .qa .q{grid-column:1;grid-row:1}
  .qa>div:last-child{grid-column:1;grid-row:2}
- .qa #vis{grid-column:2;grid-row:1/3;align-self:center}
+ .qa #vis{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:0}
  .qa .now{margin-top:2px}
- svg.g{max-height:calc(100vh - 118px)}
+ svg.g{max-height:calc(100vh - 150px)}
  table.t{font-size:17px}table.t td{padding:4px 7px;min-width:34px}
  .q{font-size:19px}.opt{min-height:50px;font-size:19px}
  #act{padding:6px 12px calc(6px + env(safe-area-inset-bottom))}.big{min-height:48px;line-height:48px}
@@ -119,8 +118,8 @@ function graph(sp,hl){
   for(var y=ymin;y<=ymax+1e-9;y+=sp.ys){ s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+gy(y)+'" y2="'+gy(y)+'" stroke="'+(y===0?'#0f1b2d':'#e3e8ef')+'" stroke-width="'+(y===0?2.5:1)+'"/><text x="'+(L-8)+'" y="'+(gy(y)+6)+'" font-size="15" text-anchor="end" fill="#5b6b82" direction="ltr">'+n(y)+'</text>'; }
   var ax=x0<=0&&x1>=0?gx(0):L; s+='<line x1="'+ax+'" x2="'+ax+'" y1="'+(T-6)+'" y2="'+(H-B)+'" stroke="#0f1b2d" stroke-width="2.5"/>';
   for(var x=x0;x<=x1;x++){ s+='<text x="'+gx(x)+'" y="'+(gy(Math.max(ymin,0))+22)+'" font-size="15" text-anchor="middle" fill="#5b6b82" direction="ltr">'+n(x)+'</text>'; }
-  if(sp.xl) s+='<text x="'+(W-Rr)+'" y="'+(H-4)+'" font-size="15" text-anchor="end" fill="#5b6b82" font-weight="700">'+sp.xl+'</text>';
-  if(sp.yl) s+='<text x="'+(L+6)+'" y="16" font-size="15" text-anchor="start" fill="#5b6b82" font-weight="700">'+sp.yl+'</text>';
+  if(sp.xl) s+='<text x="'+(W-Rr)+'" y="'+(H-4)+'" font-size="15" text-anchor="start" direction="rtl" fill="#5b6b82" font-weight="700">'+sp.xl+'</text>';
+  if(sp.yl) s+='<text x="'+(L+6)+'" y="16" font-size="15" text-anchor="end" direction="rtl" fill="#5b6b82" font-weight="700">'+sp.yl+'</text>';
   var d=''; for(var k=0;k<=200;k++){ var xx=x0+(x1-x0)*k/200, yy=sp.f(xx); if(yy<ymin-1e-9||yy>ymax+1e-9){ continue; } d+=(d?'L':'M')+gx(xx).toFixed(1)+','+gy(yy).toFixed(1); }
   s+='<path d="'+d+'" fill="none" stroke="#2563c9" stroke-width="4" stroke-linecap="round"/>';
   (sp.pts||[]).forEach(function(x){ s+='<circle cx="'+gx(x)+'" cy="'+gy(sp.f(x))+'" r="5" fill="#2563c9"/>'; });
@@ -196,7 +195,7 @@ function table(t,full){ return '<table class="t"><tr><td class="h">x</td>'+t.xs.
 function lock(){ Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){ b.disabled=true; }); }
 function answer(i,b){ var q=CUR; hush();
   if(i===q.ans){ if(TRY===0) RES[I]=true; b.classList.add('ok'); lock(); $('#fb').innerHTML='<span class="okc">נכון! ✓</span>'; $('#showme').classList.remove('show'); say('נכון'); next(); }
-  else { TRY++; RES[I]=false; b.classList.add('no'); b.disabled=true; $('#fb').innerHTML='<span class="bdc">עוד לא.</span> '+(MODE==='test'?'לחצו "הראה לי" כדי לראות איך פותרים.':'נסו שוב, או לחצו "הראה לי".'); $('#showme').classList.add('show');
+  else { TRY++; RES[I]=false; b.classList.add('no'); b.disabled=true; $('#fb').innerHTML='<span class="bdc">עוד לא.</span> '+(MODE==='test'?'לחצו "הראה לי" כדי לראות איך פותרים.':'נסו שוב, או לחצו "הראה לי".'); $('#showme').classList.add('show'); setTimeout(function(){ $('#showme').scrollIntoView({block:'nearest',behavior:'smooth'}); },60);
     if(MODE==='test'){ lock(); } say('עוד לא. אפשר ללחוץ הראה לי'); } }
 function showMe(){ var q=CUR; hush(); $('#showme').classList.remove('show'); $('#showme').style.display='none'; lock();
   var box=document.createElement('div'); box.className='sm'; $('#sm').appendChild(box); var hl=[];
