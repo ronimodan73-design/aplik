@@ -1079,10 +1079,11 @@ function duck(d){if(!AC||!master||!timer)return;var g=hold?0:(d?.018:.06);master
  ['pause','ended'].forEach(function(e){v.addEventListener(e,function(){hold=false;duck(false)})})});
 /* ---- הפעלה: דפדפנים מאשרים קול רק אחרי לחיצה, ולכן מסך פתיחה אחד ---- */
 var gate=document.createElement('button');gate.id='gate';gate.textContent='▶ מתחילים (עם קול ומוסיקה)';
-gate.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;font:800 34px Rubik,Heebo,Arial,sans-serif;background:#fffaf0;color:#22264a;border:6px solid #f2b705;border-radius:24px;padding:26px 44px;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.4);direction:rtl';
+gate.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:20;font:800 20px Rubik,Heebo,Arial,sans-serif;background:#fffaf0;color:#22264a;border:4px solid #f2b705;border-radius:18px;padding:10px 22px;white-space:nowrap;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.4);direction:rtl';
 document.body.appendChild(gate);
 function arm(ev){if(V.armed)return;V.armed=true;gate.remove();if(V.mu)music(true);if(window.__deckHere)window.__deckHere();if(ev){ev.preventDefault();ev.stopPropagation()}}
 gate.addEventListener('click',arm);
+addEventListener('pointerdown',function(e){if(!V.armed&&e.target!==gate){V.armed=true;gate.remove();if(V.mu)music(true);}},true);
 addEventListener('keydown',function(e){if(!V.armed&&['ArrowLeft','PageDown',' ','Enter'].indexOf(e.key)>-1){arm();e.preventDefault();e.stopImmediatePropagation()}},true);
 bv.onclick=function(e){e.stopPropagation();V.on=!V.on;try{LS.setItem('deckVoice',V.on?'1':'0')}catch(_){}label();if(!V.on&&SS)SS.cancel();else if(window.__deckHere)window.__deckHere()};
 bm.onclick=function(e){e.stopPropagation();V.mu=!V.mu;try{LS.setItem('deckMusic',V.mu?'1':'0')}catch(_){}label();if(V.armed)music(V.mu)};
