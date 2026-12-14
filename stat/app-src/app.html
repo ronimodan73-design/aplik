@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<title>סטטיסטיקה · מה באמצע?</title>
+<!--FONTS-->
+<style>
+:root{--bg:#eef1f6;--ink:#0f1b2d;--mute:#5b6b82;--line:#dde3ec;--navy:#0f1b2d;--x:#c77a00;--ok:#0f9d58;--bad:#d93025;--blue:#2563c9;--amber:#f2a900}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Rubik','Heebo',system-ui,Arial,sans-serif;font-size:19px;line-height:1.4;color:var(--ink);background:#dfe4ec;overflow:hidden}
+button,a.btn{font-family:inherit;color:inherit;font-size:inherit;border:0;background:none;padding:0;cursor:pointer;text-decoration:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:var(--bg)}
+#top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--navy);color:#fff}
+#ttl{flex:1;min-width:0;font-weight:800;font-size:19px;line-height:1.15}
+#ttl small{display:block;font-weight:400;font-size:14px;color:#b9c7da}
+#vo{flex:none;min-width:52px;height:48px;border-radius:14px;background:rgba(255,255,255,.12);font-size:22px;padding:0 10px}
+#vo.on{background:#178A4C}
+#view{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 8px}
+#act{flex:none;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+#act:empty{display:none}
+.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.xc{color:var(--x);font-weight:800}.okc{color:var(--ok);font-weight:800}.bdc{color:var(--bad);font-weight:800}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#c9d3e0}.dots i.d{background:var(--ok)}.dots i.w{background:var(--bad)}.dots i.c{background:var(--navy);transform:scale(1.25)}
+.lv{font-size:15px;color:var(--mute);text-align:center;margin-bottom:4px}
+.card{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(15,27,45,.07)}
+.q{font-size:21px;font-weight:700;margin:0 0 6px}
+.now{font-size:16px;color:var(--blue);font-weight:700;margin:10px 2px 6px}
+.ex{display:block;text-align:center;font-size:28px;font-weight:800;margin:10px 0 2px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 6px}.fr .nu{border-bottom:3px solid var(--ink)}
+.sm .m{font-size:21px;white-space:normal}
+/* שורת הנתונים: כל ערך בקופסה קטנה, משמאל לימין */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:ltr;margin:8px 0 4px}
+.ch{min-width:42px;padding:5px 7px;border-radius:10px;background:#fff;border:2px solid #c9d3e0;font-size:22px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;transition:background .4s,border-color .4s,opacity .4s}
+.ch.nw{background:#fff6e0;border-color:var(--amber)}
+.ch.box{border-style:dashed;border-color:var(--x);color:var(--x)}
+.ch.mid{background:#e6f6ec;border-color:var(--ok);color:#0b6b3c}
+.ch.out{opacity:.35;text-decoration:line-through;text-decoration-color:var(--bad)}
+.ch.pop{animation:pp .6s}
+@keyframes pp{0%{transform:scale(.3);opacity:0}}
+/* טבלת שכיחויות */
+table.tb{border-collapse:collapse;margin:8px auto 4px;font-size:19px}
+.tb th,.tb td{border:2px solid var(--line);padding:5px 6px;text-align:center;min-width:32px}
+.tb th{background:#f3f6fa;font-size:14px;font-weight:700;color:var(--mute);max-width:78px;line-height:1.2}
+.tb td{font-weight:800;background:#fff;transition:background .4s}
+.tb td.hk{background:#fff6e0;border-color:var(--amber)}
+.tb td.hc{background:#e6f6ec;border-color:var(--ok);color:#0b6b3c}
+.tb td.tt{background:#eef3fb;color:var(--blue);font-size:15px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:62px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:21px;font-weight:700;padding:8px;box-shadow:0 2px 6px rgba(15,27,45,.06)}
+.opt.wide{grid-column:1/-1;font-size:19px;min-height:56px}
+.opt.ls{font-size:18px;padding:8px 4px}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#e6f6ec;border-color:var(--ok);color:#0b6b3c}
+.opt.no{background:#fdecea;border-color:var(--bad);color:#a3221a;animation:sh .35s}
+.opt[disabled]{cursor:default}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin:10px 2px 0;font-size:19px;font-weight:700;min-height:1px}
+#showme{display:none;width:100%;margin-top:10px;min-height:56px;border-radius:16px;background:#fff6e0;border:2px solid var(--amber);font-size:20px;font-weight:800}
+#showme.show{display:block;animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(242,169,0,.35)}}
+.sm{margin-top:10px;background:#fffdf5;border:2px dashed var(--amber);border-radius:16px;padding:8px 12px}
+.sm p{margin:6px 0;font-size:19px;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.sm p.in{opacity:1;transform:none}
+.big{display:block;width:100%;min-height:60px;border-radius:16px;background:var(--navy);color:#fff;font-size:21px;font-weight:800;text-align:center;line-height:60px}
+.big.go{animation:pl 1.4s ease-in-out infinite}
+.end h2{margin:4px 0 8px;font-size:26px}
+.end .sc{font-size:44px;font-weight:800;color:var(--ok);direction:ltr;text-align:center}
+.sk{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:18px}
+.sk:last-child{border-bottom:0}
+.sk .tx{flex:1}
+.sk a{flex:none;color:var(--blue);font-weight:700;font-size:16px;padding:8px 10px;border:2px solid var(--blue);border-radius:12px}
+.home .q{text-align:center;font-size:23px;margin:4px 0}
+.tp{margin-top:12px;min-height:72px;line-height:72px;font-size:24px;border-radius:20px}
+.tp.t0{background:#0f6b3c}.tp.t1{background:#2563c9}.tp.t2{background:#8a4b00}.tp.t3{background:#163a63}
+.credit{text-align:center;font-size:13px;color:var(--mute);margin-top:12px}
+@media (prefers-reduced-motion:reduce){.big.go,#showme.show,.ch.pop{animation:none}}
+@media (orientation:landscape) and (max-height:520px){
+ #app{max-width:none}
+ #top{padding:4px 12px}#ttl small{display:none}#vo{height:40px}
+ .qa{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:auto 1fr;column-gap:14px;align-items:start}
+ .qa>div:first-child{display:contents}
+ .qa .q{grid-column:1;grid-row:1}
+ .qa>div:last-child{grid-column:1;grid-row:2}
+ .qa #vis{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:0}
+ .qa .now{margin-top:2px}
+ .qa.nov{display:block}
+ .ex{font-size:24px;margin:4px 0}
+ .q{font-size:19px}.opt{min-height:50px;font-size:19px}.opt.wide{font-size:17px;min-height:46px}
+ .tp{min-height:52px;line-height:52px;margin-top:8px}
+ #act{padding:6px 12px calc(6px + env(safe-area-inset-bottom))}.big{min-height:48px;line-height:48px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top"><div id="ttl">סטטיסטיקה · מה באמצע?<small>ערכה: רוני מודן · שחקים</small></div><button id="vo" type="button" aria-label="הקראה">🔊</button></div>
+ <div id="view"></div>
+ <div id="act"></div>
+</div>
+<script>
+/* סטטיסטיקה · מה באמצע? · חציון, שכיח, ממוצע מול חציון · תרגול ובחני את עצמך · ערכה: רוני מודן · שחקים */
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);};
+var R=Math.random, ri=function(a,b){return a+Math.floor(R()*(b-a+1));}, pick=function(a){return a[Math.floor(R()*a.length)];};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fm(v){ return String(v); }                          /* מספר שלם או ‎.5 */
+function M(s){return '<span class="m">'+s+'</span>';}
+function X(s){return '<span class="xc">'+s+'</span>';}
+function L(lab,ex){return lab+'<br>'+M(ex);}                /* שורת הסבר, ומתחת החישוב */
+function fr(a,b){return '<span class="fr"><span class="nu">'+a+'</span><span class="de">'+b+'</span></span>';}
+function times(k){ return k===1?'פעם אחת':k===2?'פעמיים':k+' פעמים'; }
+var B_MED='../boards/median.html', B_FRQ='../boards/frequency.html', B_MEAN='../boards/mean.html';
+var HM=location.hash.match(/^#(median|diff|mode|mix)-(practice|test)$/), DIRECT=!!HM;
+
+/* ---------- קול (כבוי עד שלוחצים) ---------- */
+var VO=false, heV=null;
+function pv(){ if(!window.speechSynthesis) return; var v=speechSynthesis.getVoices().filter(function(x){return /^(he|iw)/i.test(x.lang);}); heV=v[0]||null; }
+if(window.speechSynthesis){ pv(); speechSynthesis.onvoiceschanged=pv; }
+function mh(s){ return s.replace(/□/g,' משבצת ').replace(/:/g,' חלקי ').replace(/·/g,' כפול '); }
+function heb(s){ return mh(s.replace(/:(?=\s*[(\d□])/g,' חלקי ').replace(/:/g,'. ')).replace(/−/g,' מינוס ').replace(/\+/g,' פלוס ').replace(/=/g,' שווה ').replace(/₪/g,' שקלים ').replace(/%/g,' אחוז ').replace(/ס״מ/g,'סנטימטר').replace(/[✓✗()"👀⬅👆⚠🎉👏🏆]/g,' ').replace(/\s+/g,' '); }
+function speakText(h){ var d=document.createElement('div'); d.innerHTML=h;
+  Array.prototype.forEach.call(d.querySelectorAll('.fr'),function(f){ var c=f.children; f.textContent=' '+c[0].textContent+' חלקי '+c[1].textContent+' '; });
+  Array.prototype.forEach.call(d.querySelectorAll('.m'),function(m){ m.textContent=' '+mh(m.textContent)+' '; });
+  return heb(d.textContent); }
+function say(h){ if(!VO||!window.speechSynthesis) return; var u=new SpeechSynthesisUtterance(speakText(h)); u.lang='he-IL'; if(heV) u.voice=heV; u.rate=.95; speechSynthesis.speak(u); }
+function hush(){ if(window.speechSynthesis) speechSynthesis.cancel(); }
+$('#vo').onclick=function(){ if(!window.speechSynthesis){ this.textContent='🔇'; return; } VO=!VO; this.classList.toggle('on',VO); this.textContent=VO?'🔊 פועל':'🔊'; hush(); if(VO&&CUR) say(CUR.q); };
+
+/* ---------- חשבון ---------- */
+function srt(a){ return a.slice().sort(function(x,y){return x-y;}); }
+function sum(a){ return a.reduce(function(x,y){return x+y;},0); }
+function med(a){ var s=srt(a),n=s.length; return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2; }
+function cntOf(a){ var c={}; a.forEach(function(v){ c[v]=(c[v]||0)+1; }); return c; }
+function rl(n,lo,hi){ var a=[]; for(var i=0;i<n;i++) a.push(ri(lo,hi)); return a; }
+function rdist(n,lo,hi){ var p=[]; for(var v=lo;v<=hi;v++) p.push(v); return srt(shuf(p).slice(0,n)); }
+function good(v){ return v!=null&&isFinite(v)&&v>=0&&Math.round(v*2)===v*2; }
+/* מחיקה מהקצוות עד האמצע (אחד או שניים) */
+function outs(n){ var k=n%2?(n-1)/2:n/2-1, o=[]; for(var i=0;i<k;i++){ o.push(i); o.push(n-1-i); } return o; }
+
+/* ---------- ציור: שורת נתונים / טבלה ---------- */
+function chips(V,st){ var v=V.v, ord=st.ord?st.ord.slice():v.map(function(x,i){return i;});
+  if(st.sort) ord.sort(function(i,j){ return (v[i]-v[j])||(i-j); });
+  ord=ord.filter(function(i){ return !(st.hide&&st.hide.indexOf(i)>=0); });
+  return '<div class="chips">'+ord.map(function(i,p){ var c='ch',t=v[i];
+    if(st.nw===i) c+=' nw';
+    if(t==='□'){ if(st.fill!=null){ t=st.fill; c+=' mid'; } else c+=' box'; }
+    else if((st.mid&&st.mid.indexOf(p)>=0)||(st.eq&&st.eq.indexOf(t)>=0)) c+=' mid';
+    if(st.out&&st.out.indexOf(p)>=0) c+=' out';
+    return '<span class="'+c+'" data-k="'+i+'">'+(typeof t==='number'?fm(t):t)+'</span>'; }).join('')+'</div>'; }
+function table(T,st){ var td=function(x,i,ck){ var c=(ck&&st.ck===i?'hk ':'')+(st.col===i?'hc':''); return '<td'+(c?' class="'+c.trim()+'"':'')+'>'+x+'</td>'; };
+  return '<table class="tb"><tr><th>'+T.lab+'</th>'+T.vals.map(function(x,i){return td(x,i);}).join('')+(st.tot?'<td class="tt">סך הכול</td>':'')+'</tr>'+
+   '<tr><th>כמה פעמים</th>'+T.cnt.map(function(x,i){return td(x,i,1);}).join('')+(st.tot?'<td class="tt">'+sum(T.cnt)+'</td>':'')+'</tr></table>'; }
+function drawVis(q,st){ return q.vis.t==='tb'?table(q.vis,st):chips(q.vis,st); }
+/* מצייר מחדש, וכל קופסה "נוסעת" למקום החדש שלה */
+function paint(h){ var vb=$('#vis'), old={};
+  Array.prototype.forEach.call(vb.querySelectorAll('.ch'),function(e){ old[e.getAttribute('data-k')]=e.getBoundingClientRect(); });
+  vb.innerHTML=h;
+  Array.prototype.forEach.call(vb.querySelectorAll('.ch'),function(e){ var o=old[e.getAttribute('data-k')]; if(!o){ e.classList.add('pop'); return; }
+    var r=e.getBoundingClientRect(), dx=o.left-r.left, dy=o.top-r.top;
+    if(dx||dy){ e.style.transition='none'; e.style.transform='translate('+dx+'px,'+dy+'px)'; e.getBoundingClientRect(); e.style.transition='transform .9s ease'; e.style.transform=''; } }); }
+
+/* ---------- עזרים לשאלות ---------- */
+function nums(c,d){ var o=[c],seen={}; seen[c]=1; d.concat([c+1,c-1,c+2,c-2,c+3,c-3,c+4]).forEach(function(v){ if(o.length<4&&good(v)&&!seen[v]){ seen[v]=1; o.push(v);} }); return o; }
+function mk(skill,q,list,ansText,show,extra){ var o=shuf(list); return Object.assign({skill:skill,q:q,opts:o,ans:o.indexOf(ansText),show:show},extra||{}); }
+function mkN(skill,q,c,dist,show,extra,pc){ var f=function(v){return M(fm(v)+(pc?'%':''));}; return mk(skill,q,nums(c,dist).map(f),f(c),show,Object.assign({val:c},extra||{})); }
+/* הקשרים מהחיים */
+var PH=[
+ {p:function(n){return 'הנקודות של נבו ב־'+n+' משחקים במחשב';},lo:3,hi:20},
+ {p:function(n){return 'מספר הדקות שנועה דיברה בטלפון בכל יום, במשך '+n+' ימים';},lo:5,hi:40},
+ {p:function(n){return 'דמי הכיס של '+n+' חברים לשבוע, בשקלים';},lo:10,hi:40},
+ {p:function(n){return 'מספר השערים של הקבוצה של נבו ב־'+n+' משחקים';},lo:0,hi:6},
+ {p:function(n){return 'הגבהים של '+n+' ילדים בכיתה, בס״מ';},lo:140,hi:165}];
+function lead(c,n,ask){ return 'לפניכם '+c.p(n)+'.<br><b>'+ask+'</b>'; }
+var TB=[
+ {lab:'אחים ואחיות',q:'שאלנו תלמידים כמה אחים ואחיות יש להם. התשובות בטבלה.',rel:function(v){return 'לאיזה אחוז מהתלמידים יש בדיוק '+v+' אחים ואחיות?';},claim:function(k){return 'כי '+k+' תלמידים ענו כך.';},N:[20,25,40,50]},
+ {lab:'שערים במשחק',q:'בטבלה: כמה שערים הבקיעה הקבוצה של נבו במשחקים של העונה.',rel:function(v){return 'באיזה אחוז מהמשחקים הקבוצה הבקיעה בדיוק '+v+' שערים?';},claim:function(k){return 'כי היו '+k+' משחקים כאלה.';},N:[20,25]}];
+/* טבלה עם שכיח יחיד: עמודה j, שכיחות k */
+function modeTable(){ for(var g=0;g<500;g++){ var c=[ri(1,9),ri(1,9),ri(1,9),ri(1,9),ri(1,9)], k=Math.max.apply(null,c), j=c.indexOf(k);
+  if(c.filter(function(x){return x===k;}).length>1||k===j||j===4) continue;
+  var s2=srt(c)[3], j2=c.indexOf(s2); if(s2===k) continue;
+  return {T:pick(TB),cnt:c,k:k,j:j,j2:j2}; } }
+
+var G={
+ /* ===== חציון ===== */
+ /* ★ אי־זוגי ומסודר */
+ med_odd:function(){ for(var g=0;g<500;g++){ var c=pick(PH),n=pick([5,7]),s=srt(rl(n,c.lo,c.hi)),k=(n-1)/2,m=s[k];
+  if(!(s[k-1]<m&&m<s[k+1])||m===k+1) continue;
+  return mkN('med_odd',lead(c,n,'מהו החציון?'),m,[s[k-1],s[k+1],k+1],[
+   ['סופרים: '+n+' נתונים. זה מספר אי־זוגי, ולכן יש נתון אחד באמצע.',{}],
+   ['הנתונים כבר מסודרים מהקטן לגדול. מוחקים אחד מכל צד, עד שנשאר אחד.',{out:outs(n),mid:[k]}],
+   ['החציון הוא '+X(m)+': הערך שבאמצע, ולא המקום שלו ('+(k+1)+').',{}]],{vis:{t:'ch',v:s},data:s,kind:'median'}); } },
+ /* ★ אי־זוגי ולא מסודר */
+ med_uns:function(){ for(var g=0;g<500;g++){ var c=pick(PH),n=pick([5,7]),v=rl(n,c.lo,c.hi),s=srt(v),k=(n-1)/2,m=s[k],u=v[k];
+  if(u===m||!(s[k-1]<m&&m<s[k+1])) continue;
+  return mkN('med_uns',lead(c,n,'מהו החציון?'),m,[u,s[k-1],s[k+1]],[
+   ['קודם מסדרים את הנתונים מהקטן לגדול.',{sort:true}],
+   ['יש '+n+' נתונים, מספר אי־זוגי. מוחקים אחד מכל צד, עד שנשאר אחד.',{out:outs(n),mid:[k]}],
+   ['החציון הוא '+X(m)+'. בלי לסדר היינו מקבלים '+M(u)+', וזו טעות.',{}]],{vis:{t:'ch',v:v},data:v,kind:'median'}); } },
+ /* ★★ זוגי */
+ med_even:function(){ for(var g=0;g<500;g++){ var c=pick(PH.slice(0,3).concat([PH[4]])),n=pick([6,8]),un=R()<.5,v=rl(n,c.lo,c.hi),s=srt(v),h=n/2,a=s[h-1],b=s[h],m=(a+b)/2;
+  if(!(a<b)) continue; if(!un) v=s; var w=(v[h-1]+v[h])/2; if(un&&(w===m||v.join()===s.join())) continue;
+  var st=(un?[['קודם מסדרים את הנתונים מהקטן לגדול.',{sort:true}]]:[]).concat([
+   ['יש '+n+' נתונים, מספר זוגי. באמצע יש שני נתונים: '+M(a)+' ו־'+M(b)+'.',{sort:true,out:outs(n),mid:[h-1,h]}],
+   [L('החציון הוא הממוצע של שניהם:','('+a+' + '+b+') : 2 = '+X(fm(m))),{}]]);
+  return mkN('med_even',lead(c,n,'מהו החציון?'),m,un?[w,a,b]:[a,b,a+b],st,{vis:{t:'ch',v:v},data:v,kind:'median'}); } },
+ /* ★★ מה יקרה לחציון אם נוסיף 0 או מספר גדול מאוד? */
+ med_add:function(){ for(var g=0;g<500;g++){ var C=pick([
+   {b:'הנקודות של נבו ב־5 משחקים במחשב',lo:3,hi:20,z:'במשחק השישי נבו קיבל 0 נקודות.',big:function(E){return 'במשחק השישי נבו קיבל '+E+' נקודות, שיא חדש!';},E:function(){return ri(80,99);}},
+   {b:'דמי הכיס של 5 חברים לשבוע, בשקלים',lo:10,hi:40,z:'לחבורה הצטרף חבר שלא מקבל דמי כיס: 0 ₪.',big:function(E){return 'לחבורה הצטרף חבר שמקבל '+E+' ₪ לשבוע.';},E:function(){return 10*ri(15,30);}}]);
+  var s=rdist(5,C.lo,C.hi),zero=R()<.5,x=zero?0:C.E(),a=zero?s[1]:s[2],b=zero?s[2]:s[3],nm=(a+b)/2,nmean=(sum(s)+x)/6,v=s.concat([x]);
+  if(zero&&s[0]===0) continue;
+  return mkN('med_add','לפניכם '+C.b+'.<br>'+(zero?C.z:C.big(x))+'<br><b>מהו החציון עכשיו?</b>',nm,[s[2],zero?a:b,good(nmean)?nmean:a+b],[
+   ['מוסיפים את '+M(x)+' ומסדרים מחדש. עכשיו יש 6 נתונים.',{hide:[],sort:true,nw:5}],
+   ['6 זה מספר זוגי. באמצע יש שני נתונים: '+M(a)+' ו־'+M(b)+'.',{out:outs(6),mid:[2,3]}],
+   [L('החציון החדש:','('+a+' + '+b+') : 2 = '+X(fm(nm))),{}],
+   ['החציון זז רק קצת: לפני הוא היה '+M(s[2])+'. ערך קיצוני כמעט לא מזיז את החציון.',{}]],{vis:{t:'ch',v:v,s0:{hide:[5]}},data:v,kind:'median'}); } },
+ /* ★★★ אחורה: מהחציון לנתון החסר */
+ med_rev:function(){ for(var g=0;g<500;g++){ var m=ri(7,15),a=ri(2,m-3),b=ri(a+1,m-1),c=ri(m+1,m+5),d=ri(c+1,m+9);
+  var kn=shuf([a,b,c,d]),v=kn.concat(['□']),ix=function(x){return v.indexOf(x);};
+  return mkN('med_rev','לנבו יש תוצאות של 5 משחקים במחשב, אבל תוצאה אחת נמחקה (□). החציון של כל חמש התוצאות הוא '+M(m)+'.<br><b>מה התוצאה שנמחקה?</b>',m,[5*m-a-b-c-d,(b+c)/2,b,c],[
+   ['יש 5 תוצאות, ולכן החציון הוא התוצאה השלישית בסדר.',{}],
+   ['מסדרים: שתי תוצאות קטנות מ־'+M(m)+' ושתיים גדולות ממנו. לכן □ באמצע.',{ord:[ix(a),ix(b),4,ix(c),ix(d)]}],
+   ['האמצעי הוא החציון, ולכן '+M('□ = '+X(m))+'.',{fill:m}],
+   ['בדיקה: '+M([a,b,m,c,d].join(', '))+'. האמצעי הוא '+M(m)+' ✓',{}]],{vis:{t:'ch',v:v},known:[a,b,c,d],M:m,kind:'rev'}); } },
+ /* ★★★ איזה מספר לא יכול להיות החציון? */
+ med_not:function(){ var a=ri(2,6),b=a+ri(8,14),n,x,st,q,ins=shuf((function(){var p=[];for(var t=a+1;t<b;t++)p.push(t);return p;})()).slice(0,3);
+  if(R()<.5){ n=pick([5,7]); x=R()<.5?b+ri(1,5):a-ri(1,a);
+   q='נבו שיחק '+n+' משחקים במחשב. הכי מעט נקודות היו לו '+a+', והכי הרבה '+b+'.<br><b>איזה מספר לא יכול להיות החציון?</b>';
+   st=[['החציון הוא הנתון שבאמצע, אחרי שמסדרים מהקטן לגדול.',{}],
+    ['לכן החציון תמיד בין הקטן ביותר ('+a+') לגדול ביותר ('+b+').',{}],
+    ['המספר '+X(x)+(x>b?' גדול מ־'+b:' קטן מ־'+a)+', ולכן הוא לא יכול להיות החציון.',{}]]; }
+  else { n=7; x=ri(a,b-1)+.5;
+   q='נבו שיחק 7 משחקים במחשב. בכל משחק הוא קיבל מספר שלם של נקודות: הכי מעט '+a+', והכי הרבה '+b+'.<br><b>איזה מספר לא יכול להיות החציון?</b>';
+   st=[['יש 7 נתונים, מספר אי־זוגי. לכן החציון הוא אחד הנתונים עצמם.',{}],
+    ['כל הנתונים הם מספרים שלמים, ולכן גם החציון הוא מספר שלם.',{}],
+    ['לכן '+X(fm(x))+' לא יכול להיות החציון. חציון כזה יוצא רק כשמספר הנתונים זוגי.',{}]]; }
+  var f=function(v){return M(fm(v));};
+  return mk('med_not',q,[x].concat(ins).map(f),f(x),st,{val:x,rng:[a,b],n:n,kind:'not'}); },
+
+ /* ===== שכיח ושכיחות יחסית ===== */
+ /* ★ שכיח מרשימה */
+ mode_list:function(){ for(var g=0;g<500;g++){ var c=pick([PH[0],PH[1],PH[3]]),n=ri(7,9),k=pick([3,4]),cn=[k],r=n-k,s2=Math.min(k-1,r);
+  cn.push(s2); r-=s2; while(r>0){ cn.push(1); r--; } if(cn.length>c.hi-c.lo+1) continue;
+  var vals=shuf(rdist(cn.length,c.lo,c.hi)),list=[]; cn.forEach(function(t,i){ for(var e=0;e<t;e++) list.push(vals[i]); });
+  var mo=vals[0],mx=Math.max.apply(null,list); if(mo===k||mx===mo) continue; list=shuf(list);
+  return mkN('mode_list',lead(c,n,'מהו השכיח?'),mo,[k,vals[1],mx],[
+   ['סופרים כמה פעמים מופיע כל ערך. כשמסדרים, ערכים שווים עומדים יחד.',{sort:true}],
+   ['הערך '+M(mo)+' מופיע '+times(k)+', יותר מכל ערך אחר.',{eq:[mo]}],
+   ['השכיח הוא '+X(mo)+'. זה הערך, ולא מספר הפעמים ('+k+').',{}]],{vis:{t:'ch',v:list},data:list,kind:'mode'}); } },
+ /* ★ שכיח מטבלת שכיחויות */
+ mode_tab:function(){ var t=modeTable(),T=t.T,vals=[0,1,2,3,4];
+  return mkN('mode_tab',T.q+'<br><b>מהו השכיח?</b>',t.j,[t.k,t.j2,4],[
+   ['מחפשים בשורה "כמה פעמים" את המספר הגדול ביותר: '+M(t.k)+'.',{ck:t.j}],
+   ['עולים ממנו אל הערך שמעליו: '+M(t.j)+'.',{col:t.j}],
+   ['השכיח הוא '+X(t.j)+'. המוקש: לענות '+t.k+'. אבל '+t.k+' זה כמה פעמים, לא הערך.',{}]],{vis:{t:'tb',lab:T.lab,vals:vals,cnt:t.cnt},tab:{vals:vals,cnt:t.cnt},kind:'tmode'}); },
+ /* ★★ שכיחות יחסית באחוזים */
+ rel:function(){ for(var g=0;g<500;g++){ var T=pick(TB),N=pick(T.N),val=pick([2,3]),c=ri(2,N-8); if(c*100%N) continue;
+  var p=c*100/N,rest=N-c,cnt=[0,0,0,0,0]; cnt[val]=c; var oth=[0,1,2,3,4].filter(function(i){return i!==val;});
+  oth.forEach(function(i){ cnt[i]=1; }); rest-=4; if(rest<0) continue; while(rest>0){ cnt[pick(oth)]++; rest--; }
+  if(Math.max.apply(null,cnt)>18) continue;
+  var gc=(function f(x,y){return y?f(y,x%y):x;})(c,N), w=c*100%(N-c)?null:c*100/(N-c);
+  return mkN('rel',T.q+'<br><b>'+T.rel(val)+'</b>',p,[c,100-p,w,p*2<=100?p*2:p+10],[
+   ['מחברים את כל השורה "כמה פעמים": '+M(cnt.join(' + ')+' = '+X(N))+'.',{tot:true}],
+   [L('בעמודה של '+val+': '+c+' מתוך '+N+'.',fr(c,N)+(gc>1?' = '+fr(c/gc,N/gc):'')),{col:val}],
+   [L('הופכים לאחוזים:',fr(c/gc,N/gc)+' = '+fr(p,100)+' = '+X(p+'%')),{}]],{vis:{t:'tb',lab:T.lab,vals:[0,1,2,3,4],cnt:cnt},tab:{vals:[0,1,2,3,4],cnt:cnt},col:val,kind:'rel'},1); } },
+ /* ★★ המוקש: השכיח הוא הערך, לא מספר הפעמים */
+ mode_trap:function(){ var t=modeTable(),T=t.T,vals=[0,1,2,3,4],ok='השכיח הוא '+t.j+': זה הערך שהופיע הכי הרבה פעמים.';
+  return mk('mode_trap',T.q+'<br>נבו אמר: "השכיח הוא '+t.k+', '+T.claim(t.k)+'"<br><b>מה נכון?</b>',
+   [ok,'נבו צודק: השכיח הוא '+t.k+'.','השכיח הוא 4: זה הערך הגדול ביותר.'],ok,[
+   ['מחפשים את השכיחות הגדולה ביותר: '+M(t.k)+'.',{ck:t.j}],
+   ['עולים ממנה אל הערך שמעליה: '+M(t.j)+'.',{col:t.j}],
+   ['השכיח הוא הערך '+X(t.j)+'. המספר '+t.k+' הוא רק כמה פעמים.',{}]],{one:true,vis:{t:'tb',lab:T.lab,vals:vals,cnt:t.cnt},tab:{vals:vals,cnt:t.cnt},kind:'trap'}); },
+ /* ★★★ אחורה: מהאחוז לכל הקבוצה */
+ mode_rev:function(){ for(var g=0;g<500;g++){ var C=pick([
+   {q:function(p,k){return 'ל־'+p+'% מהתלמידים בכיתה יש כלב בבית. אלה '+k+' תלמידים.<br><b>כמה תלמידים יש בכיתה?</b>';},u:'תלמידים'},
+   {q:function(p,k){return 'נבו ניצח ב־'+p+'% מהמשחקים שלו. אלה '+k+' משחקים.<br><b>כמה משחקים הוא שיחק בסך הכול?</b>';},u:'משחקים'}]);
+  var p=pick([10,20,25,50]),d=100/p,k=ri(Math.max(2,Math.ceil(20/d)),Math.floor(40/d)),N=k*d;
+  return mkN('mode_rev',C.q(p,k),N,[k*p,100-p,k+p,2*N],[
+   [L(p+'% זה חלק אחד מתוך '+d+' חלקים שווים:',fr(p,100)+' = '+fr(1,d)),{}],
+   ['בכל חלק יש '+k+' '+C.u+'. יש '+d+' חלקים: '+M(k+' · '+d+' = '+X(N))+'.',{}],
+   ['בדיקה: '+M(fr(k,N)+' = '+fr(1,d)+' = '+p+'%')+' ✓',{}]],{pk:[p,k],kind:'N'}); } },
+ /* ★★★ שני שכיחים, או אין שכיח */
+ mode_two:function(){ for(var g=0;g<500;g++){ var c=pick(PH.slice(0,3)),list,st,ok,o2,o3;
+  if(R()<.55){ var k=pick([2,3]),n=ri(7,9),ones=n-2*k; if(ones<1) continue;
+   var vals=shuf(rdist(ones+2,c.lo,c.hi)),a=Math.min(vals[0],vals[1]),b=Math.max(vals[0],vals[1]); list=[];
+   for(var e=0;e<k;e++){ list.push(a); list.push(b); } vals.slice(2).forEach(function(x){ list.push(x); }); list=shuf(list);
+   ok='יש שני שכיחים: '+a+' ו־'+b+'.'; o2='השכיח הוא '+a+' בלבד.'; o3='אין שכיח, כי יש תיקו.';
+   st=[['סופרים כמה פעמים מופיע כל ערך.',{sort:true}],
+    ['גם '+M(a)+' וגם '+M(b)+' מופיעים '+times(k)+', יותר מכל השאר.',{eq:[a,b]}],
+    ['לכן יש שני שכיחים: '+X(a)+' ו־'+X(b)+'. אפשר שיהיו שני שכיחים.',{}]]; }
+  else { var n2=ri(5,7); list=shuf(rdist(n2,c.lo,c.hi)); var mx=Math.max.apply(null,list); if(list.indexOf(1)>=0) continue;
+   ok='אין שכיח: כל ערך מופיע פעם אחת.'; o2='השכיח הוא '+mx+', כי הוא הגדול ביותר.'; o3='השכיח הוא 1, כי כל ערך מופיע פעם אחת.';
+   st=[['סופרים כמה פעמים מופיע כל ערך.',{sort:true}],
+    ['כל ערך מופיע רק פעם אחת. אף ערך לא חוזר.',{}],
+    ['לכן '+X('אין שכיח')+'. השכיח הוא ערך שחוזר יותר מהאחרים.',{}]]; }
+  return mk('mode_two',lead(c,list.length,'מהו השכיח?'),[ok,o2,o3],ok,st,{one:true,vis:{t:'ch',v:list},data:list,kind:'two'}); } },
+
+ /* ===== ממוצע מול חציון ===== */
+ /* ★ מחשבים ממוצע */
+ diff_mean:function(){ for(var g=0;g<500;g++){ var c=pick(PH.slice(0,3)),n=pick([5,6]),v=rl(n,c.lo,c.hi),S=sum(v),A=S/n,m=med(v);
+  if(S%n||A===m) continue;
+  return mkN('diff_mean',lead(c,n,'מהו הממוצע?'),A,[S,m,S%(n-1)?null:S/(n-1)],[
+   [L('מחברים את כל הנתונים:',v.join(' + ')+' = '+X(S)),{eq:v}],
+   [L('מחלקים במספר הנתונים, '+n+':',S+' : '+n+' = '+X(A)),{}],
+   ['הממוצע הוא '+X(A)+'. הסכום '+S+' הוא רק השלב הראשון.',{eq:[]}]],{vis:{t:'ch',v:v},data:v,kind:'mean'}); } },
+ /* ★ מחשבים את שניהם ומשווים */
+ diff_cmp:function(){ var want=pick(['gt','lt','eq']); for(var g=0;g<4000;g++){ var c=pick(PH.slice(0,3)),v=rl(5,c.lo,c.hi),S=sum(v),A=S/5,s=srt(v),m=s[2];
+  if(S%5) continue; var rel=A>m?'gt':A<m?'lt':'eq'; if(rel!==want&&g<3000) continue;
+  var T={gt:'הממוצע גדול מהחציון.',lt:'הממוצע קטן מהחציון.',eq:'הממוצע שווה לחציון.'};
+  return mk('diff_cmp',lead(c,5,'מה נכון?'),[T.gt,T.lt,T.eq],T[rel],[
+   ['מסדרים: '+M(s.join(', '))+'. החציון הוא '+X(m)+'.',{sort:true,mid:[2]}],
+   [L('הממוצע: מחברים ומחלקים ב־5:',S+' : 5 = '+X(A)),{}],
+   [rel==='eq'?'הממוצע '+A+' שווה לחציון '+m+'.':'הממוצע '+A+(rel==='gt'?' גדול':' קטן')+' מהחציון '+m+'.',{}]],{one:true,vis:{t:'ch',v:v},data:v,rel:rel,kind:'cmp'}); } },
+ /* ★★ מוסיפים ערך קיצוני: מה משתנה יותר? */
+ diff_ext:function(){ for(var g=0;g<2000;g++){ var C=pick([
+   {b:'הנקודות של נבו ב־5 משחקים במחשב',lo:3,hi:20,big:function(E){return 'במשחק השישי נבו קיבל '+E+' נקודות, שיא חדש!';},E:function(){return ri(80,99);}},
+   {b:'דמי הכיס של 5 חברים לשבוע, בשקלים',lo:10,hi:40,big:function(E){return 'לחבורה הצטרף חבר שמקבל '+E+' ₪ לשבוע.';},E:function(){return 10*ri(15,30);}}]);
+  var s=rdist(5,C.lo,C.hi),S=sum(s),E=C.E(); if(S%5||(S+E)%3) continue;
+  var A=S/5,m=s[2],A2=(S+E)/6,m2=(s[2]+s[3])/2,v=s.concat([E]);
+  var ok='הממוצע משתנה יותר.';
+  return mk('diff_ext','לפניכם '+C.b+'.<br>'+C.big(E)+'<br><b>מה משתנה יותר: הממוצע או החציון?</b>',[ok,'החציון משתנה יותר.','שניהם משתנים באותה מידה.'],ok,[
+   ['לפני: הממוצע '+M(A)+' והחציון '+M(m)+'.',{mid:[2]}],
+   ['אחרי: הממוצע '+M((S+E)+' : 6 = '+fm(A2))+', והחציון '+M(fm(m2))+'.',{hide:[],sort:true,nw:5,mid:[2,3]}],
+   ['הממוצע עלה ב־'+M(fm(A2-A))+', והחציון רק ב־'+M(fm(m2-m))+'.',{}],
+   ['ערך קיצוני מושך את הממוצע. החציון כמעט לא זז.',{}]],{one:true,vis:{t:'ch',v:v,s0:{hide:[5]}},data:s,data2:v,kind:'ext'}); } },
+ /* ★★ מה מתאר טוב יותר ילד רגיל? */
+ diff_typ:function(){ for(var g=0;g<2000;g++){ var money=R()<.5,n=pick([5,7]),base=money?rl(n-1,15,35):rl(n-1,3,15),E=money?10*ri(15,30):ri(80,99),v=shuf(base.concat([E])),S=sum(v),A=S/n,s=srt(v),k=(n-1)/2,m=s[k];
+  if(S%n||A<=s[n-2]) continue;
+  var u=money?' ₪':' נקודות', ok='החציון, '+m+u+': רוב הנתונים קרובים אליו.';
+  var q=money?'לפניכם דמי הכיס של '+n+' חברים לשבוע, בשקלים. אחד מהם מקבל הרבה מאוד.<br><b>איזה מספר מתאר טוב יותר כמה מקבל חבר רגיל בחבורה?</b>'
+   :'לפניכם הנקודות של נבו ב־'+n+' משחקים במחשב. במשחק אחד הוא קיבל הרבה מאוד.<br><b>איזה מספר מתאר טוב יותר משחק רגיל של נבו?</b>';
+  return mk('diff_typ',q,[ok,'הממוצע, '+A+u+': הוא מחשב את כולם.','הערך הגדול ביותר, '+E+u+': הוא בולט.'],ok,[
+   ['מסדרים: החציון הוא '+X(m)+'.',{sort:true,mid:[k]}],
+   ['הממוצע: '+M(S+' : '+n+' = '+A)+'. הוא גדול מכל הנתונים, חוץ מאחד!',{}],
+   ['הערך '+M(E)+' מושך את הממוצע למעלה. לכן החציון מתאר טוב יותר '+(money?'חבר רגיל':'משחק רגיל')+'.',{}]],{one:true,vis:{t:'ch',v:v},data:v,kind:'typ'}); } },
+ /* ★★★ השכר בישראל: למה הממוצע גבוה מהחציון? */
+ diff_sal:function(){ var ok='מעט משכורות גבוהות מאוד מושכות את הממוצע למעלה.';
+  return mk('diff_sal','השכר הממוצע במשק בישראל הוא '+M('15,098 ₪')+'. אבל השכר החציוני, השכר שבאמצע, הוא רק '+M('10,586 ₪')+'.<br><b>למה הממוצע גבוה יותר?</b>',
+   [ok,'רוב העובדים מרוויחים יותר מ־'+M('15,098 ₪')+'.','החציון תמיד קטן מהממוצע.'],ok,[
+   ['הממוצע: מחברים את כל המשכורות ומחלקים במספר העובדים.',{}],
+   ['מעט אנשים מרוויחים מאות אלפי ₪ בחודש. הם מגדילים מאוד את הסכום, וכך הממוצע עולה.',{}],
+   ['החציון רק בודק מי באמצע, ולכן הוא לא זז. חצי מהעובדים מרוויחים פחות מ־'+M('10,586 ₪')+'.',{}]],{one:true,kind:'sal'}); },
+ /* ★★★ בונים רשימה לפי ממוצע וחציון */
+ diff_build:function(){
+  function li(md,mn){ for(var t=0;t<300;t++){ var x0=ri(1,md-2),x1=ri(x0+1,md-1),x3=ri(md+1,md+6),x4=5*mn-x0-x1-md-x3; if(x4>x3&&x4<=25) return [x0,x1,md,x3,x4]; } return null; }
+  for(var g=0;g<500;g++){ var m=ri(5,8),A=m+pick([1,2,-1]),ok=li(m,A),d1=li(A,A),d3=li(A,m); if(!ok||!d1||!d3) continue;
+   var d2=ok.slice(); d2[4]+=ri(1,4); var L4=[ok,d1,d2,d3].map(function(a){return a.join(', ');});
+   if(L4.filter(function(s,i){return L4.indexOf(s)===i;}).length<4) continue;
+   var f=function(s){return M(s);};
+   return mk('diff_build','נועה מחפשת 5 תוצאות במשחק, שהממוצע שלהן '+A+' והחציון שלהן '+m+'.<br><b>איזו רשימה מתאימה?</b>',L4.map(f),f(L4[0]),[
+    ['החציון: בכל רשימה בודקים את המספר האמצעי. הוא צריך להיות '+M(m)+'.',{}],
+    ['הממוצע '+A+' פירושו שהסכום הוא '+M('5 · '+A+' = '+(5*A))+'.',{}],
+    ['רק ברשימה '+M(X(L4[0]))+' גם האמצעי '+m+' וגם הסכום '+(5*A)+'.',{}]],{ls:true,tg:[A,m],kind:'build'}); } }
+};
+var SK={
+ med_odd:['החציון: הנתון שבאמצע',B_MED+'#s=1&t=0'], med_uns:['מסדרים לפני החציון',B_MED+'#s=2&t=0'], med_even:['חציון כשיש מספר זוגי',B_MED+'#s=3&t=0'],
+ med_add:['מוסיפים נתון: מה קורה לחציון',B_MED+'#s=5&t=0'], med_rev:['אחורה: מהחציון לנתון',B_MED+'#s=6&t=0'], med_not:['איפה החציון יכול להיות',B_MED+'#s=7&t=0'],
+ mode_list:['מוצאים את השכיח',B_FRQ+'#s=1&t=0'], mode_tab:['שכיח מטבלה',B_FRQ+'#s=2&t=0'], rel:['שכיחות יחסית',B_FRQ+'#s=3&t=0'],
+ mode_trap:['השכיח הוא הערך',B_FRQ+'#s=2&t=0'], mode_rev:['אחורה: מהאחוז לכל הקבוצה',B_FRQ+'#s=6&t=0'], mode_two:['שני שכיחים או אין שכיח',B_FRQ+'#s=7&t=0'],
+ diff_mean:['מחשבים ממוצע',B_MEAN+'#s=2&t=0'], diff_cmp:['ממוצע מול חציון',B_MED+'#s=0&t=0'], diff_ext:['ערך קיצוני מושך את הממוצע',B_MEAN+'#s=6&t=0'],
+ diff_typ:['מה מתאר ילד רגיל',B_MEAN+'#s=7&t=0'], diff_sal:['השכר בישראל: ממוצע וחציון',B_MEAN+'#s=8&t=0'], diff_build:['בונים נתונים לפי ממוצע וחציון',B_MEAN+'#s=5&t=0']};
+var TP={
+ median:{ic:'🎯',name:'חציון',go:'med',L:[['med_odd','med_uns'],['med_even','med_add'],['med_rev','med_not']]},
+ mode:{ic:'🔁',name:'שכיח ושכיחות יחסית',go:'mode',L:[['mode_list','mode_tab'],['rel','mode_trap'],['mode_rev','mode_two']]},
+ diff:{ic:'⚖️',name:'ממוצע מול חציון',go:'diff',L:[['diff_mean','diff_cmp'],['diff_ext','diff_typ'],['diff_sal','diff_build']]},
+ mix:{ic:'🎲',name:'הכול יחד',go:'stat'}};
+var LV={}; ['median','mode','diff'].forEach(function(t){ TP[t].L.forEach(function(ks,i){ ks.forEach(function(k){ LV[k]=i+1; }); }); });
+
+/* ---------- סבב ---------- */
+var LIST=[],I=0,CUR=null,TRY=0,RES=[],MODE='',TOPIC='mix';
+function keys(topic,mode){ if(topic!=='mix'){ var L=TP[topic].L; return L[0].concat(L[1],L[2]); }
+  var pl=mode==='practice'?[['median','mode'],['diff','median'],['mode','diff']]:[['mode','diff'],['median','mode'],['median','diff']], o=[];
+  pl.forEach(function(ts,lv){ ts.forEach(function(t){ o.push(pick(TP[t].L[lv])); }); }); return o; }
+function build(topic,mode){ TOPIC=topic; MODE=mode; I=0; RES=[];
+  LIST=keys(topic,mode).map(function(k){ var q=gen(k); q.lv=LV[k]; return q; }); show(); }
+function dots(){ return '<div class="dots">'+LIST.map(function(q,i){ return '<i class="'+(i<I?(RES[i]?'d':'w'):i===I?'c':'')+'"></i>'; }).join('')+'</div>'; }
+function show(){ hush(); CUR=LIST[I]; TRY=0; var q=CUR;
+  var stars=['','★ זוכרים','★★ מיישמים','★★★ מבינים ומסבירים'][q.lv];
+  var vis=q.vis?drawVis(q,q.vis.s0||{}):'';
+  $('#view').innerHTML=dots()+'<div class="lv">'+(MODE==='test'?'בחני את עצמך · ':'')+'שאלה '+(I+1)+' מתוך '+LIST.length+' · '+stars+'</div>'+
+   '<div class="card"><div class="qa'+(vis?'':' nov')+'"><div><p class="q">'+q.q+'</p><div id="vis">'+vis+'</div></div><div><div class="now">👆 מה עושים עכשיו? בוחרים תשובה</div><div class="opts">'+
+   q.opts.map(function(o,i){ return '<button class="opt'+(q.one?' wide':'')+(q.ls?' ls':'')+'" data-i="'+i+'">'+o+'</button>'; }).join('')+
+   '</div><div class="fb" id="fb"></div><button type="button" id="showme">👀 הראה לי איך פותרים</button><div id="sm"></div></div></div></div>';
+  $('#act').innerHTML='';
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){ b.onclick=function(){ answer(+b.getAttribute('data-i'),b); }; });
+  $('#showme').onclick=showMe; fitEx(); $('#view').scrollTop=0; say(q.q); }
+function fitEx(){ Array.prototype.forEach.call(document.querySelectorAll('.ex'),function(e){ var fs=parseFloat(getComputedStyle(e).fontSize); e.style.fontSize=''; fs=parseFloat(getComputedStyle(e).fontSize); var w=e.clientWidth; for(var k=0;k<12&&e.scrollWidth>w+1&&fs>15;k++){ fs-=2; e.style.fontSize=fs+'px'; } }); }
+window.addEventListener('resize',fitEx);
+function lock(){ Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){ b.disabled=true; }); }
+function answer(i,b){ var q=CUR; hush();
+  if(i===q.ans){ if(TRY===0) RES[I]=true; b.classList.add('ok'); lock(); $('#fb').innerHTML='<span class="okc">נכון! ✓</span>'; $('#showme').classList.remove('show'); say('נכון'); next(); }
+  else { TRY++; RES[I]=false; b.classList.add('no'); b.disabled=true; $('#fb').innerHTML='<span class="bdc">עוד לא.</span> '+(MODE==='test'?'לחצו "הראה לי" כדי לראות איך פותרים.':'נסו שוב, או לחצו "הראה לי".'); $('#showme').classList.add('show'); setTimeout(function(){ $('#showme').scrollIntoView({block:'nearest',behavior:'smooth'}); },60);
+    if(MODE==='test'){ lock(); } say('עוד לא. אפשר ללחוץ הראה לי'); } }
+function showMe(){ var q=CUR; hush(); $('#showme').classList.remove('show'); $('#showme').style.display='none'; lock();
+  if(!matchMedia('(orientation:landscape) and (max-height:520px)').matches||!q.vis){ var vis=$('#vis'); vis.parentNode.insertBefore($('#sm'),vis.nextSibling); setTimeout(function(){ (q.vis?vis:$('.q')).scrollIntoView({block:'start',behavior:'smooth'}); },30); }
+  var box=document.createElement('div'); box.className='sm'; $('#sm').appendChild(box); var st=Object.assign({},q.vis&&q.vis.s0||{});
+  q.show.forEach(function(sp,k){ var p=document.createElement('p'); p.innerHTML=(k+1)+'. '+sp[0]; box.appendChild(p);
+    setTimeout(function(){ p.classList.add('in'); Object.assign(st,sp[1]); if(q.vis) paint(drawVis(q,st)); say(sp[0]);
+      if(k===q.show.length-1){ var c=document.querySelectorAll('.opt')[q.ans]; if(c) c.classList.add('ok'); next(); } p.scrollIntoView({block:'nearest',behavior:'smooth'}); },300+k*1900); }); }
+function next(){ var last=I===LIST.length-1; $('#act').innerHTML='<button class="big go" id="nx" type="button">'+(last?'לסיכום ⬅':'הבא ⬅')+'</button>'; $('#nx').onclick=function(){ if(last) end(); else { I++; show(); } }; }
+function end(){ hush(); var ok=RES.filter(Boolean).length, tot=LIST.length, GO='../go.html?t='+TP[TOPIC].go, weak={}, good={}, h;
+  LIST.forEach(function(q,i){ if(RES[i]) good[q.skill]=1; else weak[q.skill]=1; });
+  h='<div class="card end"><h2>'+(ok===tot?'מושלם! 🏆':ok>=5?'כל הכבוד! 🎉':'סיימתם! 👏')+'</h2><div class="sc">'+ok+' / '+tot+'</div>';
+  var wk=Object.keys(weak);
+  if(wk.length) h+='<p><b>עוד צריך לחזק:</b></p>'+wk.map(function(k){ return '<div class="sk"><span class="tx">✗ '+SK[k][0]+'</span><a href="'+SK[k][1]+'">להסבר ↗</a></div>'; }).join('');
+  var gk=Object.keys(good).filter(function(k){return !weak[k];}); if(gk.length) h+='<p><b>יודעים כבר:</b></p>'+gk.map(function(k){ return '<div class="sk"><span class="tx okc">✓ '+SK[k][0]+'</span></div>'; }).join('');
+  h+='</div>';
+  if(DIRECT) $('#act').innerHTML='<a class="big go" href="'+GO+'">סיימתי ✓ חזרה לשיעור</a>';
+  else if(MODE==='practice') $('#act').innerHTML='<button class="big go" id="tt" type="button">ל"בחני את עצמך" ⬅</button><button class="big" id="dn" type="button" style="margin-top:8px;background:#163a63">חזרה לתפריט</button>';
+  else $('#act').innerHTML='<button class="big go" id="dn" type="button">סיימתי ✓ לתפריט</button>';
+  $('#view').innerHTML=h+'<div class="credit">ערכה: רוני מודן · שחקים</div>'; $('#view').scrollTop=0;
+  var tt=$('#tt'); if(tt) tt.onclick=function(){ build(TOPIC,'test'); };
+  var dn=$('#dn'); if(dn) dn.onclick=function(){ home(); };
+  say($('#view').innerHTML); }
+function home(){ hush(); CUR=null;
+  $('#view').innerHTML='<div class="card home"><p class="q">מה באמצע? בוחרים נושא</p></div>'+
+   ['median','mode','diff','mix'].map(function(t,i){ return '<button class="big tp t'+i+'" type="button" data-t="'+t+'">'+TP[t].ic+' '+TP[t].name+'</button>'; }).join('')+
+   '<div class="credit">ערכה: רוני מודן · שחקים</div>';
+  $('#act').innerHTML='';
+  Array.prototype.forEach.call(document.querySelectorAll('.tp'),function(b){ b.onclick=function(){ build(b.getAttribute('data-t'),'practice'); }; }); }
+function gen(k){ for(var t=0;t<50;t++){ var q=G[k](); if(q&&q.ans>=0&&q.opts.length===(q.one?3:4)) return q; } return q; }
+window.__GEN=G; window.__SK=SK; window.__draw=drawVis; window.__TP=TP; window.__keys=keys; window.__heb=heb;
+if(HM) build(HM[1],HM[2]); else home();
+})();
+</script>
+</body>
+</html>
