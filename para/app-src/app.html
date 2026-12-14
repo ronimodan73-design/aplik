@@ -193,6 +193,7 @@ function answer(i,b){ var q=CUR; hush();
   else { TRY++; RES[I]=false; b.classList.add('no'); b.disabled=true; $('#fb').innerHTML='<span class="bdc">עוד לא.</span> '+(MODE==='test'?'לחצו "הראה לי" כדי לראות איך פותרים.':'נסו שוב, או לחצו "הראה לי".'); $('#showme').classList.add('show'); setTimeout(function(){ $('#showme').scrollIntoView({block:'nearest',behavior:'smooth'}); },60);
     if(MODE==='test'){ lock(); } say('עוד לא. אפשר ללחוץ הראה לי'); } }
 function showMe(){ var q=CUR; hush(); $('#showme').classList.remove('show'); $('#showme').style.display='none'; lock();
+  if(!matchMedia('(orientation:landscape) and (max-height:520px)').matches){ var vis=$('#vis'); vis.parentNode.insertBefore($('#sm'),vis.nextSibling); setTimeout(function(){ vis.scrollIntoView({block:'start',behavior:'smooth'}); },30); }
   var box=document.createElement('div'); box.className='sm'; $('#sm').appendChild(box); var hl=[];
   q.show.forEach(function(st,k){ var p=document.createElement('p'); p.innerHTML=(k+1)+'. '+st[0]; box.appendChild(p);
     setTimeout(function(){ p.classList.add('in'); hl=hl.concat(st[1]); if(q.g) $('#vis').innerHTML=graph(q.g,hl); if(q.table&&k===q.show.length-1) $('#vis').innerHTML=table(q.table,true); say(st[0]);
