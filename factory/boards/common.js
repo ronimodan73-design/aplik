@@ -127,7 +127,7 @@ function _wdur(s){ return Math.max(.7,String(s).length*.055); }
 function wline(t,t0,e,rtl){ const u=seg(t,t0,t0+_wdur(e.textContent)); wr(e,u,rtl); chalk(e,u,rtl); return e; }
 function qTimes(Q){ let tt=.6; const tq=Q.q.map(l=>{ const a=tt; tt+=_wdur(l)+.25; return a; }); const ta=tt+.4; tt=ta+.5+_wdur(Q.ask); const tk=tt+.3; return {tq,ta,tk,end:tk+2.4+_wdur(Q.why||"")}; }
 function qPanel(t,Q){ const T=qTimes(Q);
-  HR(615,76,"שאלה "+Q.n+" · "+Q.st,{"font-size":27,"font-weight":700,fill:XC});
+  { const stars=(Q.st.match(/★+/)||[""])[0], rest=Q.st.replace(/★+/,"").trim(); HR(615,76,"שאלה "+Q.n+(rest?": "+rest:""),{"font-size":27,"font-weight":700,fill:XC}); if(stars) tx(70,78,stars,{"font-size":30,fill:"var(--det)","text-anchor":"start",direction:"ltr"}); }
   Q.q.forEach((l,k)=>{ if(t<T.tq[k]) return; wline(t,T.tq[k],HC(340,122+k*38,l,{"font-size":26,"font-weight":700}),/[א-ת]/.test(l)); });
   if(t<T.ta) return; const o=pop(t,T.ta);
   el("line",{x1:60,y1:268,x2:620,y2:268,stroke:"var(--grid)","stroke-width":2,opacity:o});
