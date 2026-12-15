@@ -1,9 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8">
-<script id="roni-expire">(function(){var E="2027-03-14";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
-
+<meta charset="utf-8"><script id="roni-expire">(function(){var E="2027-03-14";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>חציון – ערכה: רוני מודן</title>
 
@@ -209,7 +207,7 @@ svg#svg{min-width:0!important;width:100%;height:calc(100vh - 64px - var(--hx,0px
     <div class="sfoot">
       <span class="hint"><span class="kbd">רווח</span> ניגון / עצירה　<span class="kbd">←</span> הקודם　<span class="kbd">→</span> קפיצה לסוף הצעד, לחיצה נוספת = הצעד הבא　<span class="kbd">F</span> הקרנה במסך מלא (לחיצה על התמונה = הצעד הבא)</span>
       <span><label for="speed">מהירות <input id="speed" type="range" min="0.5" max="4" step="0.1" value="1.2" style="width:110px" oninput="document.getElementById('speedv').textContent=parseFloat(this.value).toFixed(1)+'×'"><span id="speedv" class="tnum" style="min-width:2.6em">1.2×</span></label>
-      <label for="auto"><input type="checkbox" id="auto">מעבר אוטומטי לצעד הבא</label>
+      <label for="auto"><input type="checkbox" id="auto" checked>מעבר אוטומטי לצעד הבא</label>
       <button id="replay" style="font:inherit;font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline">לנגן שוב את הצעד</button></span>
     </div>
   </section>
@@ -388,6 +386,25 @@ function drawDiv(t,ln,y){ const d=ln.div, fs=FS*0.85, yc=y-FS*0.32, u=seg(t,ln.t
   let nR=null, dR=null; if(t>ln.t+.9) [nR,dR]=fracSide(EQX+30,yc,Array.isArray(d.rn)?d.rn:[[d.rn,INK]],d.den,"start",seg(t,ln.t+.9,ln.t+1.5),fs);
   const R=d.cutSide==="R", sp=(R?nR:nL)&&(R?nR:nL).children[d.cut??0]; if(!sp) return; cut(sp,ln.t+1.7,t); cut(R?dR:dL,ln.t+2.1,t);
   if(t>ln.t+2.6){ const b=sp.getBBox(); tx(b.x+b.width/2,b.y-4,"1",{"text-anchor":"middle","font-size":fs*.55,"font-weight":700,fill:OK,direction:"ltr",opacity:pop(t,ln.t+2.6)}); } }
+/* רוני 15.12.2026: כל שאלה נפתחת בלוח קריאה – השאלה נכתבת לאט, "מה שואלים?", "מילת המפתח" – והפתרון ממשיך באותו מסך */
+function _wdur(s){ return Math.max(.7,String(s).length*.055); }
+function wline(t,t0,e,rtl){ const u=seg(t,t0,t0+_wdur(e.textContent)); wr(e,u,rtl); chalk(e,u,rtl); return e; }
+function qTimes(Q){ let tt=.6; const tq=Q.q.map(l=>{ const a=tt; tt+=_wdur(l)+.25; return a; }); const ta=tt+.4; tt=ta+.5+_wdur(Q.ask); const tk=tt+.3; return {tq,ta,tk,end:tk+2.4+_wdur(Q.why||"")}; }
+function qPanel(t,Q){ const T=qTimes(Q);
+  HR(615,76,"שאלה "+Q.n+" · "+Q.st,{"font-size":27,"font-weight":700,fill:XC});
+  Q.q.forEach((l,k)=>{ if(t<T.tq[k]) return; wline(t,T.tq[k],HC(340,122+k*38,l,{"font-size":26,"font-weight":700}),/[א-ת]/.test(l)); });
+  if(t<T.ta) return; const o=pop(t,T.ta);
+  el("line",{x1:60,y1:268,x2:620,y2:268,stroke:"var(--grid)","stroke-width":2,opacity:o});
+  HR(615,302,"מה שואלים?",{"font-size":25,"font-weight":700,fill:"var(--opt)",opacity:o});
+  if(t>=T.ta+.5) wline(t,T.ta+.5,HC(340,340,Q.ask,{"font-size":25}),true);
+  if(t<T.tk) return; const o2=pop(t,T.tk);
+  HR(615,394,"מילת המפתח:",{"font-size":25,"font-weight":700,fill:OK,opacity:o2});
+  const k=HC(330,394,Q.kw,{"font-size":28,"font-weight":800,opacity:o2}); try{ const b=k.getBBox(); const r=el("rect",{x:b.x-14,y:b.y-6,width:b.width+28,height:b.height+12,rx:12,fill:"rgba(242,169,0,.22)",stroke:"var(--det)","stroke-width":2.5,opacity:o2}); k.parentNode.insertBefore(r,k); }catch(e){}
+  if(Q.why&&t>=T.tk+1.2) wline(t,T.tk+1.2,HC(340,442,"⇐ "+Q.why,{"font-size":23,fill:MU}),true); }
+function withQ(st,Q){ const T=qTimes(Q), R=T.end+1.2, W=typeof wrapMath==="function"?wrapMath:(x=>x);
+  return Object.assign({},st,{dur:st.dur+R,
+    cap:[[0,"קוראים את השאלה לאט."],[T.ta,"מה שואלים?"],[T.tk,W("מילת המפתח: "+Q.kw)]].concat(st.cap.map(([a,b])=>[a+R,b])),
+    draw(t){ if(t<R){ qPanel(t,Q); card(t,[[0,["קראנו את השאלה","לאט, עד הסוף"],["קודם מבינים,","אחר כך פותרים"]],[T.ta,["כתבנו:","מה שואלים?"],["כך יודעים","מה מחפשים"]],[T.tk,["סימנו את","מילת המפתח"],["היא אומרת לנו","מה לעשות"]]]); } else st.draw(t-R); }}); }
 INTENT_COL=false; X_LEFT=false;
 /* ---- חציון (ח׳, מודל: "חציון – בסיסי") · בית המשפט של החציון · נועה, נבו והמשפיען ---- */
 function card(t,cards){ let c=null; cards.forEach(k=>{ if(t>=k[0]) c=k; });
@@ -533,6 +550,31 @@ const STEPS = [
 function ERRC(){ return "var(--bad)"; }
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.%]*[0-9xyma-zA-Z²³½¼)✓%]/g,m=>/[+\-−·:=%]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });
+/* רוני 15.12.2026: דרגות – ★ איך מוצאים חציון (לאט) ⇐ 3 שאלות (זוגי ולא מסודר, אחורה, ממוצע מול חציון), הפתרון באותו מסך */
+(function(){ const by=n=>STEPS.find(s=>s.nm===n);
+const HOW={g:"★ איך מוצאים", nm:"★ איך מוצאים חציון? לאט", title:"★ איך מוצאים חציון? 3 צעדים", key:"מסדרים: 2, 4, 6, 7, 9 · סופרים: 5 (אי־זוגי) · האמצע: 6", dur:30,
+ cap:[[0,"חציון: המספר שבאמצע, אחרי שמסדרים."],[5,"צעד 1: מסדרים מהקטן לגדול."],[12,"צעד 2: סופרים כמה נתונים יש."],[17,"צעד 3: מוחקים אחד מכל צד עד האמצע."],[24,"ואם זוגי? שני מספרים באמצע, ומחשבים את הממוצע שלהם."]],
+ note:"",
+ draw(t){ const o0=pop(t,0), V=[9,2,7,4,6], S=[2,4,6,7,9];
+   el("rect",{x:40,y:46,width:600,height:46,rx:12,fill:"#F4F6F9",stroke:"rgba(31,42,68,.12)","stroke-width":1.5,opacity:o0});
+   wline(t,0,HC(340,77,"חציון = המספר שבאמצע, אחרי שמסדרים",{"font-size":26,"font-weight":700}),true);
+   if(t<4.2) V.forEach((v,i)=>{ if(t>=2.4+i*.3) tile(tX(5,i),150,v,"on",pop(t,2.4+i*.3)); });
+   else if(t<17.5) sortRow(t,5.6,V,150); else crossRow(t,17.5,S,150,1.6);
+   if(t>=13&&t<17.5) S.forEach((v,i)=>{ if(t>=13+i*.6) HC(tX(5,i),200,String(i+1),{"font-size":24,"font-weight":700,fill:XC,opacity:pop(t,13+i*.6)}); });
+   const lbl=(t0,y,h,c)=>{ if(t>=t0) HR(615,y,h,{"font-size":25,"font-weight":700,fill:c||MU,opacity:pop(t,t0)}); };
+   lbl(5,246,"1. מסדרים:"); if(t>=8.2){ const e=M(290,246,[["2, 4, 6, 7, 9",INK]],32), u=seg(t,8.2,11); wr(e,u); chalk(e,u); }
+   lbl(12,302,"2. סופרים:"); if(t>=15.8) wline(t,15.8,HC(290,302,"5 נתונים: אי־זוגי",{"font-size":30,"font-weight":700,fill:XC}),true);
+   lbl(17,358,"3. האמצע:"); if(t>=17.6) wline(t,17.6,HC(360,358,"מוחקים אחד מכל צד",{"font-size":27}),true); if(t>=20.8) M(150,360,[["6",OK]],38,{opacity:pop(t,20.8)});
+   if(t>=24){ const o=pop(t,24); el("rect",{x:40,y:384,width:600,height:58,rx:16,fill:"#EAF4FF",stroke:"var(--opt)","stroke-width":3,opacity:o});
+     wline(t,24.3,HC(340,422,"זוגי? שני מספרים באמצע ⇐ הממוצע שלהם",{"font-size":25,"font-weight":700}),true); }
+   card(t,[[0,["כתבנו את הכלל"],["חציון הוא","מה שבאמצע"]],[5,["צעד 1: סידרנו","מהקטן לגדול"],["בלי סדר","אין אמצע אמיתי"]],[12,["צעד 2: ספרנו","5 נתונים"],["5 אי־זוגי,","יש אמצע אחד"]],[17,["צעד 3: מחקנו","אחד מכל צד"],["מה שנשאר","באמצע הוא החציון"]],[24,["ואם זוגי?"],["שני אמצעיים,","מחשבים את הממוצע שלהם"]]]); }};
+HOW.cap=HOW.cap.map(([a,b])=>[a,wrapMath(b)]); HOW.keyH=wrapMath(HOW.key);
+const L=[HOW,
+ withQ(by("★★ שני הכללים יחד"),{n:1,st:"★★ זוגי ולא מסודר",q:["גילים: 44, 48, 37, 59,","42, 56, 40, 52","מהו החציון?"],ask:"איזה גיל נמצא באמצע, אחרי שמסדרים",kw:"חציון",why:"מסדרים, סופרים, מוצאים את האמצע"}),
+ withQ(by("★★★ אחורה: מהחציון לנתון"),{n:2,st:"★★★ אחורה",q:["לנועה 5 ציונים. ארבעה מהם:","60, 70, 90, 95","החציון של כל החמישה הוא 80.","מה הציון החמישי?"],ask:"איזה ציון חסר, כדי שהאמצע יהיה 80",kw:"החציון של החמישה",why:"5 ציונים: החציון הוא השלישי בסדר"}),
+ withQ(by("הפרסומת של המשפיען"),{n:3,st:"★★★ ממוצע או חציון?",q:["משפיען: \"התלמידים שלי מרוויחים","בממוצע 248 ₪ בשבוע!\"","הנתונים: 50, 60, 60, 70, 1000","האם הממוצע מספר את האמת?"],ask:"מה מתאר טוב יותר את רוב התלמידים",kw:"בממוצע",why:"נתון קיצוני (1000) מושך את הממוצע"}),
+ by("פסק הדין")];
+if(L.some(x=>!x)) throw new Error("median: step missing"); STEPS.splice(0,STEPS.length,...L); })();
 
 /* דף לתלמיד: בלי כרטיס יציאה ובלי הערות מורה (אלה במערך השיעור) */
 STEPS.splice(0,STEPS.length,...STEPS.filter(x=>!/כרטיס יציאה/.test(x.nm)));STEPS.forEach(x=>x.note="");
@@ -940,7 +982,7 @@ function edPanelPage(){
   function pick(){ var v=speechSynthesis.getVoices().filter(function(x){return /^he|^iw/i.test(x.lang);}); heVoice=v[0]||null; }
   if(window.speechSynthesis){ pick(); speechSynthesis.onvoiceschanged=pick; }
   function heb(s){ return s.replace(/(\d)\s*:\s*(\d)/g,"$1 חלקי $2").replace(/:/g,",").replace(/[−-]/g," מינוס ").replace(/\+/g," פלוס ")
-     .replace(/=/g," שווה ").replace(/·/g," כפול ").replace(/½/g," וחצי").replace(/¼/g," ורבע").replace(/⅔/g," שני שלישים")
+     .replace(/=/g," שווה ").replace(/·/g," כפול ").replace(/\|/g,",").replace(/½/g," וחצי").replace(/¼/g," ורבע").replace(/⅔/g," שני שלישים")
      .replace(/√/g," שורש ").replace(/³/g," בשלישית ").replace(/□/g," משבצת ").replace(/(^|[^a-z])a(?![a-z])/g,"$1 איי ").replace(/x²/g," איקס בריבוע ").replace(/x/g," איקס ").replace(/y/g," וואי ").replace(/²/g," בריבוע ").replace(/b(?![a-z])/g," בי ").replace(/[✓⇐()⚠—]/g," ").replace(/\s+/g," "); }
   var btn=document.createElement("button"); btn.id="voice"; btn.type="button"; btn.textContent="🔊 הקראה";
   var pl=document.querySelector(".player"); pl.insertBefore(btn,pl.firstChild); btn.style.display="none";

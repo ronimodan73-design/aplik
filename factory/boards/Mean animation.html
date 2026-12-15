@@ -207,7 +207,7 @@ svg#svg{min-width:0!important;width:100%;height:calc(100vh - 64px - var(--hx,0px
     <div class="sfoot">
       <span class="hint"><span class="kbd">רווח</span> ניגון / עצירה　<span class="kbd">←</span> הקודם　<span class="kbd">→</span> קפיצה לסוף הצעד, לחיצה נוספת = הצעד הבא　<span class="kbd">F</span> הקרנה במסך מלא (לחיצה על התמונה = הצעד הבא)</span>
       <span><label for="speed">מהירות <input id="speed" type="range" min="0.5" max="4" step="0.1" value="1.2" style="width:110px" oninput="document.getElementById('speedv').textContent=parseFloat(this.value).toFixed(1)+'×'"><span id="speedv" class="tnum" style="min-width:2.6em">1.2×</span></label>
-      <label for="auto"><input type="checkbox" id="auto">מעבר אוטומטי לצעד הבא</label>
+      <label for="auto"><input type="checkbox" id="auto" checked>מעבר אוטומטי לצעד הבא</label>
       <button id="replay" style="font:inherit;font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline">לנגן שוב את הצעד</button></span>
     </div>
   </section>
@@ -386,6 +386,25 @@ function drawDiv(t,ln,y){ const d=ln.div, fs=FS*0.85, yc=y-FS*0.32, u=seg(t,ln.t
   let nR=null, dR=null; if(t>ln.t+.9) [nR,dR]=fracSide(EQX+30,yc,Array.isArray(d.rn)?d.rn:[[d.rn,INK]],d.den,"start",seg(t,ln.t+.9,ln.t+1.5),fs);
   const R=d.cutSide==="R", sp=(R?nR:nL)&&(R?nR:nL).children[d.cut??0]; if(!sp) return; cut(sp,ln.t+1.7,t); cut(R?dR:dL,ln.t+2.1,t);
   if(t>ln.t+2.6){ const b=sp.getBBox(); tx(b.x+b.width/2,b.y-4,"1",{"text-anchor":"middle","font-size":fs*.55,"font-weight":700,fill:OK,direction:"ltr",opacity:pop(t,ln.t+2.6)}); } }
+/* רוני 15.12.2026: כל שאלה נפתחת בלוח קריאה – השאלה נכתבת לאט, "מה שואלים?", "מילת המפתח" – והפתרון ממשיך באותו מסך */
+function _wdur(s){ return Math.max(.7,String(s).length*.055); }
+function wline(t,t0,e,rtl){ const u=seg(t,t0,t0+_wdur(e.textContent)); wr(e,u,rtl); chalk(e,u,rtl); return e; }
+function qTimes(Q){ let tt=.6; const tq=Q.q.map(l=>{ const a=tt; tt+=_wdur(l)+.25; return a; }); const ta=tt+.4; tt=ta+.5+_wdur(Q.ask); const tk=tt+.3; return {tq,ta,tk,end:tk+2.4+_wdur(Q.why||"")}; }
+function qPanel(t,Q){ const T=qTimes(Q);
+  HR(615,76,"שאלה "+Q.n+" · "+Q.st,{"font-size":27,"font-weight":700,fill:XC});
+  Q.q.forEach((l,k)=>{ if(t<T.tq[k]) return; wline(t,T.tq[k],HC(340,122+k*38,l,{"font-size":26,"font-weight":700}),/[א-ת]/.test(l)); });
+  if(t<T.ta) return; const o=pop(t,T.ta);
+  el("line",{x1:60,y1:268,x2:620,y2:268,stroke:"var(--grid)","stroke-width":2,opacity:o});
+  HR(615,302,"מה שואלים?",{"font-size":25,"font-weight":700,fill:"var(--opt)",opacity:o});
+  if(t>=T.ta+.5) wline(t,T.ta+.5,HC(340,340,Q.ask,{"font-size":25}),true);
+  if(t<T.tk) return; const o2=pop(t,T.tk);
+  HR(615,394,"מילת המפתח:",{"font-size":25,"font-weight":700,fill:OK,opacity:o2});
+  const k=HC(330,394,Q.kw,{"font-size":28,"font-weight":800,opacity:o2}); try{ const b=k.getBBox(); const r=el("rect",{x:b.x-14,y:b.y-6,width:b.width+28,height:b.height+12,rx:12,fill:"rgba(242,169,0,.22)",stroke:"var(--det)","stroke-width":2.5,opacity:o2}); k.parentNode.insertBefore(r,k); }catch(e){}
+  if(Q.why&&t>=T.tk+1.2) wline(t,T.tk+1.2,HC(340,442,"⇐ "+Q.why,{"font-size":23,fill:MU}),true); }
+function withQ(st,Q){ const T=qTimes(Q), R=T.end+1.2, W=typeof wrapMath==="function"?wrapMath:(x=>x);
+  return Object.assign({},st,{dur:st.dur+R,
+    cap:[[0,"קוראים את השאלה לאט."],[T.ta,"מה שואלים?"],[T.tk,W("מילת המפתח: "+Q.kw)]].concat(st.cap.map(([a,b])=>[a+R,b])),
+    draw(t){ if(t<R){ qPanel(t,Q); card(t,[[0,["קראנו את השאלה","לאט, עד הסוף"],["קודם מבינים,","אחר כך פותרים"]],[T.ta,["כתבנו:","מה שואלים?"],["כך יודעים","מה מחפשים"]],[T.tk,["סימנו את","מילת המפתח"],["היא אומרת לנו","מה לעשות"]]]); } else st.draw(t-R); }}); }
 var KEY=["ממוצע","סכום","חלוקה שווה","מספר הנתונים","ערך קיצוני","מחלקים","מחברים"];  /* המילים שמסבירים: מודגשות ובצבע אחר (רוני 14.12.2026) */
 INTENT_COL=false; X_LEFT=false;
 /* ---- ממוצע (ז׳–ח׳) · מורה על הלוח: מה עושים ואיך, בלי סיפור · ערכה: רוני מודן ---- */
@@ -572,6 +591,29 @@ const STEPS = [
 function ERRC(){ return "var(--bad)"; }
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9xyma-zA-Z²³½¼(][0-9xyma-zA-Z²³½¼\s+\-−·:=(),✓/.%]*[0-9xyma-zA-Z²³½¼)✓%]/g,m=>/[+\-−·:=%]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });
+/* רוני 15.12.2026: דרגות – ★ איך מחשבים (לאט, נכתב ביד) ⇐ הרעיון ⇐ 3 שאלות (אחורה, רעיון, ערך קיצוני), הפתרון באותו מסך */
+(function(){ const by=n=>STEPS.find(s=>s.nm===n);
+const HOW={g:"★ איך מחשבים", nm:"★ איך מחשבים ממוצע? לאט", title:"★ איך מחשבים ממוצע? 3 צעדים", key:"מחברים: 4 + 6 + 8 = 18 · סופרים: 3 מספרים · מחלקים: 18 : 3 = 6", dur:32,
+ cap:[[0,"ממוצע: מחברים הכול, ומחלקים בכמה מספרים יש."],[5,"צעד 1: מחברים."],[12,"צעד 2: סופרים כמה מספרים יש."],[18,"צעד 3: מחלקים."],[25,"בודקים."]],
+ note:"",
+ draw(t){ const o0=pop(t,0);
+   el("rect",{x:40,y:46,width:600,height:46,rx:12,fill:"#F4F6F9",stroke:"rgba(31,42,68,.12)","stroke-width":1.5,opacity:o0});
+   wline(t,0,HC(340,77,"ממוצע = הסכום : כמה מספרים יש",{"font-size":26,"font-weight":700}),true);
+   [4,6,8].forEach((v,i)=>{ if(t<2.6+i*.5) return; tile(tX(3,i),136,v,"on",pop(t,2.6+i*.5)); if(t>=13+i*1.2) lab(tX(3,i),186,String(i+1),XC,pop(t,13+i*1.2),26); });
+   const lbl=(t0,y,h,c)=>{ if(t>=t0) HR(615,y,h,{"font-size":25,"font-weight":700,fill:c||MU,opacity:pop(t,t0)}); };
+   const row=(t0,y,parts,d)=>{ if(t<t0) return; const e=M(290,y,parts,34), u=seg(t,t0,t0+d); wr(e,u); chalk(e,u); };
+   lbl(5,240,"1. מחברים:"); row(5.6,240,[["4 + 6 + 8 = ",INK],["18",XC]],5);
+   lbl(12,296,"2. סופרים:"); if(t>=16.4) wline(t,16.4,HC(290,296,"3 מספרים",{"font-size":32,"font-weight":700,fill:XC}),true);
+   lbl(18,352,"3. מחלקים:"); row(18.6,352,[["18 : ",INK],["3",XC],[" = ",INK],["6",OK]],4);
+   lbl(25,410,"בדיקה:",OK); row(25.6,410,[["6 + 6 + 6 = 18 ✓",OK]],3);
+   card(t,[[0,["כתבנו את הכלל"],["הוא עובד","בכל ממוצע"]],[5,["צעד 1: חיברנו","את כל המספרים"],["הסכום הוא","כל מה שיש ביחד"]],[12,["צעד 2: ספרנו","יש 3 מספרים"],["מחלקים לכמה","שיש מספרים"]],[18,["צעד 3: חילקנו","18 : 3 = 6"],["כך כל מספר","מקבל חלק שווה"]],[25,["בדקנו","6 + 6 + 6 = 18 ✓"],["חזרנו לסכום,","אז 6 נכון"]]]); }};
+HOW.cap=HOW.cap.map(([a,b])=>[a,wrapMath(b)]); HOW.keyH=wrapMath(HOW.key);
+const L=[HOW, by("★ ממוצע הוא חלוקה שווה"),
+ withQ(by("★★ אחורה: הציון החסר"),{n:1,st:"★★ אחורה",q:["הממוצע של 5 ציונים הוא 80.","ארבעה ציונים: 70, 75, 80, 85.","מה הציון החמישי?"],ask:"איזה ציון חסר, כדי שהממוצע יהיה 80",kw:"ממוצע של 5 ציונים",why:"כופלים 80 · 5 ומקבלים את הסכום"}),
+ withQ(by("★★★ מוסיפים מספר"),{n:2,st:"★★★ רעיון",q:["הממוצע של 4, 6, 8 הוא 6.","מוסיפים עוד מספר אחד.","מתי הממוצע עולה, יורד או נשאר?"],ask:"מה קובע אם הממוצע עולה או יורד",kw:"הממוצע עולה או יורד",why:"משווים את המספר החדש לממוצע"}),
+ withQ(by("★★★ המשכורת של המנהל"),{n:3,st:"★★★ אתגר",q:["9 משכורות, באלפי ₪:","7, 8, 8, 9, 10, 11, 12, 12, 13","המנהל מרוויח 103 במקום 13.","מה יקרה לממוצע ולאמצע?"],ask:"מי משתנה: הממוצע או המספר שבאמצע",kw:"ערך קיצוני",why:"מספר גדול מאוד מושך את הממוצע"}),
+ by("3 שאלות מפתח")];
+if(L.some(x=>!x)) throw new Error("mean: step missing"); STEPS.splice(0,STEPS.length,...L); })();
 
 /* דף לתלמיד: בלי כרטיס יציאה ובלי הערות מורה (אלה במערך השיעור) */
 STEPS.splice(0,STEPS.length,...STEPS.filter(x=>!/כרטיס יציאה/.test(x.nm)));STEPS.forEach(x=>x.note="");
@@ -1000,7 +1042,7 @@ function edPanelPage(){
   var _g=go; go=function(i){ if(window.speechSynthesis) speechSynthesis.cancel(); wait=false; last=""; _g(i); };
 })();
 </script>
-<script>window.DEVICE_VOICE=true;(function(){var b=document.getElementById("voice");if(!b)return;b.style.display="";var o=b.onclick;b.onclick=function(){var ss=window.speechSynthesis;if(b.classList.contains("on")||/רוני/.test(b.textContent))return o.apply(this,arguments);if(!ss){b.textContent="אין הקראה במכשיר";return;}var v=ss.getVoices();if(v.length&&!v.some(function(x){return /^(he|iw)/i.test(x.lang);})){b.textContent="אין הקראה במכשיר";return;}return o.apply(this,arguments);};})();</script><script>(function(){const h2=document.getElementById("title");const fit=()=>{const pl=document.querySelector(".player"),sh=document.querySelector(".shead");if(pl&&sh){sh.style.setProperty("padding-left",(pl.getBoundingClientRect().right+14)+"px","important");}let f=26;h2.style.fontSize=f+"px";while(h2.scrollWidth>h2.clientWidth+1){f-=1;if(f<14)break;h2.style.fontSize=f+"px";}};h2.style.whiteSpace="nowrap";h2.style.overflow="hidden";h2.style.textOverflow="ellipsis";h2.style.display="block";new MutationObserver(fit).observe(h2,{childList:true,subtree:true,characterData:true});addEventListener("resize",fit);fit();})();</script><script>(function(){function bars(){document.querySelectorAll("#svg tspan.fd").forEach(function(d){var n=d.previousElementSibling,t=d.closest("text");if(!n||!t)return;var st=t.getAttribute("style")||"";if(/clip-path/.test(st))return;try{var a=n.getExtentOfChar(0),c=d.getExtentOfChar(0);}catch(e){return;}var x1=Math.min(a.x,c.x)-2,x2=Math.max(a.x+a.width,c.x+c.width)+2,y=(a.y+a.height+c.y)/2+1;var col=getComputedStyle(d).fill;var L=document.createElementNS("http://www.w3.org/2000/svg","line");L.setAttribute("x1",x1);L.setAttribute("x2",x2);L.setAttribute("y1",y);L.setAttribute("y2",y);L.setAttribute("stroke",col);L.setAttribute("stroke-width",Math.max(1.5,c.height*0.09));L.setAttribute("stroke-linecap","round");var op=t.getAttribute("opacity");if(op)L.setAttribute("opacity",op);var tf=t.getAttribute("transform");if(tf)L.setAttribute("transform",tf);t.parentNode.insertBefore(L,t.nextSibling);});}var _r=render;render=function(){try{XSH=0;}catch(e){}_r.apply(this,arguments);bars();};render();})();</script><style>
+<script>window.DEVICE_VOICE=true;(function(){var b=document.getElementById("voice");if(!b)return;b.style.display="";var o=b.onclick;b.onclick=function(){var ss=window.speechSynthesis;if(b.classList.contains("on")||/רוני/.test(b.textContent))return o.apply(this,arguments);if(!ss){b.textContent="אין הקראה במכשיר";return;}var v=ss.getVoices();if(v.length&&!v.some(function(x){return /^(he|iw)/i.test(x.lang);})){b.textContent="אין הקראה במכשיר";return;}return o.apply(this,arguments);};})();</script><script>(function(){const h2=document.getElementById("title");const fit=()=>{const pl=document.querySelector(".player"),sh=document.querySelector(".shead");if(pl&&sh){if(getComputedStyle(pl).display!=="none"){sh.style.setProperty("padding-left",(pl.getBoundingClientRect().right+14)+"px","important");}else{sh.style.setProperty("padding-left","14px","important");}}let f=26;h2.style.fontSize=f+"px";while(h2.scrollWidth>h2.clientWidth+1){f-=1;if(f<14)break;h2.style.fontSize=f+"px";}};h2.style.whiteSpace="nowrap";h2.style.overflow="hidden";h2.style.textOverflow="ellipsis";h2.style.display="block";new MutationObserver(fit).observe(h2,{childList:true,subtree:true,characterData:true});addEventListener("resize",fit);fit();})();</script><script>(function(){function bars(){document.querySelectorAll("#svg tspan.fd").forEach(function(d){var n=d.previousElementSibling,t=d.closest("text");if(!n||!t)return;var st=t.getAttribute("style")||"";if(/clip-path/.test(st))return;try{var a=n.getExtentOfChar(0),c=d.getExtentOfChar(0);}catch(e){return;}var x1=Math.min(a.x,c.x)-2,x2=Math.max(a.x+a.width,c.x+c.width)+2,y=(a.y+a.height+c.y)/2+1;var col=getComputedStyle(d).fill;var L=document.createElementNS("http://www.w3.org/2000/svg","line");L.setAttribute("x1",x1);L.setAttribute("x2",x2);L.setAttribute("y1",y);L.setAttribute("y2",y);L.setAttribute("stroke",col);L.setAttribute("stroke-width",Math.max(1.5,c.height*0.09));L.setAttribute("stroke-linecap","round");var op=t.getAttribute("opacity");if(op)L.setAttribute("opacity",op);var tf=t.getAttribute("transform");if(tf)L.setAttribute("transform",tf);t.parentNode.insertBefore(L,t.nextSibling);});}var _r=render;render=function(){try{XSH=0;}catch(e){}_r.apply(this,arguments);bars();};render();})();</script><style>
 @media (max-width:760px) and (orientation:portrait){.player{display:none!important}
  .wrap{padding:4px 6px 76px!important}
  .shead h2,#title{font-size:18px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
@@ -1011,28 +1053,31 @@ function edPanelPage(){
 }
 #pbar{display:none;position:fixed;left:0;right:0;bottom:0;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #D3DBE6;direction:rtl;align-items:center;z-index:20}
 #pbar button{font:700 19px "Assistant","Rubik",Arial,sans-serif;border:0;border-radius:14px;min-height:56px;cursor:pointer}
-#pbar .nx{flex:1;background:#14213D;color:#fff}
+#pbar .nx{flex:1;min-width:104px;background:#14213D;color:#fff}
+#pbar button{white-space:nowrap}
 #pbar .nx.pulse{animation:pb 1.2s ease-in-out infinite}
 @keyframes pb{50%{box-shadow:0 0 0 6px rgba(201,162,39,.45)}}
-#pbar .rp{background:#F4F6F9;color:#1F2A44;padding:0 14px}
+#pbar .rp{background:#F4F6F9;color:#1F2A44;padding:0 10px}
 #pbar .rp.on{background:#E7F6EC;box-shadow:inset 0 0 0 2px #178A4C}
 #pbar .ct{font:700 16px Arial;color:#5B6B82;min-width:44px;text-align:center;direction:ltr}
 </style>
-<div id="pbar"><button class="rp" id="pVo" style="display:none" aria-label="הקראה">🔊</button><button class="rp" id="pRep">↻ שוב</button><button class="rp" id="pPrev">➡ הקודם</button><span class="ct" id="pCt"></span><button class="nx" id="pNext">הבא ⬅</button></div>
+<div id="pbar"><button class="rp" id="pVo" style="display:none" aria-label="הקראה">🔊</button><button class="rp" id="pSp" aria-label="מהירות: לאט, רגיל, מהר">🚶</button><button class="rp" id="pRep" aria-label="שוב">↻</button><button class="rp" id="pPrev" aria-label="הקודם">➡</button><span class="ct" id="pCt"></span><button class="nx" id="pNext">הבא ⬅</button></div>
 <script>(function(){/* טלפון לאורך: בלי לסובב. הלוח למעלה, "מה עשינו? / למה?" מתחתיו, כפתורים גדולים למטה */
 const mq=matchMedia("(max-width:760px) and (orientation:portrait)"),svg=document.getElementById("svg"),fg=document.getElementById("fg");
 function stack(){ window.__P=mq.matches;
   const nb=document.getElementById("pNext"), ct=document.getElementById("pCt");
-  if(ct) ct.textContent=(cur+1)+"/"+STEPS.length; const pv=document.getElementById("pPrev"); if(pv) pv.style.visibility=cur>0?"visible":"hidden";
+  if(ct) ct.textContent=(cur+1)+"/"+STEPS.length; const pv=document.getElementById("pPrev"); if(pv) pv.style.display=cur>0?"":"none";
   if(nb){ nb.textContent=cur<STEPS.length-1?"הבא ⬅":"סיום ✓"; nb.classList.toggle("pulse",t>=STEPS[cur].dur-0.05&&cur<STEPS.length-1); }
   if(!mq.matches){ svg.setAttribute("viewBox","0 0 960 500"); return; }
-  svg.setAttribute("viewBox","24 44 632 942");
+  svg.setAttribute("viewBox","40 44 616 942");
   [...fg.children].forEach(k=>{ try{ const b=k.getBBox(); if(b.x>=650&&b.width>0) k.setAttribute("transform","translate(-660,408) scale(1.25)"); }catch(e){} }); }
 const R0=render; render=function(){ window.__P=mq.matches; R0.apply(this,arguments); stack(); }; window.render=render;
 document.getElementById("pNext").onclick=()=>{ if(cur<STEPS.length-1) go(cur+1); else if(/go\.html/.test(document.referrer)) history.back(); else location.href="../hub.html"; };
 document.getElementById("pPrev").onclick=()=>{ if(cur>0) go(cur-1); };
 document.getElementById("pRep").onclick=()=>go(cur);
-(function(){const v=document.getElementById("voice"),b=document.getElementById("pVo"); if(!v||!b||v.style.display==="none") return; b.style.display=""; b.onclick=()=>{ v.click(); b.classList.toggle("on",v.classList.contains("on")); };})();
+(function(){const v=document.getElementById("voice"),b=document.getElementById("pVo"); if(!v||!b) return; b.onclick=()=>{ v.click(); b.classList.toggle("on",v.classList.contains("on")); }; const show=()=>{ if(v.style.display!=="none"&&getComputedStyle(v).display!=="none") b.style.display=""; }; show(); new MutationObserver(show).observe(v,{attributes:true,childList:true,characterData:true,subtree:true});})();
+/* מהירות בטלפון: 🐢 לאט · רגיל · 🐇 מהר */
+(function(){const sp=document.getElementById("speed"),b=document.getElementById("pSp"); if(!sp||!b){ if(b) b.style.display="none"; return; } const L=[[0.8,"🐢"],[1.2,"🚶"],[1.6,"🐇"]]; let i=1; const set=()=>{ sp.value=L[i][0]; sp.dispatchEvent(new Event("input")); b.textContent=L[i][1]; }; set(); b.onclick=()=>{ i=(i+1)%L.length; set(); };})();
 mq.addEventListener("change",()=>render());
 /* קישור עם #s=מספר&t=0 (מהבוט): פותחים את הצעד ומנגנים מההתחלה */
 const m=location.hash.match(/s=(\d+)&t=0(?:\D|$)/); if(m) go(parseInt(m[1])); else render();
