@@ -19,6 +19,8 @@ h1{font-size:40px;font-weight:900;line-height:1.15}
 #go:active{transform:translateY(4px);box-shadow:0 4px 0 #D9A520}
 @keyframes pl{50%{transform:scale(1.04)}}
 #done{font-size:64px}
+#all{display:flex;flex-direction:column;gap:8px;width:100%}
+#all a{display:block;padding:12px;border-radius:14px;background:#fff;border:2px solid #D3DBE6;color:#1F2A44;font:700 18px Assistant,Arial,sans-serif;text-decoration:none}
 #again{font:700 16px Assistant,Arial,sans-serif;color:#5B6B82;background:none;border:0;text-decoration:underline;margin-top:8px}
 footer{font-size:13px;color:#8A97AB}
 @media (prefers-reduced-motion:reduce){#go{animation:none}}
@@ -26,41 +28,43 @@ footer{font-size:13px;color:#8A97AB}
 <script>
 var T={
  mean:{topic:'סטטיסטיקה',name:'ממוצע',steps:[
-  {i:'👀',t:'צופים ומבינים',u:'boards/mean.html'},
+  {i:'👀',t:'לוח מונפש: 3 שאלות מפתח',u:'boards/table.html?t=mean#mean'},
+  {i:'👀',t:'לוח מונפש: הממוצע בחיים',u:'boards/mean.html'},
   {i:'✍️',t:'מתרגלים 5 שאלות',u:'mean2/app.html#lv1'}]},
  med:{topic:'סטטיסטיקה',name:'חציון',steps:[
-  {i:'🎬',t:'מהחיים: סרטון קצר',u:'videos/out/noa-nevo-median.html'},
-  {i:'👀',t:'צופים ומבינים',u:'boards/median.html'},
-  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#median-practice'},
-  {i:'🏁',t:'בחני את עצמך',u:'stat/app.html#median-test'}]},
+  {i:'👀',t:'לוח מונפש: חציון',u:'boards/median.html'},
+  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#median-practice'}]},
  diff:{topic:'סטטיסטיקה',name:'ההבדל בין ממוצע לחציון',steps:[
-  {i:'💰',t:'מהחיים: השכר בישראל',u:'share/competition/salary.html'},
-  {i:'👀',t:'צופים ומבינים',u:'boards/mean.html#s=7&t=0'},
-  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#diff-practice'},
-  {i:'🏁',t:'בחני את עצמך',u:'stat/app.html#diff-test'}]},
- mode:{topic:'סטטיסטיקה',name:'שכיח ושכיחות יחסית',steps:[
-  {i:'🎬',t:'מהחיים: סרטון קצר',u:'videos/out/noa-nevo-mode.html'},
-  {i:'👀',t:'צופים ומבינים',u:'boards/frequency.html'},
-  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#mode-practice'},
-  {i:'🏁',t:'בחני את עצמך',u:'stat/app.html#mode-test'}]},
+  {i:'👀',t:'לוח מונפש: השכר בחנות',u:'boards/table.html?t=mean#mean&q=3'},
+  {i:'👀',t:'לוח מונפש: המשכורת של המנהל',u:'boards/mean.html#s=7&t=0'},
+  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#diff-practice'}]},
+ mode:{topic:'סטטיסטיקה',name:'שכיח',steps:[
+  {i:'👀',t:'לוח מונפש: שכיח ושכיחות',u:'boards/frequency.html'},
+  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#mode-practice'}]},
+ rel:{topic:'סטטיסטיקה',name:'שכיחות יחסית',steps:[
+  {i:'👀',t:'לוח מונפש: 3 שאלות מפתח',u:'boards/table.html?t=rel#rel'},
+  {i:'👀',t:'לוח מונפש: איזה חלק מהכיתה?',u:'boards/frequency.html#s=3&t=0'},
+  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#mode-practice'}]},
  stat:{topic:'סטטיסטיקה',name:'ממוצע, חציון ושכיח יחד',steps:[
-  {i:'💰',t:'מהחיים: השכר בישראל',u:'share/competition/salary.html'},
-  {i:'👀',t:'צופים ומבינים',u:'boards/mean-challenge.html'},
-  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#mix-practice'},
-  {i:'🏁',t:'בחני את עצמך',u:'stat/app.html#mix-test'}]},
+  {i:'👀',t:'לוח מונפש: חמש שאלות מדורגות',u:'boards/mean-challenge.html'},
+  {i:'✍️',t:'מתרגלים 6 שאלות',u:'stat/app.html#mix-practice'}]},
+ part:{topic:'שברים',name:'חלק מכמות',steps:[
+  {i:'👀',t:'לוח מונפש: שלם, חלק, שבר',u:'boards/table.html?t=part#part'}]},
+ pct:{topic:'אחוזים',name:'אחוזים',steps:[
+  {i:'👀',t:'לוח מונפש: שלם, חלק, אחוז',u:'boards/table.html?t=pct#pct'}]},
+ eq:{topic:'אלגברה',name:'משוואות',steps:[
+  {i:'👀',t:'לוח מונפש: 3 משוואות מפתח',u:'boards/table.html?t=eq#eq'}]},
  pyth:{topic:'גאומטריה',name:'משפט פיתגורס',steps:[
   {i:'🚒',t:'צופים בסרט ועונים',u:'pythagoras-film.html'}]},
  para:{topic:'פונקציות',name:'פרבולה: דוכן העוגיות',steps:[
   {i:'🍪',t:'מהחיים: הדוכן ביריד',u:'share/competition/parabola.html'},
   {i:'👀',t:'צופים ומבינים',u:'boards/parabola.html'},
-  {i:'✍️',t:'מתרגלים 6 שאלות',u:'para/app.html#practice'},
-  {i:'🏁',t:'בחני את עצמך',u:'para/app.html#test'}]},
+  {i:'✍️',t:'מתרגלים 6 שאלות',u:'para/app.html#practice'}]},
  sign7:{topic:'מספרים מכוונים',name:'כפל וחילוק של מספרים מכוונים',steps:[
   {i:'👀',t:'לוח 1: חוקי הסימנים',u:'boards/mul-div-1.html'},
   {i:'👀',t:'לוח 2: סדר פעולות',u:'boards/mul-div-2.html'},
   {i:'👀',t:'לוח 3: חושבים ומסבירים',u:'boards/mul-div-3.html'},
-  {i:'✍️',t:'מתרגלים 8 שאלות',u:'sign7/app.html#practice'},
-  {i:'🏁',t:'בחני את עצמך',u:'sign7/app.html#test'}]},
+  {i:'✍️',t:'מתרגלים 8 שאלות',u:'sign7/app.html#practice'}]},
  ratio:{topic:'יחס',name:'שלוש הדלתות של היחס',steps:[
   {i:'🚪',t:'צופים בסרטון',u:'videos/out/yachas_3_doors.html'}]}
 };
@@ -73,8 +77,10 @@ function draw(){var n=get(),S=L.steps,d='';
  if(n>=S.length){h+='<div id="done">🎉</div><div id="now">סיימתם! כל הכבוד</div><button id="again">להתחיל מההתחלה</button>';}
  else{h+=(S.length>1?'<div id="dots">'+d+'</div><div id="now">צעד '+(n+1)+' מתוך '+S.length+'</div>':'')+
   '<a id="go" href="'+S[n].u+'"><span>'+S[n].i+'</span><span>'+S[n].t+'</span></a>';}
+ if(S.length>1){h+='<div id="all">';for(var x=0;x<S.length;x++)h+='<a href="'+S[x].u+'" data-n="'+x+'">'+S[x].i+' '+(x+1)+'. '+S[x].t+'</a>';h+='</div>';}
  app.innerHTML=h+'<footer>ערכה: רוני מודן · שחקים</footer>';
  var g=document.getElementById('go');if(g)g.onclick=function(){set(n+1)};
+ app.querySelectorAll('#all a').forEach(function(e){e.onclick=function(){set(+e.dataset.n+1)}});
  var a=document.getElementById('again');if(a)a.onclick=function(){set(0);draw()};
  document.title=L.name+' · שיעור במתמטיקה';}
 addEventListener('pageshow',draw);draw();
