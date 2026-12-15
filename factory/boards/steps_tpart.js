@@ -1,0 +1,102 @@
+var KEY=["השלם","החלק","השבר","האחוז","שכיחות יחסית","סך הכול","ממוצע","סכום"];
+/* ---- טבלה אחת: שלם, חלק, שבר · מורה על הלוח · ערכה: רוני מודן (15.12.2026) ---- */
+INTENT_COL=false; X_LEFT=false;
+function card(t,cards){ let c=null; cards.forEach(k=>{ if(t>=k[0]) c=k; });
+  el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
+  HC(800,88,"מה עשינו?",{"font-size":29,"font-weight":700,fill:XC});
+  el("line",{x1:690,y1:258,x2:910,y2:258,stroke:"var(--grid)","stroke-width":2});
+  HC(800,296,"למה?",{"font-size":29,"font-weight":700,fill:OK});
+  if(!c) return; (window.__say=window.__say||[]).push(c[1].concat(c[2]).join(". "));
+  let tt=c[0]+.3; [...c[1].map((l,k)=>[l,134+k*40,26,k===0?700:400]),...c[2].map((l,k)=>[l,342+k*40,25,400])].forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+.4); tt+=.45; if(u<=0) return;
+    const rtl=/[א-ת]/.test(l), e=wr(HC(800,y,l,{"font-size":fs,"font-weight":fw}),u,rtl); chalk(e,u,rtl); }); }
+function _p(s,c){ return Array.isArray(s)?s:[[String(s),c||INK]]; }
+function seq(t,cx,yc,items,fs){ fs=fs||34; const W=items.map(it=>{ if(it.f){ const a=M(-3000,0,_p(it.f[0],it.c),fs), b=M(-3000,0,_p(it.f[1],it.cd||it.c),fs);
+      const w=Math.max(a.getBBox().width,b.getBBox().width)+14; a.remove(); b.remove(); return w; }
+    const a=M(-3000,0,_p(it.s,it.c),fs), w=a.getBBox().width; a.remove(); return w; });
+  const gap=fs*0.32, tot=W.reduce((a,b)=>a+b,0)+gap*(W.length-1); let x=cx-tot/2; const P=[], x0=x;
+  items.forEach((it,i)=>{ const xc=x+W[i]/2; P.push(xc); x+=W[i]+gap; if(t<it.at) return; const o=pop(t,it.at);
+    if(it.f){ M(xc,yc-fs*0.2,_p(it.f[0],it.c),fs,{opacity:o}); M(xc,yc+fs*0.92,_p(it.f[1],it.cd||it.c),fs,{opacity:o});
+      el("line",{x1:xc-W[i]/2,y1:yc,x2:xc+W[i]/2,y2:yc,stroke:INK,"stroke-width":3,"stroke-linecap":"round",opacity:o}); }
+    else { const e=M(xc,yc+fs*0.32,_p(it.s,it.c),fs), u=seg(t,it.at,it.at+.5); wr(e,u); chalk(e,u); } });
+  return {P,x0,x1:x0+tot}; }
+
+const CX=[545,345,145];
+function cellV(xc,v,col,o){ if(Array.isArray(v)){ M(xc,192,[[v[0],col]],30,{opacity:o}); el("line",{x1:xc-26,y1:202,x2:xc+26,y2:202,stroke:col,"stroke-width":3,opacity:o}); M(xc,232,[[v[1],col]],30,{opacity:o}); }
+  else M(xc,215,[[v,col]],v.length>5?28:36,{opacity:o}); }
+function tbl(t,cols,V){ cols.forEach((c,i)=>{ const xc=CX[i], o=pop(t,.2);
+   HC(xc,142,c,{"font-size":22,"font-weight":700,fill:MU,opacity:o});
+   const v=V[i], done=v.b!=null&&t>=v.bt;
+   el("rect",{x:xc-92,y:154,width:184,height:88,rx:14,fill:done?"rgba(23,138,76,.08)":"none",stroke:done?OK:(v.a==="?"&&t>=v.at?OPC:"var(--grid)"),"stroke-width":done?4:2.5,"stroke-dasharray":(v.a==="?"&&!done)?"9 6":null,opacity:o});
+   if(t<v.at) return;
+   if(done) cellV(xc,v.b,OK,pop(t,v.bt));
+   else if(v.a==="?") M(xc,215,[["?",OPC]],44,{opacity:.55+.45*Math.cos(t*4)});
+   else cellV(xc,v.a,INK,pop(t,v.at)); }); }
+function ruleB(t,t0,txt,bad){ if(t<t0) return; const o=pop(t,t0), C=bad?OPC:XC; (window.__say=window.__say||[]).push(txt);
+  el("rect",{x:40,y:388,width:600,height:60,rx:16,fill:bad?"rgba(217,59,48,.06)":"#EAF4FF",stroke:C,"stroke-width":3,opacity:o});
+  HC(340,428,txt,{"font-size":25,"font-weight":700,fill:bad?OPC:INK,opacity:o}); }
+function rows(t,R,y0,dy){ y0=y0||282; dy=dy||56; (R||[]).forEach((r,i)=>{ if(t<r.t) return; const it=r.p.map((x,k)=>Object.assign({at:r.t+k*.45},x)); seq(t,340,y0+i*dy,it,r.fs||30); }); }
+function think(t,a,b){ if(t<a||t>=b) return; const o=pop(t,a);
+  el("rect",{x:150,y:262,width:380,height:110,rx:18,fill:"rgba(242,169,0,.10)",stroke:"var(--det)","stroke-width":3,opacity:o});
+  HC(340,304,"⏳ פתרו לבד במחברת",{"font-size":30,"font-weight":700,opacity:o});
+  HC(340,352,"הפתרון מופיע עוד "+Math.max(1,Math.ceil(b-t))+" שניות",{"font-size":24,fill:MU,opacity:o}); }
+const PR=7, PD=8;
+function TS(o){ const D=o.pr?PD:0, sh=x=>x+D;
+  const v=(o.v||[]).map(c=>Object.assign({},c,{bt:c.b!=null?sh(c.bt):null}));
+  const calc=(o.calc||[]).map(r=>Object.assign({},r,{t:sh(r.t)}));
+  const cd=(o.pr?[[1.5,["נסו לבד","במחברת"],["אחר כך","בודקים כאן"]]]:[]).concat((o.card||[]).map(c=>[sh(c[0]),c[1],c[2]]));
+  const last=Math.max(0,...calc.map(r=>r.t+r.p.length*.45),...v.map(c=>c.bt||0),o.rule?sh(o.rule[0]):0);
+  const cap=[[0,o.q.join(" ")]].concat(cd.map(c=>[c[0],c[1].join(" ")+" · "+c[2].join(" ")]));
+  return {g:o.g,nm:o.nm,title:o.title,key:o.key,dur:o.dur||Math.ceil(last+3),cap,note:"",
+  draw(t){ HR(615,72,o.q[0],{"font-size":o.fq||23,"font-weight":700,opacity:pop(t,0)});
+    if(o.q[1]) HR(615,106,o.q[1],{"font-size":23,"font-weight":700,fill:OPC,opacity:pop(t,.6)});
+    if(o.cols) tbl(t,o.cols,v); if(o.pr) think(t,2.4,PD); rows(t,calc,o.y0,o.dy);
+    if(o.rule) ruleB(t,sh(o.rule[0]),o.rule[1],o.rule[2]); card(t,cd); }}; }
+function SUM(o){ return {g:"📋 סיכום",nm:"📋 סיכום: מה חסר?",title:o.title,key:o.key,dur:12,cap:[[0,o.title]],note:"",
+  draw(t){ o.rows.forEach((r,i)=>{ const y=50+i*108, t0=.4+i*2.2, op=pop(t,t0); if(t<t0) return;
+      el("rect",{x:40,y,width:600,height:94,rx:16,fill:"var(--soft)",stroke:"var(--grid)","stroke-width":2,opacity:op});
+      HR(615,y+38,r[0],{"font-size":26,"font-weight":700,fill:r[3]?OPC:XC,opacity:op});
+      HR(615,y+76,r[1],{"font-size":23,"font-weight":700,opacity:pop(t,t0+.4)});
+      seq(t,o.sx||140,y+40,r[2].map(x=>Object.assign({at:t0+.8},x)),o.sf||26); });
+    ruleB(t,7.2,o.check); card(t,o.card||[]); }}; }
+const COLS=["השלם","החלק","השבר"];
+const STEPS = [
+TS({g:"★ מחפשים את השבר",nm:"★ חסר השבר",title:"איזה חלק מהכיתה בא באופניים?",key:"מחפשים את השבר: חלק : שלם",cols:COLS,
+ q:["בכיתה 30 תלמידים. 12 מהם באים באופניים.","איזה חלק מהכיתה בא באופניים?"],
+ v:[{a:"30",at:1.2},{a:"12",at:1.8},{a:"?",at:2.4,b:["2","5"],bt:8.2}],
+ calc:[{t:4,p:[{f:["12","30"]},{s:"="},{f:["12:6","30:6"]},{s:"="},{f:["2","5"],c:OK}]}],
+ rule:[9,"מחפשים את השבר: חלק : שלם"],
+ card:[[1.2,["רושמים בטבלה","מה יש ומה חסר"],["חסר השבר"]],[4,["חלק : שלם","12 מתוך 30"],["השבר אומר","כמה מתוך השלם"]],[6.5,["מצמצמים ב־6"],["שבר מצומצם","קל יותר לקרוא"]]]}),
+TS({g:"★★ מחפשים את החלק",nm:"★★ חסר החלק",title:"כמה בנות בכיתה?",key:"מחפשים את החלק: שבר · שלם",cols:COLS,
+ q:["בכיתה 30 תלמידים. שלוש חמישיות מהם בנות.","כמה בנות בכיתה?"],
+ v:[{a:"30",at:1.2},{a:"?",at:1.8,b:"18",bt:8},{a:["3","5"],at:2.4}],
+ calc:[{t:4,p:[{s:"30 : 5 ="},{s:"6"}]},{t:6.2,p:[{s:"6 · 3 ="},{s:"18",c:OK}]}],
+ rule:[9,"מחפשים את החלק: שבר · שלם"],
+ card:[[1.2,["רושמים בטבלה"],["חסר החלק"]],[4,["30 : 5 = 6"],["6 זו חמישית","אחת מהכיתה"]],[6.2,["6 · 3 = 18"],["רוצים שלוש","חמישיות"]]]}),
+TS({g:"★★★ מחפשים את השלם",nm:"★★★ חסר השלם",title:"כמה תלמידים בכיתה?",key:"מחפשים את השלם: חלק : שבר",cols:COLS,
+ q:["12 תלמידים הם שתי חמישיות מהכיתה.","כמה תלמידים בכיתה?"],
+ v:[{a:"?",at:1.2,b:"30",bt:8},{a:"12",at:1.8},{a:["2","5"],at:2.4}],
+ calc:[{t:4,p:[{s:"12 : 2 ="},{s:"6"}]},{t:6.2,p:[{s:"6 · 5 ="},{s:"30",c:OK}]}],
+ rule:[9,"מחפשים את השלם: חלק : שבר"],
+ card:[[1.2,["רושמים בטבלה"],["חסר השלם"]],[4,["12 : 2 = 6"],["שתי חמישיות הן 12","אז חמישית אחת 6"]],[6.2,["6 · 5 = 30"],["בשלם יש","5 חמישיות"]],[9.5,["בודקים:","30 : 5 · 2 = 12 ✓"],["יצא החלק","שהיה בשאלה"]]]}),
+TS({pr:1,g:"✍ נסו לבד",nm:"✍ נסו לבד 1",title:"ביצייה 24 ביצים",key:"חלק : שלם",cols:COLS,
+ q:["ביצייה 24 ביצים. 6 מהן נשברו.","איזה חלק מהביצים נשבר?"],
+ v:[{a:"24",at:1},{a:"6",at:1.4},{a:"?",at:1.8,b:["1","4"],bt:4}],
+ calc:[{t:1,p:[{f:["6","24"]},{s:"="},{f:["1","4"],c:OK}]}],rule:[4.5,"חסר השבר: חלק : שלם"],
+ card:[[1,["6 מתוך 24"],["מצמצמים ב־6"]]]}),
+TS({pr:1,g:"✍ נסו לבד",nm:"✍ נסו לבד 2",title:"מכל של 20 ליטר",key:"שבר · שלם",cols:COLS,
+ q:["במכל 20 ליטר. מילאו שלושה רבעים ממנו.","כמה ליטר מילאו?"],
+ v:[{a:"20",at:1},{a:"?",at:1.4,b:"15",bt:3.5},{a:["3","4"],at:1.8}],
+ calc:[{t:1,p:[{s:"20 : 4 = 5"}]},{t:2.5,p:[{s:"5 · 3 ="},{s:"15",c:OK}]}],rule:[4.5,"חסר החלק: שבר · שלם"],
+ card:[[1,["20 : 4 = 5"],["רבע אחד"]],[2.5,["5 · 3 = 15"],["שלושה רבעים"]]]}),
+TS({pr:1,g:"✍ נסו לבד",nm:"✍ נסו לבד 3",title:"כמה עמודים בספר?",key:"חלק : שבר",cols:COLS,
+ q:["רוני קראה 40 עמודים, שתי חמישיות מהספר.","כמה עמודים בספר?"],
+ v:[{a:"?",at:1,b:"100",bt:3.5},{a:"40",at:1.4},{a:["2","5"],at:1.8}],
+ calc:[{t:1,p:[{s:"40 : 2 = 20"}]},{t:2.5,p:[{s:"20 · 5 ="},{s:"100",c:OK}]}],rule:[4.5,"חסר השלם: חלק : שבר"],
+ card:[[1,["40 : 2 = 20"],["חמישית אחת"]],[2.5,["20 · 5 = 100"],["כל הספר","5 חמישיות"]]]}),
+SUM({title:"מה חסר בטבלה?",key:"שבר, חלק או שלם",check:"בודקים תמיד: שבר · שלם = חלק",
+ rows:[["חסר השבר?","מחלקים: חלק : שלם",[{f:["12","30"]}]],["חסר החלק?","כופלים: שבר · שלם",[{f:["3","5"]},{s:"· 30"}]],["חסר השלם?","מחלקים: חלק : שבר",[{s:"12 :"},{f:["2","5"]}]]],
+ card:[[1,["מסתכלים","מה חסר בטבלה"],["כל עמודה","היא כלל אחד"]]]}),
+];
+
+function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−]?[0-9a-zA-Z²³√□(][0-9a-zA-Z²³√□?\s+\-−·:=(),✓%/.]*[0-9a-zA-Z²³□?)✓%]/g,m=>/[+\-−·:=]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
+STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); });
