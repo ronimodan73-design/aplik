@@ -10,7 +10,7 @@ function circ(t,t0,es,px,py){ es=[].concat(es).filter(Boolean); if(!es.length||t
   const cx=(x1+x2)/2, cy=(y1+y2)/2, rx=(x2-x1)/2+(px==null?14:px), ry=(y2-y1)/2+(py==null?9:py); loop(t,t0,cx,cy,rx,ry); return {cx,cy,b:cy+ry}; }catch(_){ return null; } }
 function ARW(t,t0,x,y1,y2,C){ if(t<t0) return; const v=E(t,t0,t0+.45), ye=y1+(y2-y1)*v; el("line",{x1:x,y1:y1,x2:x,y2:ye,stroke:C,"stroke-width":3.2,"stroke-linecap":"round"});
   if(v>=1) el("path",{d:`M${x-7},${ye-9} L${x},${ye} L${x+7},${ye-9}`,fill:"none",stroke:C,"stroke-width":3.2,"stroke-linecap":"round","stroke-linejoin":"round"}); }
-function GW(t,R,cx){ (R||[]).forEach(r=>{ if(t<r.t) return; if(r.lab) LINE(t,r.t,615,r.y,r.lab,{r:1,c:r.lc||MU,fs:r.lf||23}); if(r.why) LINE(t,r.t+.3,615,r.y+25,r.why,{r:1,c:MU,fs:18});
+function GW(t,R,cx){ (R||[]).forEach(r=>{ if(t<r.t) return; if(r.lab) LINE(t,r.t,615,r.y,r.lab,{r:1,c:r.lc||MU,fs:r.lf||23}); if(r.why) LINE(t,r.t+.3,615,r.y+27,r.why,{r:1,c:MU,fs:21});
   seq(t,r.cx||cx||250,r.y-9,r.p.map((x,k)=>Object.assign({at:r.t+.6+k*.45},x)),r.fs||29); }); }
 function lastGW(R){ return Math.max(0,...R.map(r=>r.t+.6+r.p.length*.45)); }
 
