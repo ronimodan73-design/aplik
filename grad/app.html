@@ -67,7 +67,7 @@ function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function n(v){return v<0?'−'+(-v):String(v);}            /* מספר */
 function f(v){return v<0?'(−'+(-v)+')':'(+'+v+')';}      /* מספר מכוון בסוגריים */
-function m(s){return '<bdi>'+s+'</bdi>';}
+function m(s){return '<bdi dir="ltr">'+s+'</bdi>';}
 function tx(k){return k===1?'x':k+'x';}                    /* מקדם x */
 /* כל שלב: שם, שאלה, תשובה נכונה, מסיחים [טקסט, מיומנות, רמז], ולמה */
 var SK7={order:['סדר פעולות','קודם כפל וחילוק, אחר כך חיבור וחיסור','../boards/g7-graded-writing.html#s=0&t=0'],
