@@ -55,7 +55,7 @@ function xLeft(lines){ const k=lines.findIndex(l=>!l.div && l.R && _hasV(l.R) &&
 function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-weight":700,direction:"ltr","text-anchor":anchor,opacity:op});
   for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); fillT(sp,s); } return t; }
 function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
-function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
+function chalk(e,u,rtl){ if(u<=0||u>=1) return; if(typeof NO_PEN!=="undefined"&&NO_PEN) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
   const g=el("g",{transform:`translate(${x} ${y}) rotate(32)`}); el("path",{d:"M-3,-7 L3,-7 L1.5,0 L-1.5,0 Z",fill:"#1F2A44"},g);
   el("rect",{x:-7,y:-50,width:14,height:44,rx:4,fill:"#2F6FD6"},g); el("rect",{x:-7,y:-60,width:14,height:12,rx:4,fill:"#1F2A44"},g); el("rect",{x:-7,y:-30,width:14,height:4,fill:"#fff",opacity:.6},g); }
 function solve(t,lines,o){ XSH=0; if(X_LEFT) lines=xLeft(lines); if(XL_PROBE) return; const _sv=[FS,DY,Y1]; if(o){ FS=o.fs||FS; DY=o.dy||DY; Y1=o.y0||Y1; } if(XSH) DY=Math.round(DY*0.86); try{ solve0(t,lines); } finally { FS=_sv[0]; DY=_sv[1]; Y1=_sv[2]; } }
