@@ -24,8 +24,8 @@ function seq(t,cx,yc,items,fs){ fs=fs||34; const W=items.map(it=>{ const a=M(-30
   items.forEach((it,i)=>{ const xc=x+W[i]/2; x+=W[i]+gap; if(t<it.at) return; const e=M(xc,yc+fs*0.32,_p(it.s,it.c),fs), u=seg(t,it.at,it.at+.5); wr(e,u); chalk(e,u); }); }
 function rows(t,R,y0,dy,cx){ y0=y0||200; dy=dy||56; (R||[]).forEach((r,i)=>{ if(t<r.t) return; const it=r.p.map((x,k)=>Object.assign({at:r.t+k*.45},x)); seq(t,r.x||cx||340,r.y||(y0+i*dy),it,r.fs||30); }); }
 function ruleB(t,t0,txt,bad){ if(t<t0) return; const o=pop(t,t0), C=bad?OPC:XC; (window.__say=window.__say||[]).push(txt);
-  el("rect",{x:40,y:388,width:600,height:60,rx:16,fill:bad?"rgba(217,59,48,.06)":"#EAF4FF",stroke:C,"stroke-width":3,opacity:o});
-  HC(340,428,txt,{"font-size":txt.length>40?22:25,"font-weight":700,fill:bad?OPC:INK,opacity:o}); }
+  el("rect",{x:40,y:(typeof RULE_Y!=="undefined"?RULE_Y:388),width:600,height:60,rx:16,fill:bad?"rgba(217,59,48,.06)":"#EAF4FF",stroke:C,"stroke-width":3,opacity:o});
+  HC(340,(typeof RULE_Y!=="undefined"?RULE_Y:388)+40,txt,{"font-size":txt.length>40?22:25,"font-weight":700,fill:bad?OPC:INK,opacity:o}); }
 /* צעד פתרון: השאלה למעלה, שורות חישוב, מוקש וכרטיס */
 function TS(o){ const last=Math.max(0,...(o.calc||[]).map(r=>r.t+r.p.length*.45),o.rule?o.rule[0]:0,o.end||0);
   const cap=[[0,o.q[0]]].concat((o.card||[]).map(c=>[c[0],c[1].join(o.capSep||" ")+(o.capSep?". ":" · ")+c[2].join(" ")]));
