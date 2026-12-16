@@ -169,8 +169,8 @@ function nextType(){ var ks=Object.keys(TYPES),w=ks.map(function(k){var s=1;TYPE
 var lastErr={};
 function newEx(){ var t=nextType(); st.ex=G===7?gen7(t):gen8(t); st.si=0; st.stepOk=0; st.first=true; draw(); say(); }
 var app=document.getElementById('app'),VOICE=false;
-function top(){ var exN=Math.min(st.inRound+1,ROUND); return '<div id="top"><button id="vo" aria-label="הקראה">🔊</button><div id="prog"><div class="t">סבב '+(st.round+1)+' · תרגיל '+exN+' מתוך '+ROUND+'</div><div id="bar"><i style="width:'+st.pts+'%"></i></div></div><div id="sc">'+st.pts+'/100</div></div>'; }
-function draw(){ var e=st.ex,h=top(); st.lock=false; save();
+function topBar(){ var exN=Math.min(st.inRound+1,ROUND); return '<div id="top"><button id="vo" aria-label="הקראה">🔊</button><div id="prog"><div class="t">סבב '+(st.round+1)+' · תרגיל '+exN+' מתוך '+ROUND+'</div><div id="bar"><i style="width:'+st.pts+'%"></i></div></div><div id="sc">'+st.pts+'/100</div></div>'; }
+function draw(){ var e=st.ex,h=topBar(); st.lock=false; save();
  h+='<div class="card" id="ex"><div class="lab">'+(G===7?'חשבו בכתיבה מדורגת:':'פתרו בכתיבה מדורגת:')+'</div><div class="q">'+m(e.q)+'</div><div id="kw"><small>זוכרים:</small>'+e.kw+'</div>';
  h+='<div id="lines">';
  for(var i=0;i<e.steps.length;i++){ var s=e.steps[i]; if(i>st.si) break; var cur=i===st.si&&!st.fin;
@@ -201,7 +201,7 @@ function whyH(w){ return w.split(' , ').map(function(p){ return /[א-ת]/.test(p
 function hebOnly(w){ return /[א-ת]/.test(w)?w.replace(/[^א-ת\s,.׳״־]/g,' ').replace(/\s+/g,' '):''; }
 function nextStep(){ st.si++; st.first=true; if(st.si>=st.ex.steps.length){ st.fin=true; st.exPts=Math.round(20*st.stepOk/st.ex.steps.length); st.pts+=st.exPts; draw(); speak(st.exPts===20?'כל הכבוד! כל השלבים נכונים':'סיימנו את התרגיל'); return; } draw(); say(); }
 function afterEx(){ st.fin=false; st.done++; st.inRound++; if(st.inRound>=ROUND) return result(); newEx(); }
-function result(){ var p=st.pts,h=top(),ks=Object.keys(SK).filter(function(k){return st.err[k];});
+function result(){ var p=st.pts,h=topBar(),ks=Object.keys(SK).filter(function(k){return st.err[k];});
  h+='<div class="card" id="res">';
  if(p>=100){ h+='<h1>🎉 קיבלתם 100!</h1><div class="s">100</div><p>כל השלבים נכונים. אתם יודעים לפתור בכתיבה מדורגת.</p><a class="big" id="fin" href="#">סיימתי ✓ חזרה לשיעור</a>'; }
  else{ h+='<h1>התוצאה בסבב</h1><div class="s">'+p+'</div>';
