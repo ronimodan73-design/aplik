@@ -11,6 +11,7 @@ function BOX(t,t0,txt){ if(t<t0) return; el("rect",{x:40,y:46,width:600,height:4
   wline(t,t0,HC(340,77,txt,{"font-size":26,"font-weight":700}),true); }
 /* מה עשינו? / למה? – שורה בלי עברית נכתבת כמתמטיקה, משמאל לימין */
 function card(t,cards){ let c=null; cards.forEach(k=>{ if(t>=k[0]) c=k; });
+  if(typeof NO_CARD!=="undefined"&&NO_CARD){ if(c) (window.__say=window.__say||[]).push(typeof SHORT_SAY!=="undefined"&&SHORT_SAY ? [c[1][0],c[2][0]].filter(x=>x&&HEB(x)).join(". ") : c[1].concat(c[2]).join(". ")); return; }
   el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
   HC(800,88,"מה עשינו?",{"font-size":29,"font-weight":700,fill:XC});
   el("line",{x1:690,y1:258,x2:910,y2:258,stroke:"var(--grid)","stroke-width":2});

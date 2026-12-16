@@ -47,8 +47,13 @@ if CLEAR_FONT:
       +"#svg text{font-family:'RoniClear','Assistant',Arial,sans-serif!important;letter-spacing:.01em}#svg text .kw{font-weight:800!important}#svg{border:6px solid #D5DBE3!important;border-radius:14px!important;box-shadow:none!important;background:#FDFEFF!important}#voice{font:inherit;font-size:15px;border:1px solid var(--grid);border-radius:10px;background:#fff;padding:6px 12px;cursor:pointer}#voice.on{background:#E7F6EC;border-color:#178A4C}"
 HAND_MATH={'g7grad'}  # רוני 16.12.2026: "כאילו כתב יד". המתמטיקה בכתב יד (Caveat), העברית נשארת בדפוס ברור
 if MODE in HAND_MATH: FONTCSS+=("@font-face{font-family:'RoniHand';font-weight:100 900;size-adjust:122%%;src:url(data:font/woff2;base64,%s) format('woff2')}"%_f('caveat-latin-700-normal.woff2'))+"#svg text.hm{font-family:'RoniHand','RoniClear','Assistant',Arial,sans-serif!important}"
+STILL={'g7grad'}  # רוני 16.12.2026: "עובר למטה ולמעלה... זז עפרון... מאבד קשב". שום דבר לא קופץ: בלי החלקה בין צעדים, בלי גלילת עמוד, בלי כפתור מהבהב, כותרת בגובה קבוע
 HAND_HEB={'g7grad'}  # רוני 16.12.2026: "גם בכתב יד". גם העברית בלוח בכתב יד ברור (Playpen Sans Hebrew, גופן חינמי OFL שנבנה לקריאות לילדים)
 if MODE in HAND_HEB: FONTCSS+=''.join("@font-face{font-family:'RoniHeb';font-weight:100 900;size-adjust:102%%;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}"%(_f('playpen-sans-hebrew-%s-600-normal.woff2'%sc),ur) for (sc,ur) in (('hebrew','U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F'),('latin','U+0000-00FF,U+2013-2014,U+2212')))+"#svg text:not(.hm){font-family:'RoniHeb','RoniClear','Assistant',Arial,sans-serif!important;letter-spacing:0}"
+if MODE in STILL:
+    _a='btns[cur].scrollIntoView({block:"nearest",inline:"nearest"});'; assert _a in s
+    s=s.replace(_a,'(function(b){var p=b&&b.parentNode;if(p&&p.scrollWidth>p.clientWidth)p.scrollLeft=b.offsetLeft-(p.clientWidth-b.offsetWidth)/2;})(btns[cur]); /* בלי לגלול את העמוד */',1)
+    FONTCSS+=".stage.swap .shead,.stage.swap .narr,.stage.swap svg#svg{animation:none!important}#pbar .nx.pulse{animation:none!important}html{scroll-behavior:auto!important;overflow-anchor:none}@media (max-width:760px) and (orientation:portrait){#title{min-height:2.7em}}"
 if MODE in AUTO_PLAY_EARLY: s=s.replace('const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;','const reduce = false; /* רוני 16.12.2026: בטלפון עם "הפחתת תנועה" הלוח עמד. כאן התנועה היא השיעור */',1)
 s=s.replace('</style>',FONTCSS+'</style>',1)
 s=s.replace(':not(#prev):not(#next):not(#fs)',':not(#prev):not(#next):not(#fs):not(#voice):not(#ava)')
