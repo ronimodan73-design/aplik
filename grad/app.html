@@ -160,7 +160,7 @@ function pushDiv(e,K,mm,s){ var ok='x = '+s, bad=[];
 /* ---------- מנוע ---------- */
 var st={done:0,round:0,inRound:0,pts:0,err:{},prev:{},allErr:{},ex:null,si:0,first:true,stepOk:0};
 var SKEY='grad_'+G;
-function save(){try{sessionStorage.setItem(SKEY,JSON.stringify({done:st.done,round:st.round,inRound:st.inRound,pts:st.pts,err:st.err,prev:st.prev}));}catch(e){}}
+function save(){try{sessionStorage.setItem(SKEY,JSON.stringify({done:st.done,round:st.round,inRound:st.inRound,pts:st.pts,err:st.err,prev:st.prev,ex:st.ex,si:st.si,stepOk:st.stepOk,fin:!!st.fin,exPts:st.exPts||0}));}catch(e){}}
 function load(){try{var o=JSON.parse(sessionStorage.getItem(SKEY)||'null');if(o){for(var k in o)st[k]=o[k];return true;}}catch(e){}return false;}
 var TYPES=G===7?{A:['order','mul','add'],B:['order','mul','add'],C:['order','mul','add']}:{A:['collect','transfer','divide'],B:['brackets','transfer','divide'],C:['minus','collect','brackets']};
 function nextType(){ var ks=Object.keys(TYPES),w=ks.map(function(k){var s=1;TYPES[k].forEach(function(x){s+=2*((st.err[x]||0)+(st.prev[x]||0));});return s;}),tot=w.reduce(function(a,b){return a+b},0),r=Math.random()*tot;
@@ -218,5 +218,5 @@ function stopSay(){ try{speechSynthesis.cancel();}catch(e){} }
 function say(){ var s=st.ex&&st.ex.steps[st.si]; if(!s) return; speak(s.nm.replace(/[^א-ת\s:]/g,' ')+'. '+s.ask.replace(/x = −?\d+/,'').replace(/[^א-ת\s.?]/g,' ')); }
 if(window.speechSynthesis) speechSynthesis.onvoiceschanged=function(){};
 document.title=(G===7?'כיתה ז׳':'כיתה ח׳')+' · בחנו את עצמכם · כתיבה מדורגת';
-if(load()&&st.inRound>=ROUND) result(); else newEx();
+if(load()&&st.inRound>=ROUND) result(); else if(st.ex&&st.ex.steps&&st.si<=st.ex.steps.length){ st.first=true; draw(); } else newEx();
 </script></body></html>
