@@ -431,8 +431,8 @@ function seq(t,cx,yc,items,fs){ fs=fs||34; const W=items.map(it=>{ const a=M(-30
   items.forEach((it,i)=>{ const xc=x+W[i]/2; x+=W[i]+gap; if(t<it.at) return; const e=M(xc,yc+fs*0.32,_p(it.s,it.c),fs), u=seg(t,it.at,it.at+.5); wr(e,u); chalk(e,u); }); }
 function rows(t,R,y0,dy,cx){ y0=y0||200; dy=dy||56; (R||[]).forEach((r,i)=>{ if(t<r.t) return; const it=r.p.map((x,k)=>Object.assign({at:r.t+k*.45},x)); seq(t,r.x||cx||340,r.y||(y0+i*dy),it,r.fs||30); }); }
 function ruleB(t,t0,txt,bad){ if(t<t0) return; const o=pop(t,t0), C=bad?OPC:XC; (window.__say=window.__say||[]).push(txt);
-  el("rect",{x:40,y:388,width:600,height:60,rx:16,fill:bad?"rgba(217,59,48,.06)":"#EAF4FF",stroke:C,"stroke-width":3,opacity:o});
-  HC(340,428,txt,{"font-size":txt.length>40?22:25,"font-weight":700,fill:bad?OPC:INK,opacity:o}); }
+  el("rect",{x:40,y:(typeof RULE_Y!=="undefined"?RULE_Y:388),width:600,height:60,rx:16,fill:bad?"rgba(217,59,48,.06)":"#EAF4FF",stroke:C,"stroke-width":3,opacity:o});
+  HC(340,(typeof RULE_Y!=="undefined"?RULE_Y:388)+40,txt,{"font-size":txt.length>40?22:25,"font-weight":700,fill:bad?OPC:INK,opacity:o}); }
 /* צעד פתרון: השאלה למעלה, שורות חישוב, מוקש וכרטיס */
 function TS(o){ const last=Math.max(0,...(o.calc||[]).map(r=>r.t+r.p.length*.45),o.rule?o.rule[0]:0,o.end||0);
   const cap=[[0,o.q[0]]].concat((o.card||[]).map(c=>[c[0],c[1].join(o.capSep||" ")+(o.capSep?". ":" · ")+c[2].join(" ")]));
@@ -491,7 +491,7 @@ function G7FIN(){ STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); 
 var KEY=["כתיבה מדורגת","שלב 1","שלב 2","כפל וחילוק","חיבור","חיסור","מה הטעות","סדר פעולות החשבון"];
 /* ---- כיתה ז׳ · כתיבה מדורגת: סדר פעולות עם מספרים מכוונים · מתנגן לבד · לפי חוברת החזרה משימה 5 · ערכה: רוני מודן (16.12.2026) ---- */
 /* שורת כתיבה מדורגת: שם השלב מימין, השורה במרכז, משמאל לימין */
-var SHORT_SAY=true; var NO_CARD=true, NO_PEN=true, PVB="0 44 656 470"; /* רוני 16.12.2026: "למטה ולמעלה באותו הזמן" מאבד קשב. רק דבר אחד זז בכל רגע: בלי כרטיס למטה, בלי עיפרון, ההסבר ליד השורה אחרי שהיא נכתבה */ /* רוני 16.12.2026: מעט מילים בקול */
+var SHORT_SAY=true; var NO_CARD=true, NO_PEN=true, RULE_Y=440, PVB="0 44 656 470"; /* רוני 16.12.2026: "למטה ולמעלה באותו הזמן" מאבד קשב. רק דבר אחד זז בכל רגע: בלי כרטיס למטה, בלי עיפרון, ההסבר ליד השורה אחרי שהיא נכתבה */ /* רוני 16.12.2026: מעט מילים בקול */
 /* הקפה בעיגול אדום, כמו מורה שמקיפה בגיר (רוני 16.12.2026: "להקיף את שאלות המוקש") */
 function loop(t,t0,cx,cy,rx,ry){ if(t<t0) return; const u=E(t,t0,t0+.8), N=56, T=1.1, n=Math.max(2,Math.round(N*T*u)), pts=[];
   for(let i=0;i<=n;i++){ const a=-2.4+i/N*2*Math.PI, w=1+.045*Math.sin(i/N*9.4+.7)+.05*(i/(N*T)); pts.push((cx+rx*w*Math.cos(a)).toFixed(1)+","+(cy+ry*w*Math.sin(a)).toFixed(1)); }
@@ -557,19 +557,19 @@ const S2=TS({g:"★★ חיסור וכפל",nm:"★★ שאלה 2: חיסור ו
    const w=TROW(t,2.1,C,240,[{s:"(+7)",a:0},{s:"−",a:1},{s:"(−12)",c:XC,a:2}],fs)||[]; SIDE(t,2.1,240,"שלב 1: כפל","כי כפל לפני חיסור",XC);
    const o=circ(t,5,[w[1],w[2]],0,6); if(o) ARW(t,5.7,o.cx,o.b+2,298,OPC);
    TROW(t,6.1,C,330,[{s:"7",a:0},{s:"+ 12",c:OPC,a:1,b:2}],fs); SIDE(t,6.8,330,"שלב 2: חיבור","מינוס ומינוס: פלוס",OK);
-   PUT(t,7.4,C[2].r+fs*1.3,330,"= 19",OK,fs); },end:9.6,
+   TROW(t,7.6,C,400,[{s:"19",c:OK,a:0,b:2}],fs); },end:9.6,
  rule:[11.4,"מוקש: לחסר קודם. הכפל תמיד לפני החיסור",1],
  card:[[1.5,["שלב 1: הכפל","(−3) · (+4) = −12"],["כפל לפני חיסור","סימנים שונים: שלילי"]],[5,["כתיבה מקוצרת","מינוס ומינוס: פלוס"],["לחסר מספר שלילי","זה כמו להוסיף"]],[8.2,["שלב 2: חיבור","7 + 12 = 19"],["שני חיוביים:","מחברים"]],[11.4,["בדקנו את הסדר"],["החיסור","נשאר לסוף"]]]});
 const S3=TS({g:"★★★ מה הטעות?",nm:"★★★ שאלה 3: מה הטעות של דני?",title:"שאלה 3 ★★★: מה הטעות של דני?",key:"= (+8) − (+10) = −2",
  q:["בודקים שורה אחרי שורה:"],
- ex(t){ LINE(t,.4,615,128,"דני פתר כך:",{r:1,c:MU,fs:23}); const d=ML(t,.9,300,128,[["(+8) − (−2) · (−5) = 10 · (−5) = −50",OPC]],25);
+ ex(t){ LINE(t,.4,615,128,"דני פתר כך:",{r:1,c:MU,fs:23}); const d=ML(t,.9,285,128,[["(+8) − (−2) · (−5) = 10 · (−5) = −50",OPC]],21);
    circ(t,3.4,d,5,8);
    LINE(t,4.4,615,185,"הטעות: דני חיסר לפני שכפל",{r:1,c:OPC,fs:25});
    const fs=28, P=[["(+8)",INK],["−",INK],["(−2) · (−5)",XC]], C=COLS(255,P,fs);
    LINE(t,6.6,615,240,"פותרים נכון:",{r:1,c:OK,fs:23}); P.forEach((q,k)=>PUT(t,6.6+k*.3,C[k].m,240,q[0],q[1],fs));
    BR(t,7.4,C[2].l,C[2].r,250,XC,296);
    TROW(t,8,C,330,[{s:"(+8)",a:0},{s:"−",a:1},{s:"(+10)",c:XC,a:2}],fs); SIDE(t,8,330,"שלב 1: כפל","כי כפל לפני חיסור",XC);
-   PUT(t,11,C[2].r+fs*1.5,330,"= −2",OK,fs); },end:13.2,
+   TROW(t,11,C,400,[{s:"−2",c:OK,a:0,b:2}],fs); SIDE(t,11,400,"שלב 2: חיסור","כי 10 גדול מ־8",OK); },end:13.6,
  rule:[15.4,"בודקים את הסדר: קודם כפל, אחר כך חיסור"],
  card:[[.9,["קראנו את","הפתרון של דני"],["בודקים","שורה אחרי שורה"]],[4.4,["מצאנו את הטעות","דני חיסר קודם"],["אבל כפל","לפני חיסור"]],[7.4,["שלב 1: כפל","(−2) · (−5) = +10"],["אותו סימן:","חיובי"]],[11,["שלב 2: חיסור","8 − 10 = −2"],["10 גדול מ־8,","לכן התשובה שלילית"]]]});
 
