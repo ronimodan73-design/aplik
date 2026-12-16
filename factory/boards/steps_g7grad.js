@@ -1,7 +1,7 @@
 var KEY=["כתיבה מדורגת","שלב 1","שלב 2","כפל וחילוק","חיבור","חיסור","מה הטעות","סדר פעולות החשבון"];
 /* ---- כיתה ז׳ · כתיבה מדורגת: סדר פעולות עם מספרים מכוונים · מתנגן לבד · לפי חוברת החזרה משימה 5 · ערכה: רוני מודן (16.12.2026) ---- */
 /* שורת כתיבה מדורגת: שם השלב מימין, השורה במרכז, משמאל לימין */
-var SHORT_SAY=true; var NO_CARD=true, NO_PEN=true, PVB="12 44 644 470"; /* רוני 16.12.2026: "למטה ולמעלה באותו הזמן" מאבד קשב. רק דבר אחד זז בכל רגע: בלי כרטיס למטה, בלי עיפרון, ההסבר ליד השורה אחרי שהיא נכתבה */ /* רוני 16.12.2026: מעט מילים בקול */
+var SHORT_SAY=true; var NO_CARD=true, NO_PEN=true, PVB="0 44 656 470"; /* רוני 16.12.2026: "למטה ולמעלה באותו הזמן" מאבד קשב. רק דבר אחד זז בכל רגע: בלי כרטיס למטה, בלי עיפרון, ההסבר ליד השורה אחרי שהיא נכתבה */ /* רוני 16.12.2026: מעט מילים בקול */
 /* הקפה בעיגול אדום, כמו מורה שמקיפה בגיר (רוני 16.12.2026: "להקיף את שאלות המוקש") */
 function loop(t,t0,cx,cy,rx,ry){ if(t<t0) return; const u=E(t,t0,t0+.8), N=56, T=1.1, n=Math.max(2,Math.round(N*T*u)), pts=[];
   for(let i=0;i<=n;i++){ const a=-2.4+i/N*2*Math.PI, w=1+.045*Math.sin(i/N*9.4+.7)+.05*(i/(N*T)); pts.push((cx+rx*w*Math.cos(a)).toFixed(1)+","+(cy+ry*w*Math.sin(a)).toFixed(1)); }
@@ -13,13 +13,13 @@ function ARW(t,t0,x,y1,y2,C){ if(t<t0) return; const v=E(t,t0,t0+.45), ye=y1+(y2
 function GW(t,R,cx){ (R||[]).forEach(r=>{ if(t<r.t) return; if(r.lab) LINE(t,r.t,615,r.y,r.lab,{r:1,c:r.lc||MU,fs:r.lf||23}); if(r.why) LINE(t,r.t+.3,615,r.y+27,r.why,{r:1,c:MU,fs:21});
   seq(t,r.cx||cx||250,r.y-9,r.p.map((x,k)=>Object.assign({at:r.t+.6+k*.45},x)),r.fs||29); }); }
 /* מימין לשורה: מה עשינו, ומתחת למה (רוני 16.12.2026) */
-function SIDE(t,t0,y,lab,why,lc){ t0+=1.3; LINE(t,t0,615,y,lab,{r:1,c:lc||MU,fs:23}); if(why) LINE(t,t0+.3,615,y+27,why,{r:1,c:MU,fs:21}); }
+function SIDE(t,t0,y,lab,why,lc){ t0+=1.3; LINE(t,t0,630,y,lab,{r:1,c:lc||MU,fs:22}); if(why) LINE(t,t0+.3,630,y+27,why,{r:1,c:MU,fs:20}); }
 function lastGW(R){ return Math.max(0,...R.map(r=>r.t+.6+r.p.length*.45)); }
 
 /* ---- תרגילים קשים בכתיבה "מלמעלה למטה" כמו בספר: סוגר זוהר מתחת לכל חישוב וחץ למטה לתוצאה (רוני 16.12.2026) ---- */
 function _w(s,c,fs){ const a=M(-3000,0,_p(s,c),fs), w=a.getBBox().width; a.remove(); return w; }
 /* עמודות לפי שורת התרגיל: כל חלק מקבל מקום, ושורות אחר כך נכתבות מתחת לאותו מקום */
-function COLS(cx,parts,fs){ const W=parts.map(p=>_w(p[0],p[1],fs)), gap=fs*.36, tot=W.reduce((a,b)=>a+b,0)+gap*(W.length-1); let x=cx-tot/2;
+function COLS(cx,parts,fs){ cx-=24; /* מקום להסבר בכתב יד מימין */ const W=parts.map(p=>_w(p[0],p[1],fs)), gap=fs*.36, tot=W.reduce((a,b)=>a+b,0)+gap*(W.length-1); let x=cx-tot/2;
   return W.map(w=>{ const c={l:x,r:x+w,m:x+w/2}; x+=w+gap; return c; }); }
 function GLOW(){ if(document.getElementById("glw")) return; const f=el("filter",{id:"glw",x:"-30%",y:"-60%",width:"160%",height:"220%"},defs);
   el("feGaussianBlur",{stdDeviation:3.2,result:"b"},f); const m=el("feMerge",{},f); el("feMergeNode",{in:"b"},m); el("feMergeNode",{in:"b"},m); el("feMergeNode",{in:"SourceGraphic"},m); }
