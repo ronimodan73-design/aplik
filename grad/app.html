@@ -22,7 +22,7 @@ bdi,.m{direction:ltr;unicode-bidi:isolate;font-family:Assistant,Arial,sans-serif
 .card{background:#fff;border-radius:20px;border:2px solid #D3DBE6;padding:14px 14px 16px;margin-top:8px}
 #ex{text-align:center}
 #ex .lab{font-size:19px;font-weight:800;color:#5B6B82}
-#ex .q{font-size:clamp(21px,7.2vw,30px);margin:6px 0 10px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+#ex .q{font-size:clamp(21px,7.2vw,30px);margin:6px 0 10px;line-height:1.3;white-space:normal;overflow-wrap:normal}
 #kw{display:inline-block;font-size:20px;font-weight:900;background:rgba(242,169,0,.22);border:2.5px solid #C9A227;border-radius:12px;padding:4px 12px}
 #kw small{font-weight:700;color:#5B6B82;font-size:16px;margin-left:6px}
 #lines{margin-top:10px}
@@ -76,6 +76,7 @@ var SK7={order:['סדר פעולות','קודם כפל וחילוק, אחר כך
  mul:['סימן בכפל ובחילוק','אותו סימן: חיובי · סימנים שונים: שלילי','../boards/g7-graded-writing.html#s=1&t=0'],
  add:['חיבור וחיסור מספרים מכוונים','סימנים שונים: מחסרים, והסימן של המספר הרחוק יותר מ־0','../boards/g7-graded-writing.html#s=1&t=0'],
  minus:['מינוס לפני מספר שלילי','מינוס לפני מספר שלילי הופך לפלוס','../boards/g7-graded-writing.html#s=4&t=0'],
+ plus:['פלוס לפני מספר שלילי','פלוס לפני מספר שלילי הופך למינוס','../boards/g7-graded-writing.html#s=0&t=0'],
  chain:['כפל וחילוק ברצף','עושים לפי הסדר, משמאל לימין','../boards/g7-graded-writing.html#s=5&t=0']};
 var SK8={collect:['כינוס איברים דומים','x עם x, מספר עם מספר','../boards/h8-graded-equation.html#s=0&t=0'],
  transfer:['העברת אגפים','אותה פעולה בשני האגפים: מה שעובר אגף מחליף סימן','../boards/h8-graded-equation.html#s=1&t=0'],
@@ -88,7 +89,7 @@ var H={order:'קודם כפל וחילוק. רק אחר כך חיבור וחיס
  add:'בדקו את הסימן: בסימנים שונים מחסרים, ולוקחים את הסימן של המספר הרחוק יותר מ־0.',
  collect:'מחברים x רק עם x, ומספר רק עם מספר.',transfer:'מה שעובר לאגף השני מחליף סימן.',divide:'כאן צריך לחלק במספר שליד x.',
  brackets:'הכופל נכנס לכל איבר בסוגריים, גם למספר.',minus:'מינוס לפני הסוגריים: מינוס כפול מינוס הוא פלוס.',check:'מציבים את x בכל מקום ומחשבים את כל האגף.'};
-if(G===7){ H.minus='מינוס לפני מספר שלילי הופך לפלוס. ופלוס לפני מספר שלילי הופך למינוס.'; H.chain='כפל וחילוק ברצף עושים משמאל לימין. הכפל לא קודם לחילוק.'; }
+if(G===7){ H.minus='מינוס לפני מספר שלילי הופך לפלוס.'; H.plus='פלוס לפני מספר שלילי הופך למינוס.'; H.chain='כפל וחילוק ברצף עושים משמאל לימין. הכפל לא קודם לחילוק.'; }
 function opts(ok,bad){var o=[[ok,null]],seen={};seen[ok]=1;bad.forEach(function(b){if(o.length<3&&!seen[b[0]]){seen[b[0]]=1;o.push(b);}});
  var mt=/^(.*?)(−?)(\d+)$/.exec(ok),k=1,sk=bad.length?bad[0][1]:'check';
  while(o.length<3&&mt&&k<6){[k,-k].forEach(function(d){var v=(mt[2]?-1:1)*(+mt[3])+d,t=mt[1]+n(v);if(o.length<3&&!seen[t]){seen[t]=1;o.push([t,sk]);}});k++;}
@@ -143,7 +144,7 @@ function gen7h(type){
   e.steps.push({nm:'שלב 1: כפל',ask:'איזו שורה נכונה?',ok:l1,bad:[['= '+n(-p)+' + '+fp(q)+' + '+fp(g),'mul'],['= '+n(p)+' + '+(-q)+' + '+fp(g),'mul']],
    why:n(a)+' · '+fp(b)+' = '+n(p)+' , '+c+' · '+fp(d)+' = '+n(q),line:l1,hl:'= '+K(n(p))+' + '+K(fp(q))+' + '+fp(g)});
   l2='= '+n(p)+' − '+(-q)+' − '+(-g);
-  e.steps.push({nm:'כתיבה מקוצרת',ask:'איזו שורה נכונה?',ok:l2,bad:[['= '+n(p)+' + '+(-q)+' + '+(-g),'minus'],['= '+n(p)+' − '+(-q)+' + '+(-g),'minus']],
+  e.steps.push({nm:'כתיבה מקוצרת',ask:'איזו שורה נכונה?',ok:l2,bad:[['= '+n(p)+' + '+(-q)+' + '+(-g),'plus'],['= '+n(p)+' − '+(-q)+' + '+(-g),'plus']],
    why:'פלוס לפני מספר שלילי הופך למינוס , + '+fp(q)+' = − '+(-q)+' , + '+fp(g)+' = − '+(-g),line:l2,hl:'= '+n(p)+' '+K('−')+' '+(-q)+' '+K('−')+' '+(-g)});
   e.steps.push({nm:'שלב 2: חיבור וחיסור',ask:'מה התוצאה?',ok:'= '+n(r),bad:uniqW(r,[p-q-g,-r,p+q-g,-p+q+g],'add'),why:n(p)+' − '+(-q)+' − '+(-g)+' = '+n(r),line:'= '+n(r)});
   e.ans=r; return e; }
@@ -154,7 +155,7 @@ function gen7h(type){
   l1='= '+fp(q)+' · '+fp(c)+' − '+d;
   e.steps.push({nm:'משמאל לימין: חילוק',ask:'איזו שורה נכונה?',ok:l1,bad:[['= '+n(a)+' : '+fp(b*c)+' − '+d,'chain'],['= '+fp(-q)+' · '+fp(c)+' − '+d,'mul']],
    why:n(a)+' : '+b+' = '+n(q),line:l1,hl:'= '+K(fp(q))+' · '+fp(c)+' − '+d});
-  var bw=[['= '+n(-v)+' − '+d,'mul']]; if(q+c!==v&&q+c!==-v) bw.push(['= '+n(q+c)+' − '+d,'mul']); if(a%(b*c)===0&&a/(b*c)!==v) bw.push(['= '+n(a/(b*c))+' − '+d,'chain']);
+  var bw=[['= '+n(-v)+' − '+d,'mul']]; if(a%(b*c)===0&&a/(b*c)!==v&&a/(b*c)!==-v) bw.push(['= '+n(a/(b*c))+' − '+d,'chain']);
   l2='= '+n(v)+' − '+d;
   e.steps.push({nm:'עכשיו הכפל',ask:'איזו שורה נכונה?',ok:l2,bad:bw,why:fp(q)+' · '+fp(c)+' = '+n(v),line:l2,hl:'= '+K(n(v))+' − '+d});
   e.steps.push({nm:'שלב 2: חיסור',ask:'מה התוצאה?',ok:'= '+n(r),bad:uniqW(r,[v+d,-r,-v-d],'add'),why:n(v)+' − '+d+' = '+n(r),line:'= '+n(r)});
@@ -165,7 +166,7 @@ function gen7h(type){
  e.steps.push({nm:'מה קודם?',ask:'מה עושים קודם?',txt:1,ok:'הכפל',bad:[['החיבור','order'],['לא משנה, אפשר בכל סדר','order']],why:'זה סדר פעולות החשבון: הכפל לפני החיבור.',line:'כפל'});
  l1='= '+n(p)+' + '+c;
  e.steps.push({nm:'שלב 1: כפל',ask:'איזו שורה נכונה?',ok:l1,bad:[['= '+(-p)+' + '+c,'mul'],['= −'+a+' · '+(b+c),'order']],why:'המינוס שייך למספר הראשון , −'+a+' · '+b+' = '+n(p),line:l1,hl:'= '+K(n(p))+' + '+c});
- e.steps.push({nm:'שלב 2: חיבור',ask:'מה התוצאה?',ok:'= '+n(r),bad:uniqW(r,[p-c,-r,-p+c],'add'),why:n(p)+' + '+c+' = '+n(r)+' , סימנים שונים: מחסרים, והסימן של '+(-p),line:'= '+n(r)});
+ e.steps.push({nm:'שלב 2: חיבור',ask:'מה התוצאה?',ok:'= '+n(r),bad:uniqW(r,[p-c,-r,-p+c],'add'),why:n(p)+' + '+c+' = '+n(r)+' , סימנים שונים: מחסרים, והסימן של '+n(p),line:'= '+n(r)});
  e.ans=r; return e; }
 /* ---------- כיתה ח׳ ---------- */
 function pm(v){return v>0?' + '+v:(v<0?' − '+(-v):'');}
@@ -218,7 +219,7 @@ var st={done:0,round:0,inRound:0,pts:0,err:{},prev:{},allErr:{},ex:null,si:0,fir
 var SKEY='grad_'+G;
 function save(){try{sessionStorage.setItem(SKEY,JSON.stringify({done:st.done,round:st.round,inRound:st.inRound,pts:st.pts,err:st.err,prev:st.prev,ex:st.ex,si:st.si,stepOk:st.stepOk,fin:!!st.fin,exPts:st.exPts||0}));}catch(e){}}
 function load(){try{var o=JSON.parse(sessionStorage.getItem(SKEY)||'null');if(o){for(var k in o)st[k]=o[k];return true;}}catch(e){}return false;}
-var TYPES=G===7?{A:['order','mul','add'],B:['order','mul','add'],C:['order','mul','add'],D:['order','mul','minus','add'],E:['mul','minus','add'],F:['chain','mul','add'],G:['order','mul','add']}:{A:['collect','transfer','divide'],B:['brackets','transfer','divide'],C:['minus','collect','brackets']};
+var TYPES=G===7?{A:['order','mul','add'],B:['order','mul','add'],C:['order','mul','add'],D:['order','mul','minus','add'],E:['mul','plus','add'],F:['chain','mul','add'],G:['order','mul','add']}:{A:['collect','transfer','divide'],B:['brackets','transfer','divide'],C:['minus','collect','brackets']};
 function nextType(){ var ks=Object.keys(TYPES),w=ks.map(function(k){var s='DEFG'.indexOf(k)>=0?2:1;TYPES[k].forEach(function(x){s+=2*((st.err[x]||0)+(st.prev[x]||0));});return s;}),tot=w.reduce(function(a,b){return a+b},0),r=Math.random()*tot;
  var F1=G===7?['B','D','F','E','G']:ks; if(st.round===0&&st.inRound<F1.length) return F1[st.inRound];
  for(var i=0;i<ks.length;i++){r-=w[i];if(r<=0)return ks[i];} return ks[0]; }
@@ -227,7 +228,7 @@ function newEx(){ var t=nextType(); st.ex=G===7?gen7(t):gen8(t); st.si=0; st.ste
 var app=document.getElementById('app'),VOICE=false;
 function topBar(){ var exN=Math.min(st.inRound+1,ROUND); return '<div id="top"><button id="vo" aria-label="הקראה">🔊</button><div id="prog"><div class="t">סבב '+(st.round+1)+' · תרגיל '+exN+' מתוך '+ROUND+'</div><div id="bar"><i style="width:'+st.pts+'%"></i></div></div><div id="sc">'+st.pts+'/100</div></div>'; }
 function draw(){ var e=st.ex,h=topBar(); st.lock=false; save();
- h+='<div class="card" id="ex"><div class="lab">'+(G===7?'חשבו בכתיבה מדורגת:':'פתרו בכתיבה מדורגת:')+(e.hard?'<span class="lv">★★★ קשה</span>':'')+'</div><div class="q">'+m(e.q)+'</div><div id="kw"><small>זוכרים:</small>'+e.kw+'</div>';
+ h+='<div class="card" id="ex"><div class="lab">'+(G===7?'חשבו בכתיבה מדורגת:':'פתרו בכתיבה מדורגת:')+(e.hard?'<span class="lv">★★★ קשה</span>':'')+'</div><div class="q">'+m(e.qh||e.q)+'</div><div id="kw"><small>זוכרים:</small>'+e.kw+'</div>';
  h+='<div id="lines">';
  for(var i=0;i<e.steps.length;i++){ var s=e.steps[i]; if(i>st.si) break; var cur=i===st.si&&!st.fin;
   var heb=s.txt||/[א-ת]/.test(s.line);

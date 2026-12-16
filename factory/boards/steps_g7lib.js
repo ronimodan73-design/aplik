@@ -27,7 +27,7 @@ function ruleB(t,t0,txt,bad){ if(t<t0) return; const o=pop(t,t0), C=bad?OPC:XC; 
   HC(340,428,txt,{"font-size":txt.length>40?22:25,"font-weight":700,fill:bad?OPC:INK,opacity:o}); }
 /* צעד פתרון: השאלה למעלה, שורות חישוב, מוקש וכרטיס */
 function TS(o){ const last=Math.max(0,...(o.calc||[]).map(r=>r.t+r.p.length*.45),o.rule?o.rule[0]:0,o.end||0);
-  const cap=[[0,o.q[0]]].concat((o.card||[]).map(c=>[c[0],c[1].join(" ")+" · "+c[2].join(" ")]));
+  const cap=[[0,o.q[0]]].concat((o.card||[]).map(c=>[c[0],c[1].join(o.capSep||" ")+(o.capSep?". ":" · ")+c[2].join(" ")]));
   return {g:o.g,nm:o.nm,title:o.title,key:o.key,dur:o.dur||Math.ceil(last+3.5),cap,note:"",
   draw(t){ HR(615,72,o.q[0],{"font-size":23,"font-weight":700,opacity:pop(t,0)});
     if(o.qm) M(o.qx||340,120,[[o.qm,XC]],30,{opacity:pop(t,.4)});
