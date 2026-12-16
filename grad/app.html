@@ -201,14 +201,14 @@ function whyH(w){ return w.split(' , ').map(function(p){ return /[א-ת]/.test(p
 function hebOnly(w){ return /[א-ת]/.test(w)?w.replace(/[^א-ת\s,.׳״־]/g,' ').replace(/\s+/g,' '):''; }
 function nextStep(){ st.si++; st.first=true; if(st.si>=st.ex.steps.length){ st.fin=true; st.exPts=Math.round(20*st.stepOk/st.ex.steps.length); st.pts+=st.exPts; draw(); speak(st.exPts===20?'כל הכבוד! כל השלבים נכונים':'סיימנו את התרגיל'); return; } draw(); say(); }
 function afterEx(){ st.fin=false; st.done++; st.inRound++; if(st.inRound>=ROUND) return result(); newEx(); }
-function result(){ var p=st.pts,h=topBar(),ks=Object.keys(SK).filter(function(k){return st.err[k];});
+function result(){ var p=st.pts,h=topBar(),ks=Object.keys(SK).filter(function(k){return st.err[k];}).sort(function(x,y){return st.err[y]-st.err[x];}).slice(0,3);
  h+='<div class="card" id="res">';
  if(p>=100){ h+='<h1>🎉 קיבלתם 100!</h1><div class="s">100</div><p>כל השלבים נכונים. אתם יודעים לפתור בכתיבה מדורגת.</p><a class="big" id="fin" href="#">סיימתי ✓ חזרה לשיעור</a>'; }
  else{ h+='<h1>התוצאה בסבב</h1><div class="s">'+p+'</div>';
   if(ks.length){ h+='<p>כדאי לחזק:</p>'; ks.forEach(function(k){ h+='<div class="row"><b>✗</b><span>'+SK[k][0]+'<br><small style="color:#5B6B82">'+SK[k][1]+'</small></span><a href="'+SK[k][2]+'">צפו בהסבר ⬅</a></div>'; }); }
   if(st.done>=MAX){ h+='<p>עשיתם '+MAX+' תרגילים. כל הכבוד על ההתמדה! צפו שוב בהסבר, והראו את המסך הזה למורה.</p><a class="big" id="fin" href="#">סיימתי ✓ חזרה לשיעור</a>'; }
   else h+='<p>'+(ks.length?'בסבב הבא יש תרגילים חדשים. שימו לב במיוחד למה שכתוב כאן.':'בסבב הבא יש תרגילים חדשים.')+' ממשיכים עד 100.</p><button class="big" id="again">סבב חדש: עוד '+ROUND+' תרגילים ⬅</button>'; }
- h+='</div><footer>ערכה: רוני מודן · שחקים</footer>'; app.innerHTML=h; bind(); scrollTo(0,0);
+ h+='</div><footer>ערכה: רוני מודן · שחקים</footer>'; app.innerHTML=h; bind(); try{scrollTo(0,0);}catch(e){}
  save(); var ag=document.getElementById('again'); if(ag) ag.onclick=function(){ ag.onclick=null; st.round++; st.inRound=0; st.pts=0; st.prev=st.err; st.err={}; newEx(); };
  var fn=document.getElementById('fin'); if(fn) fn.onclick=function(ev){ ev.preventDefault(); try{sessionStorage.removeItem(SKEY);}catch(e){} if(/go\.html/.test(document.referrer)) history.back(); else location.href='../go.html?t=grad'+G; };
  speak(p>=100?'קיבלתם מאה! כל הכבוד':'התוצאה '+p+'. '+(ks.length?'כדאי לחזק: '+ks.map(function(k){return SK[k][0];}).join(', '):'')); }
