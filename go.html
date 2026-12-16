@@ -24,7 +24,7 @@ h1{font-size:40px;font-weight:900;line-height:1.15}
 #again{font:700 16px Assistant,Arial,sans-serif;color:#5B6B82;background:none;border:0;text-decoration:underline;margin-top:8px}
 footer{font-size:13px;color:#8A97AB}
 @media (prefers-reduced-motion:reduce){#go{animation:none}}
-</style></head><body><div id="app"></div>
+#back{display:block;margin:16px auto 0;font-size:18px;color:#5B6478;text-align:center;text-decoration:underline}</style></head><body><div id="app"></div>
 <script>
 var T={
  mean:{topic:'סטטיסטיקה',name:'ממוצע',steps:[
@@ -82,11 +82,12 @@ function draw(){var n=get(),S=L.steps,d='';
  var h='<div id="topic">'+L.topic+'</div><h1>'+L.name+'</h1>';
  if(n>=S.length){h+='<div id="done">🎉</div><div id="now">סיימתם! כל הכבוד</div><button id="again">להתחיל מההתחלה</button>';}
  else{h+=(S.length>1?'<div id="dots">'+d+'</div><div id="now">צעד '+(n+1)+' מתוך '+S.length+'</div>':'')+
-  '<a id="go" href="'+S[n].u+'"><span>'+S[n].i+'</span><span>'+S[n].t+'</span></a>';}
+  '<a id="go" href="'+S[n].u+'"><span>'+S[n].i+'</span><span>'+S[n].t+'</span></a>'+(L.path&&n>0?'<a id="back" href="'+S[n-1].u+'">↩ שוב: '+S[n-1].t+'</a>':'');}
  if(S.length>1&&!L.path){h+='<div id="all">';for(var x=0;x<S.length;x++)h+='<a href="'+S[x].u+'" data-n="'+x+'">'+S[x].i+' '+(x+1)+'. '+S[x].t+'</a>';h+='</div>';}
  app.innerHTML=h+'<footer>ערכה: רוני מודן · שחקים</footer>';
  var g=document.getElementById('go');if(g)g.onclick=function(){set(n+1)};
  app.querySelectorAll('#all a').forEach(function(e){e.onclick=function(){set(+e.dataset.n+1)}});
+ var bk=document.getElementById('back');if(bk)bk.onclick=function(){set(n)};
  var a=document.getElementById('again');if(a)a.onclick=function(){set(0);draw()};
  document.title=L.name+' · שיעור במתמטיקה';}
 addEventListener('pageshow',draw);draw();
