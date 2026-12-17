@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14233a">
+<title>מה מפריע ל־x? משוואות צעד אחר צעד – ערכה: רוני מודן</title>
+<style>
+/*FONTS*/
+:root{--ink:#14233a;--mu:#5b6b80;--bg:#f3f6fa;--card:#fff;--op:#e0482a;--op2:#fde4dc;--ok:#13894a;--ok2:#ddf3e6;--x:#1f6fd1;--x2:#e2eefc;--line:#d6dee8;--fac:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"R",Arial,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.m{direction:ltr;unicode-bidi:isolate;font-weight:800;white-space:nowrap}
+header{padding:10px 14px 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:17px}
+.stars{color:#f0a500;font-size:18px;letter-spacing:2px}
+h1{font-size:20px;margin:2px 14px 6px;line-height:1.3}
+.ritual{display:flex;gap:6px;margin:0 10px 6px}
+.ritual div{flex:1;border:2px solid var(--line);border-radius:14px;padding:6px 4px;text-align:center;font-size:15px;font-weight:700;background:#fff;color:var(--mu);transition:all .3s}
+.ritual div b{display:block;font-size:20px}
+.ritual div.on{border-color:var(--op);background:var(--op2);color:var(--ink);transform:scale(1.05)}
+.opp{margin:0 10px 8px;display:flex;gap:6px;justify-content:center;align-items:center;font-size:16px;color:var(--mu);font-weight:700}
+.opp .m{font-size:20px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:2px 12px}
+main{flex:1;display:flex;flex-direction:column;padding:0 10px;min-height:0}
+main.scroll{overflow-y:auto}
+.board{background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 6px 10px;position:relative;flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
+.rows{display:flex;flex-direction:column;align-items:center;gap:2px}
+.row{display:grid;grid-template-columns:1fr auto 1.35fr;direction:ltr;align-items:center;width:100%;font-size:calc(var(--fs,34px));font-weight:800;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.row.show{opacity:1;transform:none}
+.row .L{text-align:right;padding-right:8px;white-space:nowrap}
+.row .R{text-align:left;padding-left:8px;white-space:nowrap}
+.row .eq{text-align:center}
+.term{display:inline-block;position:relative;padding:0 3px;margin:0 1px;border-radius:999px;transition:box-shadow .4s,background .4s}
+.term.ring{box-shadow:0 0 0 4px var(--op);background:var(--op2)}
+.co.ring{box-shadow:0 0 0 4px var(--op);background:var(--op2);border-radius:999px;padding:0 3px}
+.term .tag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:22px;opacity:0;transition:opacity .4s}
+.term .tag.on{opacity:1}
+.va{color:var(--x)}
+.intent{display:inline-block;margin-left:8px;padding-left:8px;border-left:4px solid var(--op);color:var(--op);font-size:.78em;opacity:0;transition:opacity .5s}
+.intent.on{opacity:1}
+.under{display:grid;grid-template-columns:1fr auto 1.35fr;direction:ltr;width:100%;font-size:calc(var(--fs,34px)*.72);white-space:nowrap;font-weight:800;color:var(--op);opacity:0;transition:opacity .5s;margin-top:-4px}
+.under.on{opacity:1}
+.under .L{text-align:right;padding-right:16px}.under .R{text-align:left;padding-left:16px}
+.under .eq{visibility:hidden}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 2px}
+.fr .n{padding:0 4px}.fr .d{border-top:4px solid var(--ink);padding:0 4px;color:var(--op)}
+.cut{position:relative;display:inline-block}
+.cut::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;background:var(--op);transform:rotate(-30deg) scaleX(0);transition:transform .5s}
+.cut.on::after{transform:rotate(-30deg) scaleX(1)}
+.row.ans .R,.row.ans .L{color:var(--ok)}
+.row.chk{font-size:calc(var(--fs,34px)*.7);color:var(--ok)}
+.row.chk .L{padding-right:6px}
+.okbadge{display:inline-block;background:var(--ok);color:#fff;border-radius:999px;width:34px;height:34px;line-height:34px;text-align:center;font-size:22px;margin-left:6px}
+.card{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.card div{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px 10px;min-height:128px;transition:border-color .3s}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--mu)}
+.card p{margin:0;font-size:19px;font-weight:700;line-height:1.35}
+.card .what{border-color:var(--x)}.card .why{border-color:var(--op)}
+.card p .m{font-size:22px}
+.flash{animation:fl .5s}
+@keyframes fl{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+.turn{margin-top:12px;text-align:center;display:none}
+.turn.on{display:block}
+.turn .q{font-size:20px;font-weight:700;margin-bottom:6px}
+.turn .q .m{font-size:30px;display:inline-block;margin-top:4px}
+.btn{font:inherit;font-weight:800;font-size:19px;border:0;border-radius:16px;padding:12px 18px;cursor:pointer;background:var(--ink);color:#fff}
+.btn.lite{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.show{background:var(--op)}
+nav{background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(6px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;margin-top:8px}
+nav .btn{padding:10px 12px;font-size:18px}
+nav .grow{flex:1}
+nav .pg{color:var(--mu);font-weight:700;font-size:16px;min-width:40px;text-align:center}
+.credit{text-align:center;color:var(--mu);font-size:12px;padding:0 0 4px;background:#fff}
+.intro p{font-size:21px;line-height:1.55;margin:6px 4px}
+.intro .big{font-size:24px;font-weight:800}
+.intro .box{background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.intro .box.op{border-color:var(--op)}
+.intro ol{margin:4px 0;padding-right:26px;font-size:22px;font-weight:700;line-height:1.6}
+.coat{display:flex;gap:10px;justify-content:center;font-size:20px;font-weight:700;text-align:center;margin:8px 0}
+.coat div{background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 10px;flex:1}
+.coat .e{font-size:40px;display:block}
+.steps{display:flex;flex-direction:column;gap:8px}
+.steps a{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink);text-decoration:none;font-size:19px;font-weight:700;cursor:pointer}
+.steps a .m{margin-right:auto;font-size:20px}
+#printcard{display:none}
+@media (min-width:700px){main,header,h1,.ritual,.opp{max-width:680px;margin-left:auto;margin-right:auto;width:100%}.row{font-size:44px}.card p{font-size:24px}}
+@media print{body>*{display:none!important}#printcard{display:block!important;padding:10mm;font-size:16pt}
+ #printcard h2{font-size:22pt;margin:0 0 8mm}#printcard .pc{border:2px solid #000;border-radius:6mm;padding:6mm;margin-bottom:6mm}
+ #printcard ol{font-size:18pt;line-height:1.7}#printcard .m{font-size:18pt}}
+</style>
+</head>
+<body>
+<header><span class="chip" id="chip">מה מפריע ל־x?</span><span class="stars" id="stars"></span></header>
+<h1 id="title"></h1>
+<div class="ritual" id="ritual"><div data-n="1"><b>①</b>מה מפריע ל־x?</div><div data-n="2"><b>②</b>מה ההפך?</div><div data-n="3"><b>③</b>בשני הצדדים</div></div>
+<div class="opp" id="opp">ההפך: <span class="m">+ ↔ −</span><span class="m">× ↔ :</span></div>
+<main id="main"></main>
+<nav>
+ <button class="btn lite" id="prev" aria-label="הקודם">→</button>
+ <button class="btn lite" id="replay" aria-label="שוב מההתחלה">↻</button>
+ <button class="btn lite" id="speed" aria-label="מהירות">🐢</button>
+ <button class="btn lite" id="snd" aria-label="הקראה">🔇</button>
+ <span class="pg" id="pg"></span>
+ <button class="btn grow" id="next">הבא ←</button>
+</nav>
+<div class="credit">ערכה: רוני מודן · שחקים</div>
+
+<div id="printcard">
+ <h2>כרטיס עזר: מה מפריע ל־x?</h2>
+ <div class="pc"><ol><li>מה מפריע ל־x? (מקיפים בעיגול, יחד עם הסימן)</li><li>מה ההפך? <span class="m">+ ↔ −</span> &nbsp; <span class="m">× ↔ :</span></li><li>עושים את ההפך בשני הצדדים.</li></ol></div>
+ <div class="pc">🧥 קודם מורידים את המעיל: המספר הרחוק מ־x (פלוס או מינוס).<br>👕 בסוף מורידים את החולצה: המספר הצמוד ל־x (כפל, ולכן מחלקים).</div>
+ <div class="pc">x משני הצדדים? מעבירים את ה־x הקטן.<br>יש סוגריים? קודם פותחים: המספר שבחוץ כופל כל איבר בפנים.</div>
+ <div class="pc">✓ בסוף בודקים: מציבים את התשובה במקום x. יוצא אותו מספר בשני הצדדים? הפתרון נכון.</div>
+ <div>ערכה: רוני מודן · שחקים</div>
+</div>
+
+<script>
+/* ---------- תוכן: 5 מדרגות. כל מדרגה: דוגמה פתורה + תרגיל "תורך" עם "הראה לי" ---------- */
+/* צד של משוואה = רשימת איברים. איבר: "3x" / "+ 5" / "− 2x". "fr:a/b" = שבר. "(": סוגריים כתובים כמחרוזת אחת */
+const LV=[
+{st:"★",nm:"מדרגה 1 מתוך 5",title:"דבר אחד מפריע ל־x: פלוס או מינוס",
+ ex:{start:[["x","+ 5"],["12"]],steps:[
+  {k:"add",cs:"L",ci:1,t:"+5",o:"−5",res:[["x"],["7"]],calc:"[[12 − 5 = 7]]",gone:"[[+5]] ו־[[−5]] מתבטלים: [[5 − 5 = 0]]"}],
+  check:["7 + 5 = 12"],val:"7"},
+ pr:{start:[["x","− 4"],["9"]],steps:[
+  {k:"add",cs:"L",ci:1,t:"−4",o:"+4",res:[["x"],["13"]],calc:"[[9 + 4 = 13]]",gone:"[[−4]] ו־[[+4]] מתבטלים: [[−4 + 4 = 0]]"}],
+  check:["13 − 4 = 9"],val:"13"}},
+{st:"★",nm:"מדרגה 2 מתוך 5",title:"מספר צמוד ל־x: זה כפל, אז מחלקים",
+ ex:{start:[["3x"],["12"]],steps:[
+  {k:"div",cs:"L",ci:0,t:"3",o:":3",d:"3",num:[["3x"],["12"]],res:[["x"],["4"]],calc:"[[12 : 3 = 4]]"}],
+  check:["3 · 4 = 12"],val:"4"},
+ pr:{start:[["5x"],["35"]],steps:[
+  {k:"div",cs:"L",ci:0,t:"5",o:":5",d:"5",num:[["5x"],["35"]],res:[["x"],["7"]],calc:"[[35 : 5 = 7]]"}],
+  check:["5 · 7 = 35"],val:"7"}},
+{st:"★★",nm:"מדרגה 3 מתוך 5",title:"שני דברים מפריעים: קודם המעיל 🧥",
+ ex:{start:[["3x","+ 5"],["17"]],coat:{ci:1,shirt:0},steps:[
+  {k:"add",cs:"L",ci:1,t:"+5",o:"−5",res:[["3x"],["12"]],calc:"[[17 − 5 = 12]]",gone:"[[+5]] ו־[[−5]] מתבטלים",coat:1},
+  {k:"div",cs:"L",ci:0,t:"3",o:":3",d:"3",num:[["3x"],["12"]],res:[["x"],["4"]],calc:"[[12 : 3 = 4]]"}],
+  check:["3 · 4 + 5 = 17"],val:"4"},
+ pr:{start:[["2x","− 3"],["11"]],coat:{ci:1,shirt:0},steps:[
+  {k:"add",cs:"L",ci:1,t:"−3",o:"+3",res:[["2x"],["14"]],calc:"[[11 + 3 = 14]]",gone:"[[−3]] ו־[[+3]] מתבטלים",coat:1},
+  {k:"div",cs:"L",ci:0,t:"2",o:":2",d:"2",num:[["2x"],["14"]],res:[["x"],["7"]],calc:"[[14 : 2 = 7]]"}],
+  check:["2 · 7 − 3 = 11"],val:"7"}},
+{st:"★★",nm:"מדרגה 4 מתוך 5",title:"x בשני הצדדים: מעבירים את הקטן",
+ ex:{start:[["5x","+ 2"],["2x","+ 14"]],steps:[
+  {k:"movex",cs:"R",ci:0,t:"2x",o:"−2x",res:[["3x","+ 2"],["14"]],calc:"[[5x − 2x = 3x]]",gone:"[[2x − 2x = 0]], אז בצד ימין נשאר רק [[14]]"},
+  {k:"add",cs:"L",ci:1,t:"+2",o:"−2",res:[["3x"],["12"]],calc:"[[14 − 2 = 12]]",gone:"[[+2]] ו־[[−2]] מתבטלים",coat:1},
+  {k:"div",cs:"L",ci:0,t:"3",o:":3",d:"3",num:[["3x"],["12"]],res:[["x"],["4"]],calc:"[[12 : 3 = 4]]"}],
+  check:["5 · 4 + 2 = 22","2 · 4 + 14 = 22"],val:"4"},
+ pr:{start:[["4x","+ 1"],["x","+ 10"]],steps:[
+  {k:"movex",cs:"R",ci:0,t:"x",o:"−x",res:[["3x","+ 1"],["10"]],calc:"[[4x − x = 3x]]",gone:"[[x − x = 0]], אז בצד ימין נשאר רק [[10]]"},
+  {k:"add",cs:"L",ci:1,t:"+1",o:"−1",res:[["3x"],["9"]],calc:"[[10 − 1 = 9]]",gone:"[[+1]] ו־[[−1]] מתבטלים",coat:1},
+  {k:"div",cs:"L",ci:0,t:"3",o:":3",d:"3",num:[["3x"],["9"]],res:[["x"],["3"]],calc:"[[9 : 3 = 3]]"}],
+  check:["4 · 3 + 1 = 13","3 + 10 = 13"],val:"3"}},
+{st:"★★★",nm:"מדרגה 5 מתוך 5",title:"יש סוגריים: קודם פותחים",
+ ex:{start:[["2(x + 3)"],["14"]],steps:[
+  {k:"open",cs:"L",ci:0,t:"2",o:"פותחים",res:[["2x","+ 6"],["14"]],mul:"[[2 · x = 2x]] וגם [[2 · 3 = 6]]"},
+  {k:"add",cs:"L",ci:1,t:"+6",o:"−6",res:[["2x"],["8"]],calc:"[[14 − 6 = 8]]",gone:"[[+6]] ו־[[−6]] מתבטלים",coat:1},
+  {k:"div",cs:"L",ci:0,t:"2",o:":2",d:"2",num:[["2x"],["8"]],res:[["x"],["4"]],calc:"[[8 : 2 = 4]]"}],
+  check:["2 · (4 + 3) = 14"],val:"4"},
+ pr:{start:[["3(x − 2)"],["12"]],steps:[
+  {k:"open",cs:"L",ci:0,t:"3",o:"פותחים",res:[["3x","− 6"],["12"]],mul:"[[3 · x = 3x]] וגם [[3 · (−2) = −6]]"},
+  {k:"add",cs:"L",ci:1,t:"−6",o:"+6",res:[["3x"],["18"]],calc:"[[12 + 6 = 18]]",gone:"[[−6]] ו־[[+6]] מתבטלים",coat:1},
+  {k:"div",cs:"L",ci:0,t:"3",o:":3",d:"3",num:[["3x"],["18"]],res:[["x"],["6"]],calc:"[[18 : 3 = 6]]"}],
+  check:["3 · (6 − 2) = 12"],val:"6"}}
+];
+
+/* ---------- כלים ---------- */
+const $=s=>document.querySelector(s);
+const M=s=>s.replace(/\[\[(.+?)\]\]/g,'<span class="m">$1</span>');
+const plain=s=>s.replace(/\[\[(.+?)\]\]/g,'$1').replace(/<[^>]+>/g,'');
+let SP=1.25, SND=false, RUN=0, page=0;
+function termHTML(t){
+  if(/^\d*\(/.test(t)){ const m=t.match(/^(\d+)(\(.*\))$/); return `<span class="term"><span class="co">${m[1]}</span>${m[2].replace(/x/g,'<span class="va">x</span>')}</span>`; }
+  const m=t.match(/^([+−]\s)?(\d*)(x?)$/);
+  if(!m) return `<span class="term">${t}</span>`;
+  const sg=m[1]||"", n=m[2], v=m[3];
+  if(v) return `<span class="term">${sg}<span class="co">${n}</span><span class="va">x</span><span class="tag"></span></span>`;
+  return `<span class="term">${sg}${n}<span class="tag"></span></span>`;
+}
+function side(a){ return a.map(termHTML).join(" "); }
+function rowEl(L,R,cls){ const d=document.createElement("div"); d.className="row "+(cls||"");
+  d.innerHTML=`<div class="L">${L}</div><div class="eq">=</div><div class="R">${R}<span class="intent"></span></div>`; return d; }
+function underEl(o){ const d=document.createElement("div"); d.className="under"; d.innerHTML=`<div class="L">${o}</div><div class="eq">=</div><div class="R">${o}</div>`; return d; }
+function frac(n,d,cut){ return `<span class="fr"><span class="n">${n}</span><span class="d">${cut?'<span class="cut">'+d+'</span>':d}</span></span>`; }
+function fit(){ const r=$("#rows"); if(!r) return; let fs=Math.min(40,Math.max(26,innerWidth/11)); r.style.setProperty("--fs",fs+"px");
+  const over=()=>[...r.children].some(c=>c.scrollWidth>c.clientWidth+1);
+  while(fs>18 && over()){ fs-=2; r.style.setProperty("--fs",fs+"px"); } }
+function add(el){ $("#rows").appendChild(el); fit(); const b=$("#board"); requestAnimationFrame(()=>{ b.scrollTop=b.scrollHeight; }); }
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function say(t){ if(!SND||!window.speechSynthesis) return Promise.resolve();
+  const mm=x=>x.replace(/−/g,' מינוס ').replace(/\+/g,' פלוס ').replace(/·/g,' כפול ').replace(/:/g,' חלקי ').replace(/=/g,' שווה ').replace(/x/g,' איקס ').replace(/\(/g,' סוגריים ').replace(/\)/g,' ');
+  const txt=t.replace(/\[\[(.+?)\]\]/g,(_,m)=>mm(m)).replace(/[:🧥👕✓!]/g,' ').replace(/ל־ איקס/g,'לאיקס').replace(/ה־ איקס/g,'האיקס').replace(/־/g,' ').replace(/x/g,' איקס ');
+  return new Promise(res=>{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt);
+    u.lang="he-IL"; u.rate=SP>1.1?.85:1; const v=speechSynthesis.getVoices().find(v=>/^he/i.test(v.lang)); if(v) u.voice=v; u.onend=res; u.onerror=res; speechSynthesis.speak(u); }); }
+async function beat(id,ms,txt){ fit(); await Promise.all([wait(ms*SP),say(txt||"")]); if(id!==RUN) throw 0; }
+function ritual(n){ document.querySelectorAll("#ritual div").forEach(d=>d.classList.toggle("on",+d.dataset.n===n)); }
+function card(what,why){ const c=$("#card"); if(!c) return; c.innerHTML=`<div class="what flash"><h3>מה עשינו?</h3><p>${M(what)}</p></div><div class="why flash"><h3>למה?</h3><p>${M(why)}</p></div>`; return what+". "+why; }
+
+/* ---------- נגן פתרון ---------- */
+async function play(sol,id){
+  const rows=$("#rows"); rows.innerHTML=""; ritual(0);
+  let cur=rowEl(side(sol.start[0]),side(sol.start[1])); add(cur); await wait(50); cur.classList.add("show");
+  let t=card("כתבנו את המשוואה","המטרה: x לבד בצד אחד, וכל המספרים בצד השני"); await beat(id,2600,t);
+  if(sol.coat){ const ts=cur.querySelectorAll(".L .term"); const a=ts[sol.coat.ci].querySelector(".tag"), b=ts[sol.coat.shirt].querySelector(".tag");
+    a.textContent="🧥"; b.textContent="👕"; a.classList.add("on"); b.classList.add("on");
+    t=card("יש 2 דברים שמפריעים ל־x: מספר רחוק 🧥 ומספר צמוד 👕","כמו בגדים: קודם מורידים את המעיל 🧥, ורק אחר כך את החולצה 👕"); await beat(id,4200,t); }
+  for(const s of sol.steps){
+    const ts=cur.querySelectorAll("."+s.cs+" .term"), term=ts[s.ci];
+    /* ① מה מפריע */
+    ritual(1);
+    const ringT = (s.k==="div"||s.k==="open") ? term.querySelector(".co") : term; ringT.classList.add("ring");
+    if(s.k==="open") t=card(`מה מפריע ל־x? הסוגריים. המספר [[${s.t}]] כופל את מה שבפנים`,"אי אפשר לחבר x עם מספר. לכן קודם פותחים את הסוגריים");
+    else if(s.k==="movex") t=card(`מה מפריע? יש x גם בצד ימין. סימנו את ה־x הקטן: [[${s.t}]]`,"x צריך להיות רק בצד אחד. מעבירים את הקטן, כדי לא לקבל מינוס");
+    else if(s.k==="div") t=card(`מה מפריע ל־x? המספר הצמוד [[${s.t}]] 👕`,`[[${s.t}x]] פירושו [[${s.t} · x]]. זה כפל`);
+    else t=card(`מה מפריע ל־x? [[${s.t}]]${s.coat?" (המעיל 🧥)":""}`,`רוצים ש־x יישאר לבד. מקיפים את המספר יחד עם הסימן שלו`);
+    await beat(id,3600,t);
+    /* ② מה ההפך */
+    ritual(2);
+    const it=cur.querySelector(".intent"); it.innerHTML= s.k==="open" ? "פותחים" : `<span class="m">${s.o}</span>`; it.classList.add("on"); fit();
+    if(s.k==="open") t=card(`הפעולה: פותחים סוגריים. [[${s.t}]] כופל כל איבר בפנים`,`חוק הפילוג: הכופל נכנס לכל איבר`);
+    else if(s.k==="div") t=card(`ההפך מכפל הוא חילוק: [[${s.t}]] ← [[${s.o}]]`,`חילוק מבטל כפל: [[${s.t} : ${s.t} = 1]]`);
+    else t=card(`ההפך של [[${s.t}]] הוא [[${s.o}]]. כתבנו אותו צמוד לשורה`,`ההפך מבטל: ${s.gone}`);
+    await beat(id,3600,t);
+    /* ③ בשני הצדדים */
+    ritual(3);
+    if(s.k==="open"){
+      const nx=rowEl(side(s.res[0]),side(s.res[1])); add(nx); await wait(50); nx.classList.add("show");
+      t=card(`פתחנו: ${s.mul}`,`בצד השני אין סוגריים, ולכן שם לא משנים כלום`); await beat(id,4200,t);
+      ringT.classList.remove("ring"); cur=nx; continue; }
+    if(s.k==="div"){
+      const fr=rowEl(frac(side(s.num[0]),s.d,true),frac(side(s.num[1]),s.d)); add(fr); await wait(50); fr.classList.add("show");
+      t=card(`חילקנו את שני הצדדים ב־[[${s.d}]]`,"משוואה היא שוויון: מה שעושים בצד אחד, עושים גם בצד השני"); await beat(id,3600,t);
+      fr.querySelector(".cut").classList.add("on");
+      t=card(`צמצמנו: [[${s.d} : ${s.d} = 1]]`,`ה־${s.d} נעלם, ונשאר x לבד`); await beat(id,3200,t);
+    } else {
+      const u=underEl(`<span class="m">${s.o}</span>`); add(u); await wait(50); u.classList.add("on");
+      t=card(`כתבנו [[${s.o}]] מתחת לשני הצדדים`,"משוואה היא שוויון: מה שעושים בצד אחד, עושים גם בצד השני"); await beat(id,3800,t);
+    }
+    /* שורה חדשה */
+    const last = s.res[0].length===1 && s.res[0][0]==="x";
+    const nx=rowEl(side(s.res[0]),side(s.res[1]), last?"ans":""); add(nx); await wait(50); nx.classList.add("show");
+    ritual(0);
+    if(s.k==="div") t=card(`חישבנו: ${s.calc}`,"x לבד: מצאנו את הפתרון!");
+    else if(s.k==="movex") t=card(`חישבנו: ${s.calc}`,s.gone);
+    else t=card(`חישבנו כל צד: ${s.calc}`, last?"x לבד: מצאנו את הפתרון!":`[[${s.t}]] נעלם. עכשיו נשאר רק מה שצמוד ל־x`);
+    await beat(id,3600,t);
+    ringT.classList.remove("ring"); cur=nx;
+  }
+  /* בדיקה */
+  for(let i=0;i<sol.check.length;i++){ const ck=document.createElement("div"); ck.className="row chk";
+    ck.style.display="block"; ck.style.textAlign="center";
+    ck.innerHTML=`<span class="m">${sol.check[i]}</span>${i===sol.check.length-1?' <span class="okbadge">✓</span>':''}`;
+    add(ck); await wait(50); ck.classList.add("show"); }
+  t=card(`בדיקה: הצבנו [[${sol.val}]] במקום x`,sol.check.length>1?"בשני הצדדים יצא אותו מספר, ולכן הפתרון נכון!":"יצא בדיוק המספר שבצד השני, ולכן הפתרון נכון!"); await beat(id,4200,t);
+}
+
+/* ---------- מסכים ---------- */
+function setHead(chip,st,title){ $("#chip").textContent=chip; $("#stars").textContent=st||""; $("#title").textContent=title; }
+function showRitual(on){ $("#ritual").style.display=on?"flex":"none"; $("#opp").style.display=on?"block":"none"; }
+function intro(){
+  setHead("מה מפריע ל־x?","","משוואות צעד אחר צעד: 3 שאלות קבועות"); showRitual(false);
+  $("#main").className="scroll"; $("#main").innerHTML=`<div class="intro">
+   <div class="box"><p class="big">בכל שורה שואלים 3 שאלות:</p>
+   <ol><li>מה מפריע ל־x? <span style="color:var(--mu);font-size:18px">(מקיפים בעיגול, עם הסימן)</span></li><li>מה ההפך? <span class="m">+ ↔ −</span> &nbsp; <span class="m">× ↔ :</span></li><li>עושים את ההפך בשני הצדדים.</li></ol></div>
+   <div class="box op"><p class="big">מי יורד קודם?</p><p>כמו בגדים: מתלבשים חולצה ואז מעיל, ומתפשטים להפך.</p>
+   <div class="coat"><div><span class="e">🧥</span>קודם המעיל:<br>המספר הרחוק<br><span class="m">+5</span></div><div><span class="e">👕</span>אחר כך החולצה:<br>המספר הצמוד<br><span class="m">3x</span></div></div>
+   <p style="text-align:center"><span class="m" style="font-size:30px">3x + 5 = 17</span></p></div>
+   <div class="box"><p class="big">5 מדרגות:</p><div class="steps">${LV.map((l,i)=>`<a data-go="${i+1}"><span class="stars">${l.st}</span>${l.title.replace(/:.*/,"")}<span class="m">${l.ex.start[0].join(" ")} = ${l.ex.start[1].join(" ")}</span></a>`).join("")}</div></div>
+   <p style="text-align:center"><button class="btn lite" id="pr">🖨️ כרטיס עזר להדפסה</button></p></div>`;
+  document.querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>go(+a.dataset.go));
+  $("#pr").onclick=()=>window.print();
+}
+function level(i){
+  const L=LV[i-1]; setHead(L.nm,L.st,L.title); showRitual(true);
+  $("#main").className=""; $("#main").innerHTML=`<div class="card" id="card"></div><div class="board" id="board"><div class="rows" id="rows"></div>
+   <div class="turn" id="turn"><div class="q">עכשיו תורך! פתרו במחברת עם 3 השאלות:<br><span class="m">${L.pr.start[0].join(" ")} = ${L.pr.start[1].join(" ")}</span></div>
+   <button class="btn show" id="showme">הראה לי את הפתרון</button></div></div>`;
+  $("#showme").onclick=()=>{ $("#turn").classList.remove("on"); run(L.pr,false); };
+  run(L.ex,true);
+}
+function summary(){
+  setHead("סיכום","","מה זוכרים?"); showRitual(true);
+  $("#main").className="scroll"; $("#main").innerHTML=`<div class="intro"><div class="box"><ol><li>מה מפריע ל־x?</li><li>מה ההפך?</li><li>עושים בשני הצדדים.</li></ol></div>
+   <div class="box"><p>🧥 קודם המספר הרחוק (פלוס או מינוס), 👕 בסוף המספר הצמוד (מחלקים).</p>
+   <p>x בשני הצדדים? מעבירים את ה־x הקטן.</p><p>סוגריים? קודם פותחים: המספר שבחוץ כופל כל איבר בפנים.</p></div>
+   <div class="box op"><p class="big">שאלת אתגר:</p><p>דנה פתרה <span class="m">4x + 8 = 20</span> וקודם חילקה ב־4. האם זה גם עובד? מה קל יותר לחלשים: המעיל קודם או החולצה קודם?</p></div>
+   <p style="text-align:center"><button class="btn lite" id="pr">🖨️ כרטיס עזר להדפסה</button></p></div>`;
+  $("#pr").onclick=()=>window.print();
+}
+async function run(sol,isEx){ const id=++RUN; try{ await play(sol,id); if(isEx){ $("#turn").classList.add("on"); const b=$("#board"); requestAnimationFrame(()=>b.scrollTop=b.scrollHeight); } }catch(e){} }
+const PAGES=LV.length+2;
+function go(p){ RUN++; if(window.speechSynthesis) speechSynthesis.cancel(); page=Math.max(0,Math.min(PAGES-1,p)); ritual(0);
+  $("#pg").textContent=`${page+1}/${PAGES}`; $("#prev").disabled=page===0; $("#next").textContent=page===PAGES-1?"להתחלה ↺":"הבא ←";
+  if(page===0) intro(); else if(page===PAGES-1) summary(); else level(page); window.scrollTo(0,0); }
+$("#next").onclick=()=>go(page===PAGES-1?0:page+1);
+$("#prev").onclick=()=>go(page-1);
+$("#replay").onclick=()=>go(page);
+$("#speed").onclick=()=>{ SP = SP>1?0.8:1.25; $("#speed").textContent=SP>1?"🐢":"🐇"; };
+$("#snd").onclick=()=>{ SND=!SND; $("#snd").textContent=SND?"🔊":"🔇"; if(!SND&&window.speechSynthesis) speechSynthesis.cancel(); };
+if(window.speechSynthesis) speechSynthesis.getVoices();
+if(document.fonts) document.fonts.ready.then(fit); addEventListener("resize",fit);
+go(0);
+</script>
+</body>
+</html>
