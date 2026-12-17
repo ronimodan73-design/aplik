@@ -19,7 +19,7 @@ video{width:100%;max-height:70vh;background:#000;border-radius:14px}
 <button class="bk" id="bk">➡ לסרטון הקודם</button>
 <div class="c">ערכה: רוני מודן · שחקים</div></div>
 <script>
-var V=[["vid/mishvaot.mp4", "משוואות מהלוח"], ["vid/meshulash-pitagoras.mp4", "שטח והיקף משולש · פיתגורס"]],i=0,v=document.getElementById('v');
+var V=[["vid/mishvaot.mp4", "משוואות מהלוח"], ["vid/meshulash-pitagoras.mp4", "שטח והיקף משולש · פיתגורס"], ["vid/pitagoras-4-revaim.mp4", "פיתגורס במערכת צירים · 3 שאלות"]],i=0,v=document.getElementById('v');
 function show(){v.src=V[i][0];document.getElementById('t').textContent=V[i][1];
 document.getElementById('n').textContent='סרטון '+(i+1)+' מתוך '+V.length;
 document.getElementById('go').style.display=i<V.length-1?'block':'none';
