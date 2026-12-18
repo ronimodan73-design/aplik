@@ -1,0 +1,1 @@
+{"name": "הכנה למבחן – ערבית", "short_name": "ערבית", "lang": "he", "dir": "rtl", "start_url": "prep_arabic.html", "scope": "./", "display": "standalone", "background_color": "#1e1b4b", "theme_color": "#1e1b4b", "icons": [{"src": "icon-prep_arabic-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-prep_arabic-512.png", "sizes": "512x512", "type": "image/png"}]}
