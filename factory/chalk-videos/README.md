@@ -9,3 +9,7 @@
 
 הסרטונים המוגמרים: `share/z7kids/zaviot/vid/` ובדרייב בתיקייה "סרטוני לימוד במתמטיקה".
 הקישורים לתלמידים: `share/z7kids/zaviot/` (דף המורה: `share/z7/zaviot.html`).
+
+## סמל שחקים (חובה בכל סרטון)
+אחרי `mux`, מטביעים את הסמל בפינה העליונה:
+`ffmpeg -i out/<שם>.mp4 -i ../logo_pill.png -filter_complex "[0:v][1:v]overlay=28:28" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a copy <שם>-שחקים.mp4`
