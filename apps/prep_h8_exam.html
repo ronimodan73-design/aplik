@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מוכנים למבחן ח׳ – הכנה למבחן</title>
+<link rel="manifest" href="prep_h8_exam.webmanifest">
+<link rel="apple-touch-icon" href="icon-prep_h8_exam-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מבחן ח׳">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1e1b4b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="מוכנים למבחן ח׳ – בחנו את עצמכם">
+<meta property="og:description" content="תרגול · בוחן בזק · הסבר על כל טעות · ערכה: רוני מודן · שחקים">
+<meta property="og:url" content="https://ronimodan73-design.github.io/aplik/apps/prep_h8_exam.html">
+<meta property="og:image" content="https://ronimodan73-design.github.io/aplik/apps/icon-prep_h8_exam-512.png">
+<meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Segoe UI",sans-serif;background:linear-gradient(160deg,#1e1b4b,#4c1d95);min-height:100vh;color:#1f2937;padding:14px}
+.wrap{max-width:640px;margin:0 auto}
+h1{color:#fff;text-align:center;font-size:26px;margin:6px 0 2px}
+.sub{color:#ddd6fe;text-align:center;font-size:15px;margin-bottom:14px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:bold;margin:10px 0;cursor:pointer;color:#fff;text-align:right}
+.b1{background:#7c3aed}.b2{background:#0891b2}.b3{background:#db2777}.b4{background:#16a34a}
+.btn small{display:block;font-weight:normal;font-size:14px;opacity:.9;margin-top:3px}
+.f{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:bold;color:#6d28d9;font-family:Arial,sans-serif;white-space:nowrap}
+.f sub{font-size:.7em}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:8px;font-size:15px}
+.back{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px;cursor:pointer}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.bar div{height:100%;background:#facc15;transition:width .3s}
+.tag{display:inline-block;background:#ede9fe;color:#6d28d9;border-radius:8px;padding:3px 9px;font-size:13px;margin-bottom:8px}
+.lvl{float:left;font-size:13px;color:#b45309}
+.q{font-size:20px;font-weight:bold;line-height:1.5;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:right;background:#f5f3ff;border:2px solid #ddd6fe;border-radius:12px;padding:13px;font-size:17px;margin:8px 0;cursor:pointer;color:#1f2937}
+.opt.ok{background:#dcfce7;border-color:#16a34a}
+.opt.no{background:#fee2e2;border-color:#dc2626}
+.exp{border-radius:12px;padding:14px;margin-top:12px;font-size:16px;line-height:1.65}
+.exp.ok{background:#f0fdf4;border-right:6px solid #16a34a}
+.exp.no{background:#fef2f2;border-right:6px solid #dc2626}
+.exp b.h{display:block;font-size:17px;margin-bottom:4px}
+.next{background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:14px;font-size:18px;font-weight:bold;width:100%;margin-top:12px;cursor:pointer}
+.sum h3{color:#6d28d9;font-size:19px;margin-bottom:6px}
+.sum p{font-size:16px;line-height:1.65;margin-bottom:6px}
+.tip{background:#fef9c3;border-radius:10px;padding:9px 11px;font-size:15px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{border:1px solid #ddd6fe;padding:7px;text-align:center}
+th{background:#ede9fe}
+.flash{text-align:center;padding:30px 10px}
+.flash .big{font-size:56px;font-weight:bold;color:#6d28d9;direction:ltr}
+.flash .heb{font-size:32px;font-weight:bold}
+.pt{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;direction:ltr;margin:8px 0}
+.pt div{height:16px;border-radius:2px}
+.m{background:#93c5fd}.n{background:#fca5a5}.g{background:#fde68a}
+.score{font-size:46px;font-weight:bold;text-align:center;color:#6d28d9}
+.foot{color:#c4b5fd;text-align:center;font-size:13px;margin-top:10px}
+.rev{border-bottom:1px solid #eee;padding:10px 0;font-size:15px;line-height:1.6}
+.f sup{font-size:.7em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.9em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.flash .ans{font-size:24px;font-weight:bold;color:#6d28d9;line-height:1.5}
+.flash .heb{font-size:22px;line-height:1.5}
+svg{display:block;max-width:100%;margin:6px auto}
+.qr{background:#fff;border:2px dashed #c4b5fd;border-radius:10px;padding:9px;margin:6px 0 10px;font-size:15px}
+.exp{font-size:17px;line-height:1.8}
+.stg{display:grid;grid-template-columns:auto auto auto auto;justify-content:start;column-gap:6px;row-gap:2px;align-items:center;margin:2px 0}.stg .sl{white-space:nowrap}.stg .sw{grid-column:1/-1}.stg .sb{text-align:left}.stg .sa{text-align:right}.stg .se{font-weight:bold;color:#6d28d9;text-align:center}
+
+.k{display:inline-block;background:#374151;color:#fff;border-radius:6px;padding:1px 7px;margin:2px 1px;font-size:.9em;box-shadow:0 2px 0 #111;font-weight:bold}
+.calc{background:#ecfeff;border-right:5px solid #0891b2;border-radius:10px;padding:8px 10px;margin-top:10px;line-height:2}
+.lvl-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px}.lvl-row span:first-child{width:120px}.lvb{flex:1;height:12px;background:#eee;border-radius:6px;overflow:hidden}.lvb i{display:block;height:100%}
+.fb{background:#f5f3ff;border-radius:10px;padding:10px;margin:8px 0;font-size:16px;line-height:1.7}.fb.ok{background:#f0fdf4}.fb.no{background:#fff7ed;border-right:5px solid #f59e0b}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gc{background:#fff;border:3px solid #e5e7eb;border-radius:12px;padding:4px;text-align:center;cursor:pointer;font-size:14px;position:relative}
+.gc.sel{border-color:#f59e0b;box-shadow:0 0 0 4px #fde68a}
+.gc .bd{position:absolute;top:4px;right:6px;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;font-weight:bold;font-size:14px}
+.mc{background:#f5f3ff;border:2px solid #ddd6fe;border-radius:12px;padding:10px 6px;font-size:15px;line-height:1.7;cursor:pointer;color:#1f2937;text-align:center}
+.mc.dn{color:#fff;cursor:default}.mc.dn .f,.mc.dn b{color:#fff!important}
+.bz-t{height:12px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin:6px 0 10px}.bz-t i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#f59e0b,#dc2626);width:100%}
+.bz-h{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:17px;color:#fff;margin:4px 0}
+.bz-s{font-size:26px;color:#facc15}.bz-f{animation:pu .5s ease-in-out 2 alternate;display:inline-block}
+.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+.flt{position:fixed;left:50%;top:40%;font-size:34px;font-weight:bold;color:#16a34a;pointer-events:none;animation:flt 1s ease forwards;z-index:9}@keyframes flt{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-90px)}}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:9;pointer-events:none;animation:cf 2.4s linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+.qin{animation:dp .5s cubic-bezier(.3,1.6,.6,1)}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.ap{opacity:0;animation:fi .6s ease forwards}@keyframes fi{to{opacity:1}}
+.dp{opacity:0;animation:dp .7s cubic-bezier(.3,1.6,.6,1) forwards}@keyframes dp{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.pu{transform-box:fill-box;transform-origin:center;animation:pu .7s ease-in-out 4 alternate}@keyframes pu{to{transform:scale(1.7)}}
+.mv{animation:mv 1.1s ease-in-out forwards}@keyframes mv{to{transform:translate(var(--dx),var(--dy))}}
+.anim p{margin-bottom:6px}
+.tab{display:block;width:100%;border:0;border-radius:20px;padding:24px 18px;margin:14px 0;color:#fff;text-align:right;cursor:pointer;font-size:24px;font-weight:bold;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tab small{display:block;font-size:15px;font-weight:normal;opacity:.92;margin-top:6px;line-height:1.5}
+.mkl{font-size:16px;margin:6px 0;color:#4c1d95;font-weight:bold}
+
+.topic{background:#7c3aed;color:#fff;border-radius:10px;padding:7px 12px;font-size:16px;font-weight:bold;margin:-4px 0 10px;display:block}
+.why{background:#fff1f2;border:2px solid #fda4af;border-radius:12px;padding:12px;margin:12px 0 4px;font-size:17px;line-height:1.75}
+.why .ch{display:block;font-weight:bold;color:#be123c;margin-bottom:4px}
+.homeb{position:fixed;right:10px;bottom:10px;z-index:20;background:#fff;color:#4c1d95;border:0;border-radius:22px;padding:8px 14px;font-size:15px;font-weight:bold;opacity:.95;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}
+
+.spbtn{position:fixed;left:10px;bottom:10px;z-index:20;background:#facc15;color:#1f2937;border:0;border-radius:22px;padding:8px 12px;font-size:15px;opacity:.92;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}
+.sp{position:fixed;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column}.sp[hidden]{display:none}
+.sptl{display:flex;gap:6px;padding:8px;background:#1e1b4b;align-items:center;flex-wrap:wrap}.sptl button{border:0;border-radius:10px;padding:9px 12px;font-size:16px;font-weight:bold;cursor:pointer;background:#fff}
+.sptl .on{outline:3px solid #facc15}
+body:has(.spbtn){padding-bottom:64px}
+#spcv{flex:1;width:100%;touch-action:none;background-color:#fff;background-image:linear-gradient(#e0e7ff 1px,transparent 1px),linear-gradient(90deg,#e0e7ff 1px,transparent 1px);background-size:24px 24px}
+
+</style>
+<script id="roni-expire">(function(){var E="2027-03-19";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script></head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="foot">ערכה: רוני מודן · שחקים</div>
+<script>
+var D={title:"מוכנים למבחן ח׳",icon:"🎯",flashSub:"מה עושים? ← איך"};
+(function(){
+ function par(a,lab){ // a = זווית חדה; lab = [[צומת,מקום,טקסט,צבע],...]
+  var k=1/Math.tan(a*Math.PI/180),U=60,L=130,Lx=130,Ux=Lx+(L-U)*k,P={U:[Ux,U],L:[Lx,L]};
+  var Q={tr:[0,a],tl:[a,180],bl:[180,180+a],br:[180+a,360]};
+  var s='<svg viewBox="0 0 300 190" width="280" style="direction:ltr"><line x1="20" y1="60" x2="280" y2="60" stroke="#1e293b" stroke-width="3"/><line x1="20" y1="130" x2="280" y2="130" stroke="#1e293b" stroke-width="3"/>'+
+   '<path d="M262,53 L272,60 L262,67" fill="none" stroke="#1e293b" stroke-width="2.5"/><path d="M262,123 L272,130 L262,137" fill="none" stroke="#1e293b" stroke-width="2.5"/>'+
+   '<line x1="'+(Lx-50*k)+'" y1="180" x2="'+(Ux+50*k)+'" y2="10" stroke="#1e293b" stroke-width="3"/>';
+  lab.forEach(function(l){var c=P[l[0]],q=Q[l[1]],r=20,m=(q[0]+q[1])/2*Math.PI/180,R=(q[1]-q[0])<60?44:36,p=[];
+   for(var i=0;i<=16;i++){var d=(q[0]+(q[1]-q[0])*i/16)*Math.PI/180;p.push((c[0]+r*Math.cos(d)).toFixed(1)+','+(c[1]-r*Math.sin(d)).toFixed(1));}
+   s+='<path d="M'+c[0]+','+c[1]+' L'+p.join(' L')+' Z" fill="'+l[3]+'" fill-opacity=".25" stroke="'+l[3]+'" stroke-width="2"/>'+
+      '<text x="'+(c[0]+R*Math.cos(m))+'" y="'+(c[1]-R*Math.sin(m)+6)+'" text-anchor="middle" font-size="17" font-weight="bold" fill="'+l[3]+'">'+l[2]+'</text>';});
+  return s+'</svg>'; }
+ function grid(T,col){ var c=22,O=[150,120],X=function(x){return O[0]+x*c},Y=function(y){return O[1]-y*c},s='<svg viewBox="0 0 300 250" width="270" style="direction:ltr">';
+  for(var k=-5;k<=5;k++){s+='<line x1="'+X(k)+'" y1="'+Y(-5)+'" x2="'+X(k)+'" y2="'+Y(5)+'" stroke="#cbd5e1"/><line x1="'+X(-5)+'" y1="'+Y(k)+'" x2="'+X(5)+'" y2="'+Y(k)+'" stroke="#cbd5e1"/>';
+   if(k) s+='<text x="'+X(k)+'" y="'+(Y(0)+13)+'" font-size="9" text-anchor="middle" fill="#64748b">'+k+'</text><text x="'+(X(0)-9)+'" y="'+(Y(k)+3)+'" font-size="9" text-anchor="middle" fill="#64748b">'+k+'</text>';}
+  s+='<line x1="'+X(-5)+'" y1="'+Y(0)+'" x2="'+(X(5)+8)+'" y2="'+Y(0)+'" stroke="#1e293b" stroke-width="2"/><line x1="'+X(0)+'" y1="'+Y(-5)+'" x2="'+X(0)+'" y2="'+(Y(5)-8)+'" stroke="#1e293b" stroke-width="2"/>';
+  s+='<polygon points="'+T.map(function(p){return X(p[1])+','+Y(p[2])}).join(' ')+'" fill="'+(col||'none')+'" fill-opacity=".2" stroke="#6d28d9" stroke-width="3"/>';
+  T.forEach(function(p){s+='<circle cx="'+X(p[1])+'" cy="'+Y(p[2])+'" r="4"/><text x="'+(X(p[1])+(p[1]<=T[0][1]?-12:12))+'" y="'+(Y(p[2])+(p[2]>T[0][2]?-5:15))+'" font-size="14" font-weight="bold" text-anchor="middle">'+p[0]+'</text>';});
+  return s+'</svg>'; }
+ function gr(){ var X=function(x){return 40+x*38},Y=function(y){return 214-y*1.2},s='<svg viewBox="0 0 300 250" width="280" style="direction:ltr">';
+  for(var i=0;i<=6;i++) s+='<line x1="'+X(i)+'" y1="'+Y(0)+'" x2="'+X(i)+'" y2="'+Y(150)+'" stroke="#cbd5e1"/><text x="'+X(i)+'" y="'+(Y(0)+15)+'" font-size="11" text-anchor="middle">'+i+'</text>';
+  for(var j=0;j<=150;j+=25) s+='<line x1="'+X(0)+'" y1="'+Y(j)+'" x2="'+X(6)+'" y2="'+Y(j)+'" stroke="#cbd5e1"/>'+(j?'<text x="'+(X(0)-6)+'" y="'+(Y(j)+4)+'" font-size="11" text-anchor="end">'+j+'</text>':'');
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+(X(6)+12)+'" y2="'+Y(0)+'" stroke="#1e293b" stroke-width="2"/><line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(0)+'" y2="'+(Y(150)-10)+'" stroke="#1e293b" stroke-width="2"/>';
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(6)+'" y2="'+Y(150)+'" stroke="#2563eb" stroke-width="4"/>';
+  s+='<text x="'+(X(6)-6)+'" y="'+(Y(0)+30)+'" font-size="12" font-weight="bold" text-anchor="end">שעות (x)</text><text x="'+(X(0)+6)+'" y="'+(Y(150)-12)+'" font-size="12" font-weight="bold">תשלום בשקלים (y)</text>';
+  return s+'</svg>'; }
+ D.svg={
+  pa:par(70,[["U","tl","110°","#2563eb"],["L","tl","α","#d97706"]]),
+  pb:par(70,[["L","tl","110°","#2563eb"],["L","tr","β","#d97706"]]),
+  pc:par(60,[["U","br","120°","#2563eb"],["L","tl","γ","#d97706"]]),
+  pd:par(50,[["L","tr","50°","#2563eb"],["L","bl","δ","#d97706"]]),
+  pe:par(65,[["U","tr","65°","#2563eb"],["L","tl","ε","#d97706"]]),
+  tr1:grid([["A",-2,-1],["B",-2,3],["C",1,-1]]),
+  tr2:grid([["K",-4,-4],["L",-4,2],["M",4,-4]]),
+  g:gr()};
+})();
+D.summary=[
+["💯 אחוזים","<p>אחוז = חלק מתוך 100.</p><p>🍫 חפיסה של 80 קוביות. 10% = חלק אחד מ־10 = 8 קוביות.</p><p>• <b>אחוז ממספר:</b> 25% מ־80 ← [[0.25 · 80 = 20]]</p><p>• <b>כמה אחוזים?</b> 12 מתוך 48 ← [[{{12|48}} = 0.25 = 25%]]</p><p>• <b>הנחה:</b> 20% הנחה על 150 ← [[150 · 0.2 = 30]] ← [[150 − 30 = 120]]</p><div class='tip'>⚠️ 30% בנים? אז הבנות 70%. ביחד תמיד 100%.</div>"],
+["⚖️ משוואות","<p>המטרה: ש־x יישאר לבד.</p><p>1️⃣ פותחים סוגריים (קשת לכל איבר). 2️⃣ מכנסים: x עם x, מספר עם מספר. 3️⃣ מעבירים אגף עם סימן הפוך. 4️⃣ מחלקים.</p><p>[[3(x + 2) = 2x + 10]] ← [[3x + 6 = 2x + 10]] ← [[x = 4]]</p><div class='tip'>⚠️ בסוגריים כופלים את <b>כל</b> האיברים: [[3 · x]] וגם [[3 · 2]].</div>"],
+["📐 זוויות בין מקבילים","<p><b>חדה וחדה – שוות. חדה וקהה – ביחד 180°.</b></p><p>• מתאימות (F) – שוות · מתחלפות (Z) – שוות · קודקודיות (מספריים) – שוות</p><p>• צמודות – על קו ישר, ביחד 180°</p>"+'%%pb%%'],
+["🔵🔴 יחס","<p>[[2 : 3]] = 🔵🔵 🔴🔴🔴 – בקבוצה אחת 5.</p><p>חלוקה של 40 ביחס [[2 : 3]]: 1️⃣ קבוצה = 5 · 2️⃣ [[40 : 5 = 8]] קבוצות · 3️⃣ [[2 · 8 = 16]] , [[3 · 8 = 24]]</p><div class='tip'>✅ בודקים: [[16 + 24 = 40]]</div>"],
+["📍 מערכת צירים","<p>צלע ישרה ← <b>סופרים משבצות</b>. צלע באלכסון ← <b>פיתגורס</b>: [[a^2 + b^2 = c^2]], ובסוף שורש.</p><p>שטח משולש ← [[(צלע · גובה) : 2]] = חצי מלבן.</p>"+'%%tr1%%'],
+["📊 סטטיסטיקה","<p><b>שכיח</b> = הנתון שחוזר הכי הרבה (הנתון, לא כמה פעמים).</p><p><b>חציון</b> = האמצעי אחרי שמסדרים מהקטן לגדול. זוגי? ממוצע של שני האמצעיים.</p><p><b>ממוצע</b> = סכום : כמה נתונים.</p><p><b>שכיחות יחסית</b> = כמה פעמים : כולם (באחוזים).</p>"],
+["📈 קוראים גרף","<p><b>קדימה</b> (נתון x): עולים לקו, ושמאלה לציר y.</p><p><b>אחורה</b> (נתון y): ימינה לקו, ולמטה לציר x.</p>"+'%%g%%'],
+["⭕ מעגל ועיגול","<p>מעגל = הקו ← <b>היקף</b> [[P = 2 · π · r]]. עיגול = כל העוגייה ← <b>שטח</b> [[S = π · r · r]]. [[π = 3.14]]</p><div class='tip'>⚠️ קיבלתם קוטר? מחלקים ב־2 ומקבלים רדיוס.</div>"]
+];
+D.summary.forEach(function(s){s[1]=s[1].replace(/%%(\w+)%%/g,function(m,k){return D.svg[k];});});
+D.tips=[
+["💯 אחוזים",["10% = מחלקים ב־10. 5% = חצי מזה.","הנחה: מחשבים כמה ההנחה, ומורידים מהמחיר."]],
+["⚖️ משוואות",["עוברים אגף? הסימן מתהפך: פלוס ← מינוס.","בסוף בודקים: מציבים את x בשני האגפים."]],
+["📐 זוויות",["חדה וחדה = שוות.","חדה וקהה = 180°."]],
+["🔵🔴 יחס",["קבוצה אחת = מחברים את מספרי היחס.","מחלקים את הכול בקבוצה, וכופלים."]],
+["📍 צירים",["צלע ישרה: סופרים משבצות (גם מתחת לציר).","פיתגורס: לא לשכוח שורש בסוף.","שטח משולש: לא לשכוח לחלק ב־2."]],
+["📊 סטטיסטיקה",["חציון – קודם מסדרים!","ממוצע – מחלקים בכמה נתונים יש, לא בכמה שונים."]],
+["📈 גרף",["מה נתון – שעות או כסף? משם מתחילים."]],
+["⭕ מעגל",["מסביב (גדר, סרט, סיבוב) = היקף.","בפנים (שטיח, פיצה) = שטח."]]
+];
+D.flash=[["מה עושים עם 25% מ־80?","[[0.25 · 80 = 20]]"],["12 מתוך 48 באחוזים","25%"],["40% בנים. כמה אחוז בנות?","60%"],["חוק הפילוג [[2(x + 5)]]","[[2x + 10]]"],["עוברים אגף – מה קורה לסימן?","מתהפך"],["זוויות מתאימות בין מקבילים","שוות"],["זוויות צמודות","ביחד 180°"],["40 ביחס [[1 : 3]]","10 ו־30"],["צלע ישרה במערכת צירים","סופרים משבצות"],["[[3^2 + 4^2]] ← היתר","5"],["שטח משולש ישר זווית 6 ו־4","12"],["שכיח של 2, 5, 5, 7","5"],["חציון של 3, 8, 1","3"],["ממוצע של 4, 6, 8","6"],["היקף מעגל, [[r = 10]]","62.8"],["שטח עיגול, [[r = 10]]","314"],["קוטר 20 ← רדיוס","10"]];
+var R=[
+["אחוזים",1,"בכיתה 25 תלמידים. 40% מהם בנים. כמה בנים?",["10","15","40","16"],"🍫 40% זה 4 חלקים מתוך 10.<br>1️⃣ 10% מ־25 = [[2.5]]<br>2️⃣ [[2.5 · 4 = 10]]<br>✅ 10 בנים<br>⚖️ 15 זה מספר הבנות."],
+["אחוזים",1,"30% מהתלמידים הגיעו באוטובוס. כמה אחוזים <b>לא</b> הגיעו באוטובוס?",["70%","30%","100%","60%"],"🥧 כולם יחד = 100%.<br>1️⃣ [[100% − 30% = 70%]]<br>✅ 70%"],
+["אחוזים",2,"9 מתוך 36 תלמידים אוהבים שחמט. כמה אחוזים זה?",["25%","9%","36%","4%"],"🍕 חלק מתוך שלם.<br>1️⃣ [[{{9|36}} = {{1|4}}]]<br>2️⃣ רבע = 25%<br>✅ 25%"],
+["אחוזים",2,"נעליים עולות 200 ₪. יש הנחה של 15%. כמה משלמים?",["170 ₪","30 ₪","185 ₪","215 ₪"],"🏷️ קודם ההנחה, אחר כך המחיר.<br>1️⃣ 10% = 20, 5% = 10 ← 15% = 30<br>2️⃣ [[200 − 30 = 170]]<br>✅ 170 ₪<br>⚖️ 30 זו רק ההנחה."],
+["אחוזים",3,"אחרי הנחה של 10% משלמים 90 ₪. מה היה המחיר המקורי?",["100 ₪","99 ₪","81 ₪","9 ₪"],"🔁 הולכים אחורה.<br>1️⃣ אחרי 10% הנחה משלמים 90% מהמחיר.<br>2️⃣ 90% = 90 ← 1% = 1 ← 100% = 100<br>✅ 100 ₪<br>⚖️ 99 נבנה מ־90 ועוד 10% של 90 – לא נכון."],
+["אחוזים",3,"בכיתה א׳ 6 מתוך 20 קיבלו 100. בכיתה ב׳ 8 מתוך 32. באיזו כיתה האחוז גבוה יותר?",["כיתה א׳","כיתה ב׳","שוות","אי אפשר לדעת"],"⚖️ משווים אחוזים, לא מספרים.<br>1️⃣ [[{{6|20}} = 30%]]<br>2️⃣ [[{{8|32}} = 25%]]<br>✅ כיתה א׳<br>⚖️ 8 יותר מ־6, אבל מתוך יותר תלמידים."],
+["משוואות",1,"פתרו: [[x + 7 = 15]]",["[[x = 8]]","[[x = 22]]","[[x = 7]]","[[x = −8]]"],"⚖️ מה מפריע ל־x? ה־+7.<br>1️⃣ מחסרים 7 משני האגפים: [[x = 15 − 7]]<br>✅ [[x = 8]] · בדיקה: [[8 + 7 = 15]]"],
+["משוואות",1,"פתרו: [[4x = 28]]",["[[x = 7]]","[[x = 24]]","[[x = 32]]","[[x = 112]]"],"⚖️ ה־4 כופל את x.<br>1️⃣ מחלקים ב־4: [[x = 28 : 4]]<br>✅ [[x = 7]]"],
+["משוואות",2,"פתרו: [[5x − 4 = 2x + 11]]",["[[x = 5]]","[[x = 7]]","[[x = 3]]","[[x = 15]]"],"1️⃣ x לצד אחד: [[5x − 2x = 3x]]<br>2️⃣ מספרים לצד השני: [[11 + 4 = 15]]<br>3️⃣ [[3x = 15]] ← [[x = 5]]<br>✅ [[x = 5]]<br>⚖️ 15 – שכחו לחלק ב־3 בסוף."],
+["משוואות",2,"פתרו: [[2(x + 3) = 14]]",["[[x = 4]]","[[x = 5.5]]","[[x = 8]]","[[x = 11]]"],"🌈 קשת לכל איבר: [[2 · x]] וגם [[2 · 3]].<br>1️⃣ [[2x + 6 = 14]]<br>2️⃣ [[2x = 8]] ← [[x = 4]]<br>✅ [[x = 4]]<br>⚖️ 5.5 = פילוג חלקי (כפלו רק את x)."],
+["משוואות",3,"פתרו: [[3(x − 2) + x = 2x + 4]]",["[[x = 5]]","[[x = 1]]","[[x = 3]]","[[x = 10]]"],"1️⃣ פילוג: [[3x − 6 + x = 2x + 4]]<br>2️⃣ כינוס: [[4x − 6 = 2x + 4]]<br>3️⃣ [[2x = 10]] ← [[x = 5]]<br>✅ [[x = 5]]"],
+["משוואות",3,"נבו חשב על מספר, הכפיל אותו ב־3 והוסיף 5. קיבל 26. מה המספר?",["7","10.3","31","9"],"🔁 כותבים משוואה: [[3x + 5 = 26]]<br>1️⃣ [[3x = 21]]<br>2️⃣ [[x = 7]]<br>✅ 7 · בדיקה: [[3 · 7 + 5 = 26]]"],
+["זוויות",1,"מה גודל הזווית α? (הישרים מקבילים)",["110°","70°","180°","90°"],"👀 α באותו מקום בדיוק כמו ה־110°, בצומת השני.<br>1️⃣ אלה זוויות מתאימות (F).<br>2️⃣ מתאימות בין מקבילים – שוות.<br>✅ 110°","pa"],
+["זוויות",1,"מה גודל הזווית δ?",["50°","130°","40°","180°"],"✂️ δ והזווית הכחולה מול מול – כמו מספריים.<br>1️⃣ זוויות קודקודיות – שוות.<br>✅ 50°","pd"],
+["זוויות",2,"מה גודל הזווית β?",["70°","110°","180°","20°"],"📏 β וה־110° יושבות יחד על קו ישר.<br>1️⃣ זוויות צמודות – ביחד 180°.<br>2️⃣ [[180° − 110° = 70°]]<br>✅ 70°<br>⚖️ חדה וקהה לא שוות!","pb"],
+["זוויות",2,"מה גודל הזווית γ?",["120°","60°","180°","30°"],"⚡ γ וה־120° בין המקבילים, בצדדים שונים של החותך – צורת Z.<br>1️⃣ זוויות מתחלפות – שוות.<br>✅ 120°","pc"],
+["זוויות",3,"מה גודל הזווית ε?",["115°","65°","25°","180°"],"🪜 שני שלבים.<br>1️⃣ בצומת התחתון, במקום של ה־65° – גם 65° (מתאימות).<br>2️⃣ ε צמודה לה: [[180° − 65° = 115°]]<br>✅ 115°<br>⚖️ 65° זו טעות: חדה וקהה לא שוות.","pe"],
+["זוויות",3,"שתי זוויות צמודות. אחת גדולה מהשנייה ב־40°. מה גודל הקטנה?",["70°","110°","40°","140°"],"🧩 ביחד 180°.<br>1️⃣ מורידים את ההפרש: [[180 − 40 = 140]]<br>2️⃣ חצי לכל אחת: [[140 : 2 = 70]]<br>✅ 70° (והגדולה 110°)"],
+["יחס",1,"היחס בין כדורים כחולים לאדומים הוא [[1 : 3]]. יש 20 כדורים. כמה כחולים?",["5","15","7","60"],"🔵🔴🔴🔴 בקבוצה אחת 4 כדורים.<br>1️⃣ [[20 : 4 = 5]] קבוצות<br>2️⃣ כחולים: [[1 · 5 = 5]]<br>✅ 5"],
+["יחס",2,"מחלקים 45 ₪ בין דנה ליוסי ביחס [[2 : 3]]. כמה מקבל יוסי?",["27 ₪","18 ₪","15 ₪","30 ₪"],"🔵🔵 🔴🔴🔴 – בקבוצה 5.<br>1️⃣ [[45 : 5 = 9]]<br>2️⃣ יוסי: [[3 · 9 = 27]]<br>✅ 27 ₪ · בדיקה: [[18 + 27 = 45]]"],
+["יחס",2,"בכיתה 32 תלמידים. היחס בין בנים לבנות הוא [[3 : 5]]. כמה בנות?",["20","12","15","8"],"🔵🔵🔵 🔴🔴🔴🔴🔴 – בקבוצה 8.<br>1️⃣ [[32 : 8 = 4]]<br>2️⃣ בנות: [[5 · 4 = 20]]<br>✅ 20"],
+["יחס",3,"היחס בין אדומים לצהובים [[2 : 5]]. יש 12 צהובים יותר מאדומים. כמה אדומים?",["8","4","12","20"],"🔍 ההפרש בקבוצה אחת: [[5 − 2 = 3]].<br>1️⃣ [[12 : 3 = 4]] קבוצות<br>2️⃣ אדומים: [[2 · 4 = 8]]<br>✅ 8 (וצהובים 20)"],
+["יחס",3,"מתכון: 2 כוסות קמח על כל 3 ביצים. יש 9 ביצים. כמה כוסות קמח?",["6","4.5","3","18"],"🧁 9 ביצים = 3 קבוצות של 3.<br>1️⃣ [[9 : 3 = 3]]<br>2️⃣ קמח: [[2 · 3 = 6]]<br>✅ 6"],
+["מערכת צירים",1,"מה אורך הצלע AB?",["4","2","3","5"],"🔢 AB עומדת ישר – סופרים משבצות מ־A עד B.<br>1️⃣ מ־(−1) עד 3: 4 משבצות<br>✅ 4<br>⚖️ 2 = חישוב 3 פחות 1. שכחו את המשבצת שמתחת לציר.","tr1"],
+["מערכת צירים",1,"מה אורך הצלע AC?",["3","1","2","4"],"🔢 AC שוכבת – סופרים משבצות ימינה מ־A עד C.<br>✅ 3","tr1"],
+["מערכת צירים",2,"מה אורך הצלע BC?",["5","7","25","12"],"📐 BC באלכסון ← פיתגורס.<br>1️⃣ [[3^2 + 4^2 = 9 + 16 = 25]]<br>2️⃣ שורש: [[√25 = 5]]<br>✅ 5<br>⚖️ 25 – שכחו שורש. 7 – חיברו 3 ועוד 4.","tr1"],
+["מערכת צירים",2,"מה שטח המשולש ABC?",["6","12","7","5"],"🟪 משולש = חצי מלבן.<br>1️⃣ מלבן 3 על 4 = 12<br>2️⃣ [[12 : 2 = 6]]<br>✅ 6<br>⚖️ 12 – שכחו לחלק ב־2.","tr1"],
+["מערכת צירים",3,"מה אורך הצלע LM?",["10","14","100","12"],"1️⃣ KL = 6 (סופרים), KM = 8 (סופרים)<br>2️⃣ [[6^2 + 8^2 = 36 + 64 = 100]]<br>3️⃣ [[√100 = 10]]<br>✅ 10","tr2"],
+["מערכת צירים",3,"במשולש ישר זווית היתר 13 וניצב אחד 5. מה הניצב השני?",["12","8","18","144"],"🔁 פיתגורס אחורה: היתר הוא הגדול.<br>1️⃣ [[13^2 − 5^2 = 169 − 25 = 144]]<br>2️⃣ [[√144 = 12]]<br>✅ 12"],
+["סטטיסטיקה",1,"מה השכיח? 4, 7, 7, 9, 7, 4",["7","3","4","6.3"],"👀 מי מופיע הכי הרבה פעמים?<br>1️⃣ 7 מופיע 3 פעמים.<br>✅ השכיח הוא 7<br>⚖️ 3 זה כמה פעמים – לא השכיח."],
+["סטטיסטיקה",1,"מה הממוצע? 5, 7, 9",["7","21","9","3"],"🍬 מחלקים שווה.<br>1️⃣ סכום: [[5 + 7 + 9 = 21]]<br>2️⃣ 3 נתונים ← [[21 : 3 = 7]]<br>✅ 7"],
+["סטטיסטיקה",2,"מה החציון? 8, 3, 10, 5, 6",["6","10","5","8"],"📏 קודם מסדרים!<br>1️⃣ 3, 5, 6, 8, 10<br>2️⃣ האמצעי: 6<br>✅ 6<br>⚖️ 10 – האמצעי בלי לסדר."],
+["סטטיסטיקה",2,"מה החציון? 2, 4, 6, 9",["5","6","4","21"],"📏 4 נתונים – זוגי – שני אמצעיים: 4 ו־6.<br>1️⃣ [[(4 + 6) : 2 = 5]]<br>✅ 5"],
+["סטטיסטיקה",2,"מתוך 20 תלמידים, 5 קיבלו ציון 8. מה השכיחות היחסית של 8?",["25%","5%","8%","40%"],"🍕 חלק מתוך כולם.<br>1️⃣ [[{{5|20}} = {{1|4}}]]<br>✅ 25%"],
+["סטטיסטיקה",3,"הממוצע של 6, 8, 10 הוא 8. מוסיפים את המספר 8. מה יקרה לממוצע?",["לא ישתנה","יגדל","יקטן","יהיה 16"],"⚖️ מוסיפים בדיוק את הממוצע.<br>1️⃣ [[(6 + 8 + 10 + 8) : 4 = 32 : 4 = 8]]<br>✅ לא ישתנה"],
+["סטטיסטיקה",3,"הממוצע של 4 ציונים הוא 80. מה סכום הציונים?",["320","84","20","80"],"🔁 אחורה: ממוצע · כמה נתונים = סכום.<br>1️⃣ [[80 · 4 = 320]]<br>✅ 320"],
+["גרף",1,"הגרף: השכרת קיאק. מה מייצגים המספרים על ציר x?",["מספר השעות","התשלום","מספר הקיאקים","השעה ביום"],"👀 מסתכלים על הכיתוב ליד ציר x: שעות.<br>✅ מספר השעות","g"],
+["גרף",1,"כמה משלמים על 2 שעות?",["50 ₪","25 ₪","2 ₪","100 ₪"],"⬆️ קדימה: מ־2 על ציר x עולים לקו, ושמאלה לציר y.<br>✅ 50 ₪ (כל שעה 25 ₪)","g"],
+["גרף",2,"כמה משלמים על 5 שעות?",["125 ₪","100 ₪","150 ₪","5 ₪"],"⬆️ מ־5 עולים לקו ושמאלה.<br>1️⃣ [[5 · 25 = 125]]<br>✅ 125 ₪","g"],
+["גרף",2,"שילמו 75 ₪. כמה שעות שטו?",["3","75","4","2"],"⬅️ אחורה: מ־75 על ציר y ימינה לקו, ולמטה לציר x.<br>✅ 3 שעות · בדיקה: [[3 · 25 = 75]]","g"],
+["גרף",3,"נועה שילמה 150 ₪ ונבו שילם 50 ₪. כמה שעות יותר שטה נועה?",["4","100","6","2"],"🔁 שני שלבים אחורה.<br>1️⃣ נועה: 150 ← 6 שעות · נבו: 50 ← 2 שעות<br>2️⃣ [[6 − 2 = 4]]<br>✅ 4 שעות","g"],
+["גרף",3,"לפי הגרף, כמה עולה שעה אחת?",["25 ₪","50 ₪","6 ₪","150 ₪"],"🔍 מ־1 על ציר x עולים לקו: 25.<br>אפשר גם: [[150 : 6 = 25]]<br>✅ 25 ₪","g"],
+["מעגל",1,"למעגל רדיוס 10 ס״מ. מה ההיקף? ([[π = 3.14]])",["62.8 ס״מ","31.4 ס״מ","314 ס״מ","20 ס״מ"],"⭕ מסביב = היקף.<br>1️⃣ [[2 · 3.14 · 10 = 62.8]]<br>✅ 62.8 ס״מ"],
+["מעגל",1,"לעיגול רדיוס 10 ס״מ. מה השטח?",["314 סמ״ר","62.8 סמ״ר","31.4 סמ״ר","100 סמ״ר"],"🍪 בפנים = שטח.<br>1️⃣ [[3.14 · 10 · 10 = 314]]<br>✅ 314 סמ״ר"],
+["מעגל",2,"לעיגול רדיוס 3 מטר. מה השטח?",["28.26","18.84","9.42","18"],"🍪 [[π · r · r]]<br>1️⃣ [[3.14 · 3 · 3 = 3.14 · 9 = 28.26]]<br>✅ 28.26 מ״ר<br>⚖️ 18.84 – כפלו ב־2 במקום ב־3 (חישבו היקף)."],
+["מעגל",2,"לגלגל קוטר 60 ס״מ. כמה ס״מ הוא עובר בסיבוב אחד?",["188.4","376.8","94.2","2826"],"🚲 סיבוב אחד = היקף.<br>1️⃣ קוטר 60 ← רדיוס 30<br>2️⃣ [[2 · 3.14 · 30 = 188.4]]<br>✅ 188.4 ס״מ<br>⚖️ 376.8 – הציבו את הקוטר במקום הרדיוס."],
+["מעגל",3,"היקף מעגל 31.4 ס״מ. מה הרדיוס?",["5","10","15.7","3.14"],"🔁 אחורה.<br>1️⃣ [[2 · 3.14 = 6.28]]<br>2️⃣ [[31.4 : 6.28 = 5]]<br>✅ 5 ס״מ"],
+["מעגל",3,"רדיוס של עיגול גדל פי 2. מה קורה לשטח?",["גדל פי 4","גדל פי 2","לא משתנה","גדל פי 8"],"🍪 [[r · r]]: גם הרדיוס הראשון גדל פי 2 וגם השני.<br>1️⃣ [[2 · 2 = 4]]<br>✅ גדל פי 4"]
+];
+D.know={"אחוזים":"אחוז ממספר = כפל. כמה אחוזים = חלק : שלם. הנחה: מורידים מהמחיר.","משוואות":"קשת לכל איבר בסוגריים. עוברים אגף – הסימן מתהפך. בסוף בודקים.","זוויות":"חדה וחדה – שוות. חדה וקהה – ביחד 180°.","יחס":"קבוצה אחת = סכום מספרי היחס. מחלקים בקבוצה וכופלים.","מערכת צירים":"צלע ישרה – סופרים. באלכסון – פיתגורס ושורש. שטח – חצי מלבן.","סטטיסטיקה":"חציון – קודם מסדרים. ממוצע – סכום : כמה נתונים. שכיח – הנתון שחוזר.","גרף":"נתון x – עולים ושמאלה. נתון y – ימינה ולמטה.","מעגל":"מסביב = היקף [[2 · π · r]]. בפנים = שטח [[π · r · r]]. קוטר : 2 = רדיוס."};
+
+D.Q=R.map(function(r){return {t:r[0],l:r[1],q:r[2],o:r[3],e:r[4],d:r[5],w:r[6],m:r[7]};});
+if(!D.svg)D.svg={};
+
+
+function EX(s){var c='',k=s.indexOf('<div class="calc">');if(k>=0){c=s.slice(k);s=s.slice(0,k);}
+ var L=s.split('<br>'),h='',g=[];
+ function fl(){if(g.length){h+='<div class="stg">'+g.join('')+'</div>';g=[];}}
+ L.forEach(function(l){var m=l.match(/^\s*(\S+)\s*([^\[]*?)\s*\[\[([^\]]+?) = ([^\]]+)\]\]\s*$/);
+  function ln(t){return t.replace(/\{\{(.+?)\|(.+?)\}\}/g,function(_,a,b){return a.length>b.length?a:b;}).replace(/⌈|⌉|\^\d+/g,'').length;}
+  if(m&&m[3].indexOf(' = ')<0&&ln(m[3])+ln(m[4])+(m[2].length>10?0:m[2].length)<=26){
+   var lab=m[1]+' '+m[2];
+   if(m[2].length>10){g.push('<span class="sw">'+F(lab)+'</span>');lab='';}
+   g.push('<span class="sl">'+F(lab)+'</span><span class="sb">'+F('[['+m[4]+']]')+'</span><span class="se">=</span><span class="sa">'+F('[['+m[3]+']]')+'</span>');}
+  else{fl();if(l.trim())h+='<div>'+F(l)+'</div>';}});
+ fl();return h+F(c);}
+function F(s){
+ s=s.replace(/((?:🔵|🔴)[🔵🔴 ]*(?:🔵|🔴))|(🔵|🔴)/gu,function(m){return '<span dir="ltr" style="unicode-bidi:isolate">'+m+'</span>';});
+ return s.replace(/\[\[(.+?)\]\]/g,function(_,x){
+  x=x.replace(/\{\{(.+?)\|(.+?)\}\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+  x=x.replace(/⌈(.+?)⌉/g,'<span class="k">$1</span>');
+  return '<span class="f">'+x.replace(/\^(\d+)/g,'<sup>$1</sup>')+'</span>';});}
+var Q=D.Q,SYM=D.flash,TIPS=D.tips;
+var app=document.getElementById('app'),list=[],i=0,good=0,wrong=[],mode='';
+var MB=[],MI=0,MR=0,MS=null,MD={},MO=[],ME=0,MC=['#16a34a','#0891b2','#db2777','#ea580c'];
+function match(){MB=[];for(var k=0;k<D.match.length;k+=4)MB.push(D.match.slice(k,k+4));MI=0;MR=0;ME=0;mnew();}
+function mnew(){MS=null;MD={};MO=sh(MB[MI].map(function(_,k){return k;}));mdraw('');}
+function mdraw(fb){
+ var set=MB[MI],n=0,h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>לוח '+(MI+1)+' / '+MB.length+' · שלב '+(MR+1)+' / 2 · ❌ '+ME+'</span></div>';
+ h+='<div class="card"><div class="q" style="font-size:17px">'+(MR==0?(set[0].q1||'🧩 שלב 1: איזו <b>משוואה</b> מתאימה לכל גרף?'):(set[0].q2||'🧩 שלב 2: באיזה <b>תחום</b> כל גרף חיובי ובאיזה שלילי?'))+'<br><small style="font-weight:normal;color:#6b7280">לוחצים על גרף 👆 ואז על הכרטיס שמתאים לו</small></div><div class="mg">';
+ set.forEach(function(s,k){var d=MD[k];if(d)n++;h+='<div class="gc'+(MS===k?' sel':'')+'" style="'+(d?'border-color:'+MC[k]:'')+'" onclick="msel('+k+')">'+(d?'<span class="bd" style="background:'+MC[k]+'">✓</span>':'')+D.svg[s.g]+(MR==1||d?'<div>'+F(MR==1?s.e:'')+'</div>':'')+'</div>';});
+ h+='</div><div class="mg"'+(MR==1?' style="grid-template-columns:1fr"':'')+'>';
+ MO.forEach(function(k){var s=set[k],d=MD[k];h+='<button class="mc'+(d?' dn':'')+'" id="mc'+k+'" style="'+(d?'background:'+MC[k]+';border-color:'+MC[k]:'')+'" '+(d?'disabled':'onclick="mtry('+k+')"')+'>'+F(MR==0?s.e:s.r)+'</button>';});
+ h+='</div><div id="mfb">'+fb+'</div>';
+ if(n==set.length)h+='<div class="fb ok">🎉 כל הכבוד! כל הזוגות נכונים.</div><button class="next" onclick="mgo()">'+(MR==0?'לשלב 2: התאמת תחומים ←':MI<MB.length-1?'ללוח הבא ←':'לסיכום 🏁')+'</button>';
+ app.innerHTML=h+'</div>';
+}
+function msel(k){if(MD[k])return;MS=k;mdraw('');}
+function mtry(k){
+ if(MS===null){document.getElementById('mfb').innerHTML='<div class="fb">👆 קודם לוחצים על גרף, ואז על הכרטיס.</div>';return;}
+ var s=MB[MI][MS];
+ if(k===MS){MD[k]=1;MS=null;mdraw('');return;}
+ ME++;var b=document.getElementById('mc'+k);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+ document.getElementById('mfb').innerHTML='<div class="fb no">❌ לא מתאים לגרף שבחרת. רמז:<br>💡 '+F(MR==0?s.h1:s.h2)+'</div>';
+ document.querySelector('.top span').innerHTML='לוח '+(MI+1)+' / '+MB.length+' · שלב '+(MR+1)+' / 2 · ❌ '+ME;
+}
+function mgo(){if(MR==0){MR=1;mnew();}else{MR=0;MI++;if(MI<MB.length)mnew();else mend();}window.scrollTo(0,0);}
+function mend(){app.innerHTML='<div class="card" style="text-align:center"><div class="score">🧩</div><h2>סיימת את משחק ההתאמה!</h2><div class="fb '+(ME<3?'ok':'no')+'">'+(ME==0?'🏆 בלי אף טעות – מצוין!':'מספר טעויות: '+ME+(ME<3?' – יפה מאוד!':' – כדאי לשחק שוב ולשים לב לצורה ולאפסים.'))+'</div><button class="next" onclick="match()">🔁 לשחק שוב</button><button class="next" style="background:#16a34a" onclick="home()">→ לתפריט</button></div>';}
+var LI=0,LESS=D.lessons||(D.lesson?[{t:D.lessonTitle,topic:D.lessonTopic,s:D.lesson}]:[]),LS=LESS[0];
+function les(k){LI=k;var L=LS.s[k],q=L[2],op=sh(q[1].map(function(t,j){return {t:t,c:j===0};}));
+ var h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>שלב '+(k+1)+' / '+LS.s.length+'</span></div><div class="bar"><div style="width:'+(k/LS.s.length*100)+'%"></div></div>';
+ h+='<div class="card sum anim"><h3>'+F(L[0])+'</h3>'+F(L[1])+(/class=.(ap|dr|dp)/.test(L[1])?'<button class="next" style="background:#0891b2" onclick="les(LI)">🔁 לראות שוב את האנימציה</button>':'')+'</div><div class="card"><span class="tag">🤔 בודקים שהבנו</span><div class="q">'+F(q[0])+'</div>';
+ op.forEach(function(o){h+='<button class="opt" data-c="'+(o.c?1:0)+'" onclick="lpick(this)">'+F(o.t)+'</button>';});
+ app.innerHTML=h+'<div id="ex"></div></div>';window.scrollTo(0,0);}
+function lpick(b){var q=LS.s[LI][2],ok=b.dataset.c==='1';
+ document.querySelectorAll('.opt').forEach(function(o){o.disabled=true;if(o.dataset.c==='1')o.classList.add('ok');});if(!ok)b.classList.add('no');
+ var last=LI==LS.s.length-1;
+ document.getElementById('ex').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><b class="h">'+(ok?'✅ נכון!':'❌ לא נורא – מסתכלים שוב על הציור:')+'</b>'+F(q[2])+'</div>'+
+ (ok?'':'<button class="next" style="background:#f59e0b" onclick="les(LI)">🔁 לנסות שוב את השלב</button>')+
+ '<button class="next" onclick="'+(last?'start(Q.filter(function(x){return x.t==LS.topic;}),\'all\')':'les(LI+1)')+'">'+(last?'🧠 עכשיו לשאלות של הנושא ←':'לשלב הבא ←')+'</button>';}
+function TH(x){return D.why?'<span class="topic">📌 נושא: '+x.t+' <span style="float:left;color:#fde68a">'+stars(x.l)+'</span></span>':'<span class="tag">'+x.t+'</span><span class="lvl">'+stars(x.l)+'</span>';}
+function WHY(x,k){if(!D.why||!x.w||!k||!x.w[k-1])return '';return '<div class="why"><span class="ch">❌ בחרת: '+F(x.o[k])+'</span>'+F(x.w[k-1]).replace('⚠️','<br>⚠️').replace('🔍','<br>🔍')+'</div>';}
+function learn(){var M=D.maxL||3,nm=D.lvNames||{},h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>📚 למד אותי</span></div>'+
+ '<button class="btn b1" onclick="summary()">📘 סיכום מהיר<small>כל החומר בדף אחד – קוראים קודם</small></button>'+
+ '<button class="btn" style="background:#ea580c" onclick="tips()">'+(D.tipsT||'⚡ טיפים')+'<small>'+(D.tipsS||'')+'</small></button>';
+ for(var l=1;l<=M;l++){var n=Q.filter(function(q){return q.l==l;}).length;h+='<button class="btn" style="background:'+['#16a34a','#0891b2','#7c3aed','#be123c'][l-1]+'" onclick="start(sh(Q.filter(function(q){return q.l=='+l+';})),\'all\')">'+(nm[l]||stars(l))+'<small>'+n+' שאלות · הסבר צעד אחר צעד אחרי כל תשובה</small></button>';}
+ h+='<button class="btn b2" onclick="flash()">🔤 כרטיסיות<small>'+D.flashSub+'</small></button>'+
+ '<button class="btn" style="background:linear-gradient(90deg,#f59e0b,#dc2626)" onclick="blitz()">'+(D.blitzT||'⚡ בוחן בזק')+'<small>'+BN()+' שאלות עם שעון · נקודות ורצפים 🔥</small></button>';
+ app.innerHTML=h;window.scrollTo(0,0);}
+var MSEL=[],MDONE=0;
+function nlS(m,res){var w=340,lo=m.lo,hi=m.hi,y=46,X=function(v){return 16+(v-lo)*(w-32)/(hi-lo);},st=(w-32)/(hi-lo),s='<svg viewBox="0 0 '+w+' 86" width="'+w+'" style="direction:ltr;touch-action:manipulation"><rect width="'+w+'" height="86" rx="10" fill="#fff"/><line x1="4" y1="'+y+'" x2="'+(w-4)+'" y2="'+y+'" stroke="#111" stroke-width="2"/>';
+ for(var v=lo;v<=hi;v++){s+='<line x1="'+X(v)+'" y1="'+(y-(v?6:9))+'" x2="'+X(v)+'" y2="'+(y+(v?6:9))+'" stroke="#111" stroke-width="'+(v?1.3:2.6)+'"/><text x="'+X(v)+'" y="'+(y+24)+'" font-size="'+(v?11:13)+'" font-weight="'+(v?'normal':'bold')+'" text-anchor="middle" fill="'+(v?'#6b7280':'#111')+'">'+(v<0?'−'+(-v):v)+'</text>';}
+ MSEL.forEach(function(v){var c=res?(m.ans.indexOf(v)>=0?'#16a34a':'#dc2626'):'#ea580c';s+='<circle cx="'+X(v)+'" cy="'+y+'" r="9" fill="'+c+'" stroke="#111" class="pop"/><text x="'+X(v)+'" y="'+(y-15)+'" font-size="14" font-weight="bold" fill="'+c+'" text-anchor="middle">'+(res?(m.ans.indexOf(v)>=0?'✓':'✗'):'▼')+'</text>';});
+ if(res)m.ans.forEach(function(v){if(MSEL.indexOf(v)<0)s+='<circle cx="'+X(v)+'" cy="'+y+'" r="10" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3"/><text x="'+X(v)+'" y="'+(y-15)+'" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">כאן</text>';});
+ if(!res)for(var v=lo;v<=hi;v++)s+='<rect x="'+(X(v)-st/2)+'" y="0" width="'+st+'" height="86" fill="transparent" style="cursor:pointer" onclick="mtap('+v+')"/>';
+ return s+'</svg>';}
+function fmn(v){return '[['+(v<0?'−'+(-v):v)+']]';}
+function mdraw2(res){var x=list[i];document.getElementById('mk').innerHTML=nlS(x.m,res);document.getElementById('mkl').innerHTML=MSEL.length?'סימנתם: '+F(MSEL.slice().sort(function(a,b){return a-b;}).map(fmn).join(' , ')):'👆 הקישו על הציר כדי לסמן'+(x.m.n>1?' ('+x.m.n+' נקודות)':'');var b=document.getElementById('mkb');if(b)b.disabled=MSEL.length!=x.m.n;}
+function mtap(v){if(MDONE)return;var x=list[i],k=MSEL.indexOf(v);if(k>=0)MSEL.splice(k,1);else{if(x.m.n==1)MSEL=[v];else if(MSEL.length<x.m.n)MSEL.push(v);}mdraw2(false);}
+function askMark(x,h){MSEL=[];MDONE=0;app.innerHTML=h+'<div id="mk"></div><div class="mkl" id="mkl"></div><button class="next" id="mkb" style="background:#16a34a" onclick="mcheck()" disabled>✔️ בדיקה</button><div id="ex"></div></div>';mdraw2(false);window.scrollTo(0,0);}
+function mcheck(){var x=list[i],a=x.m.ans,ok=MSEL.length==a.length&&MSEL.every(function(v){return a.indexOf(v)>=0;});MDONE=1;
+ document.getElementById('mkb').remove();mdraw2(true);if(ok)good++;else{wrong.push(x);x._c=null;}
+ var hit=MSEL.filter(function(v){return a.indexOf(v)>=0;}).length,why='';
+ if(!ok){var r;if(a.length==1&&MSEL[0]==-a[0])r='🧠 ספרתם נכון את הצעדים, אבל לצד ההפוך של 0.<br>⚠️ חיובי = ימינה מ־0, שלילי = שמאלה מ־0.';
+  else if(a.length==2&&hit==1)r='🧠 מצאתם רק מספר אחד נכון.<br>⚠️ בודקים <b>לשני הכיוונים</b> – ימינה וגם שמאלה.';
+  else r='🧠 כנראה טעות בספירת הצעדים או בחישוב.<br>⚠️ סופרים שוב לאט מ־0, צעד אחרי צעד, ובודקים בהצבה.';
+  why='<div class="why"><span class="ch">❌ סימנתם: '+F(MSEL.slice().sort(function(a,b){return a-b;}).map(fmn).join(' , '))+'</span>'+r+'</div>';}
+ document.getElementById('ex').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><b class="h">'+(ok?'✅ נכון! בואו נבין למה:':'❌ לא נורא! בואו נבין מה קרה:')+'</b>'+why+'<div class="qr">🎯 <b>התשובה הנכונה:</b> '+F(x.o[0])+'</div><b>👣 למה זו התשובה הנכונה – צעד אחר צעד:</b>'+EX(x.e)+'</div><button class="next" onclick="nxt()">'+(i<list.length-1?'לשאלה הבאה ←':'לתוצאות 🏁')+'</button>';}
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function stars(l){var M=D.maxL||3;return '★'.repeat(l)+'☆'.repeat(Math.max(0,M-l));}
+function LB(n){var L=LESS[n];return '<button class="btn" style="background:'+(L.c||'#be185d')+'" onclick="LS=LESS['+n+'];les(0)">'+L.t+'<small>'+(L.sub||'שלב אחר שלב · ציור + שאלת הבנה בכל שלב')+'</small></button>';}
+function lmenu(){var h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>'+(D.lessonMenu.t||'איך פותרים?')+'</span></div><div class="sub">'+(D.lessonMenu.hint||'בחרו נושא – רואים דוגמה מונפשת, ואז מנסים לבד')+'</div>';LESS.forEach(function(_,n){h+=LB(n);});app.innerHTML=h;window.scrollTo(0,0);}
+function lvmenu(){var M=D.maxL||3,nm=D.lvNames||{},h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>תרגול לפי רמות</span></div><div class="sub">מתחילים ב־★ ועולים רמה כשמרגישים בטוחים</div>';for(var l=1;l<=M;l++){var n=Q.filter(function(q){return q.l==l;}).length;h+='<button class="btn" style="background:'+['#16a34a','#0891b2','#7c3aed','#be123c'][l-1]+'" onclick="start(sh(Q.filter(function(q){return q.l=='+l+';})),\'all\')">'+(nm[l]||stars(l))+'<small>'+n+' שאלות · הסבר צעד אחר צעד אחרי כל תשובה</small></button>';}app.innerHTML=h;window.scrollTo(0,0);}
+function home(){
+ if(D.tabs){var nq=Q.length,tn=(D.mockWant?Object.keys(D.mockWant).reduce(function(s,k){return s+D.mockWant[k];},0):20);
+  app.innerHTML='<h1>'+D.icon+' '+D.title+'</h1><div class="sub">'+(D.sub||'')+'</div>'+
+  '<button class="tab b1 b1h" style="background:linear-gradient(135deg,#db2777,#9d174d)" onclick="lmenu()">👀 הראה לי<small>דוגמאות מונפשות על ציר המספרים – רואים איך פותרים, צעד אחר צעד, ואז מנסים לבד</small></button>'+
+  '<button class="tab" style="background:linear-gradient(135deg,#0891b2,#155e75)" onclick="learn()">📚 למד אותי<small>סיכום, מה להיזהר, ותרגול בכל 4 רמות החשיבה – עם הסבר אחרי כל תשובה</small></button>'+
+  '<button class="tab" style="background:linear-gradient(135deg,#16a34a,#166534)" onclick="start(mock(),\'test\')">🏁 מבחן<small>'+tn+' שאלות בכל רמות החשיבה · בלי שעון · כולל סימון על הציר והנמקה · ציון ומשוב אישי</small></button>';
+  window.scrollTo(0,0);return;}
+ app.innerHTML='<h1>'+D.icon+' '+D.title+'</h1><div class="sub">כיתה ח׳ · הכנה למבחן 29.12</div>'+
+ (D.lessonMenu?'<button class="btn" style="background:'+(D.lessonMenu.c||'#be185d')+'" onclick="lmenu()">'+D.lessonMenu.t+'<small>'+D.lessonMenu.sub+'</small></button>':'')+
+ '<button class="btn b1" onclick="summary()">📘 סיכום מהיר<small>כל החומר בדף אחד – קרא קודם</small></button>'+
+ '<button class="btn" style="background:#ea580c" onclick="tips()">'+(D.tipsT||'⚡ טיפים לזכירה מהירה')+'<small>'+(D.tipsS||'טריקים ומלכודות נפוצות')+'</small></button>'+
+ '<button class="btn b2" onclick="flash()">🔤 כרטיסיות<small>'+D.flashSub+'</small></button>'+
+ (D.lessonMenu?'':LESS.map(function(L,n){return LB(n);}).join(''))+
+ (D.match?'<button class="btn" style="background:#ca8a04" onclick="match()">🧩 משחק התאמה<small>'+(D.matchSub||'מתאימים כרטיסים')+'</small></button>':'')+
+'<button class="btn" style="background:linear-gradient(90deg,#f59e0b,#dc2626)" onclick="blitz()">'+(D.blitzT||'⚡ מבחן בזק מונפש')+'<small>'+BN()+' שאלות · שעון לכל שאלה · נקודות ורצפים 🔥</small></button>'+
+ (D.maxL>3?'<button class="btn" style="background:#0f766e" onclick="lvmenu()">🪜 תרגול לפי רמות<small>'+(D.maxL)+' רמות חשיבה · בוחרים רמה ומתרגלים</small></button>':'')+
+ '<button class="btn b3" onclick="start(Q,\'all\')">🧠 כל השאלות לפי סדר הנושאים<small>'+Q.length+' שאלות, הסבר מפורט אחרי כל תשובה</small></button>'+
+ '<button class="btn b4" onclick="start(mock(),\'test\')">🏁 מבחן דמה<small>20 שאלות מעורבבות בכל הרמות · ציון ומשוב אישי</small></button>';
+ window.scrollTo(0,0);
+}
+function summary(){
+ var h='<div class="top"><button class="back" onclick="home()">→ חזרה</button><span>סיכום</span></div>';
+ D.summary.forEach(function(c){h+='<div class="card sum"><h3>'+F(c[0])+'</h3>'+F(c[1])+'</div>';});
+ app.innerHTML=h+'<button class="btn b4" onclick="start(Q,\'all\')">✅ קראתי – לשאלות!</button>';window.scrollTo(0,0);
+}
+function tips(){
+ var h='<div class="top"><button class="back" onclick="home()">→ חזרה</button><span>טיפים לזכירה</span></div>';
+ TIPS.forEach(function(b){h+='<div class="card sum"><h3>'+F(b[0])+'</h3>';b[1].forEach(function(t){h+='<p>• '+F(t)+'</p>';});h+='</div>';});
+ app.innerHTML=h+'<button class="btn b4" onclick="start(mock(),\'test\')">🏁 עכשיו למבחן דמה!</button>';window.scrollTo(0,0);
+}
+var fl=[],fi=0;
+function flash(){fl=sh(SYM);fi=0;showFlash(false);}
+function showFlash(open){
+ var s=fl[fi];
+ app.innerHTML='<div class="top"><button class="back" onclick="home()">→ חזרה</button><span>'+(fi+1)+' / '+fl.length+'</span></div>'+
+ '<div class="card flash"><div class="heb">'+F(s[0])+'</div><div style="margin:14px 0;color:#888">מה התשובה?</div>'+
+ (open?'<div class="ans">'+F(s[1])+'</div>':'<button class="next" onclick="showFlash(true)">👀 הצג תשובה</button>')+'</div>'+
+ (open?'<button class="next" onclick="'+(fi<fl.length-1?'fi++;showFlash(false)':'home()')+'">'+(fi<fl.length-1?'הבא ←':'סיום ✔')+'</button>':'');
+}
+function start(arr,m){list=arr;mode=m;i=0;good=0;wrong=[];ask();}
+function ask(){
+ if(window.spReset)spReset();
+ var x=list[i],opts=sh(x.o.map(function(t,k){return {t:t,c:k===0,k:k};}));
+ var h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>שאלה '+(i+1)+' / '+list.length+' · ✅ '+good+'</span></div>'+
+ '<div class="bar"><div style="width:'+(i/list.length*100)+'%"></div></div>'+
+ '<div class="card">'+TH(x)+'<div class="q">'+F(x.q)+'</div>'+(x.d?D.svg[x.d]:'');
+ if(x.m)return askMark(x,h);
+ opts.forEach(function(o,k){h+='<button class="opt" data-c="'+(o.c?1:0)+'" data-k="'+o.k+'" onclick="pick(this)">'+F(o.t)+'</button>';});
+ app.innerHTML=h+'<div id="ex"></div></div>';
+ window.scrollTo(0,0);
+}
+function pick(b){
+ var all=document.querySelectorAll('.opt'),ok=b.dataset.c==='1',x=list[i];
+ all.forEach(function(o){o.disabled=true;if(o.dataset.c==='1')o.classList.add('ok');});
+ if(ok)good++;else{b.classList.add('no');wrong.push(x);x._c=+b.dataset.k;}
+ document.getElementById('ex').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><b class="h">'+(ok?'✅ נכון! בואו נבין למה:':'❌ לא נורא! בואו נבין מה קרה:')+'</b>'+(ok?'':WHY(x,+b.dataset.k))+'<div class="qr">📝 <b>התרגיל:</b> '+F(x.q)+'<br>🎯 <b>התשובה הנכונה:</b> '+F(x.o[0])+'</div><b>👣 '+(D.why?'למה זו התשובה הנכונה – צעד אחר צעד:':'הפתרון צעד אחר צעד:')+'</b>'+EX(x.e)+'</div>'+
+ '<button class="next" onclick="nxt()">'+(i<list.length-1?'לשאלה הבאה ←':'לתוצאות 🏁')+'</button>';
+}
+function nxt(){i++;if(i<list.length)ask();else end();}
+function mock(){
+ var want=D.mockWant||{1:6,2:8,3:6},out=[];
+ Object.keys(want).map(Number).forEach(function(l){
+  var pool=sh(Q.filter(function(q){return q.l==l;})),by={},keys=[];
+  pool.forEach(function(q){if(!by[q.t]){by[q.t]=[];keys.push(q.t);}by[q.t].push(q);});
+  keys=sh(keys);var k=0,n=0;
+  while(n<want[l]&&pool.length>n){var t=keys[k%keys.length];if(by[t].length){out.push(by[t].shift());n++;}k++;if(k>500)break;}
+ });
+ while(out.length<20&&out.length<Q.length){var r=Q[Math.floor(Math.random()*Q.length)];if(out.indexOf(r)<0)out.push(r);}
+ return sh(out);
+}
+
+var BZ={n:0,pts:0,st:0,best:0,tm:null,t0:0,T:20};
+function BN(){return (D.blitzPlan||[[1,5],[2,4],[3,1]]).reduce(function(a,p){return a+p[1];},0);}
+function blitz(){
+ var out=[],used={};(D.blitzPlan||[[1,5],[2,4],[3,1]]).map(function(p){return p.slice();}).forEach(function(p){sh(Q.filter(function(q){return !q.m&&q.l==p[0];})).forEach(function(q){if(p[1]>0&&!used[q.t+p[0]]){out.push(q);used[q.t+p[0]]=1;p[1]--;}});
+  sh(Q.filter(function(q){return !q.m&&q.l==p[0]&&out.indexOf(q)<0;})).slice(0,p[1]).forEach(function(q){out.push(q);});});
+ list=sh(out.slice(0,BN()));mode='blitz';i=0;good=0;wrong=[];BZ.pts=0;BZ.st=0;BZ.best=0;
+ app.innerHTML='<div class="card" style="text-align:center"><h2>'+(D.blitzT||'⚡ מבחן בזק')+'</h2><p>'+BN()+' שאלות · '+(D.blitzSecs?'זמן לפי הרמה: '+Object.keys(D.blitzSecs).map(function(l){return '★'.repeat(l)+' '+D.blitzSecs[l]+' שנ׳';}).join(' · '):'20 שניות לכל שאלה')+'<br>תשובה מהירה = יותר נקודות · רצף נכון = 🔥 בונוס</p><div class="score" id="cd">3</div></div>';
+ var c=3,iv=setInterval(function(){c--;var d=document.getElementById('cd');if(!d){clearInterval(iv);return;}if(c>0){d.textContent=c;d.className='score pop';}else{clearInterval(iv);bask();}},800);
+}
+function bhead(){return '<div class="top"><button class="back" onclick="clearInterval(BZ.tm);home()">→ תפריט</button><span>שאלה '+(i+1)+' / '+list.length+'</span></div><div class="bz-h"><span>⭐ <span class="bz-s" id="bzp">'+BZ.pts+'</span></span><span id="bzst">'+(BZ.st>1?'<span class="bz-f">🔥 רצף '+BZ.st+'</span>':'')+'</span><span>⏱️ <b id="bzc">'+BZ.T+'</b></span></div><div class="bz-t"><i id="bzt"></i></div>';}
+function bask(){
+ if(window.spReset)spReset();
+ BZ.T=(D.blitzSecs&&D.blitzSecs[list[i].l])||20;
+ var x=list[i],opts=sh(x.o.map(function(t,k){return {t:t,c:k===0,k:k};}));
+ var h=bhead()+'<div class="card qin">'+TH(x)+'<div class="q">'+F(x.q)+'</div>'+(x.d?D.svg[x.d]:'');
+ opts.forEach(function(o){h+='<button class="opt" data-c="'+(o.c?1:0)+'" data-k="'+o.k+'" onclick="bpick(this)">'+F(o.t)+'</button>';});
+ app.innerHTML=h+'<div id="ex"></div></div>';window.scrollTo(0,0);
+ BZ.t0=Date.now();var bar=document.getElementById('bzt');bar.style.transition='width '+BZ.T+'s linear';requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.width='0%';});});
+ clearInterval(BZ.tm);BZ.tm=setInterval(function(){var l=Math.max(0,BZ.T-Math.floor((Date.now()-BZ.t0)/1000)),c=document.getElementById('bzc');if(c)c.textContent=l;if(l<=0)bpick(null);},250);
+}
+function bpick(b){
+ clearInterval(BZ.tm);var bar=document.getElementById('bzt');var x=list[i],ok=!!b&&b.dataset.c==='1',left=Math.max(0,BZ.T-(Date.now()-BZ.t0)/1000);
+ if(bar){bar.style.transition='none';bar.style.width=(left/BZ.T*100)+'%';}
+ document.querySelectorAll('.opt').forEach(function(o){o.disabled=true;if(o.dataset.c==='1')o.classList.add('ok','pop');});
+ if(ok){good++;BZ.st++;BZ.best=Math.max(BZ.best,BZ.st);var g=100+Math.round(left*5)+(BZ.st>1?20*(BZ.st-1):0);BZ.pts+=g;
+  var f=document.createElement('div');f.className='flt';f.dir='ltr';f.textContent='+'+g;document.body.appendChild(f);setTimeout(function(){f.remove();},1000);
+  document.getElementById('bzp').textContent=BZ.pts;document.getElementById('bzst').innerHTML=BZ.st>1?'<span class="bz-f">🔥 רצף '+BZ.st+'</span>':'';
+  document.getElementById('ex').innerHTML='<div class="fb ok pop">✅ נכון! '+(left>12?'⚡ ובמהירות!':'')+'</div>';
+  setTimeout(bnext,1300);return;}
+ BZ.st=0;wrong.push(x);if(b){b.classList.add('no','shake');x._c=+b.dataset.k;}else x._c=null;
+ document.getElementById('ex').innerHTML='<div class="exp no"><b class="h">'+(b?'❌ לא נורא! הנה איפה טעינו:':'⏰ נגמר הזמן! הנה הפתרון:')+'</b>'+(b?WHY(x,+b.dataset.k):'')+'<div class="qr">🎯 <b>התשובה הנכונה:</b> '+F(x.o[0])+'</div>'+EX(x.e)+'</div><button class="next" onclick="bnext()">'+(i<list.length-1?'לשאלה הבאה ←':'לתוצאות 🏁')+'</button>';
+}
+function bnext(){if(mode!='blitz')return;i++;if(i<list.length)bask();else bend();}
+function bend(){
+ mode='w';var p=good/list.length,s=p>=.9?3:p>=.7?2:p>=.5?1:0;
+ var h='<div class="card" style="text-align:center"><h2>⚡ סיום מבחן הבזק!</h2><div style="font-size:44px;letter-spacing:6px">'+[1,2,3].map(function(k){return '<span class="dp" style="animation-delay:'+(k*.35)+'s;'+(k>s?'filter:grayscale(1);opacity:.35':'')+'">⭐</span>';}).join('')+'</div><div class="score" id="bzf">0</div><div>נקודות</div><div style="font-size:18px;margin:10px 0">'+good+' מתוך '+list.length+' נכונות · 🔥 הרצף הכי ארוך: '+BZ.best+'</div>'+
+ '<div class="fb '+(p>=.7?'ok':'no')+'">'+(p>=.9?'🏆 אלופים! מהירים ומדויקים.':p>=.7?'💪 יפה מאוד! עוד סיבוב ואתם שם.':p>=.5?'👍 בדרך הנכונה – כדאי לעבור על הטעויות למטה.':'📘 כדאי לקרוא את הסיכום ואת הטיפים, ואז לנסות שוב.')+'</div>';
+ if(wrong.length){h+='<button class="next" style="background:#db2777" onclick="start(wrong.slice(),\'w\')">🔁 לתרגל רק את '+wrong.length+' הטעויות (בלי שעון)</button><h3 style="color:#6d28d9;text-align:right">איפה טעיתי:</h3>';
+  wrong.forEach(function(w){h+='<div class="rev" style="text-align:right">📝 '+F(w.q)+(w.d?D.svg[w.d]:'')+'<br>'+(w._c?WHY(w,w._c):'')+'🎯 <b>'+F(w.o[0])+'</b><div class="exp ok" style="margin-top:6px">'+EX(w.e)+'</div></div>';});}
+ app.innerHTML=h+'<button class="next" style="background:#f59e0b" onclick="blitz()">⚡ עוד סיבוב בזק</button><button class="next" onclick="home()">חזרה לתפריט</button></div>';window.scrollTo(0,0);
+ var n=0,el=document.getElementById('bzf'),iv=setInterval(function(){n=Math.min(BZ.pts,n+Math.ceil(BZ.pts/40)+1);if(el)el.textContent=n;if(n>=BZ.pts)clearInterval(iv);},30);
+ if(p>=.7)for(var k=0;k<40;k++){var c=document.createElement('div');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=MC[k%4];c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(function(c){return function(){c.remove();};}(c),3400);}
+}
+function end(){
+ var p=Math.round(good/list.length*100),msg=p>=90?'🏆 מצוין! מוכנים למבחן!':p>=75?'💪 טוב מאוד! עוד קצת חיזוק ומגיעים':p>=55?'👍 בדרך הנכונה – כדאי לחזק את הנושאים למטה':'📘 כדאי לקרוא שוב את הסיכום והטיפים, ואז לנסות שוב';
+ var h='<div class="card"><div style="text-align:center;font-size:16px;color:#666">'+(mode=='test'?'הציון שלך במבחן הדמה':'התוצאה שלך')+'</div><div class="score">'+p+'</div><div style="text-align:center;font-size:18px;margin:6px 0 14px">'+good+' מתוך '+list.length+' נכונות<br>'+msg+'</div>';
+ if(mode=='test'){
+  var ML=D.maxL||3,lv={};for(var l=1;l<=ML;l++)lv[l]=[0,0];var tp={},order=[];
+  list.forEach(function(q){var ok=wrong.indexOf(q)<0;lv[q.l][1]++;if(ok)lv[q.l][0]++;if(!tp[q.t]){tp[q.t]=[0,0];order.push(q.t);}tp[q.t][1]++;if(ok)tp[q.t][0]++;});
+  var nm=D.lvNames||{1:'★ בסיס',2:'★★ הבנה',3:'★★★ חשיבה גבוהה'};
+  h+='<h3 style="color:#6d28d9">📊 לפי רמות חשיבה</h3>';
+  Object.keys(lv).map(Number).forEach(function(l){if(!lv[l][1])return;var r=lv[l][0]/lv[l][1];h+='<div class="lvl-row"><span>'+nm[l]+'</span><span class="lvb"><i style="width:'+Math.round(r*100)+'%;background:'+(r>=0.8?'#16a34a':r>=0.5?'#f59e0b':'#dc2626')+'"></i></span><b>'+lv[l][0]+'/'+lv[l][1]+'</b></div>';});
+  var weak=order.filter(function(t){return tp[t][0]<tp[t][1];}),strong=order.filter(function(t){return tp[t][0]==tp[t][1];});
+  h+='<h3 style="color:#6d28d9;margin-top:12px">📝 משוב – מה צריך לדעת</h3>';
+  if(strong.length)h+='<div class="fb ok">✅ <b>יודעים טוב:</b> '+strong.join(' · ')+'</div>';
+  weak.forEach(function(t){h+='<div class="fb no">📘 <b>לחזק: '+t+'</b> ('+tp[t][0]+'/'+tp[t][1]+')<br>💡 '+F((D.know&&D.know[t])||'כדאי לקרוא שוב את הסיכום של הנושא הזה.')+'</div>';});
+  if(!weak.length)h+='<div class="fb ok">🌟 לא היו טעויות – כל הכבוד!</div>';
+  else if(lv[ML][1]&&lv[ML][0]<lv[ML][1]&&lv[1][0]==lv[1][1])h+='<div class="fb">🎯 הבסיס חזק! עכשיו כדאי לתרגל שאלות '+'★'.repeat(ML)+' – לקרוא את השאלה לאט ולצייר.</div>';
+  else if(lv[1][0]<lv[1][1])h+='<div class="fb">🎯 כדאי להתחיל מהבסיס: לקרוא את הסיכום, ואז לתרגל את הטעויות.</div>';
+ }
+ if(wrong.length){
+  h+='<button class="next" style="background:#db2777" onclick="start(wrong.slice(),\'w\')">🔁 תרגל שוב רק את '+wrong.length+' הטעויות</button><h3 style="margin-top:14px;color:#6d28d9">איפה טעיתי:</h3>';
+  wrong.forEach(function(w){h+='<div class="rev">📝 '+F(w.q)+(w.d?D.svg[w.d]:'')+'<br>'+(w._c?WHY(w,w._c):'')+'🎯 <b>'+F(w.o[0])+'</b><div class="exp ok" style="margin-top:6px">'+EX(w.e)+'</div></div>';});
+ }
+ if(mode=='test')h+='<button class="next" style="background:#16a34a" onclick="start(mock(),\'test\')">🏁 מבחן דמה חדש (שאלות אחרות)</button>';
+ app.innerHTML=h+'<button class="next" onclick="home()">חזרה לתפריט</button></div>';
+ window.scrollTo(0,0);
+}
+
+if(D.scratch){document.body.insertAdjacentHTML('beforeend','<button class="spbtn" id="spb" type="button" aria-label="פתיחת דף טיוטה">✏️ טיוטה</button><div class="sp" id="sp" hidden role="dialog" aria-label="דף טיוטה"><div class="sptl"><button type="button" id="spx">✖ סגירה</button><button type="button" class="spk on" data-c="#111" style="color:#111">● שחור</button><button type="button" class="spk" data-c="#2563eb" style="color:#2563eb">● כחול</button><button type="button" class="spk" data-c="#dc2626" style="color:#dc2626">● אדום</button><button type="button" class="spk" data-c="er">🧽 מחק</button><button type="button" id="spu">↶ ביטול</button><button type="button" id="spcl">🗑️ נקה</button></div><canvas id="spcv"></canvas></div>');
+ (function(){var sp=document.getElementById('sp'),cv=document.getElementById('spcv'),cx=cv.getContext('2d'),col='#111',st=[],cur=null;
+  function fit(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);draw();}
+  function draw(){cx.clearRect(0,0,cv.width,cv.height);st.forEach(function(s){cx.globalCompositeOperation=s.c=='er'?'destination-out':'source-over';cx.strokeStyle=s.c=='er'?'#000':s.c;cx.lineWidth=s.c=='er'?22:3;cx.lineCap=cx.lineJoin='round';cx.beginPath();s.p.forEach(function(p,k){k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);});cx.stroke();});cx.globalCompositeOperation='source-over';}
+  function pt(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);cur={c:col,p:[pt(e)]};st.push(cur);});
+  cv.addEventListener('pointermove',function(e){if(!cur)return;cur.p.push(pt(e));draw();});
+  ['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){cur=null;});});
+  document.getElementById('spb').onclick=function(){sp.hidden=false;fit();};
+  document.getElementById('spx').onclick=function(){sp.hidden=true;};
+  document.getElementById('spu').onclick=function(){st.pop();draw();};
+  document.getElementById('spcl').onclick=function(){st=[];draw();};
+  document.querySelectorAll('.spk').forEach(function(b){b.onclick=function(){col=b.dataset.c;document.querySelectorAll('.spk').forEach(function(x){x.classList.toggle('on',x===b);});};});
+  window.addEventListener('resize',function(){if(!sp.hidden)fit();});
+  window.spReset=function(){st=[];if(!sp.hidden)draw();};})();}
+
+if(D.homeBtn){document.body.insertAdjacentHTML('beforeend','<button class="homeb" id="hmb" type="button" aria-label="חזרה לתפריט">🏠 תפריט</button>');
+ var hmb=document.getElementById('hmb');hmb.onclick=function(){clearInterval(BZ.tm);mode='';home();};
+ new MutationObserver(function(){hmb.style.display=app.querySelector('.b1h')||(!D.tabs&&app.querySelector('.b1'))?'none':'block';}).observe(app,{childList:true});hmb.style.display='none';}
+if(/quick/.test(location.hash))setTimeout(blitz,0);
+home();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});}
+</script>
+<script id="roni-install">(function(){
+if(!/^https?:/.test(location.protocol))return;
+var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa)return;
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),and=/Android/.test(navigator.userAgent);if(!ios&&!and)return;
+try{if(localStorage.getItem('roniInstNo'))return;}catch(e){}
+var dp=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('riGo');if(b)b.style.display='inline-block';});
+function show(){var d=document.createElement('div');d.id='roniInst';
+d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#14233b;color:#fff;border:2px solid #ffd166;border-radius:16px;padding:12px 14px;font:600 16px/1.45 Assistant,Arial,sans-serif;direction:rtl;box-shadow:0 8px 30px rgba(0,0,0,.45)';
+var t=ios?'📲 <b>הפכו אותי לאפליקציה!</b><br>לחצו על <b>שיתוף</b> <span style="font-size:20px">⬆️</span> בתחתית המסך ← <b>"הוספה למסך הבית"</b>':'📲 <b>הפכו אותי לאפליקציה!</b><br>אייקון במסך הבית, מסך מלא, עובד גם בלי אינטרנט.';
+d.innerHTML=t+'<div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-start"><button id="riGo" style="display:none;background:#ffd166;color:#14233b;border:0;border-radius:10px;padding:8px 16px;font:800 16px Assistant,Arial">התקנה</button><button id="riNo" style="background:transparent;color:#cfd8e3;border:1px solid #5b6b82;border-radius:10px;padding:8px 14px;font:600 15px Assistant,Arial">אחר כך</button></div>';
+document.body.appendChild(d);if(dp)document.getElementById('riGo').style.display='inline-block';
+document.getElementById('riGo').onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){d.remove();});};
+document.getElementById('riNo').onclick=function(){d.remove();try{localStorage.setItem('roniInstNo','1');}catch(e){}};}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',function(){setTimeout(show,2500)});else setTimeout(show,2500);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});
+})();</script>
+</body>
+</html>
