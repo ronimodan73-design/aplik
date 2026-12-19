@@ -1,7 +1,8 @@
-"""Record an animated board page to MP4 (no voice, soft music).  python3 board_video.py boards/like-terms.html out.mp4"""
+"""Record an animated board page to MP4 (no voice, soft music).  python3 board_video.py boards/like-terms.html out.mp4 [--silent]
+--silent: בלי מוזיקה בכלל (רוני 17.12.2026: סרטוני פתרון בלי רעש)"""
 import sys,subprocess,numpy as np,wave
 from playwright.sync_api import sync_playwright
-src,out=sys.argv[1],sys.argv[2]; FPS=25; HOLD=1.5
+SILENT='--silent' in sys.argv; src,out=sys.argv[1],sys.argv[2]; FPS=12 if SILENT else 25; HOLD=1.5
 with sync_playwright() as p:
   b=p.chromium.launch(); pg=b.new_page(viewport={"width":1280,"height":720})
   pg.goto("file://"+__import__('os').path.abspath(src)); pg.wait_for_timeout(1500)
@@ -15,6 +16,8 @@ with sync_playwright() as p:
       pg.evaluate(f"t=Math.min({f/FPS},STEPS[{i}].dur); render();")
       ff.stdin.write(pg.screenshot(type="jpeg",quality=90)); total+=1
   ff.stdin.close(); ff.wait(); b.close()
+if SILENT:
+  subprocess.run(["ffmpeg","-y","-v","error","-i","/tmp/_bv.mp4","-c","copy","-movflags","+faststart",out],check=True); print(out,round(total/FPS,1),"s"); sys.exit()
 T=total/FPS; sr=44100; tt=np.arange(int(T*sr))/sr
 ch=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]]; y=np.zeros_like(tt)
 for k in range(int(T//4)+1):
