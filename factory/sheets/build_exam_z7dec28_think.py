@@ -23,14 +23,14 @@ VA = dict(abs='−9', neg='(−15)', av='7', s1='(−8)+(+3)−(+5)', s2='(+12)�
           m1='(−7)·(+8)', m2='(−72):(−9)', m3='(−2)·(+5)·(−3)·(−1)', m4='(−24)',
           oo='(−3)·(+4)+(−20):(+5)', b1=('·(−6)=42'), b2=('−(+8)=−3'), nl=(-2, 5), nld='b−a',
           g8=64, adj=40, pts9='$A(−4,3)$ $B(2,3)$ $C(2,−2)$', q9=['(−7,12)', '(15,−3)', '(0,−5)'],
-          tri=(54, 71), who10='דני', claim10='"במשולש ישר־זווית, שתי הזוויות האחרות תמיד חדות."', ext=(60, 50, 130),
+          tri=(54, 71), who10='דני', claim10='"במשולש ישר־זווית, שתי האחרות תמיד חדות."', ext=(60, 50, 130),
           temps=['−6', '3', '5', '18'], up=9, down=11, rect=(5, 2), area=12, who12='שירה')
 VB = dict(abs='−11', neg='(−18)', av='6', s1='(−9)+(+4)−(+6)', s2='(+15)−(−3)+(−10)',
           c1=('(−5)·(−2)', '(−5)+(−2)'), c2=('(−24):(+6)', '(−24):(−6)'),
           m1='(−6)·(+9)', m2='(−63):(−7)', m3='(−3)·(+4)·(−2)·(−1)', m4='(−36)',
           oo='(−4)·(+3)+(−30):(+6)', b1=('·(−7)=56'), b2=('−(+6)=−2'), nl=(-5, 2), nld='a−b',
           g8=58, adj=30, pts9='$A(−3,3)$ $B(4,3)$ $C(4,−1)$', q9=['(−4,11)', '(13,−6)', '(−3,0)'],
-          tri=(48, 67), who10='נועה', claim10='"במשולש ישר־זווית, סכום שתי הזוויות האחרות הוא תמיד $90°$."', ext=(50, 55, 125),
+          tri=(48, 67), who10='נועה', claim10='"במשולש ישר־זווית, סכום שתי האחרות תמיד $90°$."', ext=(50, 55, 125),
           temps=['−8', '4', '−1', '19'], up=7, down=10, rect=(4, 2), area=18, who12='יואב')
 V = VA if FORM == 'A' else VB
 
@@ -61,88 +61,88 @@ def add(P_, mins, html, parts):
 add(6, 3, '<div class="fill">'
     f'<div>א. $|{V["abs"]}|=\u2002________$ {pts(2)}</div>'
     f'<div>ב. המספר הנגדי ל־${V["neg"]}$ הוא ________ {pts(2)}</div>'
-    f'<div>ג. כתבו שני מספרים שהערך המוחלט של כל אחד מהם הוא ${V["av"]}$: ______ ו־______ {pts(2)}</div></div>',
+    f'<div>ג. שני מספרים שהערך המוחלט שלהם ${V["av"]}$: ______ ו־______ {pts(2)}</div></div>',
     [('א', 2, K), ('ב', 2, K), ('ג', 2, K)])
 
-add(4, 3, '<div class="qt">כתבו בכתיבה מקוצרת (בלי סוגריים), וחשבו.</div>' +
+add(4, 3, '<div class="qt">כתבו בלי סוגריים, וחשבו.</div>' +
     cells([f'א. ${V["s1"]}=$ {pts(2)}', f'ב. ${V["s2"]}=$ {pts(2)}'], 2, 24),
     [('א', 2, A), ('ב', 2, A)])
 
-add(8, 5, '<div class="qt">השלימו $&gt;$ או $&lt;$. אפשר לחשב, אבל נסו להחליט לפי הסימן.</div><div class="fill">'
+add(8, 5, '<div class="qt">השלימו $&gt;$ או $&lt;$.</div><div class="fill">'
     f'<div>א. ${V["c1"][0]} {BOX} {V["c1"][1]}$ {pts(2)}</div>'
     f'<div>ב. ${V["c2"][0]} {BOX} {V["c2"][1]}$ {pts(2)}</div>'
-    f'<div>ג. הסבירו איך אפשר להחליט בסעיף א <b>בלי לחשב</b>. {pts(4)}</div></div>' + lines(2),
+    f'<div>ג. איך מחליטים בסעיף א <b>בלי לחשב</b>? {pts(4)}</div></div>' + lines(2),
     [('א', 2, A), ('ב', 2, A), ('ג', 4, P)])
 
 add(12, 7, cells([f'א. ${V["m1"]}=$ {pts(3)}', f'ב. ${V["m2"]}=$ {pts(3)}'], 2, 17) +
-    f'<div class="sq">ג. בלי לחשב: התוצאה של ${V["m3"]}$ חיובית או שלילית? הסבירו. {pts(3)}</div>' + lines(1) +
-    f'<div class="sq">ד. כתבו שני תרגילי כפל <b>שונים</b> שהתוצאה שלהם ${V["m4"]}$. {pts(3)}</div>' + lines(1),
+    f'<div class="sq">ג. בלי לחשב: ${V["m3"]}$ חיובי או שלילי? למה? {pts(3)}</div>' + lines(1) +
+    f'<div class="sq">ד. כתבו שני תרגילי כפל <b>שונים</b> שתוצאתם ${V["m4"]}$. {pts(3)}</div>' + lines(1),
     [('א', 3, A), ('ב', 3, A), ('ג', 3, P), ('ד', 3, P)])
 
-add(4, 4, '<div class="qt">חשבו לפי סדר פעולות החשבון, בכתיבה מדורגת: בכל שורה כתבו שלב אחד.</div>'
+add(4, 4, '<div class="qt">חשבו. כתבו שלב אחד בכל שורה.</div>'
     f'<div class="sq">${V["oo"]}=$ {pts(4)}</div>' + lines(3),
     [('', 4, A)])
 
-add(4, 2, '<div class="qt">השלימו במשבצת את המספר החסר.</div><div class="fill two">'
+add(4, 2, '<div class="qt">השלימו את המספר החסר.</div><div class="fill two">'
     f'<div>א. ${BOX}{V["b1"]}$ {pts(2)}</div><div>ב. ${BOX}{V["b2"]}$ {pts(2)}</div></div>',
     [('א', 2, A), ('ב', 2, A)])
 
 GR = 'style="background:#e6e6e6;-webkit-print-color-adjust:exact;print-color-adjust:exact"'
-add(12, 7, '<div class="qt">על הציר מסומנים המספרים $a$ ו־$b$. השלימו במשבצת את הסימן $&gt;$ או $&lt;$, וכתבו דוגמה מספרית או נימוק.</div>'
+add(12, 7, '<div class="qt">השלימו $&gt;$ או $&lt;$.</div>'
     f'<div class="nlw">{numline_ab(*V["nl"])}</div>'
-    '<table class="claims"><tr><th style="width:11%">סעיף</th><th style="width:27%">טענה – הסימן</th><th>דוגמה מספרית או נימוק</th></tr>'
-    f'<tr><td>א {pts(4)}</td><td>$a·b {BOX} 0$</td><td>דוגמה מספרית:</td></tr>'
+    '<table class="claims"><tr><th style="width:11%">סעיף</th><th style="width:27%">הסימן</th><th>דוגמה או נימוק</th></tr>'
+    f'<tr><td>א {pts(4)}</td><td>$a·b {BOX} 0$</td><td>דוגמה:</td></tr>'
     f'<tr><td>ב {pts(2)}</td><td>$a:b {BOX} 0$</td><td {GR}></td></tr>'
-    f'<tr><td>ג {pts(2)}</td><td>$a·a {BOX} 0$</td><td>נכון <b>לכל</b> $a$ שלילי? נמקו:</td></tr>'
-    f'<tr><td>ד {pts(4)}</td><td>${V["nld"]} {BOX} 0$</td><td>דוגמה מספרית:</td></tr></table>',
+    f'<tr><td>ג {pts(2)}</td><td>$a·a {BOX} 0$</td><td>לכל $a$ שלילי? נמקו:</td></tr>'
+    f'<tr><td>ד {pts(4)}</td><td>${V["nld"]} {BOX} 0$</td><td>דוגמה:</td></tr></table>',
     [('א', 4, P), ('ב', 2, A), ('ג', 2, P), ('ד', 4, P)])
 
 add(12, 7, '<div class="row"><div class="col">'
-    f'<div class="qt">שני ישרים נחתכים, ואחת הזוויות היא ${V["g8"]}°$. מצאו את $∢1$, $∢2$, $∢3$ ונמקו.</div>'
+    f'<div class="qt">מצאו את $∢1$, $∢2$, $∢3$ ונמקו.</div>'
     '<table class="claims tn"><tr><th style="width:12%">סעיף</th><th style="width:30%">טענה</th><th>נימוק</th></tr>'
     f'<tr><td>א {pts(3)}</td><td>$∢1=$</td><td></td></tr>'
     f'<tr><td>ב {pts(3)}</td><td>$∢2=$</td><td></td></tr>'
     f'<tr><td>ג {pts(3)}</td><td>$∢3=$</td><td></td></tr></table>'
     f'</div><div class="fig">{x_fig(V["g8"])}</div></div>'
-    f'<div class="sq">ד. שתי זוויות צמודות. אחת מהן גדולה מהשנייה ב־${V["adj"]}°$. מה גודל כל זווית? הראו את דרך הפתרון. {pts(3)}</div>' + lines(2),
+    f'<div class="sq">ד. שתי זוויות צמודות. אחת גדולה מהשנייה ב־${V["adj"]}°$. מצאו את שתיהן. {pts(3)}</div>' + lines(2),
     [('א', 3, A), ('ב', 3, K), ('ג', 3, K), ('ד', 3, P)])
 
 add(12, 8, '<div class="row"><div class="col">'
-    f'<div class="qt">נתונות שלוש נקודות: {V["pts9"]}</div>'
-    f'<div class="sq">א. סמנו את הנקודות $A$, $B$, $C$ במערכת הצירים. {pts(3)}</div>'
-    f'<div class="sq">ב. בלי לסמן: באיזה רביע נמצאת כל נקודה? אם הנקודה על ציר, כתבו "על ציר". {pts(3)}</div>'
+    f'<div class="qt">{V["pts9"]}</div>'
+    f'<div class="sq">א. סמנו את הנקודות. {pts(3)}</div>'
+    f'<div class="sq">ב. בלי לסמן: באיזה רביע? (או "על ציר") {pts(3)}</div>'
     '<div class="fill two" style="grid-template-columns:1fr 1fr 1fr">' + ''.join(f'<div>${q}$ ______</div>' for q in V['q9']) + '</div>'
-    f'<div class="sq">ג. חשבו את האורך של $AB$ ואת האורך של $BC$. {pts(2)}</div>' + lines(2) +
-    f'<div class="sq">ד. מצאו נקודה $D$ כך ש־$ABCD$ יהיה מלבן. $D(\u2002______\u2002,\u2002______\u2002)$ {pts(2)}</div>'
-    f'<div class="sq">ה. חשבו את ההיקף ואת השטח של המלבן $ABCD$. {pts(2)}</div>' + lines(3) +
+    f'<div class="sq">ג. חשבו את $AB$ ואת $BC$. {pts(2)}</div>' + lines(2) +
+    f'<div class="sq">ד. $ABCD$ מלבן. מה השיעורים של $D$? &nbsp; $x={BOX}$ &nbsp; $y={BOX}$ {pts(2)}</div>'
+    f'<div class="sq">ה. היקף ושטח של $ABCD$: {pts(2)}</div>' + lines(3) +
     f'</div><div class="fig">{cgrid(n=6, u=4.6, tick_fs=2.6)}</div></div>',
     [('א', 3, K), ('ב', 3, K), ('ג', 2, A), ('ד', 2, A), ('ה', 2, A)])
 
 _t1, _t2 = V['tri']; _b, _c, _e = V['ext']
-add(9, 6, f'<div class="row"><div class="col"><div class="sq">א. במשולש שתי זוויות הן ${_t1}°$ ו־${_t2}°$. חשבו את הזווית השלישית. {pts(3)}</div>{lines(2)}</div><div class="fig">{render(("tri", _t1, _t2))}</div></div>'
-    f'<div class="sq">ב. {V["who10"]}: {V["claim10"]} האם {"הוא צודק" if FORM == "A" else "היא צודקת"}? נמקו. {pts(3)}</div>{lines(2)}'
-    f'<div class="row"><div class="col"><div class="sq">ג. חשבו את $∢A$ שבשרטוט. נתון: $∢B={_b}°$, והזווית החיצונית ליד $C$ היא ${_e}°$. הראו את דרך הפתרון. {pts(3)}</div>{lines(3)}</div><div class="fig">{ext_fig()}</div></div>',
+add(9, 6, f'<div class="row"><div class="col"><div class="sq">א. מצאו את הזווית השלישית. {pts(3)}</div>{lines(2)}</div><div class="fig">{render(("tri", _t1, _t2))}</div></div>'
+    f'<div class="sq">ב. {V["who10"]}: {V["claim10"]} {"צודק" if FORM == "A" else "צודקת"}? נמקו. {pts(3)}</div>{lines(2)}'
+    f'<div class="row"><div class="col"><div class="sq">ג. מצאו את $∢A$. הראו דרך. {pts(3)}</div>{lines(3)}</div><div class="fig">{ext_fig()}</div></div>',
     [('א', 3, A), ('ב', 3, P), ('ג', 3, P)])
 
 TEMP = ('<table class="cells tt"><tr><th>המקום</th><td>הר החרמון</td><td>צפת</td><td>ירושלים</td><td>אילת</td></tr>'
         '<tr><th>הטמפרטורה בבוקר</th>' + ''.join(f'<td>${t}°$</td>' for t in V['temps']) + '</tr></table>')
-add(7, 6, '<div class="qt">בטבלה: הטמפרטורה בבוקר קר אחד בארבעה מקומות בארץ. כתבו תרגיל לכל סעיף.</div>' + TEMP +
-    f'<div class="sq">א. מה ההפרש בין הטמפרטורה במקום החם ביותר לטמפרטורה במקום הקר ביותר? {pts(2)}</div>' + lines(2) +
-    f'<div class="sq">ב. עד הצהריים הטמפרטורה בחרמון עלתה ב־${V["up"]}°$, ועד הלילה היא ירדה ב־${V["down"]}°$. מה הייתה הטמפרטורה בחרמון בלילה? {pts(2)}</div>' + lines(2) +
-    f'<div class="sq">ג. באיזה מקום הטמפרטורה בבוקר הייתה הכי קרובה ל־$0°$? הסבירו בעזרת ערך מוחלט. {pts(3)}</div>' + lines(1),
+add(7, 6, '<div class="qt">כתבו תרגיל בכל סעיף.</div>' + TEMP +
+    f'<div class="sq">א. מה ההפרש בין החם ביותר לקר ביותר? {pts(2)}</div>' + lines(2) +
+    f'<div class="sq">ב. בחרמון: עלתה ב־${V["up"]}°$, ואחר כך ירדה ב־${V["down"]}°$. כמה בסוף? {pts(2)}</div>' + lines(2) +
+    f'<div class="sq">ג. איפה הכי קרוב ל־$0°$? הסבירו בערך מוחלט. {pts(3)}</div>' + lines(1),
     [('א', 2, A), ('ב', 2, A), ('ג', 3, P)])
 
 _S = V['area']
 RT = ('<table class="cells rt"><tr><th>אורך (ס״מ)</th><th>רוחב (ס״מ)</th><th>שטח (סמ״ר)</th><th>היקף (ס״מ)</th></tr>'
       f'<tr><td>${_S}$</td><td>$1$</td><td>${_S}$</td><td></td></tr>' + f'<tr><td></td><td></td><td>${_S}$</td><td></td></tr>' * 3 + '</table>')
-add(10, 8, '<div class="row"><div class="col"><div class="qt"><b>שאלת חקר.</b> כל הצלעות בשאלה הן מספרים שלמים (ס״מ).</div>'
-    f'<div class="sq">א. מה השטח של המלבן שבשרטוט? &nbsp; ________ סמ״ר {pts(2)}</div>' +
+add(10, 8, '<div class="row"><div class="col"><div class="qt"><b>שאלת חקר.</b> הצלעות: מספרים שלמים.</div>'
+    f'<div class="sq">א. שטח המלבן: ________ סמ״ר {pts(2)}</div>' +
     f'</div><div class="fig">{rect_fig()}</div></div>'
     '<div class="row"><div class="col">'
-    f'<div class="sq">ב. מצאו את <b>כל</b> המלבנים ששטחם ${_S}$ סמ״ר, וכתבו אותם בטבלה (שורה אחת מלאה). {pts(3)}</div>'
-    f'<div class="sq">ג. השלימו בטבלה את ההיקפים. לאיזה מלבן ההיקף הקטן ביותר? {pts(3)}</div>' + lines(1) +
+    f'<div class="sq">ב. מלאו בטבלה את <b>כל</b> המלבנים ששטחם ${_S}$. {pts(3)}</div>'
+    f'<div class="sq">ג. השלימו היקפים. לאיזה ההיקף הכי קטן? {pts(3)}</div>' + lines(1) +
     f'</div><div class="fig" style="width:92mm">{RT}</div></div>' +
-    f'<div class="sq">ד. {V["who12"]}: "כשהשטח קבוע, ככל שהאורך והרוחב קרובים יותר, ההיקף קטן יותר." האם הטבלה שלכם מתאימה לטענה? הסבירו. {pts(2)}</div>' + lines(2),
+    f'<div class="sq">ד. {V["who12"]}: "אורך ורוחב קרובים ← היקף קטן." הטבלה מתאימה? הסבירו. {pts(2)}</div>' + lines(2),
     [('א', 2, K), ('ב', 3, O), ('ג', 3, P), ('ד', 2, O)])
 
 assert sum(q['P'] for q in Q) == 100, sum(q['P'] for q in Q)
