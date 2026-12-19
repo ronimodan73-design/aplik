@@ -10,8 +10,8 @@ h2{font-size:22px;color:#8FE39A;margin:26px 0 8px;border-bottom:2px solid rgba(2
 .cp{flex:none;font:inherit;font-size:16px;border:2px solid #FFD95A;background:transparent;color:#FFD95A;border-radius:10px;padding:8px 12px;cursor:pointer}.cp.ok{background:#8FE39A;border-color:#8FE39A;color:#163222}
 .note{font-size:15px;opacity:.8;line-height:1.5;margin-top:22px}
 </style></head><body><div class="w">
-<h1>זוויות · כיתה ז׳</h1>
-<p class="s">קישור אחד לכל נושא. התלמיד פותח ומתחיל מיד: סרטון ← דף מונפש ← תרגול בכל הרמות (כולל חשיבה הפוכה) ← בחני את עצמך.</p>
+<img src="logo.png" alt="שחקים" style="height:56px;background:#fff;border-radius:12px;padding:6px 10px"><h1>זוויות · כיתה ז׳</h1>
+<p class="s">כפתור "העתקה" מעתיק הודעה מוכנה לתלמידים (עם שם הנושא והקישור), להדבקה בוואטסאפ.<br>קישור אחד לכל נושא. התלמיד פותח ומתחיל מיד: סרטון ← דף מונפש ← תרגול בכל הרמות (כולל חשיבה הפוכה) ← בחני את עצמך.</p>
 
 <h2>גאומטריה · זוויות</h2>
 <div id="links"></div>
@@ -30,10 +30,18 @@ const L = [
   ['triangle', 'סכום זוויות במשולש', 'הזווית השלישית, ישר זווית, זווית צמודה לזווית במשולש'],
   ['mix', 'משולב: כל נושאי הזוויות', 'תרגול ומבחן שמערבבים את ארבעת הנושאים'],
 ];
-const row = (href, title, sub) => `<div class="row"><a href="${href}" target="_blank">${title}<span>${sub}</span></a><button class="cp" data-u="${href}">העתקה</button></div>`;
-document.getElementById('links').innerHTML = L.map(([f, t, s]) => row(BASE + f + '.html', t, s)).join('');
-document.getElementById('vids').innerHTML = L.slice(0, 4).map(([f, t]) => row(BASE + 'vid/' + f + '.mp4', 'סרטון: ' + t, 'לוח גיר, בלי קול, כ־2.5 דקות')).join('');
+// the copy button copies a ready WhatsApp message for the students: topic name + what is inside + the link
+const MSG = {
+  link: (t, u) => `שלום לכולם 👋\nתרגול לקראת המבחן: *${t}*\nסרטון קצר, דף מונפש, תרגול ובחנו את עצמכם 👇\n${u}\nבהצלחה! 💪`,
+  mix: (t, u) => `שלום לכולם 👋\nחזרה על *כל נושאי הזוויות* לקראת המבחן\nדוגמאות, תרגול ובחנו את עצמכם 👇\n${u}\nבהצלחה! 💪`,
+  vid: (t, u) => `שלום לכולם 👋\nסרטון קצר: *${t}* 🎬\nצפו בו לפני המבחן 👇\n${u}`,
+};
+const enc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const row = (href, title, sub, msg) => `<div class="row"><a href="${href}" target="_blank">${title}<span>${sub}</span></a><button class="cp" data-u="${enc(msg)}">העתקה</button></div>`;
+document.getElementById('links').innerHTML = L.map(([f, t, s]) => row(BASE + f + '.html', t, s, (f === 'mix' ? MSG.mix : MSG.link)(t, BASE + f + '.html'))).join('');
+document.getElementById('vids').innerHTML = L.slice(0, 4).map(([f, t]) => row(BASE + 'vid/' + f + '.mp4', 'סרטון: ' + t, 'לוח גיר, בלי קול, כ־2.5 דקות', MSG.vid(t, BASE + 'vid/' + f + '.mp4'))).join('');
 document.addEventListener('click', (e) => { const b = e.target.closest('.cp'); if (!b) return; const u = b.dataset.u;
   const done = () => { b.textContent = 'הועתק ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'העתקה'; b.classList.remove('ok'); }, 1600); };
-  if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, () => { prompt('העתיקו:', u); }); else prompt('העתיקו:', u); });
+  const fallback = () => { const t = document.createElement('textarea'); t.value = u; document.body.append(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { prompt('העתיקו:', u); } t.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, fallback); else fallback(); });
 </script></body></html>

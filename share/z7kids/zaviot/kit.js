@@ -388,15 +388,17 @@
     const dots = el('div', 'dots');
     const spk = el('button', 'spk', '🔈'); spk.title = 'הקראה';
     spk.onclick = () => { voiceOn = !voiceOn; spk.textContent = voiceOn ? '🔊' : '🔈'; spk.classList.toggle('on', voiceOn); if (!voiceOn && 'speechSynthesis' in window) speechSynthesis.cancel(); };
-    top.append(el('div', 'tname', name), dots, spk);
+    const logo = el('img', 'logo'); logo.src = '../logo.png'; logo.alt = 'שחקים';
+    top.append(logo, el('div', 'tname', name), dots, spk);
     app.append(top);
     const what = el('div', 'what'); app.append(what);
     const main = el('div', 'main'); app.append(main);
     const bar = el('div', 'bar'); const big = el('button', 'big'); bar.append(big); app.append(bar);
     app.append(el('div', 'credit', 'ערכה: רוני מודן · שחקים'));
 
-    const steps = mix ? ['תרגול', 'בחנו את עצמכם'] : ['סרטון', 'דף מונפש', 'תרגול', 'בחנו את עצמכם'];
-    const setDots = (i) => { dots.innerHTML = steps.map((s, j) => `<span class="${j === i ? 'cur' : j < i ? 'past' : ''}">${j + 1}</span>`).join(''); };
+    const steps = mix ? ['דף מונפש', 'תרגול', 'בחנו את עצמכם'] : ['סרטון', 'דף מונפש', 'תרגול', 'בחנו את עצמכם'];
+    const off = mix ? 1 : 0; // mix has no video step
+    const setDots = (i) => { dots.innerHTML = ''; steps.forEach((nm, j) => { const b = el('button', j === i ? 'cur' : j < i ? 'past' : '', String(j + 1)); b.title = nm; b.setAttribute('aria-label', nm); b.onclick = () => go([sVideo, sBoard, sPractice, sTest][j + off]); dots.append(b); }); };
     let stopBoard = null;
     const go = (fn) => { if (stopBoard) stopBoard(); stopBoard = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); main.innerHTML = ''; window.scrollTo(0, 0); fn(); };
     const setWhat = (t) => { what.innerHTML = '<b>מה עושים עכשיו?</b> ' + t; say(t); };
@@ -411,19 +413,19 @@
     }
     // 2 · animated board, one example per level
     function sBoard() {
-      setDots(1);
-      const ex = examples(topic); let i = 0;
+      setDots(1 - off);
+      const ex = mix ? topics.map((tp) => examples(tp)[1]) : examples(topic); let i = 0; const last = ex.length - 1;
       const show = () => {
-        setWhat(`דוגמה ${i + 1} מתוך 3. רק מסתכלים: הלוח כותב לבד.`);
+        setWhat(`דוגמה ${i + 1} מתוך ${ex.length}. רק מסתכלים: הלוח כותב לבד.`);
         const host = el('div', 'boardhost'); main.innerHTML = ''; main.append(host);
-        stopBoard = board(host, ex[i], { title: `דוגמה · רמה ${ex[i].lvl}<div class="bq">${ex[i].q.join(' · ')}</div>` });
-        setBig(i < 2 ? 'לדוגמה הבאה ←' : 'מתרגלים ←', () => { if (stopBoard) stopBoard(); if (i < 2) { i++; show(); } else go(sPractice); });
+        stopBoard = board(host, ex[i], { title: `${mix ? T[topics[i]].name + ' · ' : 'דוגמה · '}רמה ${ex[i].lvl}<div class="bq">${ex[i].q.join(' · ')}</div>` });
+        setBig(i < last ? 'לדוגמה הבאה ←' : 'מתרגלים ←', () => { if (stopBoard) stopBoard(); if (i < last) { i++; show(); } else go(sPractice); });
       };
       show();
     }
     // 3 · practice: ★ ★★ ★★★ + reverse, two tries, "show me"
     function sPractice() {
-      setDots(mix ? 0 : 2);
+      setDots(2 - off);
       const set = practiceSet(topics); let i = 0;
       const show = () => {
         setWhat(`שאלה ${i + 1} מתוך ${set.length}. פותרים ולוחצים "בדיקה".`);
@@ -435,7 +437,7 @@
     }
     // 4 · self test with diagnosis
     function sTest() {
-      setDots(mix ? 1 : 3);
+      setDots(3 - off);
       const set = testSet(topics); let i = 0, score = 0; const miss = [];
       const show = () => {
         setWhat(`בחנו את עצמכם: שאלה ${i + 1} מתוך ${set.length}. ניסיון אחד. ציון: ${score}`);
@@ -461,7 +463,7 @@
       };
       show();
     }
-    go(mix ? sPractice : sVideo);
+    go(mix ? sBoard : sVideo);
   }
 
   // ---------- style ----------
@@ -471,8 +473,9 @@
 *{box-sizing:border-box}html,body{margin:0;background:#1d3527}
 body{font-family:Fr,Assistant,Arial,sans-serif;color:#F4F1E8;direction:rtl;-webkit-tap-highlight-color:transparent}
 .app{max-width:560px;margin:0 auto;min-height:100vh;padding:10px 14px 110px;background:radial-gradient(ellipse at 50% 30%,#35573f,#24402F 70%)}
-.top{display:flex;align-items:center;gap:8px}.tname{flex:1;font-size:20px;color:#FFD95A}
-.dots{display:flex;gap:6px;direction:rtl}.dots span{width:28px;height:28px;border-radius:50%;border:2px solid rgba(244,241,232,.4);display:grid;place-items:center;font-size:14px;opacity:.6}
+.top{display:flex;align-items:center;gap:8px}.tname{flex:1;font-size:18px;color:#FFD95A;line-height:1.15}
+.logo{height:34px;background:#fff;border-radius:10px;padding:3px 6px}
+.dots{display:flex;gap:6px;direction:rtl}.dots button{font:inherit;color:#F4F1E8;background:transparent;width:34px;height:34px;padding:0;border-radius:50%;border:2px solid rgba(244,241,232,.4);display:grid;place-items:center;font-size:15px;opacity:.75}
 .dots .cur{background:#FFD95A;color:#24402F;border-color:#FFD95A;opacity:1}.dots .past{background:rgba(143,227,154,.35);opacity:1}
 .spk{width:48px;height:48px;border-radius:14px;border:2px solid rgba(244,241,232,.5);background:transparent;color:#fff;font-size:24px}.spk.on{background:#FFD95A}
 .what{margin:8px 0 6px;font-size:18px;line-height:1.4;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 12px}.what b{color:#8FE39A}
@@ -494,7 +497,7 @@ body{font-family:Fr,Assistant,Arial,sans-serif;color:#F4F1E8;direction:rtl;-webk
 button{cursor:pointer;font-family:inherit}
 .ghost{font:inherit;font-size:19px;background:transparent;color:#F4F1E8;border:2px dashed rgba(244,241,232,.5);border-radius:12px;padding:10px 16px;margin:8px auto;display:block}
 .show.blink{animation:bl 1s infinite;border-color:#FFD95A;color:#FFD95A}@keyframes bl{50%{background:rgba(255,217,90,.25)}}
-.bar{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1d3527 35%);display:flex;justify-content:center}
+.bar{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1d3527 35%);display:flex;justify-content:center}
 .big{font:inherit;font-size:24px;width:100%;max-width:532px;min-height:64px;border:none;border-radius:18px;background:#FFD95A;color:#24402F;box-shadow:0 4px 0 #b89524}.big:disabled{opacity:.35}
 .credit{text-align:center;font-size:13px;opacity:.5;margin-top:18px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
