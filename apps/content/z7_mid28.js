@@ -269,16 +269,17 @@ function gSign(){const n=R(3,4);let t;do{t=Array.from({length:n},()=>sgnR(2,9));
  return {kind:'סימן בלי לחשב',text:`בלי לחשב: התוצאה של ${M(ex)} חיובית או שלילית?`,choice:['חיובית','שלילית'],correct:k%2?1:0,
   work:[{t:'כמה גורמים שליליים יש?',ans:[{label:'',val:k,neg:true,unit:''}],why:'סופרים את המינוסים.'},{t:'המספר הזה…',choice:['זוגי','אי־זוגי'],correct:k%2,why:RS.cnt}],
   lines:[k+' גורמים שליליים: מספר '+(k%2?'אי־זוגי':'זוגי'),'ולכן התוצאה <b>'+(k%2?'שלילית':'חיובית')+'</b>'],rule:RS.cnt,trick:'כל זוג מינוסים נותן פלוס.',diag:()=>RS.cnt};}
-function gCmp(){const c=R(0,3);let L,Rr,lv,rv,why;const a=R(2,9),b=R(2,9);
- if(c===0){L=`(−${a})·(−${b})`;Rr=`(−${a})+(−${b})`;lv=a*b;rv=-a-b;why='מכפלה של שני שליליים חיובית. סכום של שני שליליים שלילי.';}
- else if(c===1){const q=R(2,8),d=R(2,6);L=`(−${q*d}):(+${d})`;Rr=`(−${q*d}):(−${d})`;lv=-q;rv=q;why='סימנים שונים ← שלילי. סימנים שווים ← חיובי.';}
- else if(c===2){L=`(−${a})·(+${b})`;Rr=`(+${a})·(+${b})`;lv=-a*b;rv=a*b;why='אותם מספרים: אחת שלילית ואחת חיובית.';}
- else{L=`(−${a})−(−${b})`;Rr=`(−${a})+(−${b})`;lv=-a+b;rv=-a-b;why='פחות מינוס ← מוסיפים. ועוד מינוס ← מורידים. לכן השמאלי גדול יותר.';}
- if(Math.random()<.5){[L,Rr]=[Rr,L];[lv,rv]=[rv,lv];}
- const ok=lv>rv?'>':'<';
+function gCmp(){const c=R(0,3);let L,Rr,lv,rv,why,lw,rw;const a=R(2,9),b=R(2,9);
+ const WM='כפל או חילוק: סימנים שווים ← חיובי, סימנים שונים ← שלילי.',WS='סכום של שני מספרים שליליים: חוב ועוד חוב ← שלילי.',WD='פחות מינוס ← ועוד: '+M('(−'+a+') + '+b)+'.';
+ if(c===0){L=`(−${a})·(−${b})`;Rr=`(−${a})+(−${b})`;lv=a*b;rv=-a-b;lw=WM;rw=WS;why='מכפלה של שני שליליים חיובית. סכום של שני שליליים שלילי.';}
+ else if(c===1){const q=R(2,8),d=R(2,6);L=`(−${q*d}):(+${d})`;Rr=`(−${q*d}):(−${d})`;lv=-q;rv=q;lw=WM;rw=WM;why='סימנים שונים ← שלילי. סימנים שווים ← חיובי.';}
+ else if(c===2){L=`(−${a})·(+${b})`;Rr=`(+${a})·(+${b})`;lv=-a*b;rv=a*b;lw=WM;rw=WM;why='אותם מספרים: אחת שלילית ואחת חיובית.';}
+ else{let bb=b;if(bb===a)bb=a+1;L=`(−${a})−(−${bb})`;Rr=`(−${a})+(−${bb})`;lv=-a+bb;rv=-a-bb;lw='פחות מינוס ← ועוד: '+M('(−'+a+') + '+bb)+'.';rw=WS;why='פחות מינוס ← מוסיפים. ועוד מינוס ← מורידים. לכן '+M('(−'+a+')−(−'+bb+')')+' גדול יותר.';}
+ if(Math.random()<.5){[L,Rr]=[Rr,L];[lv,rv]=[rv,lv];[lw,rw]=[rw,lw];}
+ const ok=lv>rv?'>':'<',sg=v=>v>0?0:v<0?1:2;
  return {kind:'משווים בלי לחשב',text:`מה הסימן המתאים? נסו להחליט בלי לחשב עד הסוף.<br>${M(L+' &nbsp;?&nbsp; '+Rr)}`,choice:[M('&gt;'),M('&lt;')],correct:ok==='>'?0:1,
-  work:[{t:'השמאלי '+M(L)+' הוא…',choice:['חיובי','שלילי'],correct:lv>0?0:1,why:RS.mul},{t:'הימני '+M(Rr)+' הוא…',choice:['חיובי','שלילי'],correct:rv>0?0:1,why:RS.mul}],
-  lines:[why,M(L+' = '+N(lv))+' · '+M(Rr+' = '+N(rv)),M(N(lv)+' '+(ok==='>'?'&gt;':'&lt;')+' '+N(rv))],rule:'כל מספר חיובי גדול מכל מספר שלילי.',trick:'מחליטים לפי הסימן: חיובי תמיד מנצח.',diag:()=>why};}
+  work:[{t:'השמאלי '+M(L)+' הוא…',choice:['חיובי','שלילי','אפס'],correct:sg(lv),why:lw},{t:'הימני '+M(Rr)+' הוא…',choice:['חיובי','שלילי','אפס'],correct:sg(rv),why:rw}],
+  lines:[why,M(L+' = '+N(lv))+' · '+M(Rr+' = '+N(rv)),M(N(lv)+' '+(ok==='>'?'&gt;':'&lt;')+' '+N(rv))],rule:'כל מספר חיובי גדול מכל מספר שלילי.',trick:'מחליטים לפי הסימן: חיובי תמיד גדול משלילי.',diag:()=>why};}
 function abDia(ka,kb){const X=v=>200+v*26;let s=`<svg viewBox="0 0 400 110" role="img" aria-label="ציר עם a ו-b" style="direction:ltr"><line x1="20" y1="50" x2="380" y2="50" stroke="${INK}" stroke-width="3"/>`;
  [[ka,'a',RD],[0,'0',OR],[kb,'b',GR]].forEach(([v,t,c])=>{s+=`<line x1="${X(v)}" y1="38" x2="${X(v)}" y2="62" stroke="${c}" stroke-width="4"/><text x="${X(v)}" y="92" text-anchor="middle" font-size="24" font-weight="800" fill="${c}" style="font-family:${t==='0'?'Rubik':'Times New Roman'};font-style:${t==='0'?'normal':'italic'}">${t}</text>`;});
  return s+'</svg>';}
