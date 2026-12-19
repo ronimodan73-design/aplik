@@ -85,10 +85,10 @@ function parD(t,o,sh){ const a=o.a, k=1/Math.tan(a*Math.PI/180), Lx=300, Ux=Lx+(
   function arcA(node,q,col,txt,t0,big){ if(t<t0) return; const op=pop(t,t0), [c0,c1]=quad(a,q), [cx,cy]=P[node], r=big?34:28, n=24, pts=[];
     for(let i=0;i<=n;i++){ const d=(c0+(c1-c0)*i/n)*Math.PI/180; pts.push((cx+r*Math.cos(d)).toFixed(1)+","+(cy-r*Math.sin(d)).toFixed(1)); }
     el("path",{d:`M${cx},${cy} L${pts[0]} A${r},${r} 0 0 0 ${pts[n]} Z`,fill:col,"fill-opacity":.18,stroke:col,"stroke-width":3,opacity:op});
-    const m=((c0+c1)/2)*Math.PI/180, R=(c1-c0)<60?70:58; M(cx+R*Math.cos(m),cy-R*Math.sin(m)+8,[[txt,col]],25,{opacity:op}); }
+    const m=((c0+c1)/2)*Math.PI/180, R=(c1-c0)<60?70:58; M(cx+R*Math.cos(m)+((c1-c0)<60&&big?22:0),cy-R*Math.sin(m)+8,[[txt,col]],25,{opacity:op}); }
   const g=o.giv; arcA(g[0],g[1],"var(--opt)",g[2]+"°",1.2);
   if(o.mid){ const m=o.mid; arcA(m[0],m[1],"var(--det)",m[2]+"°",sh(m[3])); }
-  const q=o.ask, done=t>=sh(o.bt); arcA(q[0],q[1],done?OK:XC,done?(q[2]+"°"):q[3],1.8,1); }
+  const q=o.ask, done=t>=sh(o.bt); arcA(q[0],q[1],done?OK:XC,done?(q[3]+" = "+q[2]+"°"):q[3],1.8,1); }
 function PS(o){ return TS(Object.assign({y0:352,ex:(t,sh)=>parD(t,o,sh)},o)); }
 const STEPS = [
 PS({g:"★ מתאימות",nm:"★ זוויות מתאימות",title:"זוויות מתאימות",key:"מתאימות = אותו מקום בצומת השני, ולכן שוות",
