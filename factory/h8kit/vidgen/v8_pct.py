@@ -4,25 +4,25 @@ NAME = 'n-pct'
 assert 200//100*15==30 and 45//15*100==300 and 3*35==105 and 60//20*100==300 and 4*15==60 and 400-60==340
 
 def table(s, y, whole, part, pct, hi=None):
-    g = Grid(1150, y, [210, 210, 210], 62)
+    g = Grid(1150, y, [190, 190, 280, 190], 62)
     s.add(g.shape(2), dur=0.7, gap=0.1)
-    for c, h in enumerate(['השלם', 'החלק', 'האחוז']):
-        s.par(g.text(0, c, h, 32, DIM), dur=0.4, delay=0.1 * c)
+    for c, h in enumerate(['השלם', 'החלק', 'חלק מכמות (שבר)', 'האחוז']):
+        s.par(g.text(0, c, h, 28, DIM), dur=0.4, delay=0.1 * c)
     s.wait(0.4)
-    for c, v in enumerate([whole, part, pct]):
-        s.add(g.text(1, c, v, 36, YEL if v.startswith('?') else CHALK), dur=0.5, gap=0.2)
+    for c, v in enumerate([whole, part, ('[{%s|100}]' % pct.strip('[]%')) if pct != '?' else ('[{%s|%s}]' % (part.strip('[]'), whole.strip('[]'))), pct]):
+        if v: s.add(g.text(1, c, v, 34, YEL if v.startswith('?') else CHALK), dur=0.5, gap=0.2)
     return g
 
 def build():
     S = [title_screen('אחוזים: שלם, חלק ואחוז')]
 
     s = Screen('טבלה אחת לכל הנושאים')
-    g = Grid(1150, 170, [190, 190, 440], 64)
+    g = Grid(1150, 170, [170, 170, 280, 330], 64)
     s.add(g.shape(2), dur=0.8, gap=0.1)
-    for c, h in enumerate(['השלם', 'החלק', '*אחוז* / *שבר* / *שכיחות יחסית*']):
-        s.par(g.text(0, c, h, 30, DIM if c < 2 else CHALK), dur=0.5, delay=0.15 * c)
+    for c, h in enumerate(['השלם', 'החלק', '*חלק מכמות* (שבר)', '*אחוז* / *שכיחות יחסית*']):
+        s.par(g.text(0, c, h, 28, DIM if c < 2 else CHALK), dur=0.5, delay=0.15 * c)
     s.wait(0.6)
-    for c, v in enumerate(['[200]', '[50]', '[25%] = [{1|4}] = [0.25]']):
+    for c, v in enumerate(['[200]', '[50]', '[{50|200}] = [{1|4}]', '[{25|100}] = [25%]']):
         s.add(g.text(1, c, v, 34), dur=0.7, gap=0.3)
     s.add(Text('"*איזה חלק*?" "*כמה אחוזים*?" "*מה השכיחות היחסית*?"', RX, 350, 36), dur=1.6, gap=0.5)
     s.add(Text('זו *אותה שאלה*! כמה החלק מתוך השלם.', RX, 425, 40), dur=1.3, gap=0.5)

@@ -4,13 +4,14 @@ NAME = 'n-disc'
 assert 300*80==24000 and 300*120==36000 and 400*75==30000 and 200*110==22000
 
 def dt(s, y, p1, a, b):
-    g = Grid(1150, y, [230, 230, 170], 62)
+    g = Grid(1150, y, [220, 220, 260, 150], 62)
     s.add(g.shape(2), dur=0.7, gap=0.1)
-    for c, h in enumerate(['השלם (המחיר)', 'החלק (משלמים)', 'האחוז']):
-        s.par(g.text(0, c, h, 30, DIM), dur=0.4, delay=0.1 * c)
+    for c, h in enumerate(['השלם (המחיר)', 'החלק (משלמים)', 'חלק מכמות (שבר)', 'האחוז']):
+        s.par(g.text(0, c, h, 28, DIM), dur=0.4, delay=0.1 * c)
     s.wait(0.4)
-    for c, v in enumerate([a, b, p1]):
-        s.add(g.text(1, c, v, 36, YEL if v.startswith('?') else CHALK), dur=0.5, gap=0.2)
+    for c, v in enumerate([a, b, '?', p1]):
+        if v: s.add(g.text(1, c, v, 34, YEL if v.startswith('?') else CHALK), dur=0.5, gap=0.2)
+    return g
 
 def build():
     S = [title_screen('הנחה והתייקרות')]
@@ -19,7 +20,7 @@ def build():
     s.add(Text('*התייקרות* ← המחיר *עולה*. משלמים יותר מ־100%.', RX, 270, 40), dur=1.4, gap=0.8)
     s.add(Text('הנחה של 20%: [100% − 20% = 80%] ← כופלים ב־*0.80*', RX, 390, 38), dur=1.5, gap=0.8)
     s.add(Text('התייקרות של 20%: [100% + 20% = 120%] ← כופלים ב־*1.20*', RX, 475, 38), dur=1.5, gap=0.6)
-    s.add(Text('למה? [80% = 0.80]  ו־[120% = 1.20]', RX, 570, 36, DIM), dur=1.1)
+    s.add(Text('למה? כי [80% = 0.80], וגם [120% = 1.20]', RX, 570, 36, DIM), dur=1.1)
     S.append(s.hold(4.5))
 
     s = Screen('דוגמה: הנחה של 20%')

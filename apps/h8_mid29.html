@@ -211,7 +211,7 @@ function gPctOf(){const c=pick(PCTX),p=pick([5,15,25,35,45,75,12,60]),n=R(1,9)*1
   lines:['"מ'+DW(c)+'" ← השלם = '+M(n)+' (100%). חסר החלק.','אחוז אחד: '+M(n+' : 100 = '+o),p+' אחוזים: '+M(o+' · '+p+' = '+v)],rule:RP.whole,trick:'מוצאים את "מ־": אחריה השלם. חסר החלק? שלם : 100, ואז · האחוז.',
   diag:({vals:[x]})=>x===n-v?'זה מה ש<b>נשאר</b>. שאלו על '+c.a+'.':x===n*p?'שכחתם לחלק ב־100.':null};}
 const ITEMS=[['אוזניות','עולות'],['תיק גב','עולה'],['שעון יד','עולה'],['כדור כדורסל','עולה'],['מנורת שולחן','עולה'],['משחק קופסה','עולה']];
-const DT=(p0,p1,a,b)=>TB([['השלם (המחיר)','החלק (משלמים)','האחוז'],[a,b,p1]],{flat:1});
+const DT=(p0,p1,a,b)=>TB([['השלם (המחיר)','החלק (משלמים)','חלק מכמות (שבר)','האחוז'],[a,b,'?',p1]],{flat:1});
 function gChg(up){const it=pick(up?[['כרטיס לקולנוע','עלה'],['מנוי לחדר כושר','עלה'],['ארוחה במסעדה','עלתה'],['חבילת גלישה','עלתה']]:ITEMS),p=pick(up?[10,20,25,30,50]:[15,20,25,30,35,40]),pr=R(1,9)*100;const pay=up?100+p:100-p,m=pay/100,res=pr*pay/100;
  const text=up?`${it[0]} ${it[1]} ${M(pr)} ₪. המחיר התייקר ב־${M(p+'%')}. מה המחיר החדש?`:`${it[0]} ${it[1]} ${M(pr)} ₪. בחנות יש הנחה של ${M(p+'%')}. כמה משלמים אחרי ההנחה?`;
  return {kind:up?'מחיר אחרי התייקרות':'מחיר אחרי הנחה',pre:DT('100%','?',pr,'?'),text,ans:[{label:'המחיר',val:res,unit:'₪'}],
@@ -226,7 +226,7 @@ function gDisc(){return gChg(false);}
 function gRise(){return gChg(true);}
 const FPC=[[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[3,5,60],[1,10,10],[7,10,70],[1,20,5],[3,20,15]];
 function gFracPct(){const [a,b,pc]=pick(FPC),c=pick(PCTX),k=R(2,6),n=b*k*(b<=5?10:1),v=n*a/b;
- return {kind:'איזה חלק ואיזה אחוז',pre:TB([['השלם','השבר','האחוז'],[n,M(a+'/'+b),'?']],{flat:1}),text:`${c.p} יש ${M(n)} ${c.w}. ${M(a+'/'+b)} מ${DW(c)} ${c.m?'הם':'הן'} ${c.a}. כמה אחוזים מ${DW(c)} ${c.m?'הם':'הן'} ${c.a}?`,ans:[{label:'',val:pc,unit:'%'}],
+ return {kind:'איזה חלק ואיזה אחוז',pre:TB([['השלם','החלק','חלק מכמות (שבר)','האחוז'],[n,v,M(a+'/'+b),'?']],{flat:1}),text:`${c.p} יש ${M(n)} ${c.w}. ${M(a+'/'+b)} מ${DW(c)} ${c.m?'הם':'הן'} ${c.a}. כמה אחוזים מ${DW(c)} ${c.m?'הם':'הן'} ${c.a}?`,ans:[{label:'',val:pc,unit:'%'}],
   work:[{t:'שבר ואחוז הם אותו דבר. מרחיבים למכנה 100: '+M(a+'/'+b+' = ?/100'),ans:[{label:'',val:pc,unit:''}],why:'אחוז = כמה חלקים מתוך 100. מרחיבים פי '+(100/b)+'.'}],
   lines:[M(a+'/'+b+' = '+pc+'/100 = '+pc+'%'),'"איזה חלק" ו"איזה אחוז" שואלים אותו דבר.'],rule:'אחוז הוא שבר שהמכנה שלו 100.',trick:'זוכרים: חצי = 50%, רבע = 25%, חמישית = 20%.',diag:({vals:[x]})=>x===v?'זה מספר ה'+c.w+'. שאלו כמה אחוזים.':null};}
 function gPctWhich(){const n=pick([20,25,50]),k0=pick(n===20?[3,7,9,11,13,17]:n===25?[4,6,9,11,14,21]:n===50?[7,13,19,23,31,43]:n===40?[6,10,14,18,22,26]:n===200?[30,50,70,110,130,150]:[12,20,28,36,44,52]),pc=k0*100/n;
@@ -263,9 +263,9 @@ const FRP=[[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[4,5],[1,6],[5,6],[3,8],[5,
 const FRW=f=>f[0]===1?({2:'חצי',3:'שליש',4:'רבע',5:'חמישית',6:'שישית'}[f[1]]||null):null;
 const FM=(n,b,a)=>n+' : '+b+(a>1?' · '+a:'');
 const DW=c=>c.w==='בעלי חיים'?'בעלי החיים':'ה'+c.w;
-const UT=(h3,W,P,X)=>TB([['השלם','החלק',h3],[W,P,X]],{flat:1});
-const PT=(W,P,pc)=>UT('האחוז',W,P,pc);
-const RT=(c,a,b,tot,qa,qb,qt,lab)=>TB([['',lab?lab:'השלם (סך הכול)',c.a,c.b],['חלקים',tot,a,b],['כמות',qt,qa,qb]]);
+const UT=(h3,W,P,X,F)=>TB([['השלם','החלק','חלק מכמות (שבר)',h3==='השבר'?'האחוז':h3],[W,P,h3==='השבר'?X:(F||'החלק / השלם'),h3==='השבר'?'':X]],{flat:1});
+const PT=(W,P,pc)=>UT('האחוז',W,P,pc,/^\d+%$/.test(String(pc))?M(parseInt(pc)+'/100'):(pc==='?'?M(P+'/'+W):'?'));
+const RT=(c,a,b,tot,qa,qb,qt,lab)=>TB([['',lab?lab:'השלם (סך הכול)',c.a,c.b],['חלקים',tot,a,b],['כמות',qt,qa,qb]].concat(lab?[]:[['חלק מכמות (שבר)','1',M(a+'/'+(a+b)),M(b+'/'+(a+b))]]));
 const RF={of:'חלק מכמות: מחלקים במכנה (חלק אחד), וכופלים במונה.',whole:'אם החלק ידוע: מחלקים במונה (חלק אחד), וכופלים במכנה.'};
 function gFracOf(){const c=pick(PCTX),f=pick(FRP),[a,b]=f,n=b*R(3,12);if(n===40||n===42||n===30)return gFracOf();const one=n/b,v=one*a;
  return {kind:'חלק מכמות',pre:UT('השבר',n,'?',M(a+'/'+b)),text:`${c.p} יש ${M(n)} ${c.w}. ${M(a+'/'+b)} ${c.m?'מהם':'מהן'} ${c.a}. כמה ${c.a} יש?`,ans:[{label:'',val:v,unit:''}],
@@ -461,7 +461,7 @@ function gMode(){const d=freqData(R(9,13)),list=shuf(d.c.v.flatMap((v,i)=>Array(
   work:[{t:'כמה פעמים מופיע הנתון הכי נפוץ?',ans:[{label:'',val:d.mx,unit:''}],why:'סופרים כל נתון.'},{t:'ומהו הנתון הזה?',ans:[{label:'',val:d.mode,unit:''}],why:'השכיח הוא הנתון, לא מספר הפעמים.'}],
   lines:[ftab(d),'השכיח: '+M(d.mode)+' (מופיע '+d.mx+' פעמים)'],rule:'השכיח = הנתון שמופיע הכי הרבה פעמים.',trick:'עונים בנתון עצמו, לא במספר הפעמים!',diag:({vals:[x]})=>x===d.mx&&d.mx!==d.mode?'זה מספר הפעמים. השכיח הוא <b>הנתון</b>.':null};}
 function gRel(){const n=pick([20,25,50]),d=freqData(n),k=R(0,d.c.v.length-1),p=d.fr[k]*100/n;
- return {kind:'שכיחות יחסית',text:`בטבלה ${d.c.t} (${M(n)} נתונים). מה השכיחות היחסית של הנתון ${M(d.c.v[k])}? כתבו באחוזים.`,dia:()=>'',pre:ftab(d)+TB([['סך הכול (השלם)','השכיחות (החלק)','השכיחות היחסית'],[n,'?','?']],{flat:1}),ans:[{label:'',val:p,unit:'%'}],
+ return {kind:'שכיחות יחסית',text:`בטבלה ${d.c.t} (${M(n)} נתונים). מה השכיחות היחסית של הנתון ${M(d.c.v[k])}? כתבו באחוזים.`,dia:()=>'',pre:ftab(d)+TB([['סך הכול (השלם)','השכיחות (החלק)','חלק מכמות (שבר)','השכיחות היחסית'],[n,'?','? / '+n,'?']],{flat:1}),ans:[{label:'',val:p,unit:'%'}],
   work:[{t:'כמה פעמים מופיע '+M(d.c.v[k])+'?',ans:[{label:'',val:d.fr[k],unit:''}],why:'קוראים מהטבלה.'},{t:M(d.fr[k]+' : '+n+' · 100 = ?'),ans:[{label:'',val:p,unit:''}],why:'שכיחות יחסית = מספר הפעמים : כל הנתונים.'}],
   lines:[M(d.fr[k]+' : '+n+' = '+D(d.fr[k]/n)),M(D(d.fr[k]/n)+' · 100 = '+p)+' ← '+M(p+'%')],rule:'שכיחות יחסית = מספר הפעמים : מספר כל הנתונים (ובאחוזים: · 100).',trick:'מחלקים במספר <b>כל</b> הנתונים, לא במספר העמודות.',
   diag:({vals:[x]})=>x===d.fr[k]?'זה מספר הפעמים. מחלקים בכל הנתונים.':null};}
@@ -469,7 +469,7 @@ function gModeT(){const d=freqData(R(14,22));
  return {kind:'השכיח מהטבלה',text:`בטבלה ${d.c.t}. מהו השכיח?`,ans:[{label:'השכיח',val:d.mode,unit:''}],
   lines:['המספר הכי גדול בשורה התחתונה: '+M(d.mx),'השכיח הוא הנתון מעליו: '+M(d.mode)],rule:'בטבלה: מוצאים את מספר הפעמים הכי גדול, ועונים בנתון שמעליו.',trick:'השכיח נמצא בשורה העליונה!',diag:({vals:[x]})=>x===d.mx?'זה מספר הפעמים. השכיח הוא הנתון מעליו.':null,pre:ftab(d)};}
 function gRelRev(){const n=pick([20,40,60,80,200]),p=pick([5,10,15,20,25,30,35,40,45]),k=n*p/100;if(k%1||(n===20&&p===30))return gRelRev();
- return {kind:'משכיחות יחסית למספר',text:`בסקר השתתפו ${M(n)} ילדים. השכיחות היחסית של הילדים שבחרו בכדורעף היא ${M(p+'%')}. כמה ילדים בחרו בכדורעף?`,pre:TB([['סך הכול (השלם)','השכיחות (החלק)','השכיחות היחסית'],[n,'?',p+'%']],{flat:1}),ans:[{label:'',val:k,unit:''}],
+ return {kind:'משכיחות יחסית למספר',text:`בסקר השתתפו ${M(n)} ילדים. השכיחות היחסית של הילדים שבחרו בכדורעף היא ${M(p+'%')}. כמה ילדים בחרו בכדורעף?`,pre:TB([['סך הכול (השלם)','השכיחות (החלק)','חלק מכמות (שבר)','השכיחות היחסית'],[n,'?',M(p+'/100'),p+'%']],{flat:1}),ans:[{label:'',val:k,unit:''}],
   work:[{t:'אחוז אחד: '+M(n+' : 100 = ?'),ans:[{label:'',val:n/100,unit:''}],why:'חסר החלק: השלם : 100, ואז · האחוז.'},{t:p+' אחוזים: '+M(D(n/100)+' · '+p+' = ?'),ans:[{label:'',val:k,unit:''}],why:'שכיחות יחסית היא אחוז מכל הנתונים.'}],
   lines:[M(n+' · '+p+' : 100 = '+k)],rule:'מספר הפעמים = כל הנתונים · השכיחות היחסית.',trick:'זה כמו "אחוז מכמות".',diag:()=>null};}
 function gMissMode(){for(let z=0;z<100;z++){const d=freqData(R(12,18)),k=d.c.v.indexOf(d.mode),others=d.fr.filter((x,i)=>i!==k),mo=Math.max(...others),miss=R(0,d.c.v.length-1);if(miss===k)continue;
@@ -968,13 +968,13 @@ $('#home').onclick=menu;menu();if(/quick/.test(location.hash)&&typeof QUICK!=='u
   .replace(/[−–-](?=\s*\d)/g,' מינוס ').replace(/(\d)\s*:\s*(\d)/g,'$1 חלקי $2').replace(/(\d)\s*\/\s*(\d)/g,'$1 חלקי $2').replace(/(\d)x\b/g,'$1 איקס').replace(/\bx\b/g,' איקס ').replace(/\by\b/g,' וַיי ')
   .replace(/π/g,' פאי ').replace(/²/g,' בריבוע ').replace(/°/g,' מעלות ').replace(/_{2,}/g,' ... ').replace(/\s+/g,' ').trim();
  const txt=el=>el?el.innerText.replace(/\s+/g,' ').trim():'';
- let heV=null;const pickV=()=>{const vs=SS?SS.getVoices():[];const he=vs.filter(v=>/^he|^iw/i.test(v.lang));heV=he.find(v=>/natural|online|neural|google|hila|avri|carmit/i.test(v.name))||he[0]||null;};
+ let heV=null;const pickV=()=>{const vs=SS?SS.getVoices():[];const sc=v=>!/^he|^iw/i.test(v.lang)?-1:100+(/Natural|Neural|Online|Enhanced|Premium/i.test(v.name)?40:0)+(/Google/i.test(v.name)?25:0)+(/Carmit|Asaf|Hila|Avri/i.test(v.name)?15:0)+(v.localService===false?5:0);heV=vs.filter(v=>sc(v)>=0).sort((a,b)=>sc(b)-sc(a))[0]||null;};
  if(SS){pickV();SS.onvoiceschanged=pickV;tb.hidden=false;
   tb.onclick=()=>{if(SS.speaking){SS.cancel();return;}
    const q=V.querySelector('.qtext')||V.querySelector('h2');if(!q)return;
    const ops=[...V.querySelectorAll('.opt,.ch button,.choices button')].map(txt).filter(Boolean);
    let t=txt(q)+(ops.length?'. האפשרויות: '+ops.join('. '):'');
-   const u=new SpeechSynthesisUtterance(say(t));u.lang='he-IL';if(heV)u.voice=heV;u.rate=.9;SS.speak(u);};}
+   const u=new SpeechSynthesisUtterance(say(t));u.lang='he-IL';if(heV)u.voice=heV;u.rate=.95;SS.speak(u);};}
  // מספרים במילים ← ספרות
  const W={'אפס':0,'אחת':1,'אחד':1,'שתיים':2,'שניים':2,'שתי':2,'שני':2,'שתים':2,'שלוש':3,'שלושה':3,'ארבע':4,'ארבעה':4,'חמש':5,'חמישה':5,'שש':6,'שישה':6,'שבע':7,'שבעה':7,'שמונה':8,'תשע':9,'תשעה':9,'עשר':10,'עשרה':10,'עשרים':20,'שלושים':30,'ארבעים':40,'חמישים':50,'שישים':60,'שבעים':70,'שמונים':80,'תשעים':90,'מאה':100,'מאתיים':200,'אלף':1000};
  const toNum=s=>{s=s.trim().replace(/,/g,'');let neg=/מינוס|פחות/.test(s);const d=s.match(/\d+(\.\d+)?/);
