@@ -639,7 +639,7 @@ function menu(){clearTimeout(SCT);$('#sc').textContent='';const tl=store.get('te
  $('#go-recap').onclick=()=>recap(0);if($('#go-quick'))$('#go-quick').onclick=()=>quick();$('#go-test').onclick=testIntro;if($('#go-tq'))$('#go-tq').onclick=tqMenu;V.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>start(+b.dataset.l));V.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>chap(+b.dataset.ch));V.querySelectorAll('[data-tq]').forEach(b=>b.onclick=()=>tqStart(+b.dataset.tq));V.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>recap(+b.dataset.tr));}
 function start(l){const L=LEVELS[l];S={mode:'lv',l,i:0,score:0,n:TOTAL,streak:0};
  if(L.ladder){const list=[],meta=[];L.ladder.forEach(e=>{for(let k=0;k<e.n;k++){list.push(e.g);meta.push(e);}});S.list=list;S.meta=meta;S.n=list.length;}next();}
-function next(){if(S.q)S.i++;if(S.i>=S.n)return S.mode==='test'?(S.tq!=null?endTQ():endTest()):S.mode==='warm'?endWarm():S.mode==='chk'?endChk():S.mode==='guide'?endGuide():S.mode==='chp'?endChp():end();S.q=S.list?S.list[S.i]():LEVELS[S.l].g();S.tries=0;S.done=false;S.si=0;S.wkOpen=false;S.stepNext=false;S.chainBad=false;S.askTries=0;
+function next(){if(S.q)S.i++;if(S.i>=S.n)return S.mode==='test'?(S.tq!=null?endTQ():endTest()):S.mode==='warm'?endWarm():S.mode==='chk'?endChk():S.mode==='guide'?endGuide():S.mode==='chp'?endChp():end();S.q=S.list?S.list[S.i]():LEVELS[S.l].g();for(let _r=0;_r<40&&examCopy(S.q);_r++)S.q=S.list?S.list[S.i]():LEVELS[S.l].g();S.tries=0;S.done=false;S.si=0;S.wkOpen=false;S.stepNext=false;S.chainBad=false;S.askTries=0;
  const me=S.meta?S.meta[S.i]:null;S.ph=me?(me.h||0):S.mode==='warm'||S.mode==='chk'||S.mode==='guide'?1:0;S.ai=0;S.crk=[];S.askDone=!(S.q.ask||S.q.crack)||S.mode==='test'||S.mode==='chk'||(me&&me.a===0);
  const gk=S.mode==='lv'?(S.list?S.list[S.i]:LEVELS[S.l].g):null;S.demoOn=false;S.lad=0;if(gk&&gk!==S.lastG){S.lastG=gk;S.fk=0;const e=demoEx(gk);if(e){S.demoQ=e;S.demoOn=true;}}else if(gk)S.fk=(S.fk||0)+1;
  S.fadeN=gk&&!S.q.steps&&S.fk<3?Math.max(0,wSteps(S.q).length-1-S.fk):0;draw();}
@@ -778,6 +778,9 @@ function chkPool(){if(CHKPOOL)return CHKPOOL;const gs=new Set();
 function chkGen(n){const c=RECAP[n];if(c.chk&&c.chk.length){const L=c.chk;return ()=>pick(L)();}
  const all=chkPool().filter(p=>p.rcs.has(n)),short=all.filter(p=>!p.st),pool=short.length?short:all;if(!pool.length)return null;
  return ()=>{for(let k=0;k<30;k++){const q=pick(pool).g();if(rcOf(q)===n)return q;}return pick(pool).g();};}
+/* חסימת העתקה מהמבחן (28.12): שאלה שזהה למבחן מוגרלת מחדש */
+const EXAM_BLOCK=['|−9|','|−11|','(−15)','(−18)','(−3)·(−4)','(−3)+(−4)','(−4)·(−3)','(−5)·(−2)','(−5)+(−2)','(−2)·(−5)','(−20):(+5)','(−20):(−5)','(−24):(+6)','(−24):(−6)','(−7)·(+8)','(−72):(−9)','(−6)·(+9)','(−63):(−7)','(−3)·(+4)+(−20):(+5)','(−4)·(+3)+(−30):(+6)','·(−6)=42','·(−7)=56','(−24)','(−36)','−24','−36','(−7,12)','(15,−3)','(0,−5)','(−4,11)','(13,−6)','(−3,0)','(−4,3)','(2,−2)','(−3,3)','(4,−1)','64°','58°','130°','125°','54°','71°','48°','67°','ב־40°','ב־30°','שטח12','שטח18','שטחו12','שטחו18','5×2','4×2','טמפרטור'];
+function examCopy(q){try{const t=String((q&&q.text)||'').replace(/<[^>]+>/g,'').replace(/[\s\u200e\u200f\u2066-\u2069]/g,'');return EXAM_BLOCK.some(x=>t.indexOf(x.replace(/\s/g,''))>=0);}catch(e){return false}}
 function chkStart(n){const G=chkGen(n),N=RECAP.length;if(!G)return n<N-1?recap(n+1):warm();
  const list=[G,G,G];S={mode:'chk',card:n,i:0,score:0,n:3,list,extra:0,streak:0,gen:G};next();}
 function endChk(){$('#sc').textContent='';const n=S.card,N=RECAP.length,c=RECAP[n],all=S.score>=S.n;
@@ -951,5 +954,7 @@ $('#home').onclick=menu;menu();if(/quick/.test(location.hash)&&typeof QUICK!=='u
    rec.onend=()=>{rec=null;mb.textContent='🎤';};rec.onerror=()=>{rec=null;mb.textContent='🎤';};
    try{rec.start();}catch(e){rec=null;mb.textContent='🎤';}};}
 })();
+
+;(function(){var m=/[#&]t=(\d)/.exec(location.hash);if(m&&typeof chkStart==='function'){setTimeout(function(){chkStart(+m[1]);},50);}})();
 </script>
 </body></html>
