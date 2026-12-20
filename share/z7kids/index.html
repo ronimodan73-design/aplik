@@ -49,5 +49,6 @@ function play(src,b){v.src=src;v.load();var p=v.play();if(p&&p.catch)p.catch(fun
 function openT(i,k,push){var t=G[i][1][k];$('tt').textContent=t[0];$('go').href=t[2];var bd=$('bd');bd.hidden=!t[3];if(t[3])bd.href=t[3];var nv=!t[1].length;v.hidden=nv;$('lv').hidden=nv;if(nv)v.removeAttribute('src');var lv=$('lv');lv.innerHTML='';
  t[1].forEach(function(s,n){var b=document.createElement('button');b.textContent='סרטון '+(n+1);b.onclick=function(){play(s,b)};lv.appendChild(b)});
  show('topic');if(!nv)play(t[1][0],lv.children[0]);if(push)history.pushState({g:i,t:k},'')}
+(function(){var m=/v=(\d)-(\d)/.exec(location.hash);if(m&&G[+m[1]]&&G[+m[1]][1][+m[2]]){history.replaceState(null,'',location.pathname);history.pushState({g:+m[1]},'');openT(+m[1],+m[2],1)}})();
 onpopstate=function(e){var st=e.state;if(st&&st.t!=null)openT(st.g,st.t);else if(st&&st.g!=null)openG(st.g);else show('home')};
 </script></body></html>

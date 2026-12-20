@@ -862,12 +862,15 @@ function endTest(){const per=[0,0,0,0];S.res.forEach(r=>{if(r.ok)per[r.lv]++;});
  ${TL.map((t,i)=>`<div class="lvrow"><span class="nm">${t}</span><span class="bar"><i style="width:${P(i)*100}%;background:${TCOL[i]}"></i></span><span class="sc">${per[i]}/${TN[i]}</span></div>`).join('')}
  <div class="verdict" style="border:2px solid ${v.c};background:color-mix(in srgb,${v.c} 14%,transparent)">${v.t}</div>
  ${good.length?`<h2>✅ מה אני כבר יודע/ת</h2><div class="chips">${good.map(r=>`<span>${TL[r.lv].split(' ')[0]} ${r.q.kind}</span>`).join('')}</div>`:''}
- ${miss.length?`<h2 style="margin-top:14px">🔧 מה עוד חסר לי כדי להבין</h2>${miss.map(r=>`<div class="miss"><span class="k">${TL[r.lv].split(' ')[0]} ${r.q.kind}</span><br>${r.q.rule}<br><span style="color:var(--muted)">התשובה הנכונה הייתה: ${ansText(r.q)}</span>${rcBtn(r.q)?'<br>'+rcBtn(r.q):''}</div>`).join('')}`:'<p>אין טעויות בכלל. כל הכבוד!</p>'}
+ ${miss.length?`<h2 style="margin-top:14px">🔧 מה עוד חסר לי כדי להבין</h2>${miss.map(r=>`<div class="miss"><span class="k">${TL[r.lv].split(' ')[0]} ${r.q.kind}</span><br>${r.q.rule}<br><span style="color:var(--muted)">התשובה הנכונה הייתה: ${ansText(r.q)}</span>${rcBtn(r.q)?'<br>'+rcBtn(r.q):''}${vidFor(r.q.kind)}</div>`).join('')}`:'<p>אין טעויות בכלל. כל הכבוד!</p>'}
  <h2 style="margin-top:14px">👣 מה לעשות עכשיו</h2>${todo.map((t,i)=>`<div class="miss"><b style="color:var(--acc)">${i+1}.</b> ${t}</div>`).join('')}
  <p style="margin-top:12px;color:var(--muted)">📸 צלמו את המסך ושלחו למורה.</p>
  <div class="btns"><button class="btn main" id="pr" type="button">${up?'לתפריט':'לתרגול מה שחסר'}</button><button class="btn sec" id="ag" type="button">מבחן חוזר</button></div>
  <div class="foot" style="margin-top:10px"><b>ערכה: רוני מודן · שחקים</b></div></div>`;
  bindRc();$('#ag').onclick=testIntro;$('#pr').onclick=()=>up?menu():start(Math.max(0,weak));window.scrollTo(0,0);}
+/* ===== video per missing skill ===== */
+function vidFor(k){k=String(k||'');var M=[[/הקודקוד הרביעי|רביע|נקוד|צירים|שיעור/,'2-0'],[/היקף|שטח|אורך|מלבן|ריבוע/,'2-1'],[/מוחלט|נגדי|קרוב ל/,'0-0'],[/סדר פעולות|מדרג|משולב/,'0-3'],[/כפל|חילוק|סימן|משווים|חיובי|שלילי/,'0-2'],[/חיבור|חיסור|מקוצר|סוגריים/,'0-1'],[/חוצה/,'1-2'],[/צמוד/,'1-0'],[/קודקוד/,'1-1'],[/משולש|חיצונית/,'1-3']];
+for(var i=0;i<M.length;i++)if(M[i][0].test(k))return '<br><a class="btn sec" style="display:inline-block;margin-top:6px;text-decoration:none" href="../share/z7kids/#v='+M[i][1]+'">🎬 סרטון על זה</a>';return '';}
 /* ===== offline / install ===== */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const STANDALONE=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
