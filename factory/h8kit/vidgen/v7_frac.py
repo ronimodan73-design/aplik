@@ -7,15 +7,13 @@ assert 18 // 3 == 6 and 6 * 8 == 48
 assert 36 // 4 == 9 and 36 - 9 == 27 and 27 // 3 * 2 == 18 and 27 - 18 == 9
 
 def ftab(s, y, wp, pp, wq, pq):
-    g = Grid(1150, y, [190, 190, 190], 60)
-    s.add(g.shape(3), dur=0.7, gap=0.1)
-    for c, h in ((1, 'שלם'), (2, 'חלק')):
-        s.par(g.text(0, c, h, 32, DIM), dur=0.4)
-    s.par(g.text(1, 0, 'חלקים', 30, DIM), dur=0.4)
-    s.par(g.text(2, 0, 'כמות', 30, DIM), dur=0.4)
-    s.wait(0.3)
-    for (r, c, v) in ((1, 1, wp), (1, 2, pp), (2, 1, wq), (2, 2, pq)):
-        s.add(g.text(r, c, v, 36, YEL if v == '?' else CHALK), dur=0.4, gap=0.12)
+    g = Grid(1150, y, [210, 210, 210], 62)
+    s.add(g.shape(2), dur=0.7, gap=0.1)
+    for c, h in enumerate(['השלם', 'החלק', 'השבר']):
+        s.par(g.text(0, c, h, 32, DIM), dur=0.4, delay=0.1 * c)
+    s.wait(0.4)
+    for c, v in enumerate([wq, pq, '[{%s|%s}]' % (pp.strip('[]'), wp.strip('[]'))]):
+        s.add(g.text(1, c, v, 36, YEL if v.startswith('?') else CHALK), dur=0.5, gap=0.2)
 
 def build():
     S = [title_screen('חלק מכמות')]

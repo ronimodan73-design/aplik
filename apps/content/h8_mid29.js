@@ -1,6 +1,6 @@
 /*META {"id":"h8_mid29","title":"הכנה למבחן · ח׳ א2 · ערכה: רוני מודן","short":"מבחן ח׳","topic":"הכנה למבחן · ח׳ א2","glyph":"a²+b²","color":"#1f7a3f"} */
 const APP={key:'h8mid29',topic:'הכנה למבחן · ח׳ א2',sub:'תרגול לכל נושאי המבחן, וגם שאלות חשיבה קשות יותר.',
- rc:{'כמה אחוזים נשארו?':0,'חלק מכמות':0,'חלק מהשאר':0,'אחוז מכמות':0,'מחיר אחרי הנחה':0,'כמה אחוזים?':0,'מוצאים את השלם':0,'הנחה ועוד הנחה':0,'משווים אחוזים':0,
+ rc:{'כמה אחוזים נשארו?':0,'מחיר אחרי התייקרות':0,'איזה חלק ואיזה אחוז':0,'חלק מכמות':0,'חלק מהשאר':0,'אחוז מכמות':0,'מחיר אחרי הנחה':0,'כמה אחוזים?':0,'מוצאים את השלם':0,'הנחה ועוד הנחה':0,'משווים אחוזים':0,
   'משוואה בשני צעדים':1,'כינוס איברים':1,'פילוג':1,'מינוס לפני סוגריים':1,'מי הפתרון?':1,'איפה הטעות?':1,'בונים משוואה':1,'כמה פתרונות?':1,
   'איך קוראים לזוג?':2,'זוויות בין מקבילים':2,'שני שלבים':2,'טענה ונימוק':2,'האם הישרים מקבילים?':2,'זוויות ומשוואה':2,
   'קוראים יחס':3,'יחס וסך הכול':3,'יחס וכמות אחת':3,'יחס והפרש':3,'יחס ושבר':3,'האם זה אפשרי?':3,'יחס אחרי שינוי':3,
@@ -22,7 +22,7 @@ const CH=(opts,ok)=>{const o=shuf(opts);return {choice:o,correct:o.indexOf(ok)};
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const U=u=>({unit:u});
 const cx=k=>k===1?'':k===-1?'−':N(k);
-const TB=(rows,o={})=>`<table style="border-collapse:collapse;margin:8px auto;font-size:19px;direction:rtl">${rows.map((r,i)=>`<tr>${r.map((c,j)=>`<${i===0||j===0?'th':'td'} style="border:1.5px solid #cfc6b3;padding:6px 10px;background:${i===0||j===0?'#f1eadb':'#fffdf8'};min-width:34px;text-align:center">${c}</${i===0||j===0?'th':'td'}>`).join('')}</tr>`).join('')}</table>`;
+const TB=(rows,o={})=>`<table style="border-collapse:collapse;margin:8px auto;font-size:19px;direction:rtl">${rows.map((r,i)=>`<tr>${r.map((c,j)=>`<${i===0||(j===0&&!o.flat)?'th':'td'} style="border:1.5px solid #cfc6b3;padding:6px 10px;background:${i===0||(j===0&&!o.flat)?'#f1eadb':'#fffdf8'};min-width:34px;text-align:center">${c}</${i===0||(j===0&&!o.flat)?'th':'td'}>`).join('')}</tr>`).join('')}</table>`;
 
 /* ===================== 0. אחוזים ===================== */
 const PCTX=[{p:'בספרייה',w:'ספרים',a:'ספרי קריאה',b:'ספרי לימוד',m:1},{p:'בגינה',w:'עצים',a:'עצי זית',b:'עצי לימון',m:1},{p:'בחניון',w:'מכוניות',a:'מכוניות לבנות',b:'מכוניות צבעוניות',m:0},{p:'בשקית',w:'סוכריות',a:'סוכריות תות',b:'סוכריות מנטה',m:0},{p:'בחווה',w:'בעלי חיים',a:'כבשים',b:'עיזים',m:1}];
@@ -40,11 +40,24 @@ function gPctOf(){const c=pick(PCTX),p=pick([5,15,25,35,45,75,12,60]),n=R(1,9)*1
   lines:['"מ'+DW(c)+'" ← השלם = '+M(n)+' (100%). חסר החלק.','אחוז אחד: '+M(n+' : 100 = '+o),p+' אחוזים: '+M(o+' · '+p+' = '+v)],rule:RP.whole,trick:'מוצאים את "מ־": אחריה השלם. חסר החלק? שלם : 100, ואז · האחוז.',
   diag:({vals:[x]})=>x===n-v?'זה מה ש<b>נשאר</b>. שאלו על '+c.a+'.':x===n*p?'שכחתם לחלק ב־100.':null};}
 const ITEMS=[['אוזניות','עולות'],['תיק גב','עולה'],['שעון יד','עולה'],['כדור כדורסל','עולה'],['מנורת שולחן','עולה'],['משחק קופסה','עולה']];
-function gDisc(){const it=pick(ITEMS),p=pick([15,20,25,30,35]),pr=R(1,9)*100;const d=pr*p/100,o=pr/100;
- return {kind:'מחיר אחרי הנחה',pre:PT(pr+' ₪','? (ההנחה)',p+'%'),text:`${it[0]} ${it[1]} ${M(pr)} ₪. בחנות יש הנחה של ${M(p+'%')} מהמחיר. מה המחיר אחרי ההנחה?`,ans:[{label:'המחיר',val:pr-d,unit:'₪'}],
-  work:[{t:'מה השלם (100%)?',choice:['המחיר המקורי ('+pr+' ₪)','ההנחה'],correct:0,why:'ההנחה היא חלק מהמחיר.'},KM('p'),{t:'אחוז אחד: '+M(pr+' : 100 = ?'),ans:[{label:'',val:o,unit:''}],why:'מחלקים את המחיר ל־100.'},{t:'סכום ההנחה: '+M(o+' · '+p+' = ?'),ans:[{label:'',val:d,unit:''}],why:'ההנחה היא '+p+' אחוזים.'},{t:'המחיר אחרי ההנחה: '+M(pr+' − '+d+' = ?'),ans:[{label:'',val:pr-d,unit:''}],why:RP.disc}],
-  lines:['אחוז אחד: '+M(pr+' : 100 = '+o),'ההנחה: '+M(o+' · '+p+' = '+d)+' ₪','המחיר: '+M(pr+' − '+d+' = '+(pr-d))+' ₪'],rule:RP.disc,trick:'מצאתם את ההנחה? עוד לא סיימתם! מחסירים אותה.',
-  diag:({vals:[x]})=>x===d?'זה סכום ההנחה. עכשיו מחסירים אותו מהמחיר.':x===pr-p?'אי אפשר להחסיר אחוזים משקלים. קודם מחשבים כמה שקלים זה '+p+'%.':null};}
+const DT=(p0,p1,a,b)=>TB([['השלם (המחיר)','החלק (משלמים)','האחוז'],[a,b,p1]],{flat:1});
+function gChg(up){const it=pick(up?[['כרטיס לקולנוע','עלה'],['מנוי לחדר כושר','עלה'],['ארוחה במסעדה','עלתה'],['חבילת גלישה','עלתה']]:ITEMS),p=pick(up?[10,20,25,30,50]:[15,20,25,30,35,40]),pr=R(1,9)*100;const pay=up?100+p:100-p,m=pay/100,res=pr*pay/100;
+ const text=up?`${it[0]} ${it[1]} ${M(pr)} ₪. המחיר התייקר ב־${M(p+'%')}. מה המחיר החדש?`:`${it[0]} ${it[1]} ${M(pr)} ₪. בחנות יש הנחה של ${M(p+'%')}. כמה משלמים אחרי ההנחה?`;
+ return {kind:up?'מחיר אחרי התייקרות':'מחיר אחרי הנחה',pre:DT('100%','?',pr,'?'),text,ans:[{label:'המחיר',val:res,unit:'₪'}],
+  work:[{t:'קודם קוראים: הנחה או התייקרות?',choice:['הנחה: המחיר יורד','התייקרות: המחיר עולה'],correct:up?1:0,why:up?'"התייקר" = המחיר עולה.':'"הנחה" = משלמים פחות.'},
+   {t:'כמה אחוזים משלמים עכשיו? '+M(up?'100% + '+p+'% = ?':'100% − '+p+'% = ?'),ans:[{label:'',val:pay,unit:''}],why:up?'המחיר הישן (100%) ועוד ההתייקרות.':'משלמים את כל המחיר (100%) פחות ההנחה.'},
+   {t:'כותבים כמספר עשרוני: '+M(pay+'% = ?'),ans:[{label:'',val:m,unit:''}],why:M(pay+'% = '+pay+'/100')+'.'},
+   {t:'המחיר '+(up?'החדש':'אחרי ההנחה')+': '+M(pr+' · '+D(m)+' = ?'),ans:[{label:'',val:res,unit:''}],why:'כופלים את המחיר במה שמשלמים.'}],
+  lines:[(up?'התייקרות: ':'הנחה: ')+M((up?'100% + ':'100% − ')+p+'% = '+pay+'%'),M(pay+'% = '+D(m)),M(pr+' · '+D(m)+' = '+res)+' ₪'],
+  rule:up?'התייקרות של '+p+'%: משלמים '+pay+'% ← כופלים ב־'+D(m)+'.':'הנחה של '+p+'%: משלמים '+pay+'% ← כופלים ב־'+D(m)+'.',trick:up?'התייקרות ← מספר גדול מ־1.':'הנחה ← מספר קטן מ־1. המחיר חייב לרדת.',
+  diag:({vals:[x]})=>x===pr*p/100?'זה רק '+(up?'סכום ההתייקרות':'סכום ההנחה')+'. כמה משלמים בסך הכול?':x===(up?pr*(100-p)/100:pr*(100+p)/100)?(up?'זו הנחה. כאן המחיר עולה!':'זו התייקרות. בהנחה המחיר יורד!'):null};}
+function gDisc(){return gChg(false);}
+function gRise(){return gChg(true);}
+const FPC=[[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[3,5,60],[1,10,10],[7,10,70],[1,20,5],[3,20,15]];
+function gFracPct(){const [a,b,pc]=pick(FPC),c=pick(PCTX),k=R(2,6),n=b*k*(b<=5?10:1),v=n*a/b;
+ return {kind:'איזה חלק ואיזה אחוז',pre:TB([['השלם','השבר','האחוז'],[n,M(a+'/'+b),'?']],{flat:1}),text:`${c.p} יש ${M(n)} ${c.w}. ${M(a+'/'+b)} מ${DW(c)} ${c.m?'הם':'הן'} ${c.a}. כמה אחוזים מ${DW(c)} ${c.m?'הם':'הן'} ${c.a}?`,ans:[{label:'',val:pc,unit:'%'}],
+  work:[{t:'שבר ואחוז הם אותו דבר. מרחיבים למכנה 100: '+M(a+'/'+b+' = ?/100'),ans:[{label:'',val:pc,unit:''}],why:'אחוז = כמה חלקים מתוך 100. מרחיבים פי '+(100/b)+'.'}],
+  lines:[M(a+'/'+b+' = '+pc+'/100 = '+pc+'%'),'"איזה חלק" ו"איזה אחוז" שואלים אותו דבר.'],rule:'אחוז הוא שבר שהמכנה שלו 100.',trick:'זוכרים: חצי = 50%, רבע = 25%, חמישית = 20%.',diag:({vals:[x]})=>x===v?'זה מספר ה'+c.w+'. שאלו כמה אחוזים.':null};}
 function gPctWhich(){const n=pick([20,25,50]),k0=pick(n===20?[3,7,9,11,13,17]:n===25?[4,6,9,11,14,21]:n===50?[7,13,19,23,31,43]:n===40?[6,10,14,18,22,26]:n===200?[30,50,70,110,130,150]:[12,20,28,36,44,52]),pc=k0*100/n;
  const ctx=pick([`במשחק כדורסל נבו זרק ${M(n)} זריקות, ו־${M(k0)} מהן נכנסו לסל. כמה אחוזים מהזריקות נכנסו לסל?`,`בסקר השתתפו ${M(n)} אנשים, ו־${M(k0)} מהם ענו "כן". כמה אחוזים מהאנשים ענו "כן"?`,`בחנות היו ${M(n)} עציצים, ו־${M(k0)} מהם נמכרו. כמה אחוזים מהעציצים נמכרו?`]);
  return {kind:'כמה אחוזים?',pre:PT(n,k0,'?'),text:ctx,ans:[{label:'',val:pc,unit:'%'}],
@@ -79,18 +92,19 @@ const FRP=[[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[4,5],[1,6],[5,6],[3,8],[5,
 const FRW=f=>f[0]===1?({2:'חצי',3:'שליש',4:'רבע',5:'חמישית',6:'שישית'}[f[1]]||null):null;
 const FM=(n,b,a)=>n+' : '+b+(a>1?' · '+a:'');
 const DW=c=>c.w==='בעלי חיים'?'בעלי החיים':'ה'+c.w;
-const PT=(W,P,pc)=>TB([['','שלם','חלק'],['כמות',W,P],['אחוז','100%',pc]]);
-const RT=(c,a,b,tot,qa,qb,qt,lab)=>TB([['',c.a,c.b,lab||'סך הכול'],['חלקים',a,b,tot],['כמות',qa,qb,qt]]);
+const UT=(h3,W,P,X)=>TB([['השלם','החלק',h3],[W,P,X]],{flat:1});
+const PT=(W,P,pc)=>UT('האחוז',W,P,pc);
+const RT=(c,a,b,tot,qa,qb,qt,lab)=>TB([['',lab?lab:'השלם (סך הכול)',c.a,c.b],['חלקים',tot,a,b],['כמות',qt,qa,qb]]);
 const RF={of:'חלק מכמות: מחלקים במכנה (חלק אחד), וכופלים במונה.',whole:'אם החלק ידוע: מחלקים במונה (חלק אחד), וכופלים במכנה.'};
 function gFracOf(){const c=pick(PCTX),f=pick(FRP),[a,b]=f,n=b*R(3,12);if(n===40||n===42||n===30)return gFracOf();const one=n/b,v=one*a;
- return {kind:'חלק מכמות',pre:TB([['','שלם','חלק'],['חלקים',b,a],['כמות',n,'?']]),text:`${c.p} יש ${M(n)} ${c.w}. ${M(a+'/'+b)} ${c.m?'מהם':'מהן'} ${c.a}. כמה ${c.a} יש?`,ans:[{label:'',val:v,unit:''}],
+ return {kind:'חלק מכמות',pre:UT('השבר',n,'?',M(a+'/'+b)),text:`${c.p} יש ${M(n)} ${c.w}. ${M(a+'/'+b)} ${c.m?'מהם':'מהן'} ${c.a}. כמה ${c.a} יש?`,ans:[{label:'',val:v,unit:''}],
   work:[{t:'חלק אחד ('+M('1/'+b)+'): '+M(n+' : '+b+' = ?'),ans:[{label:'',val:one,unit:''}],why:'המכנה '+b+' אומר: מחלקים ל־'+b+' חלקים שווים.'},...(a>1?[{t:M(a+'/'+b)+': '+M(one+' · '+a+' = ?'),ans:[{label:'',val:v,unit:''}],why:'המונה '+a+' אומר: לוקחים '+a+' חלקים.'}]:[])],
   lines:[M('1/'+b)+' מתוך '+M(n)+': '+M(n+' : '+b+' = '+one),...(a>1?[M(a+'/'+b)+': '+M(one+' · '+a+' = '+v)]:[])],rule:RF.of,trick:'מכנה = לכמה חלקים מחלקים. מונה = כמה חלקים לוקחים.',
   diag:({vals:[x]})=>x===n-v?'זה מה ש<b>נשאר</b>. שאלו על '+c.a+'.':x===n*a/1/b*b?'שכחתם לחלק במכנה.':x===one&&a>1?'זה חלק אחד. כמה חלקים לוקחים?':null};}
 function gFracWhole(){const f=pick(FRP.filter(x=>x[0]>1||x[1]>2)),[a,b]=f,one=R(2,9),k=one*a,W=one*b;if(W===40||W===42||W===30)return gFracWhole();
  const ctx=pick([[`${M(k)} ילדים בשכבה נרשמו לחוג רובוטיקה. הם ${M(a+'/'+b)} מכל הילדים בשכבה. כמה ילדים בשכבה?`,'ילדים'],[`נבו קרא ${M(k*10)} עמודים. זה ${M(a+'/'+b)} מהספר. כמה עמודים בספר?`,'עמודים'],[`נועה חסכה ${M(k*10)} ₪. זה ${M(a+'/'+b)} מהמחיר של טאבלט. כמה עולה הטאבלט?`,'₪']]);
  const m=ctx[1]==='ילדים'?1:10;
- return {kind:'מוצאים את השלם',pre:TB([['','שלם','חלק'],['חלקים',b,a],['כמות','?',k*m]]),text:ctx[0],ans:[{label:'',val:W*m,unit:ctx[1]==='₪'?'₪':''}],
+ return {kind:'מוצאים את השלם',pre:UT('השבר','?',k*m,M(a+'/'+b)),text:ctx[0],ans:[{label:'',val:W*m,unit:ctx[1]==='₪'?'₪':''}],
   work:[...(a>1?[{t:'חלק אחד: '+M(k*m+' : '+a+' = ?'),ans:[{label:'',val:one*m,unit:''}],why:M(k*m)+' הם '+a+' חלקים. מחלקים במונה.'}]:[]),{t:'השלם ('+M(b+'/'+b)+'): '+M(one*m+' · '+b+' = ?'),ans:[{label:'',val:W*m,unit:''}],why:'בשלם יש '+b+' חלקים.'}],
   lines:[a>1?M('1/'+b+' = '+k*m+' : '+a+' = '+one*m):M('1/'+b+' = '+k*m),M(b+'/'+b+' = '+one*m+' · '+b+' = '+W*m)],rule:RF.whole,trick:'כאן '+M(k*m)+' הוא החלק, לא השלם. קודם חלק אחד, ואז כל החלקים.',
   diag:({vals:[x]})=>x===k*m*a/b?'כאן '+M(k*m)+' הוא החלק ולא השלם.':x===one*m?'זה חלק אחד. בשלם יש '+b+' חלקים.':null};}
@@ -206,7 +220,7 @@ function gRatioDiff(){let r;do{r=rPick();}while(r.a<=r.b);const {c,a,b}=r,k=R(2,
   work:[{t:'ההפרש בחלקים: '+M(a+' − '+b+' = ?'),ans:[{label:'',val:a-b,unit:''}],why:'ההפרש הוא כמה חלקים יש יותר.'},{t:'בכל חלק: '+M(df+' : '+(a-b)+' = ?'),ans:[{label:'',val:k,unit:''}],why:'ההפרש מתחלק לחלקים האלה.'},{t:c.a+': '+M(a+' · '+k),ans:[{label:'',val:a*k,unit:''}],why:''},{t:c.b+': '+M(b+' · '+k),ans:[{label:'',val:b*k,unit:''}],why:''}],
   lines:['הפרש החלקים: '+M(a+' − '+b+' = '+(a-b)),'בחלק: '+M(df+' : '+(a-b)+' = '+k),c.a+' '+M(a*k)+', '+c.b+' '+M(b*k)],rule:'כשנתון ההפרש: מחסירים את מספרי היחס.',trick:'הפרש ← מחסירים. סך הכול ← מחברים.',diag:({vals:[x]})=>x===a*df/(a+b)?'כאן נתון ההפרש, לא סך הכול.':null};}
 function gRatioFrac(){const r=rPick(),{c,a,b}=r;const ok=M(a+'/'+(a+b));
- return {kind:'יחס ושבר',pre:TB([['',c.a,c.b,'סך הכול'],['חלקים',a,b,'?']]),text:`${rTxt(r)} איזה חלק מכל ה${c.w} הם ${c.a}?`,...CH([M(a+'/'+(a+b)),M(a+'/'+b),M(b+'/'+(a+b)),M(b+'/'+a)],ok),
+ return {kind:'יחס ושבר',pre:TB([['','השלם (סך הכול)',c.a,c.b],['חלקים','?',a,b]]),text:`${rTxt(r)} איזה חלק מכל ה${c.w} הם ${c.a}?`,...CH([M(a+'/'+(a+b)),M(a+'/'+b),M(b+'/'+(a+b)),M(b+'/'+a)],ok),
   lines:['כל '+DW(c)+' = '+M(a+' + '+b+' = '+(a+b))+' חלקים',c.a+': '+M(a)+' חלקים מתוך '+M(a+b)+' ← '+ok],rule:'חלק מהשלם = החלקים שלו : כל החלקים.',trick:'היחס הוא חלק מול חלק. השבר הוא חלק מתוך השלם.',diag:()=>'מה השלם? כל החלקים ביחד.'};}
 function gRatioCan(){const r=rPick(),{c,a,b}=r,s=a+b,yes=Math.random()<.5,T=yes?s*R(4,12):s*R(4,12)+R(1,s-1);
  return {kind:'האם זה אפשרי?',pre:RT(c,a,b,'?','','',T),text:`${rTxt(r)} האם יכולים להיות בדיוק ${M(T)} ${c.w}?`,...CH(['כן','לא'],yes?'כן':'לא'),
@@ -276,7 +290,7 @@ function gMode(){const d=freqData(R(9,13)),list=shuf(d.c.v.flatMap((v,i)=>Array(
   work:[{t:'כמה פעמים מופיע הנתון הכי נפוץ?',ans:[{label:'',val:d.mx,unit:''}],why:'סופרים כל נתון.'},{t:'ומהו הנתון הזה?',ans:[{label:'',val:d.mode,unit:''}],why:'השכיח הוא הנתון, לא מספר הפעמים.'}],
   lines:[ftab(d),'השכיח: '+M(d.mode)+' (מופיע '+d.mx+' פעמים)'],rule:'השכיח = הנתון שמופיע הכי הרבה פעמים.',trick:'עונים בנתון עצמו, לא במספר הפעמים!',diag:({vals:[x]})=>x===d.mx&&d.mx!==d.mode?'זה מספר הפעמים. השכיח הוא <b>הנתון</b>.':null};}
 function gRel(){const n=pick([20,25,50]),d=freqData(n),k=R(0,d.c.v.length-1),p=d.fr[k]*100/n;
- return {kind:'שכיחות יחסית',text:`בטבלה ${d.c.t} (${M(n)} נתונים). מה השכיחות היחסית של הנתון ${M(d.c.v[k])}? כתבו באחוזים.`,dia:()=>'',pre:ftab(d),ans:[{label:'',val:p,unit:'%'}],
+ return {kind:'שכיחות יחסית',text:`בטבלה ${d.c.t} (${M(n)} נתונים). מה השכיחות היחסית של הנתון ${M(d.c.v[k])}? כתבו באחוזים.`,dia:()=>'',pre:ftab(d)+TB([['סך הכול (השלם)','השכיחות (החלק)','השכיחות היחסית'],[n,'?','?']],{flat:1}),ans:[{label:'',val:p,unit:'%'}],
   work:[{t:'כמה פעמים מופיע '+M(d.c.v[k])+'?',ans:[{label:'',val:d.fr[k],unit:''}],why:'קוראים מהטבלה.'},{t:M(d.fr[k]+' : '+n+' · 100 = ?'),ans:[{label:'',val:p,unit:''}],why:'שכיחות יחסית = מספר הפעמים : כל הנתונים.'}],
   lines:[M(d.fr[k]+' : '+n+' = '+D(d.fr[k]/n)),M(D(d.fr[k]/n)+' · 100 = '+p)+' ← '+M(p+'%')],rule:'שכיחות יחסית = מספר הפעמים : מספר כל הנתונים (ובאחוזים: · 100).',trick:'מחלקים במספר <b>כל</b> הנתונים, לא במספר העמודות.',
   diag:({vals:[x]})=>x===d.fr[k]?'זה מספר הפעמים. מחלקים בכל הנתונים.':null};}
@@ -284,8 +298,8 @@ function gModeT(){const d=freqData(R(14,22));
  return {kind:'השכיח מהטבלה',text:`בטבלה ${d.c.t}. מהו השכיח?`,ans:[{label:'השכיח',val:d.mode,unit:''}],
   lines:['המספר הכי גדול בשורה התחתונה: '+M(d.mx),'השכיח הוא הנתון מעליו: '+M(d.mode)],rule:'בטבלה: מוצאים את מספר הפעמים הכי גדול, ועונים בנתון שמעליו.',trick:'השכיח נמצא בשורה העליונה!',diag:({vals:[x]})=>x===d.mx?'זה מספר הפעמים. השכיח הוא הנתון מעליו.':null,pre:ftab(d)};}
 function gRelRev(){const n=pick([20,40,60,80,200]),p=pick([5,10,15,20,25,30,35,40,45]),k=n*p/100;if(k%1||(n===20&&p===30))return gRelRev();
- return {kind:'משכיחות יחסית למספר',text:`בסקר השתתפו ${M(n)} ילדים. השכיחות היחסית של הילדים שבחרו בכדורעף היא ${M(p+'%')}. כמה ילדים בחרו בכדורעף?`,ans:[{label:'',val:k,unit:''}],
-  work:[{t:M(n+' · '+p+' : 100 = ?'),ans:[{label:'',val:k,unit:''}],why:'שכיחות יחסית היא אחוז מכל הנתונים.'}],
+ return {kind:'משכיחות יחסית למספר',text:`בסקר השתתפו ${M(n)} ילדים. השכיחות היחסית של הילדים שבחרו בכדורעף היא ${M(p+'%')}. כמה ילדים בחרו בכדורעף?`,pre:TB([['סך הכול (השלם)','השכיחות (החלק)','השכיחות היחסית'],[n,'?',p+'%']],{flat:1}),ans:[{label:'',val:k,unit:''}],
+  work:[{t:'אחוז אחד: '+M(n+' : 100 = ?'),ans:[{label:'',val:n/100,unit:''}],why:'חסר החלק: השלם : 100, ואז · האחוז.'},{t:p+' אחוזים: '+M(D(n/100)+' · '+p+' = ?'),ans:[{label:'',val:k,unit:''}],why:'שכיחות יחסית היא אחוז מכל הנתונים.'}],
   lines:[M(n+' · '+p+' : 100 = '+k)],rule:'מספר הפעמים = כל הנתונים · השכיחות היחסית.',trick:'זה כמו "אחוז מכמות".',diag:()=>null};}
 function gMissMode(){for(let z=0;z<100;z++){const d=freqData(R(12,18)),k=d.c.v.indexOf(d.mode),others=d.fr.filter((x,i)=>i!==k),mo=Math.max(...others),miss=R(0,d.c.v.length-1);if(miss===k)continue;
   const fr2=d.fr.slice(),mxO=Math.max(...fr2.filter((x,i)=>i!==miss));const tgt=miss;const D2={c:d.c,fr:fr2};
@@ -386,11 +400,11 @@ function gDouble(){const k=pick([2,3]),w=R(0,1);const ok=w?'פי '+k*k:'פי '+k
 
 /* ===================== שלבים לפי רמות החשיבה ===================== */
 const LEVELS=[
- {n:1,t:'ידע וזיהוי',d:'אחוזים, צמד זוויות, יחס, אורך קטע, שכיח, ציר, רדיוס',ladder:[{g:gPctRest,n:2,h:2},{g:gFracOf,n:2,h:2},{g:gEq1,n:2,h:2},{g:gParName,n:3,h:2},{g:gRatioRead,n:2,h:2},{g:gSeg,n:2,h:2},{g:gCount,n:2,h:2},{g:gMode,n:2,h:2},{g:gMedOdd,n:1,h:2},{g:gAxisQ,n:2,h:2},{g:gRD,n:2,h:2}]},
- {n:2,t:'חשיבה אלגוריתמית',d:'חישובים כמו במבחן',ladder:[{g:gPctOf,n:2,h:1},{g:gDisc,n:2,h:1},{g:gEqColl,n:2,h:1},{g:gEqDist,n:2,h:1},{g:gParFind,n:2,h:1},{g:gRatioTotal,n:2,h:1},{g:gRatioOne,n:1,h:1},{g:gPyth,n:1,h:1},{g:gArea,n:1,h:1},{g:gRel,n:1,h:1},{g:gModeT,n:1,h:1},{g:gMedEven,n:1,h:1},{g:gMean,n:1,h:1},{g:gRY,n:1,h:1},{g:gRX,n:1,h:1},{g:gP,n:1,h:1},{g:gS,n:1,h:1}]},
+ {n:1,t:'ידע וזיהוי',d:'אחוזים, צמד זוויות, יחס, אורך קטע, שכיח, ציר, רדיוס',ladder:[{g:gPctRest,n:2,h:2},{g:gFracPct,n:2,h:2},{g:gFracOf,n:2,h:2},{g:gEq1,n:2,h:2},{g:gParName,n:3,h:2},{g:gRatioRead,n:2,h:2},{g:gSeg,n:2,h:2},{g:gCount,n:2,h:2},{g:gMode,n:2,h:2},{g:gMedOdd,n:1,h:2},{g:gAxisQ,n:2,h:2},{g:gRD,n:2,h:2}]},
+ {n:2,t:'חשיבה אלגוריתמית',d:'חישובים כמו במבחן',ladder:[{g:gPctOf,n:2,h:1},{g:gDisc,n:2,h:1},{g:gRise,n:2,h:1},{g:gEqColl,n:2,h:1},{g:gEqDist,n:2,h:1},{g:gParFind,n:2,h:1},{g:gRatioTotal,n:2,h:1},{g:gRatioOne,n:1,h:1},{g:gPyth,n:1,h:1},{g:gArea,n:1,h:1},{g:gRel,n:1,h:1},{g:gModeT,n:1,h:1},{g:gMedEven,n:1,h:1},{g:gMean,n:1,h:1},{g:gRY,n:1,h:1},{g:gRX,n:1,h:1},{g:gP,n:1,h:1},{g:gS,n:1,h:1}]},
  {n:3,t:'חשיבה תהליכית ותובנה',d:'שני שלבים, הפוך, הסבר',ladder:[{g:gPctWhich,n:1,h:1},{g:gFracWhole,n:1,h:1},{g:gPctWhole,n:2,h:1},{g:gEqMinus,n:2,h:1},{g:gEqWho,n:1,h:1},{g:gEqErr,n:1,h:1},{g:gParTwo,n:2,h:1},{g:gParReason,n:1,h:1},{g:gRatioDiff,n:1,h:1},{g:gRatioFrac,n:1,h:1},{g:gLeg,n:1,h:1},{g:gGridTri,n:1,h:1},{g:gRelRev,n:1,h:1},{g:gMeanCh,n:1,h:1},{g:gMeanT,n:1,h:1},{g:gRate,n:1,h:1},{g:gTable,n:1,h:1},{g:gPD,n:1,h:1},{g:gSD,n:1,h:1},{g:gAreaRev,n:1,h:1}]},
  {n:4,t:'חשיבה מעמיקה',d:'שאלות קשות יותר מהמבחן: "נכון תמיד?", הפוך, הנמקה',ladder:[{g:gPctTwice,n:2,h:1},{g:gPctSwap,n:1,h:1},{g:gFracRest,n:1,h:1},{g:gEqWord,n:2,h:1},{g:gEqHowMany,n:2,h:1},{g:gParIs,n:2,h:1},{g:gParAlg,n:1,h:1},{g:gRatioCan,n:1,h:1},{g:gRatioAdd,n:1,h:1},{g:gIsRight,n:3,h:1},{g:gMissMode,n:1,h:1},{g:gMeanMiss,n:1,h:1},{g:gMedMean,n:1,h:1},{g:gFee,n:1,h:1},{g:gRP,n:1,h:1},{g:gDouble,n:1,h:1}]}];
-const TEST=[[gPctRest,gFracOf,gParName,gRatioRead,gSeg,gMode,gAxisQ,gRD],[gDisc,gEqColl,gEqDist,gParFind,gRatioTotal,gPyth,gArea,gRel,gMean,gMedEven,gRY,gP,gS],[gPctWhole,gFracWhole,gEqMinus,gParTwo,gRatioDiff,gLeg,gGridTri,gMeanCh,gRX,gTable,gPD],[gPctTwice,gFracRest,gEqHowMany,gParIs,gParAlg,gRatioCan,gIsRight,gMissMode,gMeanMiss,gFee,gRP,gDouble]];
+const TEST=[[gPctRest,gFracOf,gParName,gRatioRead,gSeg,gMode,gAxisQ,gRD],[gDisc,gRise,gEqColl,gEqDist,gParFind,gRatioTotal,gPyth,gArea,gRel,gMean,gMedEven,gRY,gP,gS],[gPctWhole,gFracWhole,gEqMinus,gParTwo,gRatioDiff,gLeg,gGridTri,gMeanCh,gRX,gTable,gPD],[gPctTwice,gFracRest,gEqHowMany,gParIs,gParAlg,gRatioCan,gIsRight,gMissMode,gMeanMiss,gFee,gRP,gDouble]];
 const WARM=[gPctRest,gEq1,gParName,gRatioRead,gSeg,gMode,gAxisQ,gRD];
 
 /* ===================== כרטיסי הסבר ===================== */
@@ -420,7 +434,7 @@ const QUICK=[
 ['רדיוס '+M(7)+'. היקף?',M('2 · 3.14 · 7 = 43.96'),8],['קוטר '+M(8)+'. שטח?',M('r = 4 → 3.14 · 16 = 50.24'),8],['הרדיוס גדל פי 2. השטח?','גדל פי 4',8]];
 
 const TOPICS=[
- {t:'אחוזים וחלק מכמות',d:'אחוז מכמות · שבר מכמות · הנחה · מוצאים את השלם',rc:0,g:[[gPctRest,2,0],[gFracOf,3,0],[gPctOf,4,1],[gDisc,3,1],[gPctWhich,2,2],[gPctWhole,2,2],[gFracWhole,3,2],[gPctTwice,2,3],[gFracRest,2,3],[gPctSwap,1,3]]},
+ {t:'אחוזים וחלק מכמות',d:'אחוז מכמות · שבר מכמות · הנחה · מוצאים את השלם',rc:0,g:[[gPctRest,2,0],[gFracPct,2,0],[gFracOf,3,0],[gPctOf,3,1],[gDisc,3,1],[gRise,3,1],[gPctWhich,2,2],[gPctWhole,2,2],[gFracWhole,3,2],[gPctTwice,2,3],[gFracRest,2,3],[gPctSwap,1,3]]},
  {t:'משוואות',d:'כינוס · פילוג · מינוס לפני סוגריים',rc:1,g:[[gEq1,3,0],[gEqColl,4,1],[gEqDist,4,1],[gEqMinus,3,2],[gEqErr,2,2],[gEqWord,2,3],[gEqHowMany,2,3]]},
  {t:'זוויות בין ישרים מקבילים',d:'טענה ונימוק · שני שלבים',rc:2,g:[[gParName,4,0],[gParFind,6,1],[gParTwo,3,2],[gParReason,3,2],[gParIs,2,3],[gParAlg,2,3]]},
  {t:'יחס',d:'סך הכול · הפרש · אפשרי או לא',rc:3,g:[[gRatioRead,3,0],[gRatioTotal,5,1],[gRatioOne,3,1],[gRatioDiff,3,2],[gRatioFrac,2,2],[gRatioCan,2,3],[gRatioAdd,2,3]]},

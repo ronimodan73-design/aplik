@@ -4,19 +4,30 @@ NAME = 'n-pct'
 assert 200//100*15==30 and 45//15*100==300 and 3*35==105 and 60//20*100==300 and 4*15==60 and 400-60==340
 
 def table(s, y, whole, part, pct, hi=None):
-    g = Grid(1150, y, [170, 200, 200], 58)
-    s.add(g.shape(3), dur=0.7, gap=0.1)
-    s.par(g.text(0, 1, 'שלם', 32, DIM), dur=0.4)
-    s.par(g.text(0, 2, 'חלק', 32, DIM), dur=0.4)
-    s.par(g.text(1, 0, 'כמות', 30, DIM), dur=0.4)
-    s.par(g.text(2, 0, 'אחוז', 30, DIM), dur=0.4)
-    s.wait(0.3)
-    for (r, c, v) in ((1, 1, whole), (1, 2, part), (2, 1, '[100%]'), (2, 2, pct)):
-        s.add(g.text(r, c, v, 36, YEL if v.startswith('?') else CHALK), dur=0.4, gap=0.12)
+    g = Grid(1150, y, [210, 210, 210], 62)
+    s.add(g.shape(2), dur=0.7, gap=0.1)
+    for c, h in enumerate(['השלם', 'החלק', 'האחוז']):
+        s.par(g.text(0, c, h, 32, DIM), dur=0.4, delay=0.1 * c)
+    s.wait(0.4)
+    for c, v in enumerate([whole, part, pct]):
+        s.add(g.text(1, c, v, 36, YEL if v.startswith('?') else CHALK), dur=0.5, gap=0.2)
     return g
 
 def build():
     S = [title_screen('אחוזים: שלם, חלק ואחוז')]
+
+    s = Screen('טבלה אחת לכל הנושאים')
+    g = Grid(1150, 170, [190, 190, 440], 64)
+    s.add(g.shape(2), dur=0.8, gap=0.1)
+    for c, h in enumerate(['השלם', 'החלק', '*אחוז* / *שבר* / *שכיחות יחסית*']):
+        s.par(g.text(0, c, h, 30, DIM if c < 2 else CHALK), dur=0.5, delay=0.15 * c)
+    s.wait(0.6)
+    for c, v in enumerate(['[200]', '[50]', '[25%] = [{1|4}] = [0.25]']):
+        s.add(g.text(1, c, v, 34), dur=0.7, gap=0.3)
+    s.add(Text('"*איזה חלק*?" "*כמה אחוזים*?" "*מה השכיחות היחסית*?"', RX, 350, 36), dur=1.6, gap=0.5)
+    s.add(Text('זו *אותה שאלה*! כמה החלק מתוך השלם.', RX, 425, 40), dur=1.3, gap=0.5)
+    s.add(Text('תמיד ממלאים את אותה טבלה: השלם, החלק, ומה חסר.', RX, 510, 34, DIM), dur=1.3)
+    S.append(s.hold(4.5))
 
     s = Screen('צעד 1: מילת המפתח')
     s.add(Text('בחניון 200 מכוניות.', RX, 150, 42), dur=0.9, gap=0.2)
@@ -68,15 +79,6 @@ def build():
     s.add(Text('חסר השלם. אחוז אחד: [60 : 20 = 3]', RX, 495, 38), dur=1.2, gap=0.3)
     s.add(Text('כל הספר (100%): [3 · 100 = *300*]', RX, 575, 40), dur=1.1)
     S.append(s.hold(3.6))
-
-    s = q_screen(3)
-    s.add(Text('אוזניות עולות 400 שקלים. הנחה של 15% מהמחיר. מה המחיר אחרי ההנחה?', RX, 145, 32), dur=1.4, gap=0.2)
-    table(s, 195, '[400]', '? הנחה', '[15%]')
-    s.countdown(8)
-    s.add(Text('חסר החלק (ההנחה). אחוז אחד: [400 : 100 = 4]', RX, 440, 36), dur=1.3, gap=0.3)
-    s.add(Text('ההנחה: [4 · 15 = 60]', RX, 505, 38), dur=1.0, gap=0.3)
-    s.add(Text('אחרי ההנחה: [400 − 60 = *340*] שקלים', RX, 575, 38), dur=1.0)
-    S.append(s.hold(3.8))
 
     S.append(end_screen(['"מ־" / "מתוך": אחריה בא השלם', 'חסר החלק: שלם : 100, ואז · אחוז', 'חסר השלם: חלק : אחוז, ואז · 100', 'חסר האחוז: חלק : שלם, מרחיבים ל־100']))
     return S

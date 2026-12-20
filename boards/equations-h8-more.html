@@ -2,8 +2,6 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script id="roni-expire">(function(){var E="2027-03-07";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>עוד משוואות כיתה ח׳ – ערכה: רוני מודן</title>
 
@@ -321,7 +319,7 @@ function xLeft(lines){ const k=lines.findIndex(l=>!l.div && l.R && _hasV(l.R) &&
 function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-weight":700,direction:"ltr","text-anchor":anchor,opacity:op});
   for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); fillT(sp,s); } return t; }
 function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
-function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
+function chalk(e,u,rtl){ if(u<=0||u>=1) return; if(typeof NO_PEN!=="undefined"&&NO_PEN) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
   const g=el("g",{transform:`translate(${x} ${y}) rotate(32)`}); el("path",{d:"M-3,-7 L3,-7 L1.5,0 L-1.5,0 Z",fill:"#1F2A44"},g);
   el("rect",{x:-7,y:-50,width:14,height:44,rx:4,fill:"#2F6FD6"},g); el("rect",{x:-7,y:-60,width:14,height:12,rx:4,fill:"#1F2A44"},g); el("rect",{x:-7,y:-30,width:14,height:4,fill:"#fff",opacity:.6},g); }
 function solve(t,lines,o){ XSH=0; if(X_LEFT) lines=xLeft(lines); if(XL_PROBE) return; const _sv=[FS,DY,Y1]; if(o){ FS=o.fs||FS; DY=o.dy||DY; Y1=o.y0||Y1; } if(XSH) DY=Math.round(DY*0.86); try{ solve0(t,lines); } finally { FS=_sv[0]; DY=_sv[1]; Y1=_sv[2]; } }
@@ -388,6 +386,25 @@ function drawDiv(t,ln,y){ const d=ln.div, fs=FS*0.85, yc=y-FS*0.32, u=seg(t,ln.t
   let nR=null, dR=null; if(t>ln.t+.9) [nR,dR]=fracSide(EQX+30,yc,Array.isArray(d.rn)?d.rn:[[d.rn,INK]],d.den,"start",seg(t,ln.t+.9,ln.t+1.5),fs);
   const R=d.cutSide==="R", sp=(R?nR:nL)&&(R?nR:nL).children[d.cut??0]; if(!sp) return; cut(sp,ln.t+1.7,t); cut(R?dR:dL,ln.t+2.1,t);
   if(t>ln.t+2.6){ const b=sp.getBBox(); tx(b.x+b.width/2,b.y-4,"1",{"text-anchor":"middle","font-size":fs*.55,"font-weight":700,fill:OK,direction:"ltr",opacity:pop(t,ln.t+2.6)}); } }
+/* רוני 15.12.2026: כל שאלה נפתחת בלוח קריאה – השאלה נכתבת לאט, "מה שואלים?", "מילת המפתח" – והפתרון ממשיך באותו מסך */
+function _wdur(s){ return Math.max(.7,String(s).length*.055); }
+function wline(t,t0,e,rtl){ const u=seg(t,t0,t0+_wdur(e.textContent)); wr(e,u,rtl); chalk(e,u,rtl); return e; }
+function qTimes(Q){ let tt=.6; const tq=Q.q.map(l=>{ const a=tt; tt+=_wdur(l)+.25; return a; }); const ta=tt+.4; tt=ta+.5+_wdur(Q.ask); const tk=tt+.3; return {tq,ta,tk,end:tk+2.4+_wdur(Q.why||"")}; }
+function qPanel(t,Q){ const T=qTimes(Q);
+  { const stars=(Q.st.match(/★+/)||[""])[0], rest=Q.st.replace(/★+/,"").trim(); HR(615,76,"שאלה "+Q.n+(rest?": "+rest:""),{"font-size":27,"font-weight":700,fill:XC}); if(stars) tx(70,78,stars,{"font-size":30,fill:"var(--det)","text-anchor":"start",direction:"ltr"}); }
+  Q.q.forEach((l,k)=>{ if(t<T.tq[k]) return; wline(t,T.tq[k],HC(340,122+k*38,l,{"font-size":26,"font-weight":700}),/[א-ת]/.test(l)); });
+  if(t<T.ta) return; const o=pop(t,T.ta);
+  el("line",{x1:60,y1:268,x2:620,y2:268,stroke:"var(--grid)","stroke-width":2,opacity:o});
+  HR(615,302,"מה שואלים?",{"font-size":25,"font-weight":700,fill:"var(--opt)",opacity:o});
+  if(t>=T.ta+.5) wline(t,T.ta+.5,HC(340,340,Q.ask,{"font-size":25}),true);
+  if(t<T.tk) return; const o2=pop(t,T.tk);
+  HR(615,394,"מילת המפתח:",{"font-size":25,"font-weight":700,fill:OK,opacity:o2});
+  const k=HC(330,394,Q.kw,{"font-size":28,"font-weight":800,opacity:o2}); try{ const b=k.getBBox(); const r=el("rect",{x:b.x-14,y:b.y-6,width:b.width+28,height:b.height+12,rx:12,fill:"rgba(242,169,0,.22)",stroke:"var(--det)","stroke-width":2.5,opacity:o2}); k.parentNode.insertBefore(r,k); }catch(e){}
+  if(Q.why&&t>=T.tk+1.2) wline(t,T.tk+1.2,HC(340,442,"⇐ "+Q.why,{"font-size":23,fill:MU}),true); }
+function withQ(st,Q){ const T=qTimes(Q), R=T.end+1.2, W=typeof wrapMath==="function"?wrapMath:(x=>x);
+  return Object.assign({},st,{dur:st.dur+R,
+    cap:[[0,"קוראים את השאלה לאט."],[T.ta,"מה שואלים?"],[T.tk,W("מילת המפתח: "+Q.kw)]].concat(st.cap.map(([a,b])=>[a+R,b])),
+    draw(t){ if(t<R){ qPanel(t,Q); card(t,[[0,["קראנו את השאלה","לאט, עד הסוף"],["קודם מבינים,","אחר כך פותרים"]],[T.ta,["כתבנו:","מה שואלים?"],["כך יודעים","מה מחפשים"]],[T.tk,["סימנו את","מילת המפתח"],["היא אומרת לנו","מה לעשות"]]]); } else st.draw(t-R); }}); }
 INTENT_COL=true; X_LEFT=true;
 /* ---- משוואות כיתה ח׳ – עוד תרגילים (8 תרגילים, ★ עד ★★★) ---- */
 function mine(t,t0,wrong,why){ t0+=XSH; if(t<t0) return; makeRoom(360); const o=pop(t,t0);
@@ -889,7 +906,7 @@ function edPanelPage(){
   function pick(){ var v=speechSynthesis.getVoices().filter(function(x){return /^he|^iw/i.test(x.lang);}); heVoice=v[0]||null; }
   if(window.speechSynthesis){ pick(); speechSynthesis.onvoiceschanged=pick; }
   function heb(s){ return s.replace(/(\d)\s*:\s*(\d)/g,"$1 חלקי $2").replace(/:/g,",").replace(/[−-]/g," מינוס ").replace(/\+/g," פלוס ")
-     .replace(/=/g," שווה ").replace(/·/g," כפול ").replace(/½/g," וחצי").replace(/¼/g," ורבע").replace(/⅔/g," שני שלישים")
+     .replace(/=/g," שווה ").replace(/·/g," כפול ").replace(/\|/g,",").replace(/½/g," וחצי").replace(/¼/g," ורבע").replace(/⅔/g," שני שלישים")
      .replace(/√/g," שורש ").replace(/³/g," בשלישית ").replace(/□/g," משבצת ").replace(/(^|[^a-z])a(?![a-z])/g,"$1 איי ").replace(/x²/g," איקס בריבוע ").replace(/x/g," איקס ").replace(/y/g," וואי ").replace(/²/g," בריבוע ").replace(/b(?![a-z])/g," בי ").replace(/[✓⇐()⚠—]/g," ").replace(/\s+/g," "); }
   var btn=document.createElement("button"); btn.id="voice"; btn.type="button"; btn.textContent="🔊 הקראה";
   var pl=document.querySelector(".player"); pl.insertBefore(btn,pl.firstChild); btn.style.display="none";
@@ -910,7 +927,7 @@ function edPanelPage(){
   var _g=go; go=function(i){ if(window.speechSynthesis) speechSynthesis.cancel(); wait=false; last=""; _g(i); };
 })();
 </script>
-<script>(function(){const h2=document.getElementById("title");const fit=()=>{const pl=document.querySelector(".player"),sh=document.querySelector(".shead");if(pl&&sh){if(getComputedStyle(pl).display!=="none"){sh.style.setProperty("padding-left",(pl.getBoundingClientRect().right+14)+"px","important");}else{sh.style.setProperty("padding-left","14px","important");}}let f=26;h2.style.fontSize=f+"px";while(h2.scrollWidth>h2.clientWidth+1){f-=1;if(f<14)break;h2.style.fontSize=f+"px";}};h2.style.whiteSpace="nowrap";h2.style.overflow="hidden";h2.style.textOverflow="ellipsis";h2.style.display="block";new MutationObserver(fit).observe(h2,{childList:true,subtree:true,characterData:true});addEventListener("resize",fit);fit();})();</script><script>(function(){function bars(){document.querySelectorAll("#svg tspan.fd").forEach(function(d){var n=d.previousElementSibling,t=d.closest("text");if(!n||!t)return;var st=t.getAttribute("style")||"";if(/clip-path/.test(st))return;try{var a=n.getExtentOfChar(0),c=d.getExtentOfChar(0);}catch(e){return;}var x1=Math.min(a.x,c.x)-2,x2=Math.max(a.x+a.width,c.x+c.width)+2,y=(a.y+a.height+c.y)/2+1;var col=getComputedStyle(d).fill;var L=document.createElementNS("http://www.w3.org/2000/svg","line");L.setAttribute("x1",x1);L.setAttribute("x2",x2);L.setAttribute("y1",y);L.setAttribute("y2",y);L.setAttribute("stroke",col);L.setAttribute("stroke-width",Math.max(1.5,c.height*0.09));L.setAttribute("stroke-linecap","round");var op=t.getAttribute("opacity");if(op)L.setAttribute("opacity",op);var tf=t.getAttribute("transform");if(tf)L.setAttribute("transform",tf);t.parentNode.insertBefore(L,t.nextSibling);});}var _r=render;render=function(){try{XSH=0;}catch(e){}_r.apply(this,arguments);bars();};render();})();</script><style>
+<script>window.DEVICE_VOICE=true;(function(){var b=document.getElementById("voice");if(!b)return;b.style.display="";var o=b.onclick;b.onclick=function(){var ss=window.speechSynthesis;if(b.classList.contains("on")||/רוני/.test(b.textContent))return o.apply(this,arguments);if(!ss){b.textContent="אין הקראה במכשיר";return;}var v=ss.getVoices();if(v.length&&!v.some(function(x){return /^(he|iw)/i.test(x.lang);})){b.textContent="אין הקראה במכשיר";return;}return o.apply(this,arguments);};})();</script><script>(function(){const h2=document.getElementById("title");const fit=()=>{const pl=document.querySelector(".player"),sh=document.querySelector(".shead");if(pl&&sh){if(getComputedStyle(pl).display!=="none"){sh.style.setProperty("padding-left",(pl.getBoundingClientRect().right+14)+"px","important");}else{sh.style.setProperty("padding-left","14px","important");}}let f=26;h2.style.fontSize=f+"px";while(h2.scrollWidth>h2.clientWidth+1){f-=1;if(f<14)break;h2.style.fontSize=f+"px";}};h2.style.whiteSpace="nowrap";h2.style.overflow="hidden";h2.style.textOverflow="ellipsis";h2.style.display="block";new MutationObserver(fit).observe(h2,{childList:true,subtree:true,characterData:true});addEventListener("resize",fit);fit();})();</script><script>(function(){function bars(){document.querySelectorAll("#svg tspan.fd").forEach(function(d){var n=d.previousElementSibling,t=d.closest("text");if(!n||!t)return;var st=t.getAttribute("style")||"";if(/clip-path/.test(st))return;try{var a=n.getExtentOfChar(0),c=d.getExtentOfChar(0);}catch(e){return;}var x1=Math.min(a.x,c.x)-2,x2=Math.max(a.x+a.width,c.x+c.width)+2,y=(a.y+a.height+c.y)/2+1;var col=getComputedStyle(d).fill;var L=document.createElementNS("http://www.w3.org/2000/svg","line");L.setAttribute("x1",x1);L.setAttribute("x2",x2);L.setAttribute("y1",y);L.setAttribute("y2",y);L.setAttribute("stroke",col);L.setAttribute("stroke-width",Math.max(1.5,c.height*0.09));L.setAttribute("stroke-linecap","round");var op=t.getAttribute("opacity");if(op)L.setAttribute("opacity",op);var tf=t.getAttribute("transform");if(tf)L.setAttribute("transform",tf);t.parentNode.insertBefore(L,t.nextSibling);});}var _r=render;render=function(){try{XSH=0;}catch(e){}_r.apply(this,arguments);bars();};render();})();</script><style>
 @media (max-width:760px) and (orientation:portrait){.player{display:none!important}
  .wrap{padding:4px 6px 76px!important}
  .shead h2,#title{font-size:18px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
@@ -937,7 +954,7 @@ function stack(){ window.__P=mq.matches;
   if(ct) ct.textContent=(cur+1)+"/"+STEPS.length; const pv=document.getElementById("pPrev"); if(pv) pv.style.display=cur>0?"":"none";
   if(nb){ nb.textContent=cur<STEPS.length-1?"הבא ⬅":"סיום ✓"; nb.classList.toggle("pulse",t>=STEPS[cur].dur-0.05&&cur<STEPS.length-1); }
   if(!mq.matches){ svg.setAttribute("viewBox","0 0 960 500"); return; }
-  svg.setAttribute("viewBox","40 44 616 942");
+  svg.setAttribute("viewBox",(typeof PVB!=="undefined"&&PVB)||"40 44 616 942");
   [...fg.children].forEach(k=>{ try{ const b=k.getBBox(); if(b.x>=650&&b.width>0) k.setAttribute("transform","translate(-660,408) scale(1.25)"); }catch(e){} }); }
 const R0=render; render=function(){ window.__P=mq.matches; R0.apply(this,arguments); stack(); }; window.render=render;
 document.getElementById("pNext").onclick=()=>{ if(cur<STEPS.length-1) go(cur+1); else if(/go\.html/.test(document.referrer)) history.back(); else location.href="../hub.html"; };

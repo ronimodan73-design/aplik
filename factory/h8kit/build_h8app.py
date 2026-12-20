@@ -23,5 +23,6 @@ vf=r'''function vidFor(k){k=String(k||'');var M=[[/אחוז|הנחה|השלם/,'
 for(var i=0;i<M.length;i++)if(M[i][0].test(k))return '<br><a class="btn sec" style="display:inline-block;margin-top:6px;text-decoration:none" href="../share/h8kids/videos.html#'+M[i][1]+'">🎬 סרטון על זה</a>';return '';}'''
 out=out[:i]+vf+out[j2:]
 assert 'z7kids' not in out, [m.start() for m in re.finditer('z7kids',out)]
+out=out.replace('heV=vs.find(v=>/^he|^iw/i.test(v.lang))||null;','const he=vs.filter(v=>/^he|^iw/i.test(v.lang));heV=he.find(v=>/natural|online|neural|google|hila|avri|carmit/i.test(v.name))||he[0]||null;')
 open(A+'h8_mid29.html','w').write(out)
 print('ok',len(out))

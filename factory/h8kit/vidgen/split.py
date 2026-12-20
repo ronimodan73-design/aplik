@@ -2,7 +2,7 @@ import re, sys, importlib, os, json
 from engine import render_video, Screen, Text, Shape
 from common import *
 VID='/home/claude/aplik/share/h8kids/vid'
-TOP={'n-pct':'אחוזים: חלק ושלם','n-frac':'חלק מכמות','n-parallel':'זוויות בין ישרים מקבילים','n-circle':'מעגל ועיגול','n-pyth':'מערכת צירים ופיתגורס','n-ratio':'יחס','n-percent':'אחוזים','n-stats':'סטטיסטיקה'}
+TOP={'n-solids':'גליל וחרוט','n-disc':'הנחה והתייקרות','n-pct':'אחוזים: חלק ושלם','n-frac':'חלק מכמות','n-parallel':'זוויות בין ישרים מקבילים','n-circle':'מעגל ועיגול','n-pyth':'מערכת צירים ופיתגורס','n-ratio':'יחס','n-percent':'אחוזים','n-stats':'סטטיסטיקה'}
 mod=importlib.import_module(sys.argv[1]); S=mod.build(); body=S[1:-1]; end=S[-1]
 CAP=float(os.environ.get('CAP','50'))
 ch=[];cur=[];t=0
@@ -26,7 +26,7 @@ for k,c in enumerate(ch):
     ti.hold(1.4)
     seq=[ti]+c+([end] if k==len(ch)-1 else [])
     out=os.path.join(VID,'%s-%d.mp4'%(mod.NAME,k+1))
-    if '--dry' not in sys.argv: render_video(seq,out)
+    if '--dry' not in sys.argv and (not os.environ.get('ONLY') or os.environ['ONLY']==str(k+1)): render_video(seq,out)
     info.append({'file':'%s-%d.mp4'%(mod.NAME,k+1),'title':nm(c),'dur':round(sum(s.duration() for s in seq),1),'heads':[s.header for s in c]})
 json.dump(info,open('/home/claude/h8kit/split_%s.json'%mod.NAME,'w'),ensure_ascii=False)
 print(json.dumps(info,ensure_ascii=False))

@@ -8,13 +8,13 @@ def parts(n):
     return out
 def old(f,t,poster):return (f,poster,t)
 B=lambda f,t:('BOARD','../../boards/%s.html'%f,t)
-T=[('אחוזים וחלק מכמות',[B('table-pct','לוח מונפש: אחוזים (שלם, חלק ואחוז)')]+parts('n-pct')+[B('table-part','לוח מונפש: חלק מכמות')]+parts('n-frac')),
- ('משוואות',[B('table-eq','לוח מונפש: משוואות'),old('vid/eq-basis.mp4','משוואה בצעד ובשני צעדים','img/eq-basis.jpg'),old('vid/eq-a2.mp4','פילוג ומינוס לפני סוגריים','img/eq-a2.jpg'),old('vid/eq-a1.mp4','x בשני הצדדים, ומשוואה עם שברים','img/eq-a1.jpg')]),
+T=[('אחוזים וחלק מכמות',[B('table-pct','לוח מונפש: אחוזים (שלם, חלק ואחוז)')]+parts('n-pct')+parts('n-disc')+[B('table-part','לוח מונפש: חלק מכמות')]+parts('n-frac')),
+ ('משוואות',[B('equations-h8','לוח מונפש: משוואות צעד אחר צעד, עם הצהרת כוונות'),B('equations-h8-more','לוח מונפש: עוד 8 משוואות')]),
  ('זוויות בין ישרים מקבילים',parts('n-parallel')),('יחס',parts('n-ratio')),
  ('מערכת צירים, פיתגורס ושטח',[B('table-coord','לוח מונפש: אורך צלע, פיתגורס ושטח')]+parts('n-pyth')+[old('vid/tzirim-pitagoras.mp4','מערכת צירים ופיתגורס','img/vid_tzirim-pitagoras.jpg'),old('../h8/vid/meshulash-pitagoras.mp4','משולש ישר זווית ופיתגורס','IMGMESH')]),
  ('סטטיסטיקה: שכיח, שכיחות יחסית, חציון וממוצע',[B('table-rel','לוח מונפש: שכיחות יחסית')]+parts('n-stats')),
  ('קריאת גרף',[old('vid/graph-1.mp4','חלק 1: מ־y ל־x בגרף','img/graph-1.jpg'),old('vid/graph-2.mp4','חלק 2: מ־x ל־y בגרף','img/graph-2.jpg')]),
- ('מעגל ועיגול',parts('n-circle'))]
+ ('מעגל, עיגול, גליל וחרוט',parts('n-circle')+parts('n-solids'))]
 m=re.search(r'<img class="vthumb[^>]*>|poster="(img/[^"]*mesh[^"]*)"',s);mesh=m.group(1) if m and m.group(1) else None
 for z in re.findall(r'poster="([^"]+)" src="\.\./h8/vid/meshulash-pitagoras\.mp4"',s): mesh=z
 def cnt(L):
