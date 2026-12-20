@@ -10,8 +10,8 @@ h2{font-size:19px;color:#fde047;margin:20px 0 4px;text-align:right}
 .b.ex{background:#fde047;text-align:center}
 .b.go{background:#25d366;color:#0b2a17;text-align:center;font-size:22px}
 video{width:100%;max-height:58vh;background:#000;border-radius:12px;margin-top:8px}
-.lv{display:flex;gap:8px;justify-content:center;margin:10px 0 4px}
-.lv button{flex:1;padding:12px 6px;border-radius:12px;border:2px solid #f4f1e8;background:none;color:#f4f1e8;font:700 18px Assistant,Arial,sans-serif;cursor:pointer}
+.lv{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.lv button{flex:1;padding:12px 6px;border-radius:12px;border:2px solid #f4f1e8;background:none;color:#f4f1e8;font:700 18px Assistant,Arial,sans-serif;cursor:pointer;text-align:right}
 .lv button.on{background:#f4f1e8;color:#14301f}
 .back{background:none;border:0;color:#86efac;font:18px Assistant,Arial,sans-serif;text-decoration:underline;cursor:pointer;margin-top:14px}
 .step{font-size:17px;opacity:.85;margin:6px 0 0}
@@ -22,24 +22,24 @@ video{width:100%;max-height:58vh;background:#000;border-radius:12px;margin-top:8
 <div id="grp" hidden><h1 id="gt"></h1><p class="s">בוחרים נושא</p><div id="gl"></div><button class="back" onclick="history.back()">→ חזרה</button></div>
 <div id="topic" hidden><h1 id="tt"></h1><p class="step" id="s1">1. צופים בסרטון</p><div class="lv" id="lv"></div>
 <video id="v" controls playsinline preload="metadata"></video>
-<a class="b" id="bd" style="text-align:center">🎬 דף מונפש: מורה על הלוח</a><p class="step">2. מתרגלים</p><a class="b go" id="go">✏️ לתרגול</a><p class="step" id="s3">3. בוחנים את עצמכם</p><a class="b ex" id="me">✅ בחן/י את עצמך</a>
+<a class="b" id="bd" style="text-align:center">🎬 דף מונפש: מורה על הלוח</a><p class="step">2. מתרגלים</p><a class="b go" id="go">✏️ לתרגול</a><p class="step" id="s3">3. בוחנים את עצמנו</p><a class="b ex" id="me">✅ בחן את עצמך</a>
 <button class="back" onclick="history.back()">→ חזרה</button></div>
 <div class="c">ערכה: רוני מודן · מתמטיקה · שחקים</div></div>
 <script>
 var Z='zaviot/vid/',T='../z7team/vid/',S='../z7/vid/',A='../../apps/';
 var G=[['➖➕ מספרים מכוונים',[
- ['ערך מוחלט ומספר נגדי',[T+'n1.mp4'],A+'prep_signed.html','../../boards/g7-absolute.html',0],
- ['חיבור וחיסור',[T+'a1.mp4',T+'a3.mp4',T+'a4.mp4'],A+'prep_signed.html','../../boards/g7-add-sub.html',1],
- ['כפל וחילוק',[T+'m1.mp4',T+'m2.mp4',T+'m4.mp4',T+'k1.mp4'],A+'prep_signed.html','../../boards/g7-mul-div.html',2],
- ['סדר פעולות',[T+'m5.mp4',S+'1-kal.mp4',S+'2-beinoni.mp4'],'../../go.html?t=grad7','../../boards/g7-graded-writing.html',3]]],
+ ['ערך מוחלט ומספר נגדי',[[T+'n1.mp4','כמה רחוק מ־0?']],A+'prep_signed.html','../../boards/g7-absolute.html',0],
+ ['חיבור וחיסור',[[T+'a1.mp4','חוב ועוד כסף'],[T+'a3.mp4','מחסרים מינוס'],[T+'a4.mp4','שלושה מספרים'],[T+'e1.mp4','הערכה בלי לחשב']],A+'prep_signed.html','../../boards/g7-add-sub.html',1],
+ ['כפל וחילוק',[[T+'m1.mp4','קודם הסימן'],[T+'m2.mp4','מינוס כפול מינוס'],[T+'m4.mp4','גם בחילוק'],[T+'k1.mp4','מי גדול? בלי לחשב'],[T+'x1.mp4','המספר החסר'],[T+'g1.mp4','סימן בלי מספרים'],[T+'w1.mp4','כותבים תרגיל כפל']],A+'prep_signed.html','../../boards/g7-mul-div.html',2],
+ ['סדר פעולות',[[T+'m5.mp4','מה קודם?'],[S+'1-kal.mp4','תרגיל קל'],[S+'2-beinoni.mp4','תרגיל קצת יותר']],'../../go.html?t=grad7','../../boards/g7-graded-writing.html',3]]],
 ['📐 גאומטריה',[
- ['זוויות צמודות',[T+'z1.mp4',Z+'adjacent.mp4'],'zaviot/adjacent.html','../../boards/g7-adjacent-angles.html',5],
- ['זוויות קודקודיות',[Z+'vertical.mp4',T+'z2.mp4'],'zaviot/vertical.html',null,5],
- ['חוצה זווית',[Z+'bisector.mp4',T+'z3.mp4',T+'hotze.mp4'],'zaviot/bisector.html'],
- ['סכום הזוויות במשולש',[T+'z4.mp4',T+'z5.mp4'],'zaviot/triangle.html',null,6]]],
+ ['זוויות צמודות',[[T+'z1.mp4','ביחד 180°'],[Z+'adjacent.mp4','עוד תרגול']],'zaviot/adjacent.html','../../boards/g7-adjacent-angles.html',5],
+ ['זוויות קודקודיות',[[T+'z2.mp4','שתי זוויות מול זו'],[Z+'vertical.mp4','זוויות קודקודיות'],[T+'n3.mp4','איך קוראים לזווית?']],'zaviot/vertical.html',null,5],
+ ['חוצה זווית',[[Z+'bisector.mp4','חוצה זווית'],[T+'z3.mp4','חוצים זווית'],[T+'hotze.mp4','הסבר על הלוח']],'zaviot/bisector.html'],
+ ['סכום הזוויות במשולש',[[T+'z4.mp4','מה חסר עד 180°?'],[T+'z5.mp4','משולש וזווית צמודה']],'zaviot/triangle.html',null,6]]],
 ['📍 מערכת צירים',[
- ['רביעים ונקודות',[T+'c1.mp4',T+'c2.mp4'],A+'z7_q1.html',null,7],
- ['אורך צלע, היקף ושטח',[T+'c3.mp4',T+'c4.mp4',T+'r1.mp4'],A+'z7_mid28.html',null,8]]]];
+ ['רביעים ונקודות',[[T+'c1.mp4','ארבעה רביעים'],[T+'c2.mp4','מסמנים נקודות']],A+'z7_q1.html',null,7],
+ ['אורך צלע, היקף ושטח',[[T+'c3.mp4','כמה ארוך?'],[T+'c4.mp4','הקודקוד החסר'],[T+'r1.mp4','אותו שטח, היקף אחר']],A+'z7_mid28.html',null,8]]]];
 var $=function(i){return document.getElementById(i)},v=$('v');
 function btn(t,f){var b=document.createElement('button');b.className='b';b.textContent=t;b.onclick=f;return b}
 function show(id){['home','grp','topic'].forEach(function(x){$(x).hidden=x!==id});if(id!=='topic')v.pause();scrollTo(0,0)}
@@ -47,8 +47,8 @@ G.forEach(function(g,i){$('g0').appendChild(btn(g[0],function(){openG(i,1)}))});
 function openG(i,push){var g=G[i];$('gt').textContent=g[0];var l=$('gl');l.innerHTML='';g[1].forEach(function(t,k){l.appendChild(btn(t[0],function(){openT(i,k,1)}))});show('grp');if(push)history.pushState({g:i},'')}
 function play(src,b){v.src=src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});[].forEach.call($('lv').children,function(x){x.className=x===b?'on':''})}
 function openT(i,k,push){var t=G[i][1][k];$('tt').textContent=t[0];$('go').href=t[2];var me=$('me'),s3=$('s3');var hasT=t[4]!=null;me.hidden=s3.hidden=!hasT;if(hasT)me.href=A+'z7_mid28.html#t='+t[4];var bd=$('bd');bd.hidden=!t[3];if(t[3])bd.href=t[3];var nv=!t[1].length;$('s1').textContent=nv?'1. צופים בדף המונפש':'1. צופים בסרטון';v.hidden=nv;$('lv').hidden=nv;if(nv)v.removeAttribute('src');var lv=$('lv');lv.innerHTML='';
- t[1].forEach(function(s,n){var b=document.createElement('button');b.textContent='סרטון '+(n+1);b.onclick=function(){play(s,b)};lv.appendChild(b)});
- show('topic');if(!nv)play(t[1][0],lv.children[0]);if(push)history.pushState({g:i,t:k},'')}
+ t[1].forEach(function(s,n){var b=document.createElement('button');b.textContent='🎬 '+s[1];b.onclick=function(){play(s[0],b)};lv.appendChild(b)});
+ show('topic');if(!nv)play(t[1][0][0],lv.children[0]);if(push)history.pushState({g:i,t:k},'')}
 (function(){var m=/v=(\d)-(\d)/.exec(location.hash);if(m&&G[+m[1]]&&G[+m[1]][1][+m[2]]){history.replaceState(null,'',location.pathname);history.pushState({g:+m[1]},'');openT(+m[1],+m[2],1)}})();
 onpopstate=function(e){var st=e.state;if(st&&st.t!=null)openT(st.g,st.t);else if(st&&st.g!=null)openG(st.g);else show('home')};
 </script></body></html>
