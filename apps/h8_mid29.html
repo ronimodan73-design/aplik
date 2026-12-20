@@ -242,11 +242,11 @@ function gPctWhole(){const p=pick([5,15,20,25,35,45]),W=R(1,9)*100;const k=W*p/1
 function gPctTwice(){const pr=pick([[20,10],[10,20],[20,25],[50,10],[10,50],[25,20],[30,10]]),[a,b]=pr,left=(100-a)*(100-b)/100,tot=100-left;
  const o=CH([M(a+b+'%'),M(tot+'%'),M(Math.abs(a-b)+'%'),M(a*b/10+'%')].filter((x,i,s)=>s.indexOf(x)===i),M(tot+'%'));
  return {kind:'הנחה ועוד הנחה',text:`בחנות נתנו הנחה של ${M(a+'%')} על מחיר מוצר, ואחר כך עוד הנחה של ${M(b+'%')} על המחיר החדש. מה ההנחה הכוללת?`,...o,
-  work:[{t:'נניח שהמחיר 100 ₪. אחרי ההנחה הראשונה: '+M('100 − '+a+' = ?'),ans:[{label:'',val:100-a,unit:''}],why:'מחיר 100 עוזר לראות אחוזים.'},{t:'ההנחה השנייה היא '+b+'% מ־'+M(100-a)+'. המחיר עכשיו:',ans:[{label:'',val:left,unit:''}],why:M((100-a)+' − '+(100-a)+' · '+b+' : 100 = '+left)},{t:'ההנחה הכוללת: '+M('100 − '+left+' = ?'),ans:[{label:'',val:tot,unit:''}],why:'כמה ירד מ־100.'}],
+  work:[{t:'נניח שהמחיר 100 ₪. אחרי ההנחה הראשונה: '+M('100 − '+a+' = ?'),ans:[{label:'',val:100-a,unit:''}],why:'מחיר 100 עוזר לראות אחוזים.'},{t:'הנחה שנייה של '+b+'% ← משלמים '+(100-b)+'%. המחיר עכשיו: '+M((100-a)+' · '+D((100-b)/100)+' = ?'),ans:[{label:'',val:left,unit:''}],why:'ההנחה השנייה מחושבת מהמחיר החדש, '+M(100-a)+'.'},{t:'ההנחה הכוללת: '+M('100 − '+left+' = ?')+' ← מתוך 100, אז זה גם אחוזים',ans:[{label:'',val:tot,unit:''}],why:'ירד '+tot+' ₪ מתוך 100 ₪, כלומר '+tot+'%.'}],
   lines:['מתחילים מ־'+M(100)+' ₪',M('100 → '+(100-a)+' → '+left),'ההנחה הכוללת: '+M(tot+'%')+', ולא '+M(a+b+'%')],rule:'ההנחה השנייה מחושבת מהמחיר <b>החדש</b>, שהוא קטן יותר.',trick:'לא מחברים אחוזים של שלמים שונים!',diag:()=>'בודקים עם מחיר של 100 ₪.'};}
 function gPctSwap(){if(Math.random()<.5){const a=pick([8,12,16,24,36,44]),b=pick([25,50,75]);const o=CH([`${M(a+'%')} מ־${M(b)}`,`${M(b+'%')} מ־${M(a)}`,'שניהם שווים'],'שניהם שווים');
  return {kind:'משווים אחוזים',text:`נבו אומר: "${M(a+'%')} מ־${M(b)} גדול יותר". נועה אומרת: "${M(b+'%')} מ־${M(a)} גדול יותר". מה נכון?`,...o,
-  work:[{t:M(a+'% · '+b+' = ?'),ans:[{label:'',val:r2(a*b/100),unit:''}],why:M(a+' · '+b+' : 100')},{t:M(b+'% · '+a+' = ?'),ans:[{label:'',val:r2(a*b/100),unit:''}],why:M(b+' · '+a+' : 100')}],
+  work:[{t:a+'% מ־'+b+': '+M(b+' : 100 · '+a+' = ?'),ans:[{label:'',val:r2(a*b/100),unit:''}],why:'חסר החלק: השלם : 100, ואז · האחוז.'},{t:b+'% מ־'+a+': '+M(a+' : 100 · '+b+' = ?'),ans:[{label:'',val:r2(a*b/100),unit:''}],why:'חסר החלק: השלם : 100, ואז · האחוז.'}],
   lines:[M(a+' · '+b+' : 100 = '+D(a*b/100)),M(b+' · '+a+' : 100 = '+D(a*b/100)),'שווים! בכפל הסדר לא משנה.'],rule:'a% מ־b = a · b : 100 = b% מ־a.',trick:'מחשבים את שניהם לפני שמחליטים.',diag:()=>null};}
  let a1,b1,a2,b2;do{a1=pick([10,20,25,30,40,50,75]);b1=pick([40,60,80,120,160,200]);a2=pick([10,20,25,30,40,50,75]);b2=pick([40,60,80,120,160,200]);}while(a1*b1===a2*b2||a1===a2||b1===b2||(a1*b1)%100||(a2*b2)%100);
  const v1=a1*b1/100,v2=a2*b2/100,A=`${M(a1+'%')} מ־${M(b1)}`,B=`${M(a2+'%')} מ־${M(b2)}`;
@@ -291,7 +291,7 @@ function gEq1(){const a=R(2,9),x=R(1,12),b=nz(-20,20),c=a*x+b;const eq=`${a}x ${
   lines:[M(a+'x = '+(a*x)),M('x = '+x)],rule:RE.move+' '+RE.div,trick:'מעבירים אגף ← הסימן מתהפך.',diag:({vals:[v]})=>v===(c+b)/a?'הסימן של '+M(N(b))+' היה צריך להתהפך.':null};}
 function gEqColl(){let a,c,d,b,x,e,s;do{a=R(2,7);c=R(1,5);d=R(1,a+c-1);b=nz(-12,12);x=R(1,10);e=(a+c-d)*x+b;s=`${a}x ${sgn(b)} + ${c}x = ${d===1?'':d}x ${sgn(e)}`;}while(EXQ.includes(s.replace(/\s/g,'')));
  const k=a+c-d,K=cx(k);return {kind:'כינוס איברים',text:`פתרו: ${M(s)}`,ans:[{label:'x =',val:x,neg:true,unit:''}],
-  work:[{t:'מכנסים בצד שמאל: '+M(a+'x + '+c+'x = ?x'),ans:[{label:'',val:a+c,unit:''}],why:RE.coll},{t:'מעבירים את x לשמאל ואת המספר לימין: '+M(K+'x = ?'),ans:[{label:'',val:e-b,neg:true,unit:''}],why:RE.move},...(k===1?[]:[{t:M('x = '+N(e-b)+' : '+k),ans:[{label:'x =',val:x,neg:true,unit:''}],why:RE.div}])],
+  work:[{t:'מכנסים בצד שמאל: '+M(a+'x + '+c+'x = ?x'),ans:[{label:'',val:a+c,unit:''}],why:RE.coll},{t:'מעבירים את x לשמאל ואת המספר לימין: '+M((a+c)+'x − '+(d===1?'':d)+'x = '+N(e)+' '+(b<0?'+ '+(-b):'− '+b))+' ← '+M(K+'x = ?'),ans:[{label:'',val:e-b,neg:true,unit:''}],why:RE.move},...(k===1?[]:[{t:M('x = '+N(e-b)+' : '+k),ans:[{label:'x =',val:x,neg:true,unit:''}],why:RE.div}])],
   lines:[M((a+c)+'x '+sgn(b)+' = '+(d===1?'':d)+'x '+sgn(e)),M(K+'x = '+N(e-b)),M('x = '+x)],rule:RE.coll+' '+RE.move,trick:'x עוברים לצד אחד, מספרים לצד השני.',diag:({vals:[v]})=>null};}
 function gEqDist(){let k,s,m,x,b,str;do{k=R(2,6);s=nz(-6,6);m=R(1,k-1);x=R(1,12);b=k*x+k*s-m*x;str=`${k}(x ${sgn(s)}) = ${m===1?'':m}x ${sgn(b)}`;}while(EXQ.includes(str.replace(/\s/g,'')));
  return {kind:'פילוג',text:`פתרו: ${M(str)}`,ans:[{label:'x =',val:x,neg:true,unit:''}],
@@ -376,6 +376,7 @@ function rPick(){let a,b;do{a=R(2,8);b=R(2,8);}while(a===b||gcd(a,b)!==1||RBAD.i
 const rTxt=({c,a,b})=>`היחס בין ${c.na} ל${c.nb} הוא ${M(a+' : '+b)} (על כל ${M(a)} ${c.a} יש ${M(b)} ${c.b}).`;
 function gRatioRead(){const r=rPick(),{c,a,b}=r;const ok=M(b+' : '+a);
  return {kind:'קוראים יחס',text:`${c.p} על כל ${M(a)} ${c.a} יש ${M(b)} ${c.b}. מה היחס בין ${c.nb} ל${c.na}?`,...CH([M(b+' : '+a),M(a+' : '+b),M(b+' : '+(a+b)),M(a+' : '+(a+b))],ok),
+  work:[{t:'מי מופיע ראשון בשאלה?',choice:[c.nb,c.na],correct:0,why:'בשאלה כתוב: היחס בין '+c.nb+' ל'+c.na+'.'},{t:'כמה '+c.b+' יש על כל '+a+' '+c.a+'?',ans:[{label:'',val:b,unit:''}],why:'קוראים מהשאלה.'}],
   lines:['קודם '+c.b+', אחר כך '+c.a+': '+ok],rule:'ביחס, הסדר של המספרים הוא הסדר של המילים בשאלה.',trick:'מצביעים על המילים לפי הסדר.',diag:()=>'מי מופיע ראשון בשאלה?'};}
 function gRatioTotal(){const r=rPick(),{c,a,b}=r,k=R(3,12),T=k*(a+b);if(T===40||T===42)return gRatioTotal();
  return {kind:'יחס וסך הכול',pre:RT(c,a,b,'?','?','?',T),text:`${c.p} יש ${M(T)} ${c.w}. ${rTxt(r)} כמה ${c.a} וכמה ${c.b} יש?`,dia:()=>'',ans:[{label:c.a,val:a*k,unit:''},{label:c.b,val:b*k,unit:''}],
