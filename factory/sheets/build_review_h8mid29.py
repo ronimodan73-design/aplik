@@ -177,17 +177,18 @@ cover = (
  '<div>1. פותרים נושא אחד בכל פעם. בכל נושא יש שתי שאלות.</div>'
  '<div>2. <b>כמו במבחן</b> = שאלה ברמה של המבחן. <b>צעד למעלה</b> = שאלה קצת יותר קשה, לחשיבה.</div>'
  '<div>3. כותבים את כל הדרך. רק אחרי שפתרתם, בודקים בדף התשובות.</div></div>'
- '<div class="box big"><h3>שימו לב: חלק, אחוז, שבר ושכיחות יחסית הם אותו דבר!</h3>'
- '<div class="lead">לכל השאלות על <b>חלק</b> יש <b>טבלה אחת</b>. מילת המפתח <b>"מ־"</b> או <b>"מתוך"</b>: מה שבא אחריה הוא <b>השלם</b>.</div>'
+ '<div class="box big"><h3>שימו לב: שבר, אחוז ושכיחות יחסית הם אותו דבר!</h3>'
+ '<div class="lead">לכל השאלות על <b>חלק</b> יש <b>טבלה אחת</b> ו־<b>3 צעדים</b>. <b>1.</b> מוצאים את השלם: מה שבא אחרי <b>"מ־"</b> או <b>"מתוך"</b>. <b>2.</b> ממלאים את הטבלה. משבצת אחת נשארת ריקה.</div>'
  '<table class="key"><tr><th>השלם (100%)</th><th>החלק</th><th>חלק מכמות (שבר)</th><th>האחוז / השכיחות היחסית</th></tr>'
  f'<tr><td>הכול: מה שבא אחרי "מ־" או "מתוך"</td><td>כמה מתוך השלם</td><td>החלק חלקי השלם</td><td>אותו שבר, עם מכנה 100</td></tr>'
  f'<tr class="ex"><td>{m("$50$")} ילדים</td><td>{m("$10$")} ילדים אוהבים שחמט</td><td>{m("$" + fr("10", "50") + "=" + fr("1", "5") + "$")}</td><td>{m("$" + fr("20", "100") + "=20%$")}</td></tr></table>'
- '<table class="key rec"><tr><th style="width:30%">מה חסר בטבלה?</th><th>איך מוצאים</th></tr>'
- f'<tr><td>חסר <b>החלק</b></td><td>{m("השלם $:100$ (אחוז אחד), ואז $·$ האחוז")}</td></tr>'
- f'<tr><td>חסר <b>השלם</b></td><td>{m("החלק $:$ האחוז (אחוז אחד), ואז $·100$")}</td></tr>'
- f'<tr><td>חסר <b>האחוז</b></td><td>{m("החלק $:$ השלם (שבר), ומרחיבים למכנה $100$")}</td></tr></table>'
+ '<table class="key rec"><tr><th style="width:30%">3. מה חסר בטבלה?</th><th>הפעולה</th></tr>'
+ f'<tr><td>חסר <b>החלק</b></td><td><b>כפל:</b> {m("השלם $·$ האחוז (כמספר עשרוני)")}</td></tr>'
+ f'<tr><td>חסר <b>השלם</b></td><td><b>חילוק:</b> {m("החלק $:$ האחוז (כמספר עשרוני)")}</td></tr>'
+ f'<tr><td>חסר <b>האחוז</b></td><td><b>חילוק:</b> {m("החלק $:$ השלם, וכותבים כאחוז")}</td></tr></table>'
  f'<div class="pm"><div><b>הנחה</b> של {m("$20%$")} ← משלמים {m("$80%$")} ← כופלים ב־{m("$0.80$")}</div>'
- f'<div><b>התייקרות</b> של {m("$20%$")} ← משלמים {m("$120%$")} ← כופלים ב־{m("$1.20$")}</div></div></div>'
+ f'<div><b>התייקרות</b> של {m("$20%$")} ← משלמים {m("$120%$")} ← כופלים ב־{m("$1.20$")}</div>'
+ f'<div><b>יודעים את המחיר אחרי? חסר השלם</b> ← מחלקים: {m("$240:1.20=200$")}</div></div></div>'
  '<div class="box"><h3>מה יש במבחן? מסמנים ✓ אחרי כל נושא</h3><div class="tl">'
  + ''.join(f'<div><span class="cb"></span> {i+1}. {m(t)}</div>' for i, t in enumerate(TOPICS)) + '</div></div>'
 )
@@ -199,11 +200,11 @@ PAGES.append(('נושא 1', topic(1, TOPICS[0], 'מוצאים את <b>"מ־"</b>
    part('א', 'בחניון יש $300$ מכוניות. $45%$ מהמכוניות לבנות. כמה מכוניות לבנות יש בחניון?', one_table() + lines(3)) +
    part('ב', 'אוזניות עולות $160$ ₪. בחנות יש הנחה של $15%$. כמה משלמים אחרי ההנחה?',
         '<div class="hint">' + m('רמז: בהנחה של $15%$ משלמים $100%−15%=$ ____ %') + '</div>' + one_table('האחוז שמשלמים', 'השלם (המחיר)', 'החלק (משלמים)') + lines(3)))))
-PAGES.append(('נושא 1', topic(1, TOPICS[0], 'חסר <b>האחוז</b>? כותבים שבר: החלק $:$ השלם, ומרחיבים למכנה $100$. חסר <b>השלם</b>? החלק $:$ האחוז, ואז $·100$.') +
+PAGES.append(('נושא 1', topic(1, TOPICS[0], 'חסר <b>האחוז</b>? חילוק: החלק $:$ השלם, וכותבים כאחוז. חסר <b>השלם</b>? חילוק: החלק $:$ האחוז (כמספר עשרוני).') +
  Q(3, 'ממלאים את הטבלה ופותרים.',
    part('א', 'בשקית יש $25$ סוכריות. $9$ מהסוכריות בטעם תות. כמה אחוזים מהסוכריות הן בטעם תות?', one_table() + lines(3)) +
    part('ב', 'מחיר של מנוי התייקר ב־$20%$. עכשיו המנוי עולה $96$ ₪. כמה עלה המנוי לפני ההתייקרות?',
-        f'<div class="hint">רמז: המחיר החדש הוא {m("$120%$")} מהמחיר הישן. מה חסר בטבלה?</div>' + one_table('האחוז', 'השלם (המחיר הישן)', 'החלק (המחיר החדש)') + lines(4)))))
+        f'<div class="hint">רמז: המחיר החדש הוא {m("$120%$")} מהמחיר הקודם. מה חסר בטבלה?</div>' + one_table('האחוז', 'השלם (המחיר הקודם)', 'החלק (המחיר החדש)') + lines(4)))))
 
 # נושא 2
 we = ('<div class="we"><h3>דוגמה פתורה: פותרים ומצהירים מה עושים</h3>'
@@ -239,10 +240,10 @@ PAGES.append(('נושא 3', topic(3, TOPICS[2], pair_rule) +
    fig=par_fig(80, [(0, 0, '3x-10'), (1, 0, 'x+50')]))))
 
 # נושא 4
-def parts_table(cols, extra=None):
+def parts_table(cols, extra=None, frac=True):
     hd = ''.join(f'<th>{c}</th>' for c in cols)
     n = len(cols)
-    return (f'<table class="fill pt4"><tr><th></th>{hd}</tr><tr><th>חלקים</th>{"<td></td>" * n}</tr><tr><th>כמות</th>{"<td></td>" * n}</tr><tr><th>חלק מכמות (שבר)</th>{"<td></td>" * n}</tr></table>'
+    return (f'<table class="fill pt4"><tr><th></th>{hd}</tr><tr><th>חלקים</th>{"<td></td>" * n}</tr><tr><th>כמות</th>{"<td></td>" * n}</tr>'+(f'<tr><th>חלק מכמות (שבר)</th>{"<td></td>" * n}</tr>' if frac else '')+'</table>'
             '<div class="miss">כמה שווה חלק אחד? ____________</div>')
 PAGES.append(('נושא 4', topic(4, TOPICS[3], 'יחס $4:3$ ← $4$ חלקים ועוד $3$ חלקים, ביחד $7$ חלקים. מוצאים כמה שווה <b>חלק אחד</b>, ואז כופלים.') +
  Q(2, 'בגינה יש ורדים וחמניות, ובסך הכול $35$ פרחים. היחס בין מספר הוורדים למספר החמניות הוא $4:3$.',
@@ -250,7 +251,7 @@ PAGES.append(('נושא 4', topic(4, TOPICS[3], 'יחס $4:3$ ← $4$ חלקים
    part('א', 'כמה ורדים וכמה חמניות יש בגינה?', lines(2)) +
    part('ב', 'איזה חלק מכל הפרחים הם ורדים? כתבו כשבר.', lines(1))) +
  Q(4, 'בצנצנת יש עוגיות שוקולד ועוגיות וניל. היחס בין מספר עוגיות השוקולד למספר עוגיות הווניל הוא $5:2$. יש $12$ עוגיות שוקולד יותר מעוגיות וניל.',
-   parts_table(['שוקולד', 'וניל', 'ההפרש']) +
+   parts_table(['שוקולד', 'וניל', 'ההפרש'], frac=False) +
    part('א', 'כמה עוגיות שוקולד וכמה עוגיות וניל יש?', lines(2)) +
    part('ב', 'כמה עוגיות יש בצנצנת בסך הכול?', lines(1)))))
 
@@ -330,10 +331,10 @@ PAGES.append(('נושא 9', topic(9, TOPICS[8], 'מעגל: <b>היקף</b> = ה�
 # ---------- דף התשובות ----------
 ANS = [
  ('נושא 1: אחוזים', [
-   ('1א', 'השלם $300$, חסר החלק: $300:100=3$ , $3·45=135$ מכוניות לבנות.'),
+   ('1א', 'השלם $300$, חסר החלק ← כפל: $45%=0.45$ , $300·0.45=135$ מכוניות לבנות.'),
    ('1ב', 'משלמים $100%−15%=85%$: $160·0.85=136$ ₪.'),
-   ('2א', 'השלם $25$, החלק $9$, חסר האחוז: $' + fr('9', '25') + '=' + fr('36', '100') + '=36%$'),
-   ('2ב', 'המחיר החדש $96$ ₪ הוא $120%$. חסר השלם: $96:120=0.8$ , $0.8·100=80$ ₪. בדיקה: $80·1.20=96$ ✓')]),
+   ('2א', 'השלם $25$, החלק $9$, חסר האחוז ← חילוק: $9:25=0.36=36%$'),
+   ('2ב', 'המחיר החדש $96$ ₪ הוא $120%$ מהמחיר הקודם. חסר השלם ← חילוק: $96:1.20=80$ ₪. בדיקה: $80·1.20=96$ ✓')]),
  ('נושא 2: משוואות', [
    ('3א', '$6x−5+x=2x+20$<br>$7x−5=2x+20 | −2x$<br>$5x−5=20 | +5$<br>$5x=25 | :5$<br>$x=5$<br>בדיקה: $6·5−5+5=30$ , $2·5+20=30$ ✓'),
    ('3ב', '$4(x−2)=2x+6$<br>$4x−8=2x+6 | −2x$<br>$2x−8=6 | +8$<br>$2x=14 | :2$<br>$x=7$<br>בדיקה: $4·(7−2)=20$ , $2·7+6=20$ ✓'),
@@ -350,8 +351,8 @@ ANS = [
    ('9', 'א. $AB=3−(−2)=5$ , $AC=6−(−6)=12$. ב. $5·12:2=30$ יחידות שטח. ג. $5²+12²=25+144=169$ , $BC=√169=13$.'),
    ('10', 'א. $AB=2−(−2)=4$. השטח $4·AC:2=6$ , לכן $AC=3$. ב. $C(−2,2)$. ג. $4²+3²=16+9=25$ , $BC=√25=5$.')]),
  ('נושא 6: שכיחות', [
-   ('11', 'א. $7+9+5+3+1=25$ ילדים. ב. השכיח: $1$ חיית מחמד (מופיע $9$ פעמים). ג. $' + fr('5', '25') + '=' + fr('20', '100') + '=20%$'),
-   ('12', 'א. $40:100=0.4$ , $0.4·35=14$ ילדים. ב. $40:5·2=16$ ילדים, $' + fr('2', '5') + '=' + fr('40', '100') + '=40%$. ג. $100%−35%−40%=25%$ ($10$ ילדים).')]),
+   ('11', 'א. $7+9+5+3+1=25$ ילדים. ב. השכיח: $1$ חיית מחמד (מופיע $9$ פעמים). ג. חסר האחוז ← חילוק: $5:25=0.2=20%$'),
+   ('12', 'א. חסר החלק ← כפל: $40·0.35=14$ ילדים. ב. $40:5·2=16$ ילדים, $16:40=0.4=40%$. ג. $100%−35%−40%=25%$ ($10$ ילדים).')]),
  ('נושא 7: חציון וממוצע', [
    ('13', 'א. $8 , 8 , 10 , 11 , 12 , 15 , 20$. ב. החציון $11$. ג. $84:7=12$. ד. $8 , 8 , 10 , 11 , 12 , 14 , 15 , 20$: החציון $(11+12):2=11.5$.'),
    ('14', 'א. הסכום $5·9=45$. $7+12+6+10=35$ , המספר החמישי $45−35=10$. ב. לא משתנה: $54:6=9$ , כי המספר שהוספנו שווה לממוצע.')]),
@@ -389,7 +390,7 @@ table.fill td{height:11mm}
 table.tn td{height:12mm;text-align:right;font-size:12pt}
 table.sv td{height:9.5mm}
 table.ftab td{height:auto;font-size:12.5pt}
-table.pt4 td{height:10mm}
+table.pt4 td{height:8.5mm}
 .miss{font-size:11pt;margin-bottom:1mm}
 .qf{display:flex;gap:5mm;align-items:flex-start}.qm{flex:1;min-width:0}.qd{flex:none}
 .two{display:flex;gap:5mm}.two>div{flex:1;min-width:0}
@@ -406,16 +407,16 @@ table.wt td:last-child{text-align:left;direction:ltr}
 .nabo{border:.35mm dashed #111;padding:1.5mm 4mm;margin:1mm 0 1mm;display:inline-block;direction:ltr;text-align:left;font-size:13pt;line-height:1.6}
 .gr{text-align:center;font-size:10.5pt}.gr .yc{text-align:left;direction:rtl}.gr .xc{margin-top:-1mm}
 .cc{display:flex;gap:6mm;margin:1.5mm 0}.c1{flex:1;display:flex;gap:3mm;align-items:center;border:.3mm solid #111;padding:1.5mm 2mm}
-.box{border:.5mm solid #111;padding:2.5mm 4mm;margin-top:4mm}.box h3{margin:0 0 2mm;font-size:13pt}
+.box{border:.5mm solid #111;padding:2mm 4mm;margin-top:2.5mm}.box h3{margin:0 0 2mm;font-size:13pt}
 .how div{font-size:12pt;line-height:1.6}
-.big{border-width:.9mm}.big .lead{font-size:12.5pt;line-height:1.5;margin-bottom:2mm}
+.big{border-width:.9mm}.big .lead{font-size:12pt;line-height:1.4;margin-bottom:1.5mm}
 table.key{width:100%;border-collapse:collapse;font-size:11.5pt;margin:1.5mm 0 2.5mm}
 table.key th,table.key td{border:.4mm solid #111;padding:1.6mm 2mm;text-align:center}
 table.key th{background:#eee;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 table.key.rec td{text-align:right}
 table.key tr.ex td{font-size:12pt}
-.pm{font-size:12.5pt;line-height:1.7}
-.tl{columns:2;column-gap:8mm;font-size:12pt;line-height:1.9}
+.pm{font-size:12pt;line-height:1.45}
+.tl{columns:2;column-gap:8mm;font-size:11.5pt;line-height:1.45}
 .cb{display:inline-block;width:4mm;height:4mm;border:.35mm solid #111;vertical-align:-.6mm;margin-left:1mm}
 .ak{columns:2;column-gap:7mm}
 .ak section{break-inside:avoid;border:.3mm solid #999;padding:1.2mm 2.3mm;margin:0 0 2mm}
