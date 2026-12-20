@@ -18,30 +18,35 @@ video{width:100%;max-height:58vh;background:#000;border-radius:12px;margin-top:8
 .c{font-size:14px;opacity:.7;margin-top:26px}[hidden]{display:none!important}</style></head>
 <body><div class="w"><img class="logo" src="logo.png" alt="שחקים">
 <div id="home"><h1>מתמטיקה ז׳</h1><p class="s">בוחרים נושא ← צופים בסרטון ← מתרגלים</p>
-<a class="b ex" href="../../apps/z7_mid28.html">📝 הכנה למבחן 28.12</a>
-<h2>מספרים מכוונים</h2><div id="g1"></div><h2>גאומטריה</h2><div id="g2"></div></div>
+<div id="g0"></div><a class="b ex" href="../../apps/z7_mid28.html">📝 הכנה למבחן 28.12</a></div>
+<div id="grp" hidden><h1 id="gt"></h1><p class="s">בוחרים נושא</p><div id="gl"></div><button class="back" onclick="history.back()">→ חזרה</button></div>
 <div id="topic" hidden><h1 id="tt"></h1><p class="step">1. צופים בסרטון</p><div class="lv" id="lv"></div>
 <video id="v" controls playsinline preload="metadata"></video>
 <p class="step">2. מתרגלים</p><a class="b go" id="go">✏️ לתרגול</a>
-<button class="back" id="bk">→ חזרה לנושאים</button></div>
+<button class="back" onclick="history.back()">→ חזרה</button></div>
 <div class="c">ערכה: רוני מודן · מתמטיקה · שחקים</div></div>
 <script>
 var Z='zaviot/vid/',T='../z7team/vid/',S='../z7/vid/',A='../../apps/';
-var D=[
-[1,'➕ חיבור וחיסור',[T+'a1.mp4',T+'a3.mp4',T+'a4.mp4'],A+'prep_signed.html'],
-[1,'✖️ כפל וחילוק',[T+'m1.mp4',T+'m2.mp4',T+'m5.mp4'],A+'prep_signed.html'],
-[1,'🔢 סדר פעולות',[S+'1-kal.mp4',S+'2-beinoni.mp4',S+'3-kashe.mp4'],'../../go.html?t=grad7'],
-[2,'📍 מערכת צירים',[T+'c1.mp4',T+'c3.mp4',T+'c4.mp4'],A+'z7_q1.html'],
-[2,'📐 זוויות צמודות',[Z+'adjacent.mp4'],'zaviot/adjacent.html'],
-[2,'✂️ זוויות קודקודיות',[Z+'vertical.mp4'],'zaviot/vertical.html'],
-[2,'〽️ חוצה זווית',[Z+'bisector.mp4',T+'z3.mp4'],'zaviot/bisector.html'],
-[2,'🔺 סכום הזוויות במשולש',[Z+'triangle.mp4',T+'z4.mp4',T+'z5.mp4'],'zaviot/triangle.html']];
+var G=[['➖➕ מספרים מכוונים',[
+ ['חיבור וחיסור',[T+'a1.mp4',T+'a3.mp4',T+'a4.mp4'],A+'prep_signed.html'],
+ ['כפל וחילוק',[T+'m1.mp4',T+'m2.mp4',T+'m4.mp4'],A+'prep_signed.html'],
+ ['סדר פעולות',[S+'1-kal.mp4',S+'2-beinoni.mp4',S+'3-kashe.mp4'],'../../go.html?t=grad7']]],
+['📐 גאומטריה',[
+ ['זוויות צמודות',[Z+'adjacent.mp4',T+'z1.mp4'],'zaviot/adjacent.html'],
+ ['זוויות קודקודיות',[Z+'vertical.mp4',T+'z2.mp4'],'zaviot/vertical.html'],
+ ['חוצה זווית',[Z+'bisector.mp4',T+'z3.mp4',T+'hotze.mp4'],'zaviot/bisector.html'],
+ ['סכום הזוויות במשולש',[Z+'triangle.mp4',T+'z4.mp4',T+'z5.mp4'],'zaviot/triangle.html']]],
+['📍 מערכת צירים',[
+ ['רביעים ונקודות',[T+'c1.mp4',T+'c2.mp4'],A+'z7_q1.html'],
+ ['אורך צלע, היקף ושטח',[T+'c3.mp4',T+'c4.mp4'],A+'shapes_mix.html']]]];
 var $=function(i){return document.getElementById(i)},v=$('v');
-D.forEach(function(d,i){var b=document.createElement('button');b.className='b';b.textContent=d[1];b.onclick=function(){open(i)};$(d[0]==1?'g1':'g2').appendChild(b)});
-function play(src,btn){v.src=src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});[].forEach.call($('lv').children,function(x){x.className=x===btn?'on':''})}
-function open(i){var d=D[i];$('tt').textContent=d[1];$('go').href=d[3];var lv=$('lv');lv.innerHTML='';
- d[2].forEach(function(s,k){var b=document.createElement('button');b.textContent=d[2].length>1?['★ קל','★★ בינוני','★★★ קשה'][k]||('סרטון '+(k+1)):'▶ הסרטון';if(d[2].length==2)b.textContent=['סרטון 1','סרטון 2'][k];b.onclick=function(){play(s,b)};lv.appendChild(b)});
- $('home').hidden=true;$('topic').hidden=false;scrollTo(0,0);play(d[2][0],lv.children[0]);history.pushState({t:i},'')}
-function home(){v.pause();$('topic').hidden=true;$('home').hidden=false}
-$('bk').onclick=function(){history.back()};onpopstate=function(){home()};
+function btn(t,f){var b=document.createElement('button');b.className='b';b.textContent=t;b.onclick=f;return b}
+function show(id){['home','grp','topic'].forEach(function(x){$(x).hidden=x!==id});if(id!=='topic')v.pause();scrollTo(0,0)}
+G.forEach(function(g,i){$('g0').appendChild(btn(g[0],function(){openG(i,1)}))});
+function openG(i,push){var g=G[i];$('gt').textContent=g[0];var l=$('gl');l.innerHTML='';g[1].forEach(function(t,k){l.appendChild(btn(t[0],function(){openT(i,k,1)}))});show('grp');if(push)history.pushState({g:i},'')}
+function play(src,b){v.src=src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});[].forEach.call($('lv').children,function(x){x.className=x===b?'on':''})}
+function openT(i,k,push){var t=G[i][1][k];$('tt').textContent=t[0];$('go').href=t[2];var lv=$('lv');lv.innerHTML='';
+ t[1].forEach(function(s,n){var b=document.createElement('button');b.textContent='סרטון '+(n+1);b.onclick=function(){play(s,b)};lv.appendChild(b)});
+ show('topic');play(t[1][0],lv.children[0]);if(push)history.pushState({g:i,t:k},'')}
+onpopstate=function(e){var st=e.state;if(st&&st.t!=null)openT(st.g,st.t);else if(st&&st.g!=null)openG(st.g);else show('home')};
 </script></body></html>
