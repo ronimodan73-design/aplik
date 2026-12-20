@@ -274,7 +274,7 @@
   const plain = (html) => { const d = el('div', null, html); return d.textContent.replace(/∢/g, 'זווית ').replace(/°/g, ' מעלות').replace(/×/g, ' כפול ').replace(/−/g, ' פחות '); };
   function say(text, done) {
     if (!voiceOn || !('speechSynthesis' in window)) return false;
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(plain(text)); u.lang = 'he-IL'; u.rate = 0.9; if (done) { let fired = false; const f = () => { if (!fired) { fired = true; done(); } }; u.onend = f; u.onerror = f; setTimeout(f, 15000); } speechSynthesis.speak(u); return true; } catch (e) { return false; }
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(plain(text)); u.lang = 'he-IL'; try { const vs = speechSynthesis.getVoices(), sc = (v) => !/^he|^iw/i.test(v.lang) ? -1 : 100 + (/Natural|Neural|Online|Enhanced|Premium/i.test(v.name) ? 40 : 0) + (/Google/i.test(v.name) ? 25 : 0) + (/Carmit|Asaf|Hila|Avri/i.test(v.name) ? 15 : 0); const bv = vs.filter((v) => sc(v) >= 0).sort((a, b) => sc(b) - sc(a))[0]; if (bv) u.voice = bv; } catch (e) {} u.rate = 0.95; if (done) { let fired = false; const f = () => { if (!fired) { fired = true; done(); } }; u.onend = f; u.onerror = f; setTimeout(f, 15000); } speechSynthesis.speak(u); return true; } catch (e) { return false; }
   }
 
   // ---------- board player ("מורה על הלוח": whole solution writes itself) ----------
