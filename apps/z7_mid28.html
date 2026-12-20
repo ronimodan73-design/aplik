@@ -672,7 +672,7 @@ function drawAsk(){const q=S.q;$('#sc').textContent=`נקודות: ${S.score}`;
   if(S.sel===A.correct){S.crk[S.ai]=S.askTries===0;S.ai++;S.askTries=0;if(S.ai>=L.length){S.askDone=true;S.askOk=S.crk.every(Boolean);}draw();return;}
   S.askTries++;{const wb=V.querySelector(`[data-c="${S.sel}"]`);if(wb){wb.classList.remove('bad');void wb.offsetWidth;wb.classList.add('bad');}}const m=A.diag?A.diag({sel:S.sel}):null;fb.className='fb no pop';fb.innerHTML=`<b>לא בדיוק.</b> ${m||A.why||''} ${S.askTries>=2?'<br>לחצו על <b>"הראו לי"</b>.':'נסו שוב.'}`;};
  $('#show').onclick=()=>{const L=q.crack||[q.ask],A=L[S.ai];if(A.point&&!V.querySelector('.pt.ok')){A.point.forEach((r,ri)=>r.forEach((x,j)=>{if(x[1])V.querySelector(`[data-pt="${ri}-${j}"]`).classList.add('ok');}));const fb=$('#fb');fb.className='fb no pop';fb.innerHTML=`👀 ${A.okMsg||A.why||''}`;S.askTries=9;$('#show').textContent='הבנתי, הלאה';return;}S.crk[S.ai]=false;S.ai++;S.askTries=0;if(S.ai>=L.length){S.askDone=true;S.askOk=false;}draw();};}
-function lab(){return S.mode==='guide'?'✍️ עכשיו אתה · פרק '+(S.ci+1):S.mode==='chp'?'🎯 פרק '+(S.ci+1)+': '+CHAPTERS[S.ci].t:S.mode==='chk'?'🧠 בדיקת הבנה · '+RECAP[S.card].h.replace(/<[^>]+>/g,''):S.mode==='warm'?'חימום':S.mode==='test'?(S.tq!=null?'🎯 מבדק · '+TOPICS[S.tq].t:'מבחן מדורג · '+TL[S.lv[S.i]]):'★'.repeat(LEVELS[S.l].n)+' '+LEVELS[S.l].t;}
+function lab(){return S.mode==='guide'?'✍️ עכשיו אתה · פרק '+(S.ci+1):S.mode==='chp'?'🎯 פרק '+(S.ci+1)+': '+CHAPTERS[S.ci].t:S.mode==='chk'?(S.kt==='t'?'✅ בחן את עצמך · ':S.kt==='p'?'📱 תרגול · ':'🧠 בדיקת הבנה · ')+RECAP[S.card].h.replace(/<[^>]+>/g,''):S.mode==='warm'?'חימום':S.mode==='test'?(S.tq!=null?'🎯 מבדק · '+TOPICS[S.tq].t:'מבחן מדורג · '+TL[S.lv[S.i]]):'★'.repeat(LEVELS[S.l].n)+' '+LEVELS[S.l].t;}
 function qDia(q,hl){return typeof QDIA==='function'?QDIA(q,hl):(q.dia?q.dia(hl):(hl&&S.q&&q!==S.q&&S.q.dia?S.q.dia(true):''));}
 /* ===== 👀 הראה לי: דוגמה פתורה, המוקש באדום, כפתור אחד ===== */
 const demoLines=e=>e.lines||(e.steps||[]).flatMap(s=>s.lines||[]);
@@ -783,7 +783,7 @@ const EXAM_BLOCK=['|−9|','|−11|','(−15)','(−18)','(−3)·(−4)','(−3
 function examCopy(q){try{const t=String((q&&q.text)||'').replace(/<[^>]+>/g,'').replace(/[\s\u200e\u200f\u2066-\u2069]/g,'');return EXAM_BLOCK.some(x=>t.indexOf(x.replace(/\s/g,''))>=0);}catch(e){return false}}
 function chkStart(n){const G=chkGen(n),N=RECAP.length;if(!G)return n<N-1?recap(n+1):warm();
  const list=[G,G,G];S={mode:'chk',card:n,i:0,score:0,n:3,list,extra:0,streak:0,gen:G};next();}
-function endChk(){$('#sc').textContent='';const n=S.card,N=RECAP.length,c=RECAP[n],all=S.score>=S.n;
+function endChk(){$('#sc').textContent='';const n=S.card,N=RECAP.length,c=RECAP[n],all=S.score>=S.n;if(S.kt){V.innerHTML=`<div class="card pop" style="text-align:center"><h2>${S.kt==='t'?'סיימתם את הבחינה':'סיימתם את התרגול'}</h2><div class="big">${S.score} / ${S.n}</div><p>${all?'כל התשובות נכונות. כל הכבוד!':'טעות היא חלק מהלמידה.'}</p><div class="what" style="text-align:right"><b>זוכרים:</b> ${c.what}</div><div class="btns" style="justify-content:center">${S.kt==='p'?`<a class="btn" style="text-decoration:none" href="#t=${n}" onclick="setTimeout(()=>topicRun(${n},5,'t'),30)">✅ עכשיו: בחן את עצמך</a>`:''}<a class="btn sec" style="text-decoration:none" href="../share/z7kids/apps.html">חזרה לנושאים</a></div></div>`;return;}
  V.innerHTML=`<div class="card pop" style="text-align:center"><span class="kind">בדיקת הבנה · הסבר ${n+1} מתוך ${N}</span><h2>${all?'הבנתם! 🎉':'עכשיו זה יושב 💪'}</h2><div class="big">${S.score} / ${S.n}</div>
  <p>${all?'כל השאלות נכונות בניסיון הראשון.':'טעות היא חלק מהלמידה. תיקנתם, וזה מה שחשוב.'}</p>
  <div class="what" style="text-align:right"><b>זוכרים:</b> ${c.what}</div>
@@ -955,7 +955,7 @@ $('#home').onclick=menu;menu();if(/quick/.test(location.hash)&&typeof QUICK!=='u
    try{rec.start();}catch(e){rec=null;mb.textContent='🎤';}};}
 })();
 
-;function topicRun(n,k){const G=chkGen(n);if(!G)return;S={mode:'chk',card:n,i:0,score:0,n:k,list:Array(k).fill(G),extra:0,streak:0,gen:G};next();}
-;(function(){var m=/[#&]([tp])=(\d)/.exec(location.hash);if(m&&typeof chkGen==='function'){setTimeout(function(){topicRun(+m[2],m[1]==='t'?5:8);},50);}})();
+;function topicRun(n,k,kt){const G=chkGen(n);if(!G)return;S={mode:'chk',card:n,i:0,score:0,n:k,list:Array(k).fill(G),extra:0,streak:0,gen:G,kt:kt};next();}
+;(function(){var m=/[#&]([tp])=(\d)/.exec(location.hash);if(m&&typeof chkGen==='function'){setTimeout(function(){topicRun(+m[2],m[1]==='t'?5:8,m[1]);},50);}})();
 </script>
 </body></html>
