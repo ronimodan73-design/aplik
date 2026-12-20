@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<script id="roni-expire">(function(){var E="2027-03-20";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מערכת צירים: אורך קטע, היקף ושטח – ערכה: רוני מודן</title>
+<style>
+body{margin:0;background:#1b3a29;color:#f4f1e8;font-family:Assistant,Arial,sans-serif;text-align:center}
+.w{max-width:520px;margin:0 auto;padding:14px 12px 30px}
+h1{font-size:24px;margin:6px 0 2px} .s{opacity:.8;font-size:16px;margin-bottom:10px}
+.n{font-size:18px;color:#fde047;margin:8px 0} .t{font-size:21px;font-weight:700;margin:6px 0 10px}
+video{width:100%;max-height:70vh;background:#000;border-radius:14px}
+.go{display:block;width:100%;margin:14px 0 8px;padding:18px;font-size:24px;font-weight:700;border:0;border-radius:16px;background:#86efac;color:#123}
+.bk{background:none;border:0;color:#cbd5c0;font-size:17px;text-decoration:underline}
+.c{font-size:13px;opacity:.6;margin-top:18px}
+</style></head><body><div class="w">
+<img src="logo.png" alt="שחקים" style="height:56px;background:#fff;border-radius:12px;padding:6px 10px;margin:4px 0 8px"><h1>מערכת צירים: אורך קטע, היקף ושטח</h1><div class="s">כיתה ז׳ · צופים בסרטון, ואז לוחצים על הכפתור</div>
+<div class="n" id="n"></div><div class="t" id="t"></div>
+<video id="v" controls playsinline preload="metadata"></video>
+<button class="go" id="go">לסרטון הבא ⬅</button><a class="go" id="try" href="../../apps/z7_q1.html" style="display:none;text-decoration:none;text-align:center;box-sizing:border-box">✏️ עכשיו תורכם: מתרגלים</a>
+<button class="bk" id="bk">➡ לסרטון הקודם</button>
+<div class="c">ערכה: רוני מודן · שחקים</div></div>
+<script>
+var V=[["vid/len-base.mp4", "בסיס: אורך של קטע"], ["vid/len-a1.mp4", "רמה א1: קטע עומד וקודקוד חסר"], ["vid/len-a2.mp4", "רמה א2: היקף ושטח של המלבן"]],i=0,v=document.getElementById('v');
+function show(){v.src=V[i][0];document.getElementById('t').textContent=V[i][1];
+document.getElementById('n').textContent='סרטון '+(i+1)+' מתוך '+V.length;
+document.getElementById('go').style.display=i<V.length-1?'block':'none';document.getElementById('try').style.display=i<V.length-1?'none':'block';
+document.getElementById('bk').style.visibility=i>0?'visible':'hidden';window.scrollTo(0,0);}
+document.getElementById('go').onclick=function(){if(i<V.length-1){i++;show();v.play();}};
+document.getElementById('bk').onclick=function(){if(i>0){i--;show();}};
+show();
+</script></body></html>
