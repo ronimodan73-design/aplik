@@ -19,6 +19,7 @@ m=re.search(r'<img class="vthumb[^>]*>|poster="(img/[^"]*mesh[^"]*)"',s);mesh=m.
 for z in re.findall(r'poster="([^"]+)" src="\.\./h8/vid/meshulash-pitagoras\.mp4"',s): mesh=z
 def cnt(L):
     n=sum(1 for x in L if x[0]!='BOARD');b=len(L)-n
+    if n==0: return 'לוח מונפש' if b==1 else '%d לוחות מונפשים'%b
     r='סרטון אחד' if n==1 else '%d סרטונים'%n
     return r+(' ולוח מונפש' if b==1 else (' ו־%d לוחות מונפשים'%b if b else ''))
 out=''
