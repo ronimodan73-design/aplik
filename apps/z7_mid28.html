@@ -526,7 +526,7 @@ function gRectAP(){const w=R(3,12),h=R(2,9),k=R(0,1);
   work:k?[{t:'היקף = …',choice:['סכום כל הצלעות','אורך · רוחב'],correct:0,why:RS.rect},{t:M('2·'+w+' + 2·'+h+' = ?'),ans:[{label:'',val:2*(w+h)}],why:'שתי צלעות ארוכות ושתיים קצרות.'}]:[{t:'שטח = …',choice:['אורך · רוחב','סכום כל הצלעות'],correct:0,why:RS.rect},{t:M(w+' · '+h+' = ?'),ans:[{label:'',val:w*h}],why:RS.rect}],
   lines:[k?M('2·'+w+' + 2·'+h+' = '+2*(w+h))+' ס״מ':M(w+' · '+h+' = '+w*h)+' סמ״ר'],rule:RS.rect,trick:'שטח ← סמ״ר (משבצות בפנים). היקף ← ס״מ (גדר מסביב).',diag:({vals:[x]})=>x===(k?w*h:2*(w+h))?(k?'זה השטח. ההיקף הוא <b>מסביב</b>.':'זה ההיקף. השטח הוא <b>בפנים</b>.'):x===w+h?'צריך את <b>כל</b> הצלעות: יש 4.':null};}
 function rectsOf(S){const r=[];for(let h=1;h*h<=S;h++)if(S%h===0)r.push([S/h,h]);return r;}
-function gArea(){const S=pick([12,16,18,20,24,30,36]),L=rectsOf(S),k=R(0,2),per=L.map(([w,h])=>2*(w+h)),mi=per.indexOf(Math.min(...per));const list=L.map(([w,h],i)=>M(w+'×'+h)+' (היקף '+per[i]+')').join(' · ');
+function gArea(){const S=pick([16,20,24,30,36]),L=rectsOf(S),k=R(0,2),per=L.map(([w,h])=>2*(w+h)),mi=per.indexOf(Math.min(...per));const list=L.map(([w,h],i)=>M(w+'×'+h)+' (היקף '+per[i]+')').join(' · ');
  if(k===0)return {kind:'שאלת חקר: מלבנים',text:`כמה מלבנים <b>שונים</b> ששטחם ${M(S)} סמ״ר יש, אם הצלעות מספרים שלמים? (${M('2×6')} ו־${M('6×2')} הם אותו מלבן)`,ans:[{label:'מלבנים',val:L.length}],
   work:[{t:'מתחילים ברוחב 1. האורך:',ans:[{label:'',val:S}],why:M('1·'+S+' = '+S)},{t:'כמה מספרים מחלקים את '+M(S)+' עד שהרוחב עובר את האורך?',ans:[{label:'',val:L.length}],why:'עוצרים כשהרוחב גדול מהאורך.'}],lines:[list],rule:'מחפשים זוגות מספרים שמכפלתם השטח, בסדר: רוחב 1, 2, 3…',trick:'עובדים בטבלה מסודרת ולא מדלגים.',diag:()=>'הזוגות: '+list};
  if(k===1){const o=shuf(L.map(([w,h])=>M(w+'×'+h)));return {kind:'שאלת חקר: מלבנים',text:`לכל המלבנים בטבלה שטח ${M(S)} סמ״ר. לאיזה מהם ההיקף <b>הקטן ביותר</b>?`,choice:o,correct:o.indexOf(M(L[mi][0]+'×'+L[mi][1])),lines:[list,'הצלעות הכי קרובות זו לזו ← ההיקף הכי קטן'],rule:'כשהשטח קבוע: ככל שהצלעות קרובות יותר, ההיקף קטן יותר.',trick:'מחשבים היקף לכל אחד ומשווים.',diag:()=>list};}
@@ -548,7 +548,7 @@ function recapSvg2(n){
  if(n===0)return nl(-4,0,{mode:'abs',extra:[4]});
  if(n===1)return rows([{p:[['−3',RD],[' − 5',RD]]},{p:[['(−3)',RD],[' + ',INK],['(−5)',RD]]},{p:[['= −8',RD]]}]);
  if(n===2)return rows([{p:[['(−)·(−) = ',INK],['+',GR]]},{p:[['(−)·(+) = ',INK],['−',RD]]},{p:[['(−6) : (−2) = ',INK],['3',GR]]}]);
- if(n===3)return rows([{p:[['(−3)·4',OR],[' + ',INK],['(−20):5',BL]]},{p:[['−12',OR],[' + ',INK],['(−4)',BL]]},{p:[['= −16',RD]]}]);
+ if(n===3)return rows([{p:[['(−4)·3',OR],[' + ',INK],['(−15):5',BL]]},{p:[['−12',OR],[' + ',INK],['(−3)',BL]]},{p:[['= −15',RD]]}]);
  if(n===4)return abDia(-2,5);
  if(n===5)return xDia(60,{v:'60°',a:'120°'});
  if(n===6)return triSumSvg();
