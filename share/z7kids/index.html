@@ -22,7 +22,7 @@ video{width:100%;max-height:58vh;background:#000;border-radius:12px;margin-top:8
 <div id="grp" hidden><h1 id="gt"></h1><p class="s">בוחרים נושא</p><div id="gl"></div><button class="back" onclick="history.back()">→ חזרה</button></div>
 <div id="topic" hidden><h1 id="tt"></h1><p class="step" id="s1">1. צופים בסרטון</p><div class="lv" id="lv"></div>
 <video id="v" controls playsinline preload="metadata"></video>
-<a class="b" id="bd" style="text-align:center">🎬 דף מונפש: מורה על הלוח</a><p class="step">2. מתרגלים</p><a class="b go" id="go">✏️ לתרגול</a><p class="step" id="s3">3. בוחנים את עצמנו</p><a class="b ex" id="me">✅ בחן את עצמך</a>
+<a class="b" id="bd" style="text-align:center" hidden>🎬 דף מונפש: מורה על הלוח</a><p class="step">2. מתרגלים באפליקציה</p><a class="b go" id="go">📱 לאפליקציה</a><p class="step" id="s3">3. בוחנים את עצמנו</p><a class="b ex" id="me">✅ בחן את עצמך</a>
 <button class="back" onclick="history.back()">→ חזרה</button></div>
 <div class="c">ערכה: רוני מודן · מתמטיקה · שחקים</div></div>
 <script>
@@ -46,7 +46,7 @@ function show(id){['home','grp','topic'].forEach(function(x){$(x).hidden=x!==id}
 G.forEach(function(g,i){$('g0').appendChild(btn(g[0],function(){openG(i,1)}))});
 function openG(i,push){var g=G[i];$('gt').textContent=g[0];var l=$('gl');l.innerHTML='';g[1].forEach(function(t,k){l.appendChild(btn(t[0],function(){openT(i,k,1)}))});show('grp');if(push)history.pushState({g:i},'')}
 function play(src,b){v.src=src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});[].forEach.call($('lv').children,function(x){x.className=x===b?'on':''})}
-function openT(i,k,push){var t=G[i][1][k];$('tt').textContent=t[0];$('go').href=t[2];var me=$('me'),s3=$('s3');var hasT=t[4]!=null;me.hidden=s3.hidden=!hasT;if(hasT)me.href=A+'z7_mid28.html#t='+t[4];var bd=$('bd');bd.hidden=!t[3];if(t[3])bd.href=t[3];var nv=!t[1].length;$('s1').textContent=nv?'1. צופים בדף המונפש':'1. צופים בסרטון';v.hidden=nv;$('lv').hidden=nv;if(nv)v.removeAttribute('src');var lv=$('lv');lv.innerHTML='';
+function openT(i,k,push){var t=G[i][1][k];$('tt').textContent=t[0];$('go').href=t[2];var me=$('me'),s3=$('s3');var hasT=t[4]!=null;me.hidden=s3.hidden=!hasT;if(hasT)me.href=A+'z7_mid28.html#t='+t[4];var bd=$('bd');bd.hidden=true;var nv=!t[1].length;$('s1').textContent='1. צופים בסרטון';v.hidden=nv;$('lv').hidden=nv;if(nv)v.removeAttribute('src');var lv=$('lv');lv.innerHTML='';
  t[1].forEach(function(s,n){var b=document.createElement('button');b.textContent='🎬 '+s[1];b.onclick=function(){play(s[0],b)};lv.appendChild(b)});
  show('topic');if(!nv)play(t[1][0][0],lv.children[0]);if(push)history.pushState({g:i,t:k},'')}
 (function(){var m=/v=(\d)-(\d)/.exec(location.hash);if(m&&G[+m[1]]&&G[+m[1]][1][+m[2]]){history.replaceState(null,'',location.pathname);history.pushState({g:+m[1]},'');openT(+m[1],+m[2],1)}})();
