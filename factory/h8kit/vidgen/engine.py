@@ -520,6 +520,7 @@ class Screen:
         self.t = 0.5
         self.name = name
         self.events = []  # countdown starts (screen-relative)
+        self.header = header or ''
         if header:
             self.add(Text(header, 1240, 54, 46, header_color), dur=0.6, gap=0.0)
             self.add(Shape([('line', (1240, 90), (1240 - max(260, self._last_w()), 90), DIM, 2.5)]), dur=0.5, gap=0.15)

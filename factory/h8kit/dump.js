@@ -4,7 +4,7 @@ let code=h.slice(a+9,b).replace("const $=s=>document.querySelector(s);const V=$(
 global.localStorage={getItem:()=>null,setItem:()=>{}};
 eval(code+`
 const st=t=>String(t).replace(/<\\/tr>/g,' | ').replace(/<\\/t[dh]>/g,' ; ').replace(/<br>|<\\/div>/g,' / ').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ').trim();
-let out='';LEVELS.forEach(L=>{out+='\\n######## רמה '+L.n+': '+L.t+'\\n';L.ladder.forEach(e=>{for(let k=0;k<3;k++){const q=e.g();
+let out='';LEVELS.forEach(L=>{out+='\\n######## רמה '+L.n+': '+L.t+'\\n';L.ladder.forEach(e=>{for(let k=0;k<(global.NS||3);k++){const q=e.g();
  out+='\\n['+q.kind+'] נושא '+APP.rc[q.kind]+'\\nשאלה: '+st(q.text)+'\\n';
  if(q.ans)out+='תשובה: '+q.ans.map(x=>(x.label||'')+' '+x.val+' '+(x.unit||'')).join(' ; ')+'\\n';
  if(q.choice)out+='אפשרויות: '+q.choice.map(st).join(' | ')+'  ← נכון: '+st(q.choice[q.correct])+'\\n';

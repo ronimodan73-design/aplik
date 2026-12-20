@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><script id="roni-expire">(function(){var E="2027-03-14";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>חלק מכמות: שלם, חלק ושבר – ערכה: רוני מודן</title>
 
@@ -319,7 +319,7 @@ function xLeft(lines){ const k=lines.findIndex(l=>!l.div && l.R && _hasV(l.R) &&
 function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-weight":700,direction:"ltr","text-anchor":anchor,opacity:op});
   for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); fillT(sp,s); } return t; }
 function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
-function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
+function chalk(e,u,rtl){ if(u<=0||u>=1) return; if(typeof NO_PEN!=="undefined"&&NO_PEN) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
   const g=el("g",{transform:`translate(${x} ${y}) rotate(32)`}); el("path",{d:"M-3,-7 L3,-7 L1.5,0 L-1.5,0 Z",fill:"#1F2A44"},g);
   el("rect",{x:-7,y:-50,width:14,height:44,rx:4,fill:"#2F6FD6"},g); el("rect",{x:-7,y:-60,width:14,height:12,rx:4,fill:"#1F2A44"},g); el("rect",{x:-7,y:-30,width:14,height:4,fill:"#fff",opacity:.6},g); }
 function solve(t,lines,o){ XSH=0; if(X_LEFT) lines=xLeft(lines); if(XL_PROBE) return; const _sv=[FS,DY,Y1]; if(o){ FS=o.fs||FS; DY=o.dy||DY; Y1=o.y0||Y1; } if(XSH) DY=Math.round(DY*0.86); try{ solve0(t,lines); } finally { FS=_sv[0]; DY=_sv[1]; Y1=_sv[2]; } }
@@ -386,6 +386,25 @@ function drawDiv(t,ln,y){ const d=ln.div, fs=FS*0.85, yc=y-FS*0.32, u=seg(t,ln.t
   let nR=null, dR=null; if(t>ln.t+.9) [nR,dR]=fracSide(EQX+30,yc,Array.isArray(d.rn)?d.rn:[[d.rn,INK]],d.den,"start",seg(t,ln.t+.9,ln.t+1.5),fs);
   const R=d.cutSide==="R", sp=(R?nR:nL)&&(R?nR:nL).children[d.cut??0]; if(!sp) return; cut(sp,ln.t+1.7,t); cut(R?dR:dL,ln.t+2.1,t);
   if(t>ln.t+2.6){ const b=sp.getBBox(); tx(b.x+b.width/2,b.y-4,"1",{"text-anchor":"middle","font-size":fs*.55,"font-weight":700,fill:OK,direction:"ltr",opacity:pop(t,ln.t+2.6)}); } }
+/* רוני 15.12.2026: כל שאלה נפתחת בלוח קריאה – השאלה נכתבת לאט, "מה שואלים?", "מילת המפתח" – והפתרון ממשיך באותו מסך */
+function _wdur(s){ return Math.max(.7,String(s).length*.055); }
+function wline(t,t0,e,rtl){ const u=seg(t,t0,t0+_wdur(e.textContent)); wr(e,u,rtl); chalk(e,u,rtl); return e; }
+function qTimes(Q){ let tt=.6; const tq=Q.q.map(l=>{ const a=tt; tt+=_wdur(l)+.25; return a; }); const ta=tt+.4; tt=ta+.5+_wdur(Q.ask); const tk=tt+.3; return {tq,ta,tk,end:tk+2.4+_wdur(Q.why||"")}; }
+function qPanel(t,Q){ const T=qTimes(Q);
+  { const stars=(Q.st.match(/★+/)||[""])[0], rest=Q.st.replace(/★+/,"").trim(); HR(615,76,"שאלה "+Q.n+(rest?": "+rest:""),{"font-size":27,"font-weight":700,fill:XC}); if(stars) tx(70,78,stars,{"font-size":30,fill:"var(--det)","text-anchor":"start",direction:"ltr"}); }
+  Q.q.forEach((l,k)=>{ if(t<T.tq[k]) return; wline(t,T.tq[k],HC(340,122+k*38,l,{"font-size":26,"font-weight":700}),/[א-ת]/.test(l)); });
+  if(t<T.ta) return; const o=pop(t,T.ta);
+  el("line",{x1:60,y1:268,x2:620,y2:268,stroke:"var(--grid)","stroke-width":2,opacity:o});
+  HR(615,302,"מה שואלים?",{"font-size":25,"font-weight":700,fill:"var(--opt)",opacity:o});
+  if(t>=T.ta+.5) wline(t,T.ta+.5,HC(340,340,Q.ask,{"font-size":25}),true);
+  if(t<T.tk) return; const o2=pop(t,T.tk);
+  HR(615,394,"מילת המפתח:",{"font-size":25,"font-weight":700,fill:OK,opacity:o2});
+  const k=HC(330,394,Q.kw,{"font-size":28,"font-weight":800,opacity:o2}); try{ const b=k.getBBox(); const r=el("rect",{x:b.x-14,y:b.y-6,width:b.width+28,height:b.height+12,rx:12,fill:"rgba(242,169,0,.22)",stroke:"var(--det)","stroke-width":2.5,opacity:o2}); k.parentNode.insertBefore(r,k); }catch(e){}
+  if(Q.why&&t>=T.tk+1.2) wline(t,T.tk+1.2,HC(340,442,"⇐ "+Q.why,{"font-size":23,fill:MU}),true); }
+function withQ(st,Q){ const T=qTimes(Q), R=T.end+1.2, W=typeof wrapMath==="function"?wrapMath:(x=>x);
+  return Object.assign({},st,{dur:st.dur+R,
+    cap:[[0,"קוראים את השאלה לאט."],[T.ta,"מה שואלים?"],[T.tk,W("מילת המפתח: "+Q.kw)]].concat(st.cap.map(([a,b])=>[a+R,b])),
+    draw(t){ if(t<R){ qPanel(t,Q); card(t,[[0,["קראנו את השאלה","לאט, עד הסוף"],["קודם מבינים,","אחר כך פותרים"]],[T.ta,["כתבנו:","מה שואלים?"],["כך יודעים","מה מחפשים"]],[T.tk,["סימנו את","מילת המפתח"],["היא אומרת לנו","מה לעשות"]]]); } else st.draw(t-R); }}); }
 var KEY=["השלם","החלק","השבר","האחוז","שכיחות יחסית","סך הכול","ממוצע","סכום"];
 /* ---- טבלה אחת: שלם, חלק, שבר · מורה על הלוח · ערכה: רוני מודן (15.12.2026) ---- */
 INTENT_COL=false; X_LEFT=false;
@@ -463,18 +482,18 @@ function ftab(t,y,rows,at,o){ o=o||{}; if(t<at) return; const op=pop(t,at), X1=4
     M(X2,yy,[[String(r[1]),c]],24); }); }
 const COLS=["השלם","החלק","השבר"];
 const STEPS = [
-TS({g:"★ מחפשים את השבר",nm:"★ חסר השבר",title:"איזה חלק מהכיתה בא באופניים?",key:"מחפשים את השבר: חלק : שלם",cols:COLS,
- q:["בכיתה 30 תלמידים. 12 מהם באים באופניים.","איזה חלק מהכיתה בא באופניים?"],
- v:[{a:"30",at:1.2},{a:"12",at:1.8},{a:"?",at:2.4,b:["2","5"],bt:8.2}],
- calc:[{t:4,p:[{f:["12","30"]},{s:"="},{f:["12:6","30:6"]},{s:"="},{f:["2","5"],c:OK}]}],
+TS({g:"★ מחפשים את השבר",nm:"★ חסר השבר",title:"איזה חלק מהחוג בא ברגל?",key:"מחפשים את השבר: חלק : שלם",cols:COLS,
+ q:["בחוג 35 ילדים. 14 מהם באים ברגל.","איזה חלק מהחוג בא ברגל?"],
+ v:[{a:"35",at:1.2},{a:"14",at:1.8},{a:"?",at:2.4,b:["2","5"],bt:8.2}],
+ calc:[{t:4,p:[{f:["14","35"]},{s:"="},{f:["14:7","35:7"]},{s:"="},{f:["2","5"],c:OK}]}],
  rule:[9,"מחפשים את השבר: חלק : שלם"],
  card:[[1.2,["רושמים בטבלה","מה יש ומה חסר"],["חסר השבר"]],[4,["חלק : שלם","12 מתוך 30"],["השבר אומר","כמה מתוך השלם"]],[6.5,["מצמצמים ב־6"],["שבר מצומצם","קל יותר לקרוא"]]]}),
-TS({g:"★★ מחפשים את החלק",nm:"★★ חסר החלק",title:"כמה בנות בכיתה?",key:"מחפשים את החלק: שבר · שלם",cols:COLS,
- q:["בכיתה 30 תלמידים. שלוש חמישיות מהם בנות.","כמה בנות בכיתה?"],
- v:[{a:"30",at:1.2},{a:"?",at:1.8,b:"18",bt:8},{a:["3","5"],at:2.4}],
- calc:[{t:4,p:[{s:"30 : 5 ="},{s:"6"}]},{t:6.2,p:[{s:"6 · 3 ="},{s:"18",c:OK}]}],
+TS({g:"★★ מחפשים את החלק",nm:"★★ חסר החלק",title:"כמה בנות בחוג?",key:"מחפשים את החלק: שבר · שלם",cols:COLS,
+ q:["בחוג 35 ילדים. שלוש חמישיות מהם בנות.","כמה בנות בחוג?"],
+ v:[{a:"35",at:1.2},{a:"?",at:1.8,b:"21",bt:8},{a:["3","5"],at:2.4}],
+ calc:[{t:4,p:[{s:"35 : 5 ="},{s:"7"}]},{t:6.2,p:[{s:"7 · 3 ="},{s:"21",c:OK}]}],
  rule:[9,"מחפשים את החלק: שבר · שלם"],
- card:[[1.2,["רושמים בטבלה"],["חסר החלק"]],[4,["30 : 5 = 6"],["6 זו חמישית","אחת מהכיתה"]],[6.2,["6 · 3 = 18"],["רוצים שלוש","חמישיות"]]]}),
+ card:[[1.2,["רושמים בטבלה"],["חסר החלק"]],[4,["35 : 5 = 7"],["7 זו חמישית","אחת מהחוג"]],[6.2,["7 · 3 = 21"],["רוצים שלוש","חמישיות"]]]}),
 TS({g:"★★★ מחפשים את השלם",nm:"★★★ חסר השלם",title:"כמה תלמידים בכיתה?",key:"מחפשים את השלם: חלק : שבר",cols:COLS,
  q:["12 תלמידים הם שתי חמישיות מהכיתה.","כמה תלמידים בכיתה?"],
  v:[{a:"?",at:1.2,b:"30",bt:8},{a:"12",at:1.8},{a:["2","5"],at:2.4}],
@@ -958,7 +977,7 @@ function stack(){ window.__P=mq.matches;
   if(ct) ct.textContent=(cur+1)+"/"+STEPS.length; const pv=document.getElementById("pPrev"); if(pv) pv.style.display=cur>0?"":"none";
   if(nb){ nb.textContent=cur<STEPS.length-1?"הבא ⬅":"סיום ✓"; nb.classList.toggle("pulse",t>=STEPS[cur].dur-0.05&&cur<STEPS.length-1); }
   if(!mq.matches){ svg.setAttribute("viewBox","0 0 960 500"); return; }
-  svg.setAttribute("viewBox","40 44 616 942");
+  svg.setAttribute("viewBox",(typeof PVB!=="undefined"&&PVB)||"40 44 616 942");
   [...fg.children].forEach(k=>{ try{ const b=k.getBBox(); if(b.x>=650&&b.width>0) k.setAttribute("transform","translate(-660,408) scale(1.25)"); }catch(e){} }); }
 const R0=render; render=function(){ window.__P=mq.matches; R0.apply(this,arguments); stack(); }; window.render=render;
 document.getElementById("pNext").onclick=()=>{ if(cur<STEPS.length-1) go(cur+1); else if(/go\.html/.test(document.referrer)) history.back(); else location.href="../hub.html"; };
