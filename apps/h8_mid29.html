@@ -310,7 +310,7 @@ function gParName(){const {phi,rel,g,a}=parPick();
 function gParFind(){const {phi,rel,g,a}=parPick(),gv=angAt(phi,g[1]),av=angAt(phi,a[1]);
  return {kind:'זוויות בין מקבילים',text:`שני ישרים מקבילים וישר שחותך אותם. מצאו את ${M('α')}.`,dia:()=>parSvg(phi,[[g[0],g[1],gv+'°',BL],[a[0],a[1],'α',OR]]),ans:[{label:'α =',lt:1,val:av,unit:'°'}],
   work:[{t:'איך קוראים לזוג?',...CH(RN,rel.n),why:rel.why},{t:M('α = ?'),ans:[{label:'',val:av,unit:''}],why:rel.eq?'הן שוות.':M('180° − '+gv+'°')}],
-  lines:['הזוויות '+rel.n,M('α = '+(rel.eq?gv:'180° − '+gv+'° = '+av)+'°')],rule:rel.why,trick:'זווית חדה = חדה, קהה = קהה. חדה + קהה = 180°.',
+  lines:['הזוויות '+rel.n,M('α = '+(rel.eq?gv:'180° − '+gv+'° = '+av)+'°')],rule:rel.why,trick:'בין ישרים מקבילים: חדה = חדה, קהה = קהה, חדה + קהה = 180°.',
   diag:({vals:[x]})=>x===180-av?'האם '+M('α')+' חדה או קהה? הסתכלו בשרטוט.':null};}
 function gParTwo(){const phi=pickNot([35,40,45,50,60,65,75,80],PAR_BAD),g=[0,R(0,3)],q2=(g[1]+pick([1,3]))%4,a=[1,q2],gv=angAt(phi,g[1]),av=angAt(phi,q2);
  return {kind:'שני שלבים',text:`שני ישרים מקבילים וישר שחותך אותם. מצאו את ${M('β')}. (צריך שני שלבים.)`,dia:()=>parSvg(phi,[[g[0],g[1],gv+'°',BL],[a[0],a[1],'β',OR]]),ans:[{label:'β =',lt:1,val:av,unit:'°'}],
@@ -379,7 +379,7 @@ const pS=(n,x,y)=>`${n}(${N(x)}, ${N(y)})`;
 function triPick(){let t,x,y,sx,sy,A,B,Cc;do{t=pick(TRIP);sx=pick([1,-1]);sy=pick([1,-1]);x=R(-3,3);y=R(-3,3);A=[x,y];B=[x,y+sy*t[0]];Cc=[x+sx*t[1],y];}while(Math.abs(B[1])>13||Math.abs(Cc[0])>13||(t[0]===6&&t[1]===8));return {t,A,B,C:Cc};}
 function gSeg(){const v=Math.random()<.5,c=nz(-5,5),p1=R(-6,6);let p2;do{p2=R(-6,6);}while(Math.abs(p2-p1)<2);const P=v?[['A',c,p1],['B',c,p2]]:[['A',p1,c],['B',p2,c]],L=Math.abs(p1-p2);
  return {kind:'אורך קטע',text:`מה אורך הקטע ${M('AB')}? ${M(pS('A',P[0][1],P[0][2]))} , ${M(pS('B',P[1][1],P[1][2]))}`,dia:h=>gridSvg(P,[[0,1]]),ans:[{label:'AB =',lt:1,val:L,unit:''}],
-  work:[{t:'איזה שיעור משתנה?',choice:['x','y'],correct:v?1:0,why:'השיעור השני שווה בשתי הנקודות.'},{t:M(Math.max(p1,p2)+' − '+NP(Math.min(p1,p2))+' = ?'),ans:[{label:'',val:L,unit:''}],why:'גדול פחות קטן, או סופרים משבצות.'}],
+  work:[{t:'איזה שיעור משתנה?',choice:['x','y'],correct:v?1:0,why:'משתנה השיעור שאינו שווה בשתי הנקודות.'},{t:M(Math.max(p1,p2)+' − '+NP(Math.min(p1,p2))+' = ?'),ans:[{label:'',val:L,unit:''}],why:'גדול פחות קטן, או סופרים משבצות.'}],
   lines:[M(Math.max(p1,p2)+' − '+NP(Math.min(p1,p2))+' = '+L)],rule:'קטע אופקי או אנכי: מחסירים את השיעורים שמשתנים (או סופרים משבצות).',trick:'מחסרים מספר שלילי = מחברים: '+M('3 − (−2) = 3 + 2 = 5'),diag:({vals:[x]})=>x===Math.abs(Math.abs(p1)-Math.abs(p2))?'שכחתם את הסימן של המספר השלילי.':null};}
 function gPyth(){const t=pick(TRIP),[a,b,c]=t;
  return {kind:'משפט פיתגורס',text:`במשולש ישר זווית הניצבים ${M(a)} ו־${M(b)}. מה אורך היתר?`,ans:[{label:'היתר',val:c,unit:''}],
@@ -484,7 +484,7 @@ function grSvg(g,r,xm,o={}){const ym=r*xm+(o.f||0),L=50,B=230,Wd=320,Ht=200,X=x=
  return s+`</svg>`;}
 function gPick(){const g=pick(GCX),r=pick(g.r),xm=pick([5,6,8,10]);return {g,r,xm};}
 function gAxisQ(){const {g,r,xm}=gPick(),ax=R(0,1);return {kind:'מה על הציר?',text:`${g.t} מה מייצגים המספרים שעל ציר ה־${M(ax?'y':'x')}?`,dia:()=>grSvg(g,r,xm),...CH([g.x.replace(/ \(.*\)/,'')+' ('+g.xs+')',g.y.replace(/ \(.*\)/,'')+' ('+g.ys+')'],ax?g.y.replace(/ \(.*\)/,'')+' ('+g.ys+')':g.x.replace(/ \(.*\)/,'')+' ('+g.xs+')'),
- lines:['ציר x: '+g.x,'ציר y: '+g.y],rule:'ציר x (אופקי) הוא מה שבוחרים. ציר y (אנכי) הוא מה שיוצא.',trick:'קוראים את השם שליד הציר.',diag:()=>null};}
+ lines:['ציר x: '+g.x,'ציר y: '+g.y],rule:'ציר x (אופקי): מה שבוחרים. ציר y (אנכי): הכמות שמתקבלת.',trick:'קוראים את השם שליד הציר.',diag:()=>null};}
 function gRY(){const {g,r,xm}=gPick(),x=xm>6?2*R(1,xm/2-1):R(1,xm-1);return {kind:'מ־x ל־y',text:`${g.t} ${g.qY(x)}`,dia:h=>grSvg(g,r,xm,h?{pt:[x,r*x]}:{}),ans:[{label:'',val:r*x,unit:g.ys==='₪'?'₪':''}],
  work:[{t:'עולים מ־'+M('x = '+x)+' עד הקו, ופונים שמאלה לציר y. כמה?',ans:[{label:'',val:r*x,unit:''}],why:'קדימה: מ־x ל־y.'}],lines:['מ־'+M(x)+' על ציר x ← '+M(r*x)+' על ציר y'],rule:'מ־x ל־y: עולים עד הקו ופונים לציר y.',trick:'מסמנים באצבע: למעלה, ואז הצידה.',diag:({vals:[v]})=>v===x?'זה x. קוראים את y.':null};}
 function gRX(){const {g,r,xm}=gPick(),x=xm>6?2*R(1,xm/2-1):R(1,xm-1);return {kind:'מ־y ל־x',text:`${g.t} ${g.qX(r*x)}`,dia:h=>grSvg(g,r,xm,h?{pt:[x,r*x]}:{}),ans:[{label:'',val:x,unit:''}],
