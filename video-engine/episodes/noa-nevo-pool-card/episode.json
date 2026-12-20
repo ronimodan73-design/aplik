@@ -1,0 +1,119 @@
+{
+ "title": "חמישה שקלים לאימון האחרון",
+ "series": "נועה ונבו · ח׳ · השוואת מחירים",
+ "output": "noa-nevo-pool-card",
+ "topic": "השוואת מחיר כולל של שתי תוכניות תשלום (הכנה לפונקציה קווית)",
+ "math_idea": "לא בוחרים לפי מה שנראה זול. מחשבים את המחיר הכולל לכמות שצריך.",
+ "grade": "cinema",
+ "audience": "קשב וריכוז והוראה מתקנת: משפט אחד בכל מסך, פעולה אחת בכל רגע",
+ "characters": {
+  "נועה": "שיער כהה מתולתל עד הכתפיים, ירוק־זית וחרדל",
+  "נבו": "שיער כהה קצר, ג׳ינס כהה וקפוצ׳ון אפור"
+ },
+ "age_look": "ח׳, גיל 13–14 (מחכה לאישור דף ההשוואה)",
+ "music": "auto",
+ "music_volume": 0.28,
+ "music_bpm": 72,
+ "voice_mode": "tts",
+ "brand": true,
+ "cover": {
+  "scene": 0,
+  "title": "חמישה שקלים לאימון האחרון",
+  "hook": "160 או 165 ?"
+ },
+ "vertical_title": "חמישה שקלים לאימון האחרון",
+ "outputs": [
+  "cover",
+  "vertical",
+  "gif",
+  "studio"
+ ],
+ "gif": {
+  "scene": 0,
+  "width": 720,
+  "fps": 12
+ },
+ "practice_after_film": [
+  {
+   "level": "הבנה",
+   "q": "כמה עולים 3 אימונים בכרטיס ב׳?",
+   "a": "33 · 3 = 99 ₪"
+  },
+  {
+   "level": "יישום",
+   "q": "לנבו יש 300 ₪. כמה אימונים לכל היותר בכרטיס א׳?",
+   "a": "20 + 28 · 10 = 300, כלומר 10 אימונים"
+  },
+  {
+   "level": "חשיבה מסדר גבוה",
+   "q": "רק אימון אחד או שניים. איזה כרטיס כדאי? הסבירו.",
+   "a": "כרטיס ב׳: 33 ו־66 ₪, לעומת 48 ו־76 ₪ בכרטיס א׳"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "goal1",
+   "type": "image",
+   "file": "images/pool_desk.jpg",
+   "motion": "drift",
+   "min_sec": 6,
+   "caption": "חמישה אימונים. לנבו יש [[160]] ₪.",
+   "say": "חמישה אימונים לפני התחרות. לנבו יש מאה שישים שקל.",
+   "karaoke": false,
+   "transition_in": "dip_black"
+  },
+  {
+   "id": "obstacle1",
+   "type": "clip",
+   "file": "clips/nevo_points.mp4",
+   "clip_volume": 0.25,
+   "min_sec": 8,
+   "caption": "נבו: כרטיס ב׳. בלי דמי פתיחה!",
+   "say": "נבו בטוח: כרטיס ב׳, בלי דמי פתיחה. זה הזול.",
+   "karaoke": false
+  },
+  {
+   "id": "quiet1",
+   "type": "equation",
+   "title": "האימון החמישי",
+   "lines": [
+    {
+     "note": "כרטיס א׳",
+     "m": "20 + 28 · 5 = 160"
+    },
+    {
+     "note": "כרטיס ב׳",
+     "m": "33 · 5 = 165"
+    }
+   ],
+   "min_sec": 10,
+   "caption": "נועה בודקת את האימון החמישי.",
+   "say": "נועה עוצרת. היא בודקת כמה יעלה האימון החמישי.",
+   "karaoke": false,
+   "sfx_auto": false,
+   "transition_in": "fade"
+  },
+  {
+   "id": "choice1",
+   "type": "clip",
+   "file": "clips/noa_think.mp4",
+   "clip_volume": 0.25,
+   "min_sec": 8,
+   "caption": "בכרטיס ב׳ חסרים [[5]] ₪.",
+   "say": "בכרטיס ב׳ חסרים חמישה שקלים. בכרטיס א׳ זה בדיוק מאה שישים.",
+   "karaoke": false
+  },
+  {
+   "id": "payoff1",
+   "type": "image",
+   "file": "images/pool_entry.jpg",
+   "motion": "zoom_out",
+   "strength": 0.15,
+   "min_sec": 8,
+   "caption": "כרטיס א׳. כל חמשת האימונים.",
+   "say": "הם לוקחים את כרטיס א׳. כל חמשת האימונים בתקציב.",
+   "karaoke": false,
+   "transition_in": "dip_black"
+  }
+ ]
+}

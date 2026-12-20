@@ -91,6 +91,19 @@ def make_vertical(src, overlay_png, out, enc):
                    check=True)
     return out
 
+# ---------- 4ב. מיתוג בתוך הסרטון ----------
+BRAND_LOGO = Path(__file__).parent / "brand" / "logo.png"
+
+def brand_overlay_html(W=1920, H=1080):
+    """לוגו שחקים קטן בפינה השמאלית העליונה + "ערכה: רוני מודן". שקוף, מעל כל הסרטון."""
+    logo = f"<img src='file://{BRAND_LOGO}' style='width:{int(W*0.07)}px;display:block;margin:0 auto 4px'>" if BRAND_LOGO.exists() else ""
+    return anims.head(f"""html,body{{width:{W}px;height:{H}px;background:transparent}}
+.b{{position:absolute;top:{int(H*0.03)}px;left:{int(W*0.02)}px;text-align:center;opacity:.82;
+background:rgba(7,9,13,.35);padding:8px 14px 6px;border-radius:14px}}
+.b div{{font-size:{int(H*0.022)}px;font-weight:700;color:#fff;text-shadow:0 2px 6px #000}}""").replace(
+        "background:radial-gradient(circle at 50% 35%,#1b2233,#07090d)", "background:transparent") + f"""
+<div class="b">{logo}<div>ערכה: רוני מודן</div></div></body></html>"""
+
 # ---------- 5. נגן אינטראקטיבי ----------
 PLAYER = (Path(__file__).parent / "player.html")
 

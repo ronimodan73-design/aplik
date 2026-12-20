@@ -329,6 +329,12 @@ def build(ep_dir):
         lst = work / "list.txt"; lst.write_text("".join(f"file '{p.name}'\n" for p in segs))
         joined = work / "joined.mp4"
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)])
+        if ep.get("brand", True):   # לוגו שחקים ו"ערכה: רוני מודן" בתוך הסרטון עצמו, בכל הסרטונים
+            bp = work / "brand.png"; cam.still(extras.brand_overlay_html(W, H), work / "brand.html", bp, True)
+            jb = work / "joined_brand.mp4"
+            run(["ffmpeg", "-y", "-i", str(joined), "-i", str(bp), "-filter_complex", "[0:v][1:v]overlay=0:0,format=yuv420p[v]",
+                 "-map", "[v]", "-map", "0:a?", *ENC, "-c:a", "copy", str(jb)])
+            joined = jb
         name = ep.get("output", "episode"); final = ep_dir / (name + ".mp4")
         music = None
         if ep.get("music") == "auto":
