@@ -140,7 +140,7 @@ def circ_fig(fill, lab_r=True, lab_d=False, R=13.0):
 # ---------- אבני בניין של הדף ----------
 def lines(n): return '<div class="wl">' + '<div class="ln"></div>' * n + '</div>'
 def one_table(c3='האחוז', h1='השלם', h2='החלק', note=True):
-    t = (f'<table class="fill"><tr><th>{h1}</th><th>{h2}</th><th>{c3}</th></tr><tr><td></td><td></td><td></td></tr></table>')
+    t = (f'<table class="fill"><tr><th>{h1}</th><th>{h2}</th><th>חלק מכמות (שבר)</th><th>{c3}</th></tr><tr><td></td><td></td><td></td><td></td></tr></table>')
     return t + ('<div class="miss">מה חסר בטבלה? ____________</div>' if note else '')
 def claim_table(rows):
     tr = ''.join(f'<tr><td>{m(r)}</td><td></td></tr>' for r in rows)
@@ -179,9 +179,9 @@ cover = (
  '<div>3. כותבים את כל הדרך. רק אחרי שפתרתם, בודקים בדף התשובות.</div></div>'
  '<div class="box big"><h3>שימו לב: חלק, אחוז, שבר ושכיחות יחסית הם אותו דבר!</h3>'
  '<div class="lead">לכל השאלות על <b>חלק</b> יש <b>טבלה אחת</b>. מילת המפתח <b>"מ־"</b> או <b>"מתוך"</b>: מה שבא אחריה הוא <b>השלם</b>.</div>'
- '<table class="key"><tr><th>השלם (100%)</th><th>החלק</th><th>האחוז / השבר / השכיחות היחסית</th></tr>'
- f'<tr><td>הכול: מה שבא אחרי "מ־" או "מתוך"</td><td>כמה מתוך השלם</td><td>איזה חלק מהשלם</td></tr>'
- f'<tr class="ex"><td>{m("$50$")} ילדים</td><td>{m("$10$")} ילדים אוהבים שחמט</td><td>{m("$" + fr("10", "50") + "=" + fr("20", "100") + "=20%$")}</td></tr></table>'
+ '<table class="key"><tr><th>השלם (100%)</th><th>החלק</th><th>חלק מכמות (שבר)</th><th>האחוז / השכיחות היחסית</th></tr>'
+ f'<tr><td>הכול: מה שבא אחרי "מ־" או "מתוך"</td><td>כמה מתוך השלם</td><td>החלק חלקי השלם</td><td>אותו שבר, עם מכנה 100</td></tr>'
+ f'<tr class="ex"><td>{m("$50$")} ילדים</td><td>{m("$10$")} ילדים אוהבים שחמט</td><td>{m("$" + fr("10", "50") + "=" + fr("1", "5") + "$")}</td><td>{m("$" + fr("20", "100") + "=20%$")}</td></tr></table>'
  '<table class="key rec"><tr><th style="width:30%">מה חסר בטבלה?</th><th>איך מוצאים</th></tr>'
  f'<tr><td>חסר <b>החלק</b></td><td>{m("השלם $:100$ (אחוז אחד), ואז $·$ האחוז")}</td></tr>'
  f'<tr><td>חסר <b>השלם</b></td><td>{m("החלק $:$ האחוז (אחוז אחד), ואז $·100$")}</td></tr>'
@@ -242,7 +242,7 @@ PAGES.append(('נושא 3', topic(3, TOPICS[2], pair_rule) +
 def parts_table(cols, extra=None):
     hd = ''.join(f'<th>{c}</th>' for c in cols)
     n = len(cols)
-    return (f'<table class="fill pt4"><tr><th></th>{hd}</tr><tr><th>חלקים</th>{"<td></td>" * n}</tr><tr><th>כמות</th>{"<td></td>" * n}</tr></table>'
+    return (f'<table class="fill pt4"><tr><th></th>{hd}</tr><tr><th>חלקים</th>{"<td></td>" * n}</tr><tr><th>כמות</th>{"<td></td>" * n}</tr><tr><th>חלק מכמות (שבר)</th>{"<td></td>" * n}</tr></table>'
             '<div class="miss">כמה שווה חלק אחד? ____________</div>')
 PAGES.append(('נושא 4', topic(4, TOPICS[3], 'יחס $4:3$ ← $4$ חלקים ועוד $3$ חלקים, ביחד $7$ חלקים. מוצאים כמה שווה <b>חלק אחד</b>, ואז כופלים.') +
  Q(2, 'בגינה יש ורדים וחמניות, ובסך הכול $35$ פרחים. היחס בין מספר הוורדים למספר החמניות הוא $4:3$.',
