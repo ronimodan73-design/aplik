@@ -10,14 +10,18 @@ function LINE(t,t0,x,y,s,o){ o=o||{}; if(t<t0) return null; if(!HEB(s)) return M
 function BOX(t,t0,txt){ if(t<t0) return; el("rect",{x:40,y:46,width:600,height:46,rx:12,fill:"#F4F6F9",stroke:"rgba(31,42,68,.12)","stroke-width":1.5,opacity:pop(t,t0)});
   wline(t,t0,HC(340,77,txt,{"font-size":26,"font-weight":700}),true); }
 /* מה עשינו? / למה? – שורה בלי עברית נכתבת כמתמטיקה, משמאל לימין */
-function card(t,cards){ let c=null; cards.forEach(k=>{ if(t>=k[0]) c=k; });
+/* הערות "מה עשינו / למה" נכתבות לאט יותר מהלוח (CSTEP לשורה), וכרטיס מחכה שהקודם יסתיים */
+var CSTEP=.85, CFADE=.6;
+function cardSched(cards){ let pe=-9; return cards.map(c=>{ const s=Math.max(c[0],pe+.5); pe=s+.3+(c[1].length+c[2].length-1)*CSTEP+CFADE; return [s,c[1],c[2],pe]; }); }
+function cardEnd(cards){ const s=cardSched(cards||[]); return s.length?s[s.length-1][3]:0; }
+function card(t,cards){ cards=cardSched(cards); let c=null; cards.forEach(k=>{ if(t>=k[0]) c=k; });
   if(typeof NO_CARD!=="undefined"&&NO_CARD){ if(c) (window.__say=window.__say||[]).push(typeof SHORT_SAY!=="undefined"&&SHORT_SAY ? [c[1][0],c[2][0]].filter(x=>x&&HEB(x)).join(". ") : c[1].concat(c[2]).join(". ")); return; }
   el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
   HC(800,88,"מה עשינו?",{"font-size":29,"font-weight":700,fill:XC});
   el("line",{x1:690,y1:258,x2:910,y2:258,stroke:"var(--grid)","stroke-width":2});
   HC(800,296,"למה?",{"font-size":29,"font-weight":700,fill:OK});
   if(!c) return; (window.__say=window.__say||[]).push(typeof SHORT_SAY!=="undefined"&&SHORT_SAY ? [c[1][0],c[2][0]].filter(x=>x&&HEB(x)).join(". ") : c[1].concat(c[2]).join(". "));
-  let tt=c[0]+.3; [...c[1].map((l,k)=>[l,134+k*40,26,k===0?700:400]),...c[2].map((l,k)=>[l,342+k*40,25,400])].forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+.4); tt+=.45; if(u<=0) return;
+  let tt=c[0]+.3; [...c[1].map((l,k)=>[l,134+k*40,26,k===0?700:400]),...c[2].map((l,k)=>[l,342+k*40,25,400])].forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+CFADE); tt+=CSTEP; if(u<=0) return;
     const rtl=HEB(l), e=rtl?HC(800,y,l,{"font-size":fs,"font-weight":fw}):M(800,y,[[l,INK]],fs,{"font-weight":fw}); wr(e,u,rtl); chalk(e,u,rtl); }); }
 function seq(t,cx,yc,items,fs){ fs=fs||34; const W=items.map(it=>{ const a=M(-3000,0,_p(it.s,it.c),fs), w=a.getBBox().width; a.remove(); return w; });
   const gap=fs*0.32, tot=W.reduce((a,b)=>a+b,0)+gap*(W.length-1); let x=cx-tot/2;
@@ -29,7 +33,7 @@ function ruleB(t,t0,txt,bad){ if(t<t0) return; const o=pop(t,t0), C=bad?OPC:XC; 
 /* צעד פתרון: השאלה למעלה, שורות חישוב, מוקש וכרטיס */
 function TS(o){ const last=Math.max(0,...(o.calc||[]).map(r=>r.t+r.p.length*.45),o.rule?o.rule[0]:0,o.end||0);
   const cap=[[0,o.q[0]]].concat((o.card||[]).map(c=>[c[0],c[1].join(o.capSep||" ")+(o.capSep?". ":" · ")+c[2].join(" ")]));
-  return {g:o.g,nm:o.nm,title:o.title,key:o.key,dur:o.dur||Math.ceil(last+3.5),cap,note:"",
+  return {g:o.g,nm:o.nm,title:o.title,key:o.key,dur:o.dur||Math.ceil(Math.max(last,cardEnd(o.card))+3.5),cap,note:"",
   draw(t){ HR(615,72,o.q[0],{"font-size":23,"font-weight":700,opacity:pop(t,0)});
     if(o.qm) M(o.qx||340,120,[[o.qm,XC]],30,{opacity:pop(t,.4)});
     if(o.ex) o.ex(t); rows(t,o.calc,o.y0,o.dy,o.cx);
@@ -44,6 +48,7 @@ function SUM(o){ return {g:"📋 סיכום",nm:"📋 סיכום",title:o.title,
 /* לוח השאלה: שורה בלי עברית נכתבת כמתמטיקה, משמאל לימין (מחליף את qPanel של common.js בדפים האלה בלבד) */
 function qPanel(t,Q){ const T=qTimes(Q);
   { const stars=(Q.st.match(/★+/)||[""])[0], rest=Q.st.replace(/★+/,"").trim(); HR(615,76,"שאלה "+Q.n+(rest?": "+rest:""),{"font-size":27,"font-weight":700,fill:XC}); if(stars) tx(70,78,stars,{"font-size":30,fill:"var(--det)","text-anchor":"start",direction:"ltr"}); }
+  if(t>=T.tq[0]) el("rect",{x:48,y:94,width:580,height:Q.q.length*38+12,rx:14,fill:"rgba(242,169,0,.12)",stroke:"var(--det)","stroke-width":2.5,opacity:pop(t,T.tq[0])});
   Q.q.forEach((l,k)=>{ if(t<T.tq[k]) return; const y=122+k*38;
     if(HEB(l)) wline(t,T.tq[k],HC(340,y,l,{"font-size":26,"font-weight":700}),true);
     else { const e=M(340,y+2,[[l,XC]],30), u=seg(t,T.tq[k],T.tq[k]+_wdur(l)); wr(e,u); chalk(e,u); } });
@@ -81,3 +86,9 @@ function ARC(t,t0,cx,cy,d0,d1,r,col){ if(t<t0) return; const u=E(t,t0,t0+.8), e=
 function ALAB(t,t0,cx,cy,deg,r,txt,col,fs){ if(t<t0) return; const a=deg*Math.PI/180; M(cx+r*Math.cos(a),cy-r*Math.sin(a)+9,[[txt,col||INK]],fs||26,{opacity:pop(t,t0)}); }
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−|∢]?[0-9a-zA-Z²³√□(|∢][0-9a-zA-Z²³√□?\s+\-−·:=(),✓%/.|°<>↔∢]*[0-9a-zA-Z²³□?)✓%|°]/g,m=>/[+\-−·:=|<>↔°]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 function G7FIN(){ STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); }); }
+
+/* פיצוח שאלה בדפי ז׳: זמן לכרטיסים האיטיים לפני הפתרון */
+function withQ(st,Q){ const T=qTimes(Q), QC=[[0,["קראנו את השאלה","לאט, עד הסוף"],["קודם מבינים,","אחר כך פותרים"]],[T.ta,["כתבנו:","מה שואלים?"],["כך יודעים","מה מחפשים"]],[T.tk,["סימנו את","מילת המפתח"],["היא אומרת לנו","מה לעשות"]]], R=Math.max(T.end,cardEnd(QC))+1.2, W=typeof wrapMath==="function"?wrapMath:(x=>x);
+  return Object.assign({},st,{dur:st.dur+R,
+    cap:[[0,"קוראים את השאלה לאט."],[T.ta,"מה שואלים?"],[T.tk,W("מילת המפתח: "+Q.kw)]].concat(st.cap.map(([a,b])=>[a+R,b])),
+    draw(t){ if(t<R){ qPanel(t,Q); card(t,QC); } else st.draw(t-R); }}); }

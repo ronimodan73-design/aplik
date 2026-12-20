@@ -321,7 +321,7 @@ function xLeft(lines){ const k=lines.findIndex(l=>!l.div && l.R && _hasV(l.R) &&
 function side(x,y,parts,anchor,op){ const t=el("text",{x,y,"font-size":FS,"font-weight":700,direction:"ltr","text-anchor":anchor,opacity:op});
   for(const [s,c] of parts){ const sp=el("tspan",{fill:c||INK},t); fillT(sp,s); } return t; }
 function wr(e,u,rtl){ if(u<1) e.setAttribute("style",`clip-path:inset(-40% ${rtl?0:(1-u)*100}% -40% ${rtl?(1-u)*100:0}%)`); return e; }
-function chalk(e,u,rtl){ if(u<=0||u>=1) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
+function chalk(e,u,rtl){ if(u<=0||u>=1) return; if(typeof NO_PEN!=="undefined"&&NO_PEN) return; const b=e.getBBox(), x=rtl?b.x+b.width*(1-u):b.x+b.width*u, y=b.y+b.height*.62;
   const g=el("g",{transform:`translate(${x} ${y}) rotate(32)`}); el("path",{d:"M-3,-7 L3,-7 L1.5,0 L-1.5,0 Z",fill:"#1F2A44"},g);
   el("rect",{x:-7,y:-50,width:14,height:44,rx:4,fill:"#2F6FD6"},g); el("rect",{x:-7,y:-60,width:14,height:12,rx:4,fill:"#1F2A44"},g); el("rect",{x:-7,y:-30,width:14,height:4,fill:"#fff",opacity:.6},g); }
 function solve(t,lines,o){ XSH=0; if(X_LEFT) lines=xLeft(lines); if(XL_PROBE) return; const _sv=[FS,DY,Y1]; if(o){ FS=o.fs||FS; DY=o.dy||DY; Y1=o.y0||Y1; } if(XSH) DY=Math.round(DY*0.86); try{ solve0(t,lines); } finally { FS=_sv[0]; DY=_sv[1]; Y1=_sv[2]; } }
@@ -419,25 +419,30 @@ function LINE(t,t0,x,y,s,o){ o=o||{}; if(t<t0) return null; if(!HEB(s)) return M
 function BOX(t,t0,txt){ if(t<t0) return; el("rect",{x:40,y:46,width:600,height:46,rx:12,fill:"#F4F6F9",stroke:"rgba(31,42,68,.12)","stroke-width":1.5,opacity:pop(t,t0)});
   wline(t,t0,HC(340,77,txt,{"font-size":26,"font-weight":700}),true); }
 /* מה עשינו? / למה? – שורה בלי עברית נכתבת כמתמטיקה, משמאל לימין */
-function card(t,cards){ let c=null; cards.forEach(k=>{ if(t>=k[0]) c=k; });
+/* הערות "מה עשינו / למה" נכתבות לאט יותר מהלוח (CSTEP לשורה), וכרטיס מחכה שהקודם יסתיים */
+var CSTEP=.85, CFADE=.6;
+function cardSched(cards){ let pe=-9; return cards.map(c=>{ const s=Math.max(c[0],pe+.5); pe=s+.3+(c[1].length+c[2].length-1)*CSTEP+CFADE; return [s,c[1],c[2],pe]; }); }
+function cardEnd(cards){ const s=cardSched(cards||[]); return s.length?s[s.length-1][3]:0; }
+function card(t,cards){ cards=cardSched(cards); let c=null; cards.forEach(k=>{ if(t>=k[0]) c=k; });
+  if(typeof NO_CARD!=="undefined"&&NO_CARD){ if(c) (window.__say=window.__say||[]).push(typeof SHORT_SAY!=="undefined"&&SHORT_SAY ? [c[1][0],c[2][0]].filter(x=>x&&HEB(x)).join(". ") : c[1].concat(c[2]).join(". ")); return; }
   el("rect",{x:660,y:50,width:280,height:400,rx:18,fill:"var(--soft)"});
   HC(800,88,"מה עשינו?",{"font-size":29,"font-weight":700,fill:XC});
   el("line",{x1:690,y1:258,x2:910,y2:258,stroke:"var(--grid)","stroke-width":2});
   HC(800,296,"למה?",{"font-size":29,"font-weight":700,fill:OK});
-  if(!c) return; (window.__say=window.__say||[]).push(c[1].concat(c[2]).join(". "));
-  let tt=c[0]+.3; [...c[1].map((l,k)=>[l,134+k*40,26,k===0?700:400]),...c[2].map((l,k)=>[l,342+k*40,25,400])].forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+.4); tt+=.45; if(u<=0) return;
+  if(!c) return; (window.__say=window.__say||[]).push(typeof SHORT_SAY!=="undefined"&&SHORT_SAY ? [c[1][0],c[2][0]].filter(x=>x&&HEB(x)).join(". ") : c[1].concat(c[2]).join(". "));
+  let tt=c[0]+.3; [...c[1].map((l,k)=>[l,134+k*40,26,k===0?700:400]),...c[2].map((l,k)=>[l,342+k*40,25,400])].forEach(([l,y,fs,fw])=>{ const u=seg(t,tt,tt+CFADE); tt+=CSTEP; if(u<=0) return;
     const rtl=HEB(l), e=rtl?HC(800,y,l,{"font-size":fs,"font-weight":fw}):M(800,y,[[l,INK]],fs,{"font-weight":fw}); wr(e,u,rtl); chalk(e,u,rtl); }); }
 function seq(t,cx,yc,items,fs){ fs=fs||34; const W=items.map(it=>{ const a=M(-3000,0,_p(it.s,it.c),fs), w=a.getBBox().width; a.remove(); return w; });
   const gap=fs*0.32, tot=W.reduce((a,b)=>a+b,0)+gap*(W.length-1); let x=cx-tot/2;
   items.forEach((it,i)=>{ const xc=x+W[i]/2; x+=W[i]+gap; if(t<it.at) return; const e=M(xc,yc+fs*0.32,_p(it.s,it.c),fs), u=seg(t,it.at,it.at+.5); wr(e,u); chalk(e,u); }); }
 function rows(t,R,y0,dy,cx){ y0=y0||200; dy=dy||56; (R||[]).forEach((r,i)=>{ if(t<r.t) return; const it=r.p.map((x,k)=>Object.assign({at:r.t+k*.45},x)); seq(t,r.x||cx||340,r.y||(y0+i*dy),it,r.fs||30); }); }
 function ruleB(t,t0,txt,bad){ if(t<t0) return; const o=pop(t,t0), C=bad?OPC:XC; (window.__say=window.__say||[]).push(txt);
-  el("rect",{x:40,y:388,width:600,height:60,rx:16,fill:bad?"rgba(217,59,48,.06)":"#EAF4FF",stroke:C,"stroke-width":3,opacity:o});
-  HC(340,428,txt,{"font-size":txt.length>40?22:25,"font-weight":700,fill:bad?OPC:INK,opacity:o}); }
+  el("rect",{x:40,y:(typeof RULE_Y!=="undefined"?RULE_Y:388),width:600,height:60,rx:16,fill:bad?"rgba(217,59,48,.06)":"#EAF4FF",stroke:C,"stroke-width":3,opacity:o});
+  HC(340,(typeof RULE_Y!=="undefined"?RULE_Y:388)+40,txt,{"font-size":txt.length>40?22:25,"font-weight":700,fill:bad?OPC:INK,opacity:o}); }
 /* צעד פתרון: השאלה למעלה, שורות חישוב, מוקש וכרטיס */
 function TS(o){ const last=Math.max(0,...(o.calc||[]).map(r=>r.t+r.p.length*.45),o.rule?o.rule[0]:0,o.end||0);
-  const cap=[[0,o.q[0]]].concat((o.card||[]).map(c=>[c[0],c[1].join(" ")+" · "+c[2].join(" ")]));
-  return {g:o.g,nm:o.nm,title:o.title,key:o.key,dur:o.dur||Math.ceil(last+3.5),cap,note:"",
+  const cap=[[0,o.q[0]]].concat((o.card||[]).map(c=>[c[0],c[1].join(o.capSep||" ")+(o.capSep?". ":" · ")+c[2].join(" ")]));
+  return {g:o.g,nm:o.nm,title:o.title,key:o.key,dur:o.dur||Math.ceil(Math.max(last,cardEnd(o.card))+3.5),cap,note:"",
   draw(t){ HR(615,72,o.q[0],{"font-size":23,"font-weight":700,opacity:pop(t,0)});
     if(o.qm) M(o.qx||340,120,[[o.qm,XC]],30,{opacity:pop(t,.4)});
     if(o.ex) o.ex(t); rows(t,o.calc,o.y0,o.dy,o.cx);
@@ -452,6 +457,7 @@ function SUM(o){ return {g:"📋 סיכום",nm:"📋 סיכום",title:o.title,
 /* לוח השאלה: שורה בלי עברית נכתבת כמתמטיקה, משמאל לימין (מחליף את qPanel של common.js בדפים האלה בלבד) */
 function qPanel(t,Q){ const T=qTimes(Q);
   { const stars=(Q.st.match(/★+/)||[""])[0], rest=Q.st.replace(/★+/,"").trim(); HR(615,76,"שאלה "+Q.n+(rest?": "+rest:""),{"font-size":27,"font-weight":700,fill:XC}); if(stars) tx(70,78,stars,{"font-size":30,fill:"var(--det)","text-anchor":"start",direction:"ltr"}); }
+  if(t>=T.tq[0]) el("rect",{x:48,y:94,width:580,height:Q.q.length*38+12,rx:14,fill:"rgba(242,169,0,.12)",stroke:"var(--det)","stroke-width":2.5,opacity:pop(t,T.tq[0])});
   Q.q.forEach((l,k)=>{ if(t<T.tq[k]) return; const y=122+k*38;
     if(HEB(l)) wline(t,T.tq[k],HC(340,y,l,{"font-size":26,"font-weight":700}),true);
     else { const e=M(340,y+2,[[l,XC]],30), u=seg(t,T.tq[k],T.tq[k]+_wdur(l)); wr(e,u); chalk(e,u); } });
@@ -489,6 +495,12 @@ function ARC(t,t0,cx,cy,d0,d1,r,col){ if(t<t0) return; const u=E(t,t0,t0+.8), e=
 function ALAB(t,t0,cx,cy,deg,r,txt,col,fs){ if(t<t0) return; const a=deg*Math.PI/180; M(cx+r*Math.cos(a),cy-r*Math.sin(a)+9,[[txt,col||INK]],fs||26,{opacity:pop(t,t0)}); }
 function wrapMath(h){ return String(h).split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(/[+\-−|∢]?[0-9a-zA-Z²³√□(|∢][0-9a-zA-Z²³√□?\s+\-−·:=(),✓%/.|°<>↔∢]*[0-9a-zA-Z²³□?)✓%|°]/g,m=>/[+\-−·:=|<>↔°]|\(.*,/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m)).join(""); }
 function G7FIN(){ STEPS.forEach(s=>{ s.cap=s.cap.map(([a,b])=>[a,wrapMath(b)]); s.keyH=wrapMath(s.key); }); }
+
+/* פיצוח שאלה בדפי ז׳: זמן לכרטיסים האיטיים לפני הפתרון */
+function withQ(st,Q){ const T=qTimes(Q), QC=[[0,["קראנו את השאלה","לאט, עד הסוף"],["קודם מבינים,","אחר כך פותרים"]],[T.ta,["כתבנו:","מה שואלים?"],["כך יודעים","מה מחפשים"]],[T.tk,["סימנו את","מילת המפתח"],["היא אומרת לנו","מה לעשות"]]], R=Math.max(T.end,cardEnd(QC))+1.2, W=typeof wrapMath==="function"?wrapMath:(x=>x);
+  return Object.assign({},st,{dur:st.dur+R,
+    cap:[[0,"קוראים את השאלה לאט."],[T.ta,"מה שואלים?"],[T.tk,W("מילת המפתח: "+Q.kw)]].concat(st.cap.map(([a,b])=>[a+R,b])),
+    draw(t){ if(t<R){ qPanel(t,Q); card(t,QC); } else st.draw(t-R); }}); }
 var KEY=["ימינה","גדול יותר","המרחק","רחוק יותר","חיובי או שלילי"];
 /* ---- כיתה ז׳ · ציר המספרים: השוואה ומרחק · מתנגן לבד · שאלות מהבוחן 17.1 ומהסולם · ערכה: רוני מודן (15.12.2026) ---- */
 const HOW={g:"★ איך עושים",nm:"★ איך משווים על הציר? לאט",title:"★ איך משווים מספרים על ציר המספרים?",key:"ימינה = גדול יותר · מרחק = הגדול פחות הקטן",dur:23,
@@ -512,14 +524,14 @@ const S2=TS({g:"★★ מרחק",nm:"★★ שאלה 2: המרחק בין שני
  ex(t){ const X=NL(t,.8,320,-6,6); DOT(t,1.2,X,320,-4,OPC); DOT(t,1.2,X,320,5,OK); SPAN(t,1.8,X,292,-4,0,XC,"4"); SPAN(t,3.2,X,292,0,5,XC,"5"); },
  calc:[{t:4.8,p:[{s:"= 5 + 4"}]},{t:7,p:[{s:"="},{s:"9",c:OK}]}],y0:178,dy:52,
  rule:[9.6,"מוקש: לכתוב 1. מחסרים מינוס 4, כלומר מוסיפים 4",1],
- card:[[1.8,["ספרנו ממינוס 4","עד אפס: 4"],["חלק ראשון","של הדרך"]],[3.2,["ומאפס עד 5","עוד 5"],["חלק שני","של הדרך"]],[4.8,["חיסור של שלילי","הפך לחיבור"],["4 ועוד 5"]],[7,["המרחק 9"],["מרחק תמיד","חיובי"]]]});
+ card:[[1.8,["ספרנו ממינוס 4","עד אפס: 4"],["חלק ראשון","של הדרך"]],[3.2,["ומאפס עד 5","עוד 5"],["חלק שני","של הדרך"]],[4.8,["חיסור של שלילי","הפך לחיבור"],["מחסרים שלילי?","מוסיפים את הנגדי"]],[7,["המרחק 9"],["מרחק תמיד","חיובי"]]]});
 const S3=TS({g:"★★★★ אתגר",nm:"★★★★ שאלה 3: אתגר, בלי מספרים",title:"שאלה 3 ★★★★: אתגר, הסכום חיובי או שלילי?",key:"המספר a רחוק יותר מאפס, לכן הסכום שלילי · למשל: (−6) + 2 = −4",
  q:["בוחרים מספרים שמתאימים לציור, ובודקים:"],qm:"a + b",
  ex(t){ const X=NL(t,.8,250,-8,8,{lab:100}); DOT(t,1.2,X,250,0,INK); DOT(t,1.8,X,250,-6,OPC,"a"); DOT(t,2.4,X,250,2,OK,"b");
    LINE(t,3.4,615,170,"המספר a רחוק יותר מאפס",{r:1,c:XC,fs:24}); LINE(t,5,615,330,"למשל:",{r:1,c:MU,fs:24}); },
  calc:[{t:5.6,p:[{s:"(−6) + 2 ="},{s:"−4",c:OK}],fs:30}],y0:330,dy:52,cx:300,
  rule:[8.4,"השלילי רחוק יותר, לכן הסכום שלילי"],
- card:[[1.8,["סימנו את a","שמאלה מאפס"],["a שלילי"]],[2.4,["סימנו את b","ימינה מאפס"],["b חיובי"]],[3.4,["השווינו","מרחקים מאפס"],["מי שרחוק יותר","קובע את הסימן"]],[5.4,["בדקנו","עם מספרים"],["יצא שלילי"]]]});
+ card:[[1.8,["סימנו את a","שמאלה מאפס"],["שמאלה מאפס:","שלילי"]],[2.4,["סימנו את b","ימינה מאפס"],["ימינה מאפס:","חיובי"]],[3.4,["השווינו","מרחקים מאפס"],["מי שרחוק יותר","קובע את הסימן"]],[5.4,["בדקנו","עם מספרים"],["המספרים מאשרים","את הכלל"]]]});
 const END=SUM({title:"ציר המספרים: מה זוכרים?",key:"ימינה גדול יותר",check:"ימינה גדול יותר, גם במספרים שליליים",
  rows:[["השוואה","ימינה גדול יותר",[{s:"−2 > −5"}]],["מרחק","הגדול פחות הקטן",[{s:"5 − (−4) = 9"}]],["סכום","שלילי ועוד חיובי: הרחוק קובע",[{s:"(−6) + 2 = −4"}]]],
  card:[[1,["סיכמנו","3 כללים"],["תמיד אפשר","לצייר ציר"]]]});
@@ -984,7 +996,7 @@ function stack(){ window.__P=mq.matches;
   if(ct) ct.textContent=(cur+1)+"/"+STEPS.length; const pv=document.getElementById("pPrev"); if(pv) pv.style.display=cur>0?"":"none";
   if(nb){ nb.textContent=cur<STEPS.length-1?"הבא ⬅":"סיום ✓"; nb.classList.toggle("pulse",t>=STEPS[cur].dur-0.05&&cur<STEPS.length-1); }
   if(!mq.matches){ svg.setAttribute("viewBox","0 0 960 500"); return; }
-  svg.setAttribute("viewBox","40 44 616 942");
+  svg.setAttribute("viewBox",(typeof PVB!=="undefined"&&PVB)||"40 44 616 942");
   [...fg.children].forEach(k=>{ try{ const b=k.getBBox(); if(b.x>=650&&b.width>0) k.setAttribute("transform","translate(-660,408) scale(1.25)"); }catch(e){} }); }
 const R0=render; render=function(){ window.__P=mq.matches; R0.apply(this,arguments); stack(); }; window.render=render;
 document.getElementById("pNext").onclick=()=>{ if(cur<STEPS.length-1) go(cur+1); else if(/go\.html/.test(document.referrer)) history.back(); else location.href="../hub.html"; };
