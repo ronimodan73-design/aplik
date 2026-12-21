@@ -1,0 +1,438 @@
+/* RONI AI STUDIO · מנוע הלוח — ערכה: רוני מודן · שחקים
+   מנוע אחד לשני תוצרים: "מורה על הלוח" (מתנגן לבד בדף) וסרטון לוח גיר שקט (אותו ציור, מוקלט ל־MP4).
+   כל פריים הוא פונקציה טהורה של הזמן t: אותו זמן = אותה תמונה. בלי AI ובלי רשת. */
+(function (root) {
+  'use strict';
+  const S = root.STUDIO;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const ease = k => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+
+  // ---------- טקסט מסומן: ⟦role|value⟧ → חלקים צבעוניים ----------
+  function parse(text) {
+    const words = [];
+    text.split(/\s+/).filter(Boolean).forEach(w => {
+      const parts = []; let rest = w; const re = /⟦(\w+)\|([^⟧]*)⟧(%?)/;
+      while (rest.length) {
+        const m = rest.match(re);
+        if (!m) { parts.push({ s: rest }); break; }
+        if (m.index > 0) parts.push({ s: rest.slice(0, m.index) });
+        parts.push({ s: m[2] + m[3], role: m[1], ltr: true });
+        rest = rest.slice(m.index + m[0].length);
+      }
+      words.push(parts);
+    });
+    return words;
+  }
+
+  function Board(canvas, opt) {
+    const th = S.theme(opt.theme || 'white');
+    const ctx = canvas.getContext('2d');
+    const portrait = opt.orient !== 'landscape';
+    const W = portrait ? 1080 : 1920, H = portrait ? 1920 : 1080;
+    canvas.width = W; canvas.height = H;
+    const C = th.c;
+    const pace = (opt.speed || 1) * th.pace;
+    const FH = (px, w) => `${w || (th.hand ? 400 : 800)} ${px}px ${th.fontHe}`;
+    const FM = px => `${th.hand ? 700 : 800} ${px}px ${th.fontMath}`;
+    const roleColor = r => ({ whole: C.whole, part: C.part, pct: C.pct, x: C.key, trap: C.trap, op: C.ink }[r] || C.ink);
+    const topic = opt.topic, probs = opt.problems;
+    const logo = opt.logo || null;
+
+    // ---------- פריסה ----------
+    const L = portrait ? {
+      pad: 60, qy: 180, qh: 272, bx: 60, bw: 960, tx: 90, tw: 900, ty: 410, chipCx: 540, chipW: 960, chipY: 664,
+      remCx: 540, remY: 748, eqCx: 520, eqY0: 840, cx: 60, cy: 1400, cw: 960, ch: 400, foot: 1880
+    } : {
+      pad: 50, qy: 196, qh: 212, bx: 50, bw: 1180, tx: 1290, tw: 580, ty: 140, chipCx: 1580, chipW: 580, chipY: 384,
+      remCx: 1580, remY: 466, eqCx: 640, eqY0: 470, cx: 1290, cy: 520, cw: 580, ch: 470, foot: 1056
+    };
+
+    // ---------- רקע (מרקם מצויר פעם אחת, עם זרע) ----------
+    const bgCanvas = document.createElement('canvas'); bgCanvas.width = W; bgCanvas.height = H;
+    (function paintBg() {
+      const g = bgCanvas.getContext('2d'); const r = S.rng(7 + W);
+      g.fillStyle = th.bg; g.fillRect(0, 0, W, H);
+      if (th.texture === 'chalk') {
+        const grd = g.createRadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+        grd.addColorStop(0, 'rgba(255,255,255,0.05)'); grd.addColorStop(1, 'rgba(0,0,0,0.25)');
+        g.fillStyle = grd; g.fillRect(0, 0, W, H);
+        for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(255,255,255,${0.015 + r() * 0.035})`; g.fillRect(r() * W, r() * H, 1 + r() * 2.2, 1 + r() * 2.2); }
+        for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(255,255,255,0.018)'; g.beginPath(); g.ellipse(r() * W, r() * H, 120 + r() * 260, 30 + r() * 60, r() * 3, 0, 7); g.fill(); }
+      } else if (th.texture === 'grid') {
+        g.strokeStyle = th.line; g.lineWidth = 1; g.globalAlpha = 0.55;
+        for (let x = 0; x < W; x += 36) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+        for (let y = 0; y < H; y += 36) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+        g.globalAlpha = 1; g.strokeStyle = '#E58C8C'; g.lineWidth = 2; g.beginPath(); g.moveTo(W - 46, 0); g.lineTo(W - 46, H); g.stroke();
+      } else if (th.texture === 'stars') {
+        for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(255,255,255,${0.08 + r() * 0.25})`; g.beginPath(); g.arc(r() * W, r() * H, 0.6 + r() * 1.6, 0, 7); g.fill(); }
+      } else if (th.texture === 'waves') {
+        g.strokeStyle = th.line; g.lineWidth = 2; g.globalAlpha = 0.5;
+        for (let y = 80; y < H; y += 160) { g.beginPath(); for (let x = 0; x <= W; x += 20) g.lineTo(x, y + Math.sin(x / 90 + y) * 10); g.stroke(); }
+        g.globalAlpha = 1;
+      }
+    })();
+
+    // ---------- כלי ציור ----------
+    function rr(x, y, w, h, rad, fill, stroke, lw) {
+      ctx.beginPath(); ctx.roundRect(x, y, w, h, rad);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 3; ctx.stroke(); }
+    }
+    // כתיבה מתגלה (כמו כתב יד): RTL נחשף מימין לשמאל
+    function reveal(x, y, w, h, k, rtl, fn) {
+      if (k <= 0) return; k = ease(clamp(k));
+      ctx.save(); ctx.beginPath();
+      if (rtl) ctx.rect(x + w * (1 - k) - 4, y - 4, w * k + 8, h + 8); else ctx.rect(x - 4, y - 4, w * k + 8, h + 8);
+      ctx.clip(); fn(); ctx.restore();
+    }
+    // פסקה עברית עם מספרים צבעוניים, גלישה לשורות. מחזיר גובה
+    function para(text, x, y, w, size, k, color, opts = {}) {
+      const words = parse(text); const sp = size * 0.32; const lh = size * 1.38;
+      const meas = parts => parts.reduce((a, p) => { ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight); return a + ctx.measureText(p.s).width; }, 0);
+      const lines = []; let cur = [], cw = 0;
+      words.forEach(wd => { const ww = meas(wd); if (cur.length && cw + sp + ww > w) { lines.push({ words: cur, w: cw }); cur = []; cw = 0; } cur.push({ parts: wd, w: ww }); cw += (cur.length > 1 ? sp : 0) + ww; });
+      if (cur.length) lines.push({ words: cur, w: cw });
+      const total = lines.reduce((a, l) => a + l.w, 0) || 1; let done = 0;
+      lines.forEach((ln, i) => {
+        const ly = y + i * lh; const kk = clamp((k * total - done) / ln.w); done += ln.w;
+        const right = opts.center ? x + w / 2 + ln.w / 2 : x + w;
+        reveal(right - ln.w, ly - size, ln.w, lh, kk, true, () => {
+          let xx = right;
+          ln.words.forEach(wd => {
+            wd.parts.forEach(p => {
+              ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight);
+              const pw = ctx.measureText(p.s).width;
+              ctx.fillStyle = p.role ? roleColor(p.role) : (color || C.ink);
+              ctx.direction = p.ltr ? 'ltr' : 'rtl'; ctx.textAlign = p.ltr ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
+              ctx.fillText(p.s, p.ltr ? xx - pw : xx, ly);
+              if (p.role) { ctx.fillRect(xx - pw, ly + size * 0.14, pw, Math.max(3, size * 0.07)); }
+              xx -= pw;
+            });
+            xx -= sp;
+          });
+        });
+      });
+      return lines.length * lh;
+    }
+    // שורת מתמטיקה LTR מאסימונים, כולל שבר עם קו צמצום אדום
+    function measTok(tk, size) {
+      if (tk.fr) {
+        const fs = size * 0.86;
+        const wn = tk.fr[0].reduce((a, t) => a + measTok(t, fs).w, 0) + (tk.fr[0].length - 1) * 10;
+        const wd = tk.fr[1].reduce((a, t) => a + measTok(t, fs).w, 0) + (tk.fr[1].length - 1) * 10;
+        return { w: Math.max(wn, wd) + 30, fr: true };
+      }
+      ctx.font = FM(size); return { w: ctx.measureText(tk.t).width };
+    }
+    function drawTok(tk, x, y, size, cutK) {
+      if (tk.fr) {
+        const fs = size * 0.86, w = measTok(tk, size).w, bar = y - size * 0.32;
+        const row = (list, yy) => {
+          const tw = list.reduce((a, t) => a + measTok(t, fs).w, 0) + (list.length - 1) * 10; let xx = x + (w - tw) / 2;
+          list.forEach(t => { drawTok(t, xx, yy, fs, cutK); const tw2 = measTok(t, fs).w; if (t.cut && cutK > 0) strike(xx, yy, tw2, fs, cutK); xx += tw2 + 10; });
+        };
+        row(tk.fr[0], bar - 14); row(tk.fr[1], bar + fs * 0.92);
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x + 6, bar); ctx.lineTo(x + w - 6, bar); ctx.stroke();
+        return;
+      }
+      ctx.font = FM(size); ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = roleColor(tk.r); ctx.fillText(tk.t, x, y);
+    }
+    function strike(x, y, w, size, k) {   // קו צמצום אדום באלכסון
+      ctx.save(); ctx.strokeStyle = C.trap; ctx.lineWidth = Math.max(4, size * 0.08); ctx.lineCap = 'round';
+      const x1 = x - 4, y1 = y + size * 0.12, x2 = x + w + 4, y2 = y - size * 0.82;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * clamp(k), y1 + (y2 - y1) * clamp(k)); ctx.stroke(); ctx.restore();
+    }
+    function mathRow(row, cx, y, size, t0, t, per) {
+      const gap = size * 0.28;
+      const ws = row.cells.map(c => measTok(c, size).w);
+      const total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1);
+      let x = cx - total / 2;
+      const hasFr = row.cells.some(c => c.fr);
+      row.cells.forEach((tk, i) => {
+        const ts = t0 + i * per;
+        if (t >= ts) {
+          const k = clamp((t - ts) / (per * 0.85));
+          reveal(x, y - size * (hasFr ? 2.1 : 1.1), ws[i], size * (hasFr ? 3.3 : 1.5), k, false, () => {
+            if (row.res === i) { rr(x - 12, y - size * 0.95, ws[i] + 24, size * 1.25, 14, th.dark ? 'rgba(255,217,90,0.16)' : 'rgba(176,119,0,0.12)', C.key, 3); }
+            drawTok(tk, x, y, size, clamp((t - ts - per * 2) / 0.6));
+          });
+        }
+        x += ws[i] + gap;
+      });
+      // הצהרת כוונות: קו אנכי ואחריו הפעולה באדום, מימין לשורה
+      if (row.intent) {
+        const ti = t0 + row.cells.length * per + 0.2;
+        if (t >= ti) {
+          const k = clamp((t - ti) / 0.7), lx = cx + total / 2 + size * 0.6;
+          ctx.save(); ctx.strokeStyle = C.trap; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(lx, y - size * 1.05); ctx.lineTo(lx, y - size * 1.05 + size * 1.4 * clamp(k * 2)); ctx.stroke(); ctx.restore();
+          ctx.font = FM(size * 0.9); const iw = ctx.measureText(row.intent).width;
+          reveal(lx + 16, y - size, iw, size * 1.3, (k - 0.3) / 0.7, false, () => { ctx.fillStyle = C.trap; ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.fillText(row.intent, lx + 16, y); });
+        }
+      }
+      return total;
+    }
+
+    // ---------- ציר זמן ----------
+    const DUR = { q: 4.2, whole: 3.6, remain: 3.4, table: 4.6, rule: 3.2, conv: 3.2, ans: 2.8, check: 3.6, trap: 5.5 };
+    const readT = s => clamp(String(s || '').length * 0.055, 1.6, 5);
+    const segs = []; let T0 = 0;
+    const push = (kind, d, data) => { segs.push(Object.assign({ kind, t0: T0, d }, data)); T0 += d; };
+    if (opt.intro !== false) push('intro', opt.short ? 4.5 : 7, {});
+    probs.forEach((q, pi) => {
+      const evs = []; let t = 0;
+      q.steps.forEach((st, si) => {
+        let d = DUR[st.k] || 3;
+        if (st.k === 'eq') { d = st.rows.reduce((a, r) => a + r.cells.length * 0.42 + (r.cells.some(c => c.fr) ? 2.6 : 0.6) + (r.intent ? 1.2 : 0), 0.6); }
+        d = d + readT(st.why) * 0.35;
+        evs.push({ st, si, t0: t, d: d / pace }); t += d / pace;
+      });
+      push('prob', t + 1.2, { q, pi, evs });
+    });
+    if (opt.outro !== false) push('outro', opt.short ? 4 : 7, {});
+    const duration = T0;
+
+    // ---------- ציור פריים ----------
+    function frame(t) {
+      ctx.save(); ctx.drawImage(bgCanvas, 0, 0);
+      const seg = segs.find(s => t >= s.t0 && t < s.t0 + s.d) || segs[segs.length - 1];
+      const lt = t - seg.t0;
+      header(seg);
+      if (seg.kind === 'intro') intro(lt, seg.d);
+      else if (seg.kind === 'outro') outro(lt);
+      else prob(seg, lt);
+      footer();
+      // מעבר רך בין קטעים (לא בתחילת הסרטון ולא בסופו)
+      const i = segs.indexOf(seg);
+      const fIn = i === 0 ? 1 : clamp(lt / 0.45), fOut = i === segs.length - 1 ? 1 : clamp((seg.d - lt) / 0.45);
+      const a = 1 - Math.min(fIn, fOut);
+      if (a > 0.01) { ctx.globalAlpha = a; ctx.drawImage(bgCanvas, 0, 0); ctx.globalAlpha = 1; header(seg); footer(); }
+      ctx.restore();
+    }
+
+    function header(seg) {
+      const y = portrait ? 92 : 78;
+      ctx.font = FH(portrait ? 54 : 46, 800); ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = C.ink; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(`${topic.name} · ${topic.grade}`, W - L.pad, y);
+      if (seg.kind === 'prob') {
+        const lv = topic.levels[String(seg.q.level)]; const tag = lv ? lv.name : '';
+        const hw = ctx.measureText(`${topic.name} · ${topic.grade}`).width;
+        ctx.font = FH(portrait ? 34 : 30, 800); const tw = ctx.measureText(tag).width + 40;
+        const bx = W - L.pad - hw - 30 - tw;
+        rr(bx, y - (portrait ? 46 : 40), tw, portrait ? 58 : 52, 29, th.dark ? 'rgba(255,217,90,0.18)' : 'rgba(176,119,0,0.12)', null);
+        ctx.fillStyle = C.key; ctx.textAlign = 'center'; ctx.fillText(tag, bx + tw / 2, y - 4);
+      }
+      if (logo && logo.complete && logo.naturalWidth) {
+        const lh = portrait ? 86 : 70, lw = lh * logo.naturalWidth / logo.naturalHeight;
+        rr(L.pad - 8, y - lh + 18 - 8, lw + 16, lh + 16, 18, '#FFFFFF', null);
+        ctx.drawImage(logo, L.pad, y - lh + 18, lw, lh);
+      }
+    }
+    function footer() {
+      ctx.font = FH(portrait ? 28 : 24, 400); ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.fillStyle = C.soft; ctx.textBaseline = 'alphabetic';
+      ctx.fillText('ערכה: רוני מודן · שחקים', W / 2, L.foot);
+    }
+
+    function intro(lt, d) {
+      const cx = W / 2; let y = portrait ? 480 : 300;
+      para('הרעיון הגדול', 0, y, W, portrait ? 52 : 44, lt / 0.8, C.soft, { center: true });
+      y += portrait ? 150 : 120;
+      const row = { cells: [{ t: topic.labels.whole, r: 'whole' }, { t: '·' }, { t: topic.labels.pct, r: 'pct' }, { t: '=' }, { t: topic.labels.part, r: 'part' }] };
+      // מילים עבריות בשורת "מתמטיקה": נכתבות RTL ולכן מסדרים ביד
+      ideaRow(cx, y, portrait ? 96 : 88, lt - 0.8);
+      if (!opt.short) {
+        y += portrait ? 200 : 150;
+        topic.method.forEach((m, i) => {
+          const t0 = 2.4 + i * 1.3; if (lt < t0) return;
+          const yy = y + i * (portrait ? 120 : 92);
+          para(`${m.n}. ${m.t}`, L.bx, yy, L.bw, portrait ? 44 : 38, (lt - t0) / 0.9, C.ink, { center: true });
+        });
+      }
+      void row; void d;
+    }
+    function ideaRow(cx, y, size, lt) {
+      if (lt < 0) return;
+      const items = [[topic.labels.whole, 'whole'], ['·', 'op'], [topic.labels.pct, 'pct'], ['=', 'op'], [topic.labels.part, 'part']];
+      ctx.font = FH(size, 800);
+      const ws = items.map(([s]) => ctx.measureText(s).width); const gap = size * 0.35;
+      const total = ws.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
+      let x = cx + total / 2; // RTL: מימין לשמאל
+      items.forEach(([s, r], i) => {
+        const k = clamp((lt - i * 0.35) / 0.5);
+        reveal(x - ws[i], y - size, ws[i], size * 1.4, k, true, () => { ctx.font = FH(size, 800); ctx.fillStyle = roleColor(r); ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText(s, x, y); });
+        x -= ws[i] + gap;
+      });
+    }
+    function outro(lt) {
+      let y = portrait ? 520 : 320;
+      para('מה זוכרים?', 0, y, W, portrait ? 52 : 44, lt / 0.8, C.soft, { center: true });
+      y += portrait ? 160 : 130;
+      ideaRow(W / 2, y, portrait ? 96 : 88, lt - 0.6);
+      y += portrait ? 170 : 130;
+      para(topic.lesson.summary, L.bx + 40, y, L.bw - 80, portrait ? 42 : 36, (lt - 2) / 2.2, C.ink, { center: true });
+    }
+
+    // ---------- שאלה אחת: שאלה, שלם, טבלה, כלל, משוואה, תשובה, מוקש ----------
+    function prob(seg, lt) {
+      const q = seg.q, evs = seg.evs;
+      const cur = evs.filter(e => lt >= e.t0).pop() || evs[0];
+      const ev = k => evs.find(e => e.st.k === k);
+      const since = k => { const e = ev(k); return e ? lt - e.t0 : -1; };
+      // שאלה
+      const qSize = portrait ? 50 : 42;
+      rr(L.bx - 10, L.qy - qSize - 24, L.bw + 20, L.qh, 26, th.panel, th.line, 2);
+      para(q.text, L.bx + 20, L.qy + 6, L.bw - 40, qSize, since('q') / 2.6, C.ink);
+      // השלם = 100%
+      const sw = since('whole');
+      if (sw >= 0) chip(q.type === 'twice' ? 'שני שלמים: לפני ואחרי השינוי הראשון' : `השלם: ${q.labelWhole} = 100%`, sw, C.whole);
+      // כמה אחוז משלמים
+      const er = ev('remain');
+      if (er && lt >= er.t0) mathRow({ cells: er.st.eq }, L.remCx, L.remY, portrait ? 52 : 44, er.t0, lt, 0.32);
+      // טבלה
+      const stb = since('table');
+      if (stb >= 0) drawTable(q, stb);
+      // משוואות: המרה לעשרוני, משפט במילים, מספרים, חילוק כשבר עם קו צמצום
+      const conv = ev('conv');
+      let ey = L.eqY0;
+      if (conv && lt >= conv.t0) { mathRow({ cells: conv.st.eq }, L.eqCx, ey, portrait ? 56 : 48, conv.t0, lt, 0.35); }
+      if (conv) ey += portrait ? 108 : 84;
+      const e = ev('eq');
+      if (e && lt >= e.t0) {
+        let t0 = e.t0;
+        e.st.rows.forEach(row => {
+          const isFr = row.cells.some(c => c.fr);
+          if (isFr) ey += portrait ? 40 : 30;
+          const size = row.words ? (portrait ? 54 : 46) : (portrait ? 62 : 52);
+          if (row.words) wordsRow(row, L.eqCx, ey, size, t0, lt); else mathRow(row, L.eqCx, ey, size, t0, lt, 0.42);
+          t0 += row.cells.length * 0.42 + (isFr ? 2.6 : 0.6) + (row.intent ? 1.2 : 0);
+          ey += isFr ? (portrait ? 150 : 118) : (portrait ? 104 : 82);
+        });
+      }
+      // כרטיס "מה עשינו? / למה?"
+      card(cur, lt - cur.t0, q);
+    }
+    function chip(text, k, color) {
+      let size = portrait ? 44 : 36; ctx.font = FH(size, 800);
+      while (ctx.measureText(text).width + 60 > L.chipW && size > 22) { size -= 2; ctx.font = FH(size, 800); }
+      const w = ctx.measureText(text).width + 60, x = L.chipCx - w / 2, y = L.chipY;
+      ctx.globalAlpha = clamp(k / 0.5);
+      rr(x, y - size - 4, w, size * 1.5, size * 0.75, th.dark ? 'rgba(140,200,255,0.14)' : 'rgba(31,95,209,0.08)', color, 3);
+      ctx.fillStyle = color; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.fillText(text, x + w / 2, y + 6);
+      ctx.globalAlpha = 1;
+    }
+    function wordsRow(row, cx, y, size, t0, t) {
+      // "שלם · אחוז = חלק" במילים: נכתב RTL, צבעי תפקיד
+      const items = row.cells.map(c => [c.t, c.r]);
+      ctx.font = FH(size, 800);
+      const ws = items.map(([s]) => ctx.measureText(s).width); const gap = size * 0.35;
+      const total = ws.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
+      let x = cx + total / 2;
+      items.forEach(([s, r], i) => {
+        const k = clamp((t - t0 - i * 0.3) / 0.45);
+        reveal(x - ws[i], y - size, ws[i], size * 1.4, k, true, () => { ctx.font = FH(size, 800); ctx.fillStyle = roleColor(r); ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText(s, x, y); });
+        x -= ws[i] + gap;
+      });
+    }
+    function drawTable(q, k) {
+      const tb = S.ENGINES.pwp.table(q);
+      const cols = [['whole', topic.labels.whole, tb.whole], ['part', topic.labels.part, tb.part], ['pct', topic.labels.pct, tb.pct]];
+      const tw = L.tw, cw = tw / 3, x0 = L.tx, y0 = L.ty;
+      const rh1 = portrait ? 76 : 64, rh2 = portrait ? 104 : 90;
+      ctx.globalAlpha = clamp(k / 0.5);
+      cols.forEach(([role, lab, val], i) => {
+        const x = x0 + tw - (i + 1) * cw;     // RTL: שלם מימין
+        const col = roleColor(role);
+        rr(x + 6, y0, cw - 12, rh1, 16, col, null);
+        ctx.font = FH(portrait ? 40 : 34, 800); ctx.fillStyle = th.dark ? '#10202A' : '#FFFFFF'; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(lab, x + cw / 2, y0 + rh1 / 2 + 2);
+        const vk = clamp((k - 0.6 - i * 0.45) / 0.5);
+        rr(x + 6, y0 + rh1 + 8, cw - 12, rh2, 16, th.panel, col, 3);
+        if (vk > 0) {
+          ctx.globalAlpha = clamp(k / 0.5) * vk;
+          const missing = val === null;
+          ctx.font = missing ? FM(portrait ? 70 : 60) : FM(portrait ? 62 : 54); ctx.fillStyle = missing ? C.key : col; ctx.direction = 'ltr';
+          ctx.fillText(missing ? '?' : val, x + cw / 2, y0 + rh1 + 8 + rh2 / 2 + 4);
+          ctx.globalAlpha = clamp(k / 0.5);
+        }
+      });
+      ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
+    }
+    function card(ev, lt, q) {
+      const st = ev.st; if (st.k === 'q') { hint(q, lt); return; }
+      const trap = st.k === 'trap', ans = st.k === 'ans', check = st.k === 'check';
+      const x = L.cx, y = L.cy, w = L.cw, h = L.ch;
+      const border = trap ? C.trap : ans ? C.key : check ? C.pct : th.line;
+      ctx.globalAlpha = clamp(lt / 0.4);
+      rr(x, y, w, h, 28, th.dark ? 'rgba(0,0,0,0.22)' : '#FFFFFF', border, trap || ans || check ? 5 : 2);
+      const ds = portrait ? 46 : 40, ws = portrait ? 38 : 33;
+      let yy = y + ds + 30;
+      ctx.font = FH(ws * 0.9, 800); ctx.fillStyle = trap ? C.trap : C.soft; ctx.direction = 'rtl'; ctx.textAlign = 'right';
+      ctx.fillText(trap ? '⚠ המוקש' : ans ? 'התשובה' : check ? '✓ בודקים' : 'מה עשינו?', x + w - 30, yy - ds * 0.2);
+      yy += ds + 6;
+      if (!trap) { const hh = para(st.did, x + 30, yy, w - 60, ds, lt / 1.1, ans ? C.key : C.ink, { weight: 800 }); yy += hh + 10; }
+      if (st.why) {
+        if (!trap && !check) { ctx.font = FH(ws * 0.9, 800); ctx.fillStyle = C.soft; ctx.textAlign = 'right'; ctx.fillText('למה?', x + w - 30, yy); yy += ws * 1.35; }
+        para(st.why, x + 30, yy, w - 60, ws, (lt - (trap ? 0.2 : 1.0)) / 1.8, trap ? C.trap : C.ink);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function hint(q, lt) {
+      const x = L.cx, y = L.cy, w = L.cw;
+      ctx.globalAlpha = clamp((lt - 1.2) / 0.5);
+      para('קוראים. מה השלם? מה חסר?', x, y + 80, w, portrait ? 42 : 36, (lt - 1.2) / 1.2, C.soft, { center: true });
+      ctx.globalAlpha = 1;
+    }
+
+    return { duration, frame, W, H, segs, theme: th };
+  }
+
+  // ---------- נגן לדף: מתנגן לבד, מהירות, עצירה, קפיצה לשאלה ----------
+  function Player(canvas, opt) {
+    let B = Board(canvas, opt), t = 0, playing = true, last = null, speed = opt.rate || 1, raf = 0;
+    const onTick = opt.onTick || (() => {});
+    function loop(ts) {
+      if (last === null) last = ts;
+      const dt = (ts - last) / 1000; last = ts;
+      if (playing) { t = Math.min(B.duration, t + dt * speed); if (t >= B.duration) playing = false; }
+      B.frame(t); onTick(t, B.duration, playing);
+      raf = requestAnimationFrame(loop);
+    }
+    raf = requestAnimationFrame(loop);
+    return {
+      get t() { return t; }, get duration() { return B.duration; }, board: () => B,
+      play() { if (t >= B.duration) t = 0; playing = true; }, pause() { playing = false; },
+      toggle() { if (playing) this.pause(); else this.play(); return playing; },
+      seek(v) { t = clamp(v, 0, B.duration); },
+      setSpeed(v) { speed = v; },
+      jump(i) { const s = B.segs.filter(x => x.kind === 'prob')[i]; if (s) t = s.t0 + 0.01; },
+      stop() { cancelAnimationFrame(raf); }
+    };
+  }
+
+  // ---------- סרטון: אותו ציור, מוקלט מהקנבס (MP4 כשהדפדפן יודע, אחרת WebM) ----------
+  async function record(canvas, opt, onProgress) {
+    const B = Board(canvas, opt);
+    const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    const type = types.find(x => window.MediaRecorder && MediaRecorder.isTypeSupported(x));
+    if (!type) throw new Error('הדפדפן הזה לא יודע להקליט סרטון. נסי בכרום או בספארי מעודכנים.');
+    const stream = canvas.captureStream(30);
+    const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6000000 });
+    const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(res => (rec.onstop = res));
+    B.frame(0); rec.start(500);
+    const start = performance.now();
+    await new Promise(res => {
+      function step() {
+        const t = (performance.now() - start) / 1000;
+        B.frame(Math.min(t, B.duration)); onProgress && onProgress(t / B.duration);
+        if (t < B.duration + 0.6) requestAnimationFrame(step); else res();
+      }
+      requestAnimationFrame(step);
+    });
+    rec.stop(); await done;
+    return { blob: new Blob(chunks, { type: type.split(';')[0] }), ext: type.startsWith('video/mp4') ? 'mp4' : 'webm', duration: B.duration };
+  }
+
+  S.Board = Board; S.Player = Player; S.record = record;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RONI AI STUDIO · ערכה: רוני מודן</title>
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:"StudioHand";src:url(fonts/gveret-levin-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"StudioHandLatin";src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Assistant";src:url(fonts/assistant-hebrew-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(fonts/assistant-hebrew-800-normal.woff2) format("woff2");font-weight:800;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(fonts/assistant-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Assistant";src:url(fonts/assistant-latin-800-normal.woff2) format("woff2");font-weight:800}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0E1318;color:#F4F1E8;font-family:Assistant,Arial,sans-serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:84px}
+canvas{max-width:100vw;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);display:block;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:84px;display:flex;gap:10px;align-items:center;justify-content:center;background:rgba(14,19,24,.92);padding:0 10px env(safe-area-inset-bottom)}
+button{font-family:inherit;font-weight:800;font-size:20px;border:0;border-radius:16px;padding:12px 18px;background:#24303B;color:#F4F1E8;cursor:pointer;min-height:52px}
+button.main{background:#FFD95A;color:#111;min-width:120px;font-size:22px}
+button.on{outline:3px solid #FFD95A}
+#prog{position:fixed;left:0;right:0;bottom:84px;height:5px;background:#24303B}#prog>i{display:block;height:100%;width:0;background:#FFD95A}
+#msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#24303B;padding:10px 18px;border-radius:14px;font-size:18px;display:none;max-width:92vw;text-align:center}
+.doc{background:#fff;color:#16202c}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div id="prog"><i></i></div>
+<div id="bar"></div>
+<div id="msg"></div>
+<script src="core.js"></script>
+<script src="engines/pwp.js"></script>
+<script src="render/board.js"></script>
+<script>
+(async function () {
+  const S = STUDIO, q = new URLSearchParams(location.search);
+  if (!S.checkExpiry(q)) return;
+  const id = q.get('t') || 'h8-percent', prod = q.get('p') || 'board', style = q.get('st') || (prod === 'video' ? 'chalk' : 'white');
+  const seed = +(q.get('s') || S.newSeed());
+  const msg = (t, ms) => { const m = document.getElementById('msg'); m.textContent = t; m.style.display = t ? 'block' : 'none'; if (ms) setTimeout(() => (m.style.display = 'none'), ms); };
+  let topic;
+  try { topic = await (await fetch('topics/' + id + '.json', { cache: 'no-cache' })).json(); } catch (e) { msg('הנושא לא נמצא'); return; }
+  const E = S.ENGINES[topic.kind];
+  await Promise.all(['400 40px StudioHand', '700 40px StudioHandLatin', '800 40px Assistant', '400 40px Assistant'].map(f => document.fonts.load(f, 'אבג 123')));
+  const logo = new Image(); logo.src = 'logo.png'; await new Promise(r => { logo.onload = logo.onerror = r; });
+  const wide = innerWidth > innerHeight * 1.15;
+  const orient = q.get('o') || (prod === 'video' ? 'portrait' : (wide ? 'landscape' : 'portrait'));
+  const bar = document.getElementById('bar'), cv = document.getElementById('cv'), prog = document.querySelector('#prog>i');
+  const btn = (txt, fn, cls) => { const b = document.createElement('button'); b.textContent = txt; if (cls) b.className = cls; b.onclick = fn; bar.appendChild(b); return b; };
+  document.title = `${topic.name} ${topic.grade} · ערכה: רוני מודן`;
+
+  if (prod === 'board') {
+    // "מורה על הלוח": 3 שאלות ★ ★★ ★★★ שמתנגנות לבד, ואז סיכום
+    const probs = E.set(topic, seed, [[1, 'part'], [2, q.get('b') || (seed % 2 ? 'whole' : 'pct')], [3, q.get('c') || ['down', 'before', 'up'][seed % 3]]]);
+    const P = S.Player(cv, { theme: style, orient, topic, problems: probs, logo, onTick: (t, d, pl) => { prog.style.width = (100 * t / d) + '%'; pp.textContent = pl ? '⏸ עצירה' : '▶ המשך'; } });
+    const pp = btn('⏸ עצירה', () => P.toggle(), 'main');
+    let slow = false; const sb = btn('🐢 לאט', () => { slow = !slow; P.setSpeed(slow ? 0.7 : 1); sb.classList.toggle('on', slow); });
+    ['★', '★★', '★★★'].forEach((s, i) => btn(s, () => { P.jump(i); P.play(); }));
+    cv.onclick = () => P.toggle();
+  } else if (prod === 'video') {
+    // סרטון לוח שקט: שאלה אחת, בלי קול ובלי מוזיקה
+    const lv = +(q.get('lv') || 3);
+    const type = q.get('ty') || { 1: 'part', 2: (seed % 2 ? 'whole' : 'pct'), 3: ['down', 'before', 'up'][seed % 3] }[lv];
+    const probs = [E.gen(topic, lv, seed, type)];
+    const opt = { theme: style, orient, topic, problems: probs, logo, short: true };
+    let P = S.Player(cv, Object.assign({}, opt, { onTick: (t, d) => (prog.style.width = (100 * t / d) + '%') }));
+    P.pause(); P.seek(P.duration * 0.42);
+    const go = btn('🎬 הפקת סרטון', async () => {
+      P.stop(); go.disabled = true; msg('מקליטה את הסרטון. השאירי את המסך פתוח עד הסוף…');
+      try {
+        const out = await S.record(cv, opt, k => { prog.style.width = Math.min(100, 100 * k) + '%'; go.textContent = '🎬 ' + Math.min(100, Math.round(100 * k)) + '%'; });
+        const name = S.fileName(topic, 'סרטון-לוח', lv, out.ext);
+        msg(out.ext === 'mp4' ? 'הסרטון מוכן' : 'הסרטון מוכן (WebM). בטלפון אייפון יוצא MP4.', 4000);
+        go.textContent = '⬇ שמירה / שליחה'; go.disabled = false;
+        go.onclick = () => S.deliver(out.blob, name);
+        S.deliver(out.blob, name);
+      } catch (e) { msg(e.message); go.disabled = false; go.textContent = '🎬 הפקת סרטון'; }
+    }, 'main');
+    btn('▶ תצוגה', () => { P.seek(0); P.play(); });
+  }
+})();
+</script>
+</body>
+</html>
