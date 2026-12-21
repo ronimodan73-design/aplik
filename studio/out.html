@@ -87,7 +87,11 @@ button.on{outline:3px solid #FFD95A}
     const type = q.get('ty') || (GEN ? (topic.plans.video[lv] || topic.plans.video['3'])[1] : { 1: 'part', 2: (seed % 2 ? 'whole' : 'pct'), 3: ['down', 'before', 'up'][seed % 3] }[lv]);
     const probs = [E.gen(topic, lv, seed, type)];
     const opt = { theme: style, orient, topic, problems: probs, logo, short: true };
-    let P = S.Player(cv, Object.assign({}, opt, { onTick: (t, d) => (prog.style.width = (100 * t / d) + '%') }));
+    let P = S.Player(cv, Object.assign({}, opt, { onTick: (t, d, pl) => { prog.style.width = (100 * t / d) + '%'; if (kp) kp.textContent = pl ? '⏸ עצירה' : '▶ ניגון'; } }));
+    let kp = null;
+    if (q.get('kid')) { // דף תלמיד: רק ניגון וקול, בלי הפקת קובץ
+      P.seek(0); kp = btn('⏸ עצירה', () => P.toggle(), 'main'); cv.onclick = () => P.toggle(); voiceBtn(P);
+    } else {
     P.pause(); P.seek(P.duration * 0.42);
     const go = btn('🎬 הפקת סרטון', async () => {
       P.stop(); go.disabled = true; msg('מקליטה את הסרטון. השאירי את המסך פתוח עד הסוף…');
@@ -102,6 +106,7 @@ button.on{outline:3px solid #FFD95A}
     }, 'main');
     btn('▶ תצוגה', () => { P.seek(0); P.play(); });
     voiceBtn(P, true);
+    }
   } else if (prod === 'pptx') {
     // מצגת PowerPoint עריכה: נבנית בדפדפן מהמנוע הקיים של רוני
     document.getElementById('stage').innerHTML = '<div style="text-align:center;padding:24px;max-width:560px"><div style="font-size:64px">📊</div><h1 style="margin:6px 0">מצגת: ' + topic.name + ' · ' + topic.grade + '</h1><p style="font-size:19px;opacity:.85;line-height:1.5">' + (GEN ? '7 שקופיות: שער ושאלת פתיחה, הרעיון הגדול, 3 דוגמאות פתורות (★ עד ★★★) שנבנות סעיף אחרי סעיף, איפה הטעות, סיכום וכרטיס יציאה.' : '9 שקופיות: שער ושאלת פתיחה, הרעיון הגדול, 3 דוגמאות פתורות (★ עד ★★★) שנבנות בכל לחיצה, איפה הטעות, 2 שאלות בזק, סיכום וכרטיס יציאה.') + '<br>הקובץ נפתח בפאוורפוינט ובגוגל מצגות, ואפשר לערוך בו הכול.</p></div>';

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מתמטיקה · ערכה: רוני מודן</title>
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:"Assistant";src:url(fonts/assistant-hebrew-800-normal.woff2) format("woff2");font-weight:800;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(fonts/assistant-latin-800-normal.woff2) format("woff2");font-weight:800}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0E1318;color:#F4F1E8;font-family:Assistant,Arial,sans-serif;font-weight:800;overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;height:76px;display:flex;align-items:center;gap:10px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:#16202C;border-bottom:3px solid #FFD95A;z-index:2}
+#what{flex:1;min-width:0}
+#what small{display:block;font-size:14px;color:#9FB3C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#what b{display:block;font-size:19px;line-height:1.2}
+#next{font-family:inherit;font-weight:800;font-size:20px;border:0;border-radius:16px;padding:12px 16px;min-height:54px;background:#FFD95A;color:#111;cursor:pointer;white-space:nowrap}
+#dots{position:fixed;top:76px;left:0;right:0;height:8px;display:flex;gap:3px;z-index:2}
+#dots i{flex:1;background:#24303B}#dots i.on{background:#FFD95A}
+iframe{position:fixed;top:84px;left:0;width:100%;height:calc(100% - 84px);border:0;background:#0E1318}
+#end{position:fixed;inset:84px 0 0 0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+#end div{font-size:72px}#end h1{margin:0;font-size:30px}#end p{margin:0;font-size:19px;color:#9FB3C8;font-weight:400}
+</style>
+</head>
+<body>
+<div id="top"><div id="what"><small id="ttl"></small><b id="say"></b></div><button id="next">הבא ←</button></div>
+<div id="dots"></div>
+<iframe id="fr" allow="autoplay"></iframe>
+<div id="end"><div>🎉</div><h1>סיימת את כל השלבים!</h1><p>ערכה: רוני מודן · שחקים</p></div>
+<script src="core.js?v=1797841881"></script>
+<script>
+(async function () {
+  const S = STUDIO, q = new URLSearchParams(location.search);
+  if (!S.checkExpiry(q)) return;
+  const id = q.get('t') || 'h8-linear', e = q.get('e') ? '&e=' + q.get('e') : '';
+  let topic = { name: '', grade: '' };
+  try { topic = await (await fetch('topics/' + id + '.json', { cache: 'no-cache' })).json(); } catch (err) {}
+  document.title = `${topic.name} ${topic.grade} · ערכה: רוני מודן`;
+  document.getElementById('ttl').textContent = `${topic.name} · ${topic.grade}`;
+  const seed = 1, base = `out.html?t=${id}&s=${seed}${e}&kid=1`;
+  // הסדר הקבוע: המורה על הלוח ← 3 סרטונים ★ ★★ ★★★ ← מתרגלים באפליקציה
+  const steps = [
+    { src: base + '&p=board', say: '👀 צפו במורה על הלוח', btn: 'לסרטון ←' },
+    { src: base + '&p=video&lv=1', say: '🎬 סרטון ★: צפו עד הסוף', btn: 'לסרטון הבא ←' },
+    { src: base + '&p=video&lv=2', say: '🎬 סרטון ★★: צפו עד הסוף', btn: 'לסרטון הבא ←' },
+    { src: base + '&p=video&lv=3', say: '🎬 סרטון ★★★: צפו עד הסוף', btn: 'עכשיו תורכם ←' },
+    { src: base + '&p=app', say: '✍️ עכשיו תורכם: פותרים לבד', btn: 'סיימתי ✓' }
+  ];
+  const fr = document.getElementById('fr'), say = document.getElementById('say'), nx = document.getElementById('next'), dots = document.getElementById('dots');
+  dots.innerHTML = steps.map(() => '<i></i>').join('');
+  let i = 0;
+  function show() {
+    if (i >= steps.length) { fr.style.display = 'none'; document.getElementById('end').style.display = 'flex'; say.textContent = 'כל הכבוד!'; nx.textContent = '↺ מההתחלה'; return; }
+    fr.style.display = 'block'; document.getElementById('end').style.display = 'none';
+    fr.src = steps[i].src; say.textContent = steps[i].say; nx.textContent = steps[i].btn;
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k <= i));
+  }
+  nx.onclick = () => { try { fr.contentWindow.speechSynthesis && fr.contentWindow.speechSynthesis.cancel(); } catch (err) {} i = i >= steps.length ? 0 : i + 1; show(); };
+  show();
+})();
+</script>
+</body>
+</html>
