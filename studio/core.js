@@ -35,6 +35,9 @@
   S.dec = p => (p / 100).toFixed(2);
   S.money = v => (Number.isInteger(v) ? String(v) : (Math.round(v * 100) / 100).toFixed(2));
 
+  // תרגיל בתוך משפט עברי (HTML): עוטפים כך שיוצג משמאל לימין, "60 : 25 = 2.4" ולא הפוך
+  S.ltrMath = html => html.replace(/(?:x|\d+(?:[.,]\d+)*%?)(?:\s*[:=·+\u2212×\-]\s*(?:x|\d+(?:[.,]\d+)*%?))+/g, m => `<bdi dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">${m}</bdi>`);
+
   // ---------- צבעי תפקיד: קבועים בכל הסגנונות (שלם כחול, חלק כתום, אחוז ירוק, מוקש אדום) ----------
   // רק הגוון מותאם לרקע כהה או בהיר, כדי שהילד יזהה את אותו צבע בכל תוצר.
   const ROLE_LIGHT = { whole: '#1F5FD1', part: '#D9650B', pct: '#138A4E', trap: '#D7263D', key: '#B07700', ink: '#18222D', soft: '#5B6876' };

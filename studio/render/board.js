@@ -22,9 +22,12 @@
         rest = rest.slice(m.index + m[0].length);
       }
       const isMath = parts.every(p => p.role || MATHW.test(p.s));
+      // נקודה או פסיק בסוף תרגיל: נכתבים משמאל לתרגיל (סוף המשפט העברי)
+      let tail = '';
+      if (isMath) { const lp = parts[parts.length - 1]; const m = !lp.role && lp.s.match(/^(.*\d%?)([.,?!])$/); if (m) { lp.s = m[1]; tail = m[2]; } }
       const last = units[units.length - 1];
-      if (isMath && last && last.math) { last.parts.push({ s: ' ', sp: true }); last.parts.push(...parts); }
-      else units.push({ parts, math: isMath });
+      if (isMath && last && last.math && !last.tail) { last.parts.push({ s: ' ', sp: true }); last.parts.push(...parts); last.tail = tail; }
+      else units.push({ parts, math: isMath, tail });
     });
     return units;
   }
@@ -93,9 +96,9 @@
     // פסקה עברית עם מספרים צבעוניים, גלישה לשורות. מחזיר גובה
     function para(text, x, y, w, size, k, color, opts = {}) {
       const words = parse(text); const sp = size * 0.32; const lh = size * 1.38;
-      const meas = parts => parts.reduce((a, p) => { ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight); return a + ctx.measureText(p.s).width; }, 0);
+      const meas = (parts, tail) => parts.reduce((a, p) => { ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight); return a + ctx.measureText(p.s).width; }, 0) + (tail ? (ctx.font = FH(size, opts.weight), ctx.measureText(tail).width) : 0);
       const lines = []; let cur = [], cw = 0;
-      words.forEach(u => { const ww = meas(u.parts); if (cur.length && cw + sp + ww > w) { lines.push({ words: cur, w: cw }); cur = []; cw = 0; } cur.push({ u, w: ww }); cw += (cur.length > 1 ? sp : 0) + ww; });
+      words.forEach(u => { const ww = meas(u.parts, u.tail); if (cur.length && cw + sp + ww > w) { lines.push({ words: cur, w: cw }); cur = []; cw = 0; } cur.push({ u, w: ww }); cw += (cur.length > 1 ? sp : 0) + ww; });
       if (cur.length) lines.push({ words: cur, w: cw });
       const total = lines.reduce((a, l) => a + l.w, 0) || 1; let done = 0;
       const drawPart = (p, xr, ly) => {   // xr = קצה ימני של החלק
@@ -115,7 +118,12 @@
         reveal(right - ln.w, ly - size, ln.w, lh, kk, !(ln.words.length === 1 && ln.words[0].u.math), () => {
           let xx = right;
           ln.words.forEach(({ u, w: uw }) => {
-            if (u.math) { let xl = xx - uw; u.parts.forEach(p => { ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight); const pw = ctx.measureText(p.s).width; drawPart(p, xl + pw, ly); xl += pw; }); xx -= uw; }
+            if (u.math) {
+              ctx.font = FH(size, opts.weight); const tw = u.tail ? ctx.measureText(u.tail).width : 0;
+              let xl = xx - uw + tw; u.parts.forEach(p => { ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight); const pw = ctx.measureText(p.s).width; drawPart(p, xl + pw, ly); xl += pw; });
+              if (u.tail) drawPart({ s: u.tail }, xx - uw + tw, ly);
+              xx -= uw;
+            }
             else u.parts.forEach(p => { xx -= drawPart(p, xx, ly); });
             xx -= sp;
           });

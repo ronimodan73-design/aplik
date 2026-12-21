@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   const S = root.STUDIO;
-  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const esc = t => S.ltrMath(String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'));
   const marks = t => esc(t).replace(/⟦(\w+)\|([^⟧]*)⟧(%?)/g, (m, r, v, p) => `<b class="r-${r}">${v}${p}</b>`);
   const math = t => `<span class="m">${esc(t)}</span>`;
 

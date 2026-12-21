@@ -6,7 +6,7 @@
   'use strict';
   const S = root.STUDIO;
   const SKILL = { part: 'חלק מכמות (כפל)', whole: 'מציאת השלם (חילוק)', pct: 'כמה אחוז (חילוק)', down: 'מחיר אחרי הנחה', up: 'מחיר אחרי התייקרות', before: 'מחיר לפני שינוי', twice: 'שני שינויים ברצף', compare: 'השוואת מחירים' };
-  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const esc = t => S.ltrMath(String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'));
   const marks = t => esc(t).replace(/⟦(\w+)\|([^⟧]*)⟧(%?)/g, (m, r, v, p) => `<b class="r-${r}">${v}${p}</b>`);
 
   function App(el, topic, seed, styleKey, logo) {
@@ -20,7 +20,7 @@
 
     function start() {
       setTop();
-      M.innerHTML = `<div class="card c"><div class="big">${esc(topic.idea)}</div><p class="soft">${esc(topic.ideaSay)}</p><button class="go" id="go">מתחילים</button></div>`;
+      M.innerHTML = `<div class="card c"><div class="big"><span class="r-whole">${esc(topic.labels.whole)}</span> · <span class="r-pct">${esc(topic.labels.pct)}</span> = <span class="r-part">${esc(topic.labels.part)}</span></div><p class="soft">${esc(topic.ideaSay)}</p><button class="go" id="go">מתחילים</button></div>`;
       M.querySelector('#go').onclick = next;
     }
     function next() {
@@ -117,7 +117,7 @@ main{flex:1}
 .row{display:flex;gap:8px;align-items:center;margin:8px 0}.row input{flex:1;font-size:30px;font-weight:800;padding:12px;border-radius:16px;border:3px solid ${c.key};text-align:center;direction:ltr;background:${dark ? '#0006' : '#fff'};color:${c.ink};min-width:0;font-family:inherit}
 .u{font-size:28px;font-weight:800}
 button{font-family:inherit;cursor:pointer}
-.go{width:100%;font-size:24px;font-weight:800;border:0;border-radius:18px;padding:16px;background:${c.key};color:#111;margin-top:8px;min-height:60px}
+.go{width:100%;font-size:24px;font-weight:800;border:0;border-radius:18px;padding:16px;background:${c.key};color:${dark ? '#111' : '#fff'};margin-top:8px;min-height:60px}
 .go:disabled{opacity:.45}.go.alt{background:${c.whole};color:#fff}
 .sub{display:flex;gap:8px;margin-top:8px}.ghost{flex:1;font-size:19px;font-weight:800;border:2px solid ${dark ? 'rgba(255,255,255,.25)' : '#C9D3DC'};background:transparent;color:${c.ink};border-radius:14px;padding:10px;min-height:50px}
 .good{color:${c.pct};font-weight:800;font-size:20px;margin:10px 0}.bad{color:${c.trap};font-weight:800;font-size:19px;margin:10px 0;line-height:1.5}
