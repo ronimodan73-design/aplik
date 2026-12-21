@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   const S = root.STUDIO;
-  const SKILL = { part: 'חלק מכמות (כפל)', whole: 'מציאת השלם (חילוק)', pct: 'כמה אחוז (חילוק)', down: 'מחיר אחרי הנחה', up: 'מחיר אחרי התייקרות', before: 'מחיר לפני שינוי', twice: 'שני שינויים ברצף', compare: 'השוואת מחירים' };
+  const SKILL = { part: 'חלק מכמות (כפל)', whole: 'מציאת השלם (חילוק)', pct: 'כמה אחוזים (חילוק)', down: 'מחיר אחרי הנחה', up: 'מחיר אחרי התייקרות', before: 'מחיר לפני שינוי', twice: 'שני שינויים ברצף', compare: 'השוואת מחירים' };
   const esc = t => S.ltrMath(String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'));
   const marks = t => esc(t).replace(/⟦(\w+)\|([^⟧]*)⟧(%?)/g, (m, r, v, p) => `<b class="r-${r}">${v}${p}</b>`);
 
@@ -32,10 +32,14 @@
       if (spot && q.trap && q.trap.wrong !== null) return spotTheTrap();
       M.innerHTML = `<div class="card"><p class="q">${marks(q.text)}</p>
         <div id="hint"></div>
+        ${q.type === 'compare' ? '<div class="two" id="store"><button class="ghost" data-st="a">חנות א׳</button><button class="ghost" data-st="b">חנות ב׳</button></div><p class="soft">איפה זול יותר? ובכמה שקלים?</p>' : ''}
         <div class="row"><input id="a" inputmode="decimal" autocomplete="off" placeholder="התשובה" aria-label="התשובה"><span class="u">${q.type === 'pct' ? '%' : (q.unit === '₪' ? '₪' : '')}</span></div>
         <button class="go" id="ok">בודקים</button>
         <div class="sub"><button class="ghost" id="h">רמז</button><button class="ghost" id="show">הראה לי</button></div>
         <div id="fb"></div></div>`;
+      let store = null;
+      M.querySelectorAll('[data-st]').forEach(b => (b.onclick = () => { store = b.dataset.st; M.querySelectorAll('[data-st]').forEach(x => x.classList.toggle('on', x === b)); }));
+      q._store = () => store;
       const inp = M.querySelector('#a'); inp.focus({ preventScroll: true });
       inp.onkeydown = e => { if (e.key === 'Enter') check(); };
       M.querySelector('#ok').onclick = check; M.querySelector('#h').onclick = hint; M.querySelector('#show').onclick = showMe;
@@ -47,7 +51,9 @@
       if (isNaN(v)) return;
       const fb = M.querySelector('#fb');
       const want = q.type === 'compare' ? q.answer : q.short;
-      if (Math.abs(v - want) < 0.011) {
+      if (q.type === 'compare' && !q._store()) { fb.innerHTML = '<div class="bad">בחרו קודם: חנות א׳ או חנות ב׳?</div>'; return; }
+      const storeOk = q.type !== 'compare' || q._store() === (q.A < q.W2 ? 'a' : 'b');
+      if (Math.abs(v - want) < 0.011 && storeOk) {
         if (tries === 0) { score++; streak++; miss = 0; }
         stats[q.type] = stats[q.type] || { ok: 0, bad: 0 }; stats[q.type].ok++;
         const chk = q.steps.find(x => x.k === 'check');
@@ -60,19 +66,20 @@
       tries++; streak = 0;
       stats[q.type] = stats[q.type] || { ok: 0, bad: 0 }; stats[q.type].bad++;
       const isTrap = q.trap && q.trap.wrong !== null && Math.abs(v - q.trap.wrong) < 0.011;
-      fb.innerHTML = isTrap ? `<div class="bad">⚠ נפלת במוקש: ${esc(q.trap.text)}</div>` : `<div class="bad">עוד לא. ${tries === 1 ? 'מה השלם? מה חסר?' : 'בואי נראה יחד.'}</div>`;
-      if (tries === 1) hint(); else if (tries >= 2) { miss++; if (miss >= 2 && level > 1) { level--; miss = 0; setTop(); } showMe(); }
+      const decTrap = q.type === 'pct' && Math.abs(v - q.X / 100) < 0.0011;
+      fb.innerHTML = decTrap ? `<div class="bad">כמעט! ${esc(S.dec(q.X))} = ${q.X}%. התשובה צריכה להיות באחוזים.</div>` : isTrap ? `<div class="bad">⚠ נפלת במוקש: ${esc(q.trap.text)}</div>` : `<div class="bad">עוד לא. ${tries === 1 ? 'מה השלם? מה חסר?' : 'בואו נראה יחד.'}</div>`;
+      if (tries === 1) hint(); else if (tries === 2) { miss++; if (miss >= 2 && level > 1) { level--; miss = 0; setTop(); } showMe(); }
     }
     function hint() {
       const H = M.querySelector('#hint'); hintStep++;
       const tb = E.table(q);
       if (hintStep === 1) H.innerHTML = `<div class="hint">השלם: <b class="r-whole">${esc(q.labelWhole)}</b> = 100%</div>`;
-      else H.innerHTML = q.level < 4 ? `<table class="t"><tr><th class="h-whole">${esc(topic.labels.whole)}</th><th class="h-part">${esc(topic.labels.part)}</th><th class="h-pct">${esc(topic.labels.pct)}</th></tr><tr><td class="r-whole">${tb.whole ?? '?'}</td><td class="r-part">${tb.part ?? '?'}</td><td class="r-pct">${tb.pct ?? '?'}</td></tr></table><div class="hint">${esc((q.steps.find(x => x.k === 'rule') || {}).did || '')}</div>` : `<div class="hint">${esc(q.steps.find(x => x.k === 'whole').why)}</div>`;
+      else H.innerHTML = q.level < 4 ? `<table class="t"><tr><th class="h-whole">${esc(topic.labels.whole)}</th><th class="h-part">${esc(topic.labels.part)}</th><th class="h-pct">${esc(topic.labels.pct)}</th></tr><tr><td class="r-whole">${tb.whole ?? '?'}</td><td class="r-part">${tb.part ?? '?'}</td><td class="r-pct">${tb.pct ?? '?'}</td></tr></table><div class="hint">${esc((q.steps.find(x => x.k === 'rule') || {}).did || '')}</div>` : `<div class="hint">${esc((q.steps.find(x => x.k === 'whole') || q.steps.find(x => x.k === 'eq') || { why: '' }).why)}</div>`;
     }
     // "הראה לי": הלוח המונפש של אותה שאלה בדיוק, באותם מספרים
     function showMe() {
       const ov = document.createElement('div'); ov.className = 'ov';
-      ov.innerHTML = `<canvas></canvas><button class="go" id="cl">הבנתי, חוזרת לשאלה</button>`;
+      ov.innerHTML = `<canvas></canvas><button class="go" id="cl">הבנתי, חוזרים לשאלה</button>`;
       el.appendChild(ov);
       const P = S.Player(ov.querySelector('canvas'), { theme: styleKey === 'chalk' ? 'chalk' : 'white', orient: 'portrait', topic, problems: [q], logo, intro: false, outro: false });
       ov.querySelector('#cl').onclick = () => { P.stop(); ov.remove(); };
@@ -80,11 +87,11 @@
     function spotTheTrap() {
       M.innerHTML = `<div class="card"><div class="tag">איפה הטעות?</div><p class="q">${marks(q.text)}</p>
         <div class="wrong">תלמיד ענה: <b>${S.money(q.trap.wrong)}${q.type === 'pct' ? '' : (q.unit === '₪' ? ' ₪' : '')}</b></div>
-        <div class="two"><button class="go" id="y">נכון</button><button class="go alt" id="n">לא נכון</button></div><div id="fb"></div></div>`;
+        <div class="two"><button class="go" id="y">התשובה נכונה</button><button class="go alt" id="n">יש טעות</button></div><div id="fb"></div></div>`;
       const fin = ok => {
         if (ok) { score++; streak++; } else streak = 0;
         n++; setTop();
-        M.querySelector('#fb').innerHTML = `<div class="${ok ? 'good' : 'bad'}">${ok ? '✓ נכון! זו טעות.' : 'זו טעות.'} ${esc(q.trap.text)}</div><div class="soft">התשובה הנכונה: ${esc(q.answerText)}</div><button class="go" id="nx">לשאלה הבאה</button>`;
+        M.querySelector('#fb').innerHTML = `<div class="${ok ? 'good' : 'bad'}">${ok ? '✓ צדקת, יש כאן טעות.' : 'יש כאן טעות.'} ${esc(q.trap.text)}</div><div class="soft">התשובה הנכונה: ${esc(q.answerText)}</div><button class="go" id="nx">לשאלה הבאה</button>`;
         M.querySelector('#nx').onclick = next; M.querySelectorAll('.two button').forEach(b => (b.disabled = true));
       };
       M.querySelector('#y').onclick = () => fin(false); M.querySelector('#n').onclick = () => fin(true);
@@ -128,7 +135,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:6px 4px;font-weight:8
 table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,255,255,.2)' : '#C9D3DC'};border-radius:10px;padding:6px;direction:ltr}
 .h-whole{background:${c.whole}}.h-part{background:${c.part}}.h-pct{background:${c.pct}}
 .tag{display:inline-block;background:${c.trap};color:#fff;font-weight:800;border-radius:12px;padding:4px 12px;margin-bottom:8px}
-.wrong{font-size:22px;margin:8px 0;color:${c.trap}}.two{display:flex;gap:10px}
+.wrong{font-size:22px;margin:8px 0;color:${c.trap}}.two{display:flex;gap:10px}.ghost.on{border-color:${c.key};color:${c.key}}
 .ov{position:fixed;inset:0;background:#0E1318;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;gap:8px}
 .ov canvas{max-width:100%;max-height:calc(100dvh - 100px);max-height:calc(100vh - 100px)}.ov .go{max-width:520px}
 .ft{text-align:center;color:${c.soft};font-size:13px;margin-top:14px}`;

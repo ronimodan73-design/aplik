@@ -28,12 +28,12 @@
     if (keep2) return (Math.round(v * 100) / 100).toFixed(2);
     const r = Math.round(v * 100) / 100;
     let s = String(r);
-    if (Math.abs(r) >= 10000) s = r.toLocaleString('en-US');
+    if (Math.abs(r) >= 1000) s = r.toLocaleString('en-US', { maximumFractionDigits: 2 });
     return s;
   };
   // אחוז כמספר עשרוני "של רוני": 20% → 0.20, 120% → 1.20, 5% → 0.05
   S.dec = p => (p / 100).toFixed(2);
-  S.money = v => (Number.isInteger(v) ? String(v) : (Math.round(v * 100) / 100).toFixed(2));
+  S.money = v => (Number.isInteger(v) ? S.n(v) : (Math.round(v * 100) / 100).toFixed(2));
 
   // תרגיל בתוך משפט עברי (HTML): עוטפים כך שיוצג משמאל לימין, "60 : 25 = 2.4" ולא הפוך
   S.ltrMath = html => html.replace(/(?:x|\d+(?:[.,]\d+)*%?)(?:\s*[:=·+\u2212×\-]\s*(?:x|\d+(?:[.,]\d+)*%?))+/g, m => `<bdi dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">${m}</bdi>`);

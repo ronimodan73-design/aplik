@@ -192,7 +192,7 @@
     }
 
     // ---------- ציר זמן ----------
-    const DUR = { q: 4.2, whole: 3.6, remain: 3.4, table: 4.6, rule: 3.2, conv: 3.2, ans: 2.8, check: 3.6, trap: 5.5 };
+    const DUR = { cmp: 4, q: 4.2, whole: 3.6, remain: 3.4, table: 4.6, rule: 3.2, conv: 3.2, ans: 2.8, check: 3.6, trap: 5.5 };
     const readT = s => clamp(String(s || '').length * 0.055, 1.6, 5);
     const segs = []; let T0 = 0;
     const push = (kind, d, data) => { segs.push(Object.assign({ kind, t0: T0, d }, data)); T0 += d; };
@@ -315,6 +315,8 @@
       let ey = L.eqY0;
       if (conv && lt >= conv.t0) { mathRow({ cells: conv.st.eq }, L.eqCx, ey, portrait ? 56 : 48, conv.t0, lt, 0.35); }
       if (conv) ey += portrait ? 108 : 84;
+      const ec = ev('cmp');
+      if (ec && lt >= ec.t0) { const e0 = ev('eq'); const yy = L.eqY0 + (portrait ? 108 : 84) * ((e0 ? e0.st.rows.length : 0) + (conv ? 1 : 0)); mathRow(ec.st.rows[0], L.eqCx, yy, portrait ? 62 : 52, ec.t0, lt, 0.42); }
       const e = ev('eq');
       if (e && lt >= e.t0) {
         let t0 = e.t0;

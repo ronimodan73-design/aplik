@@ -53,7 +53,8 @@
     let X, W, P, D = null, dir = null, R;
 
     if (type === 'part' || type === 'whole' || type === 'pct') {
-      X = r.pick(pcts.filter(p => p >= (tp.pmin || 0)).length ? pcts.filter(p => p >= (tp.pmin || 0)) : pcts);
+      const okP = pcts.filter(p => p >= (tp.pmin || 0) && p <= (tp.pmax || 100));
+      X = r.pick(okP.length ? okP : pcts);
       const cands = multiples(lo, hi, st, need(X));
       if (!cands.length) return null;
       W = r.pick(cands); P = W * X / 100;
@@ -63,7 +64,7 @@
       q.text = fill(tp.t, vals);
       q.missing = type === 'part' ? 'part' : type === 'whole' ? 'whole' : 'pct';
     } else if (type === 'down' || type === 'up' || type === 'before') {
-      D = r.pick(pcts);
+      D = r.pick(tp.pcts || pcts);
       dir = type === 'before' ? (tp.dir || 'down') : type;
       R = dir === 'down' ? 100 - D : 100 + D;
       const cands = multiples(lo, hi, st, need(R));
@@ -155,15 +156,15 @@
     st.push({ k: 'q', did: 'קוראים את השאלה', why: 'מסמנים את המספרים בצבע.' });
     if (q.type === 'twice' || q.type === 'compare') { stepsThinking(st, q); return st; }
     const change = q.type === 'down' || q.type === 'up' || q.type === 'before';
-    st.push({ k: 'whole', did: `מה השלם? ${q.labelWhole}`, why: change ? 'השינוי מחושב מהמחיר הישן. הוא 100%.' : 'השלם הוא מה שמשווים אליו. הוא 100%.' });
+    st.push({ k: 'whole', did: `מה השלם? ${q.labelWhole}`, why: change ? 'השינוי מחושב מהערך שלפני השינוי. הוא 100%.' : 'רמז: השלם בא אחרי "מ־" או "מתוך". הוא 100%.' });
     if (change) {
       const sign = q.dir === 'down' ? '−' : '+';
-      st.push({ k: 'remain', did: q.dir === 'down' ? 'כמה אחוז משלמים?' : 'כמה אחוז זה עכשיו?', why: `100% ${sign} ${q.D}% = ${q.R}%`, eq: [T('100%', 'whole'), T(sign), T(q.D + '%', 'pct'), T('='), T(q.R + '%', 'pct')] });
+      st.push({ k: 'remain', did: q.dir === 'down' ? 'כמה אחוזים נשארו?' : 'כמה אחוזים יש עכשיו?', why: `100% ${sign} ${q.D}% = ${q.R}%`, eq: [T('100%', 'whole'), T(sign), T(q.D + '%', 'pct'), T('='), T(q.R + '%', 'pct')] });
     }
     st.push({ k: 'table', did: `ממלאים טבלה: ${lab.whole} | ${lab.part} | ${lab.pct}`, why: 'רואים מה ידוע ומה חסר.' });
     const rule = q.missing === 'part' ? `חסר ה${lab.part} ← כופלים` : q.missing === 'whole' ? `חסר ה${lab.whole} ← מחלקים` : `חסר ה${lab.pct} ← מחלקים`;
     st.push({ k: 'rule', did: rule, why: `כי ${topic.idea}.` });
-    if (q.missing !== 'pct') st.push({ k: 'conv', did: `${q.R}% = ${dec(q.R)}`, why: `אחוז = חלק מ־100: ${q.R} : 100 = ${dec(q.R)}`, eq: [T(q.R + '%', 'pct'), T('='), T(dec(q.R), 'pct')] });
+    if (q.missing !== 'pct') st.push({ k: 'conv', did: `${q.R}% = ${dec(q.R)}`, why: `${q.R}% = ${q.R} מתוך 100 = ${q.R} : 100 = ${dec(q.R)}`, eq: [T(q.R + '%', 'pct'), T('='), T(dec(q.R), 'pct')] });
 
     // שורות המשוואה. intent = הצהרת כוונות אדומה מימין לקו. fr = חילוק כשבר עם קו צמצום אדום
     const words = { words: true, cells: [T(lab.whole, 'whole'), T('·'), T(lab.pct, 'pct'), T('='), T(lab.part, 'part')] };
@@ -198,11 +199,14 @@
       st.push({ k: 'eq', did: 'מחשבים שלב אחרי שלב', why: `${n(q.W)} · ${up} = ${S.money(q.mid)}, ואז ${S.money(q.mid)} · ${down} = ${S.money(q.P)}`,
         rows: [{ cells: [T(n(q.W), 'whole'), T('·'), T(up, 'pct'), T('='), T(S.money(q.mid), 'part')] }, { cells: [T(S.money(q.mid), 'whole'), T('·'), T(down, 'pct'), T('='), T(S.money(q.P), 'part')], res: 4 }] });
       st.push({ k: 'ans', did: `תשובה: ${q.answerText}`, why: '' });
-      st.push({ k: 'check', did: 'האם זה הגיוני?', why: `${q.D}% מ־${S.money(q.mid)} גדול מ־${q.D}% מ־${n(q.W)}, ולכן ירדנו יותר ממה שעלינו.` });
+      st.push({ k: 'check', did: 'האם זה הגיוני?', why: `${q.D}% מ־${S.money(q.mid)} גדול מ־${q.D}% מ־${n(q.W)}, ולכן המחיר ירד יותר ממה שעלה.` });
     } else {
       const Rd = dec(q.R);
       st.push({ k: 'eq', did: 'מחשבים את המחיר בחנות א׳', why: `הנחה של ${q.D}% ← משלמים ${q.R}%.`,
         rows: [{ cells: [T(n(q.W), 'whole'), T('·'), T(Rd, 'pct'), T('='), T(S.money(q.A), 'part')], res: 4 }] });
+      const lo = Math.min(q.A, q.W2), hi = Math.max(q.A, q.W2);
+      st.push({ k: 'cmp', did: 'משווים מחיר סופי', why: `${S.money(hi)} − ${S.money(lo)} = ${S.money(hi - lo)}`,
+        rows: [{ cells: [T(S.money(hi)), T('−'), T(S.money(lo)), T('='), T(S.money(hi - lo), 'part')], res: 4 }] });
       st.push({ k: 'ans', did: `תשובה: ${q.answerText}`, why: `${S.money(q.A)} ₪ מול ${S.money(q.W2)} ₪` });
     }
     if (q.trap) st.push({ k: 'trap', did: 'המוקש', why: q.trap.text });
@@ -210,9 +214,9 @@
 
   function sense(q) {
     switch (q.type) {
-      case 'part': return q.X < 50 ? `${q.X}% זה פחות מחצי, ו־${n(q.P)} פחות מחצי מ־${n(q.W)}.` : `${q.X}% זה חצי או יותר, ו־${n(q.P)} הוא לפחות חצי מ־${n(q.W)}.`;
+      case 'part': return q.X < 50 ? `${q.X}% זה פחות מחצי, ו־${n(q.P)} פחות מחצי מ־${n(q.W)}.` : q.X === 50 ? `50% זה בדיוק חצי, ו־${n(q.P)} הוא חצי מ־${n(q.W)}.` : `${q.X}% זה יותר מחצי, ו־${n(q.P)} יותר מחצי מ־${n(q.W)}.`;
       case 'whole': return `השלם גדול מהחלק: ${n(q.W)} גדול מ־${n(q.P)}.`;
-      case 'pct': return `${n(q.P)} מתוך ${n(q.W)} — ${q.X < 50 ? 'פחות מחצי, ו־' + q.X + '% פחות מ־50%' : 'חצי או יותר, ו־' + q.X + '% לפחות 50%'}.`;
+      case 'pct': return q.X < 50 ? `${n(q.P)} מתוך ${n(q.W)} זה פחות מחצי, ו־${q.X}% זה פחות מ־50%.` : q.X === 50 ? `${n(q.P)} מתוך ${n(q.W)} זה בדיוק חצי, כלומר 50%.` : `${n(q.P)} מתוך ${n(q.W)} זה יותר מחצי, ו־${q.X}% זה יותר מ־50%.`;
       case 'down': return `אחרי הנחה המחיר קטן יותר: ${S.money(q.P)} קטן מ־${n(q.W)}.`;
       case 'up': return `אחרי התייקרות המחיר גדול יותר: ${S.money(q.P)} גדול מ־${n(q.W)}.`;
       case 'before': return q.dir === 'down' ? `לפני ההנחה המחיר היה גבוה יותר: ${n(q.W)} גדול מ־${n(q.P)}.` : `לפני ההתייקרות המחיר היה נמוך יותר: ${n(q.W)} קטן מ־${n(q.P)}.`;
@@ -246,7 +250,7 @@
       case 'whole': case 'before': return `${n(q.P)} : ${Rd} = ${m(q.W)}`;
       case 'pct': return `${n(q.P)} : ${n(q.W)} = ${dec(q.X)} = ${q.X}%`;
       case 'twice': return `${n(q.W)} · ${dec(100 + q.D)} · ${dec(100 - q.D)} = ${m(q.P)}`;
-      case 'compare': return `${n(q.W)} · ${Rd} = ${m(q.A)}`;
+      case 'compare': { const lo = Math.min(q.A, q.W2), hi = Math.max(q.A, q.W2); return `${n(q.W)} · ${Rd} = ${m(q.A)}; ${m(hi)} − ${m(lo)} = ${m(hi - lo)}`; }
     }
     return '';
   }
