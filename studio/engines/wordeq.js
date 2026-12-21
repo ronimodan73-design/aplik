@@ -68,8 +68,8 @@
 
   // ---------- גרפים ----------
   function niceStep(span, max) { for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000]) if (span / s <= max) return s; return 2000; }
-  function graph(xMax, yMax, lines, points, xl, yl) {
-    const xs = niceStep(xMax, 12), ys = niceStep(yMax, 8);
+  function graph(xMax, yMax, lines, points, xl, yl, yStep) {
+    const xs = niceStep(xMax, 12), ys = yStep && yMax / yStep <= 12 ? yStep : niceStep(yMax, 8);
     return { kind: 'graph', x: [0, Math.ceil(xMax / xs) * xs], y: [0, Math.ceil(yMax / ys) * ys], xStep: xs, yStep: ys, xLabel: xl, yLabel: yl, lines, points: points || [] };
   }
   const gAdd = (g, add) => {
@@ -81,7 +81,7 @@
 
   const pickCtx = (list, r, used) => { const fresh = used ? list.filter(c => !used.has(c.id)) : list; return r.pick(fresh.length ? fresh : list); };
   const ctxOf = (topic, k) => (topic.ctx && topic.ctx[k]) || [];
-  const G = f => (f ? { was: 'הייתה', arrived: 'הגיעה', passed: 'עברה', to: 'לה', of: 'שלה', ran: 'רצה' } : { was: 'היה', arrived: 'הגיע', passed: 'עבר', to: 'לו', of: 'שלו', ran: 'רץ' });
+  const G = f => (f ? { was: 'הייתה', arrived: 'הגיעה', passed: 'עברה', to: 'לה', of: 'שלה', ran: 'רצה', ahead: 'לפניה' } : { was: 'היה', arrived: 'הגיע', passed: 'עבר', to: 'לו', of: 'שלו', ran: 'רץ', ahead: 'לפניו' });
 
   // =====================================================================
   // רמה 1 · צעד קטן (בר אילן)
@@ -108,7 +108,7 @@
       [{ did: 'מחברים את שלושת המספרים', why: `x, ${nx} ו־${nx2}. הסכום שלהם שווה ל־${Sm}.`,
         rows: [R([X(), T('+'), T(par(1, d)), T('+'), T(par(1, 2 * d)), T('='), T(Sm, 'whole')])] }],
       d === 1 ? 'המספרים הם x, x + 1, x + 2. לא x, 2x, 3x.' : 'x + 1 ו־x + 2 אינם שני זוגיים עוקבים.', { k: 'eq' });
-    const p3 = part('פתרו את המשוואה. מה x?', num(x), `x = ${x}`, `3x + ${3 * d} = ${Sm} ← x = ${x}`,
+    const p3 = part('פתרו את המשוואה. מה x?', num(x), `x = ${x}`, `3x + ${3 * d} = ${Sm} ⇒ x = ${x}`,
       'קודם מכנסים: את ה־x לחוד ואת המספרים לחוד.',
       solve([{ did: 'מכנסים איברים דומים', why: `שלושה x נותנים 3x. המספרים: ${d} + ${2 * d} = ${3 * d}.`, rows: [R([T('3x', 'x'), T('+'), T(3 * d), T('='), T(Sm, 'whole')])] }], 3, 3 * d, Sm),
       numTrap(Sm / 3, x, `${Sm} : 3 = ${Sm / 3} הוא המספר האמצעי. קודם מחסירים ${3 * d}, ורק אז מחלקים.`), { k: 'x' });
@@ -145,7 +145,7 @@
       [{ did: 'בסיס אחד ועוד שתי שוקיים', why: 'במשולש שווה שוקיים שתי השוקיים שוות, ולכן כופלים את השוק ב־2.',
         rows: [R([X(), T('+'), T('2' + par(1, s * k)), T('='), T(P, 'whole')])] }],
       'יש שתי שוקיים. צריך לספור את השוק פעמיים.', { k: 'eq' });
-    const p3 = part('פתרו את המשוואה. מה x?', num(x, 'ס״מ'), `x = ${x} ס״מ`, `3x ${sg(s)} ${2 * k} = ${P} ← x = ${x}`,
+    const p3 = part('פתרו את המשוואה. מה x?', num(x, 'ס״מ'), `x = ${x} ס״מ`, `3x ${sg(s)} ${2 * k} = ${P} ⇒ x = ${x}`,
       'פתחו את הסוגריים: 2 כפול כל מה שבתוכם.',
       solve([{ did: 'פותחים סוגריים ומכנסים', why: `2 כפול ${lx(1, s * k)} הוא ${lx(2, 2 * s * k)}. ועוד x: יחד 3x.`,
         rows: [R([X(), T('+'), T(lx(2, 2 * s * k)), T('='), T(P, 'whole')]), R([T('3x', 'x'), T(sg(s)), T(2 * k), T('='), T(P, 'whole')])] }], 3, 2 * s * k, P),
@@ -168,13 +168,13 @@
     if (n === p || p === 2 * x) return null;
     const I = n * p, P = n * (p - x);
     const v = { n: mk('whole', n), p: mk('part', p), P: mk('key', P) };
-    const p1 = part(`כמה כסף קיבלו מהמכירה של כל ה${c.many}?`, num(I, '₪'), `${I} ₪`, `${n} · ${p} = ${I}`,
+    const p1 = part(`כמה כסף קיבלו מהמכירה של ${c.all}?`, num(I, '₪'), `${I} ₪`, `${n} · ${p} = ${I}`,
       'כמות כפול מחיר המכירה.',
       [{ did: `${n} פעמים ${p} ₪`, why: `מכרו ${n} ${c.many}. כל ${c.one} ב־${p} ₪.`, rows: [R([T(n, 'whole'), T('·'), T(p, 'part'), T('='), T(I, 'key')], 4)] }],
       null, { k: 'income' });
     const ch2 = choice(r, [{ t: `${n}x`, c: [n, 0], ok: true }, { t: `x + ${n}`, c: [1, n], trap: true }, { t: `${p}x`, c: [p, 0] }]);
     const p2 = chPart('כמה שילמו בקנייה? בחרו ביטוי עם x.', ch2, `${n}x`,
-      `כל ${c.one} עלה x ₪. כמה ${c.many} קנו?`,
+      `המחיר של ${c.oneW} הוא x ₪. כמה ${c.many} קנו?`,
       [{ did: `${n} פעמים x`, why: `קנו ${n} ${c.many}. כל ${c.one} ב־x ₪. כמות כפול מחיר.` }],
       'x + ' + n + ' מוסיף את הכמות. צריך לכפול את המחיר בכמות.', { k: 'cost' });
     const ch3 = choice(r, [
@@ -185,9 +185,9 @@
       'קודם ההכנסה, ממנה מחסירים את ההוצאה.',
       [{ did: 'הכנסה פחות הוצאה = רווח', why: `ההכנסה ${I}, ההוצאה ${n}x, הרווח ${P}.`, rows: [R([T(I, 'whole'), T(MI), T(n + 'x', 'x'), T('='), T(P, 'key')])] }],
       'הרווח הוא הכנסה פחות הוצאה, לא הוצאה פחות הכנסה.', { k: 'eq' });
-    const p4 = part(`פתרו: מה המחיר ששילמו על ${c.oneW}?`, num(x, '₪'), `${x} ₪`, `${n}x = ${I} ${MI} ${P} ← x = ${x}`,
-      `העבירו את ${n}x לצד השני, כדי שיהיה חיובי.`,
-      solve([{ did: `מעבירים את ${n}x ואת ${P}`, why: `${n}x עובר לצד ימין, ו־${P} עובר לצד שמאל. כך x חיובי.`,
+    const p4 = part(`פתרו: מה המחיר ששילמו על ${c.oneW}?`, num(x, '₪'), `${x} ₪`, `${n}x = ${I} ${MI} ${P} = ${I - P} ⇒ x = ${x}`,
+      `${I} פחות כמה נותן ${P}? ההוצאה היא ההכנסה פחות הרווח.`,
+      solve([{ did: 'ההוצאה = הכנסה פחות רווח', why: `${I} פחות ההוצאה נותן ${P}. לכן ההוצאה ${n}x היא ${I} ${MI} ${P}.`,
         rows: [R([T(I, 'whole'), T(MI), T(n + 'x', 'x'), T('='), T(P, 'key')]), R([T(n + 'x', 'x'), T('='), T(I), T(MI), T(P)]), R([T(n + 'x', 'x'), T('='), T(I - P, 'whole')])] }], n, 0, I - P),
       numTrap(P / n, x, `${P} : ${n} זה הרווח על כל ${c.one}, לא המחיר ששילמו.`), { k: 'x' });
     return {
@@ -205,8 +205,8 @@
     if (D > 3000) return null;
     const t1 = r.int(1, Tt - 1), g0 = G(c.f);
     const A = { x: 0, y: 0, label: 'A', role: 'whole' }, Bp = { x: Tt, y: D, label: 'B', role: 'whole' };
-    const g = graph(Tt + 1, D, [{ m: v, b: 0, role: 'whole', label: 'מרחק מ־A', from: 0, to: Tt }], [A, Bp], 'זמן (דקות)', 'מרחק מ־A (מטרים)');
-    const p1 = part(`כמה מטרים מ־A ${c.who} ${g0.was} אחרי ${t1} דקות?`, num(v * t1, 'מטרים'), `${v * t1} מטרים`, `${v} · ${t1} = ${v * t1}`,
+    const g = graph(Tt + 1, D, [{ m: v, b: 0, role: 'whole', label: 'מרחק מ־A', from: 0, to: Tt }], [A, Bp], 'זמן (דקות)', 'מרחק מ־A (מטרים)', v);
+    const p1 = part(`כמה מטרים מ־A ${g0.was} ${c.who} אחרי ${t1} דקות?`, num(v * t1, 'מטרים'), `${v * t1} מטרים`, `${v} · ${t1} = ${v * t1}`,
       `מצאו את ${t1} על ציר הזמן, ועלו עד הקו.`,
       [{ did: `מעל ${t1} דקות הקו בגובה ${v * t1}`, why: 'ציר y הוא המרחק מ־A. קוראים את הגובה של הקו.', vis: gAdd(g, { points: [{ x: t1, y: v * t1, role: 'key' }] }) }],
       null, { k: 'atT', t: t1 });
@@ -252,7 +252,7 @@
       'במלבן שתי צלעות ארוכות ושתי צלעות קצרות.',
       [{ did: 'שתי צלעות AB ושתי צלעות BC', why: `שתי צלעות של ${E}, ולכן כופלים את כל הצלע ב־2, בסוגריים.` }],
       `בלי סוגריים רק ${a}x מוכפל ב־2. צריך לכפול את כל הצלע.`, { k: 'perim' });
-    const p2 = part(`ההיקף של המלבן ${P} ס״מ. מה x?`, num(x, 'ס״מ'), `x = ${x}`, `${cx(2 * a + 2)} + ${2 * b} = ${P} ← x = ${x}`,
+    const p2 = part(`ההיקף של המלבן ${P} ס״מ. מה x?`, num(x, 'ס״מ'), `x = ${x}`, `${cx(2 * a + 2)} + ${2 * b} = ${P} ⇒ x = ${x}`,
       'פתחו סוגריים, ואז כנסו את ה־x.',
       solve([{ did: 'פותחים סוגריים ומכנסים', why: `2 כפול ${E} הוא ${lx(2 * a, 2 * b)}. ועוד 2x: יחד ${cx(2 * a + 2)}.`,
         rows: [R([T('2x', 'x'), T('+'), T('2' + par(a, b)), T('='), T(P, 'whole')]), R([T(cx(2 * a + 2), 'x'), T('+'), T(2 * b), T('='), T(P, 'whole')])] }], 2 * a + 2, 2 * b, P),
@@ -286,17 +286,18 @@
       y = x + d; Tt = a * y + n2 * x;
       ex = { ok: [1, d], t: lx(1, d), trap: [1, -d], tt: lx(1, -d), o3: [d, 0], t3: `${d}x` };
       A = a + n2; B = a * d;
-      pre = [{ did: 'כותבים משוואה ומכנסים', why: `${a} פעמים ${lx(1, d)}, ועוד ${n2} פעמים x. פותחים סוגריים.`,
+      pre = [{ did: 'כותבים משוואה ומכנסים', why: `${a} פעמים ${par(1, d)}, ועוד ${n2} פעמים x. פותחים סוגריים.`,
         rows: [R([T(a + par(1, d)), T('+'), T(n2 + 'x', 'x'), T('='), T(Tt, 'whole')]), R([T(cx(A), 'x'), T('+'), T(B), T('='), T(Tt, 'whole')])] }];
     }
     const v = { S: mk('whole', Sm), k: mk('part', k), T: mk('whole', Tt), d: mk('part', d), a: mk('part', a), c: mk('part', n2) };
+    const yk = c.yF ? 'יקרה' : 'יקר';
     const ch = choice(r, [{ t: ex.t, c: ex.ok, ok: true }, { t: ex.tt, c: ex.trap, trap: true }, { t: ex.t3, c: ex.o3 }]);
     const p1 = chPart(`נסמן ב־x את ${c.xName}. מה ${c.yName}? בחרו ביטוי.`, ch, `${c.yName}: ${ex.t}`,
-      c.mode === 'sum' ? `יחד הם ${Sm}. כמה נשאר אחרי x?` : `${c.yShort} יקר ב־${d} ₪.`,
-      [{ did: `${c.yName}: ${ex.t}`, why: c.mode === 'sum' ? `יחד ${Sm} ₪. מורידים את x ונשאר ${c.yOne}.` : `יקר ב־${d} = מוסיפים ${d} למחיר x.` }],
-      c.mode === 'sum' ? 'מהסכום מחסירים את x, לא להפך.' : `יקר ב־${d} = מוסיפים ${d}, לא מחסירים.`, { k: 'y' });
-    const p2 = part(`כתבו משוואה ופתרו: מה ${c.xName}?`, num(x, '₪'), `${x} ₪`, `${cx(A)} + ${B} = ${Tt} ← x = ${x}`,
-      c.mode === 'sum' ? `${k} פעמים x, ועוד ${c.yOne}: ${Sm} ${MI} x.` : `${a} פעמים ${lx(1, d)}, ועוד ${n2} פעמים x.`,
+      c.mode === 'sum' ? `יחד הם ${Sm}. כמה נשאר אחרי x?` : `${c.yShort} ${yk} ב־${d} ₪.`,
+      [{ did: `${c.yName}: ${ex.t}`, why: c.mode === 'sum' ? `יחד ${Sm} ₪. מורידים את ${c.xName} (x), ונשאר ${c.yName}.` : `${yk} ב־${d} = מוסיפים ${d} למחיר x.` }],
+      c.mode === 'sum' ? 'מהסכום מחסירים את x, לא להפך.' : `${yk} ב־${d} = מוסיפים ${d}, לא מחסירים.`, { k: 'y' });
+    const p2 = part(`כתבו משוואה ופתרו: מה ${c.xName}?`, num(x, '₪'), `${x} ₪`, `${cx(A)} + ${B} = ${Tt} ⇒ x = ${x}`,
+      c.mode === 'sum' ? `${k} פעמים x, ועוד ${c.yOne}: ${Sm} ${MI} x.` : `${a} פעמים ${par(1, d)}, ועוד ${n2} פעמים x.`,
       solve(pre, A, B, Tt), c.mode === 'sum' ? numTrap((Tt - Sm) / k, x, `גם ב־${Sm} ${MI} x יש x. מכנסים: ${k}x ${MI} x.`) : numTrap((Tt - d) / A, x, `${a} כפול הסוגריים: כופלים גם את ${d}.`), { k: 'x' });
     const p3 = part(`מה ${c.yName}?`, num(y, '₪'), `${y} ₪`, c.mode === 'sum' ? `${Sm} ${MI} ${x} = ${y}` : `${x} + ${d} = ${y}`,
       `הציבו את x בביטוי ${ex.t}.`,
@@ -344,10 +345,14 @@
       [{ did: A ? `המספר x, המחלק x ${MI} ${k}` : `השני: ${Sm} ${MI} x`, why: A ? 'את x מחלקים במספר הקטן ממנו. לכן x במונה.' : 'יחד הם ' + Sm + '. את הראשון מחלקים בשני.' }],
       'סדר החילוק חשוב: מה מחלקים ובמה מחלקים.', { k: 'eq' });
     const ch2 = choice(r, mul);
-    const p2 = chPart('כופלים את שני האגפים במכנה. מה מקבלים?', ch2, mul[0].t, 'החילוק במכנה מתבטל, והמכנה עובר לצד השני ככפל.',
-      [{ did: 'כופלים במכנה', why: `בצד שמאל נשאר x. בצד ימין ${q} כפול כל המכנה, בסוגריים.` }],
+    const den = A ? `(x ${MI} ${k})` : `(${Sm} ${MI} x)`;
+    const p2 = chPart('כופלים את שני האגפים במכנה. מה מקבלים?', ch2, mul[0].t, 'כפל במכנה מבטל את החילוק. בצד השני כופלים את כל המכנה.',
+      [{ did: `כופלים את שני האגפים ב־${den}`, why: `בשבר המכנה מצטמצם ונשאר x. בצד השני ${q} כפול כל המכנה, בסוגריים.`,
+        rows: [R([{ fr: [[X()], [T(den)]] }, T('='), T(q, 'key')], undefined, '· ' + den),
+          R([{ fr: [[X(), T('·'), cutTok(den)], [cutTok(den)]] }, T('='), T(q + den, 'key')]),
+          R([X(), T('='), T(q + den, 'key')])] }],
       'כופלים את כל הסוגריים, לא רק חלק מהם.', { k: 'mul' });
-    const p3 = part('פתרו: מה x?', num(x), `x = ${x}`, `${cx(Ac)} = ${Cc} ← x = ${x}`,
+    const p3 = part('פתרו: מה x?', num(x), `x = ${x}`, `${cx(Ac)} = ${Cc} ⇒ x = ${x}`,
       'פתחו סוגריים, והעבירו את כל ה־x לצד אחד.', solve(pre, Ac, 0, Cc), null, { k: 'x' });
     return {
       type: 't2_divide', tpl: A ? 'divLess' : 'divSum', key: `t2_divide:${A ? 'A' : 'B'}:${q}:${x}`,
@@ -364,17 +369,17 @@
     const g0 = G(c.f);
     const labs = r.shuffle(['גרף 1', 'גרף 2']);
     const g = graph(Tt + 1, D, [{ m: v, b: 0, role: 'whole', label: labs[0], from: 0, to: Tt }, { m: -v, b: D, role: 'part', label: labs[1], from: 0, to: Tt }],
-      [], 'זמן (דקות)', 'מרחק (מטרים)');
+      [], 'זמן (דקות)', 'מרחק (מטרים)', v);
     const ch = choice(r, [
       { t: `${labs[1]}: יורד, כי המרחק מ־B הולך וקטן`, c: labs[1], ok: true },
       { t: `${labs[0]}: עולה, כי ${c.who} ${c.moves}`, c: labs[0], trap: true },
       { t: 'אי אפשר לדעת, כי זו אותה דרך', c: 'none' }]);
     const p1 = chPart('איזה גרף מראה את המרחק מ־B?', ch, `${labs[1]}: המרחק מ־B יורד עד 0`,
       'בהתחלה הכי רחוק מ־B, ובסוף המרחק הוא 0.',
-      [{ did: `ב־0 דקות: ${D} מטרים מ־B`, why: `בהתחלה כל הדרך עוד לפנינו. ב־${Tt} דקות המרחק מ־B הוא 0. לכן הגרף יורד.` }],
+      [{ did: `ב־0 דקות: ${D} מטרים מ־B`, why: `בהתחלה כל הדרך עוד ${g0.ahead}. ב־${Tt} דקות המרחק מ־B הוא 0. לכן הגרף יורד.` }],
       'הגרף העולה הוא המרחק מ־A. המרחק מ־B קטן.', { k: 'fall' });
     const h = Tt / 2;
-    const p2 = part('אחרי כמה דקות המרחק מ־A שווה למרחק מ־B?', num(h, 'דקות'), `${h} דקות`, `${v}x = ${D} ${MI} ${v}x ← x = ${h}`,
+    const p2 = part('אחרי כמה דקות המרחק מ־A שווה למרחק מ־B?', num(h, 'דקות'), `${h} דקות`, `${v}x = ${D} ${MI} ${v}x ⇒ x = ${h}`,
       'בנקודה שבה הגרפים נפגשים. נסמן את הזמן ב־x.',
       solve([{ did: 'מרחק מ־A = מרחק מ־B', why: `מ־A: ${v}x. מ־B: ${D} ${MI} ${v}x. מעבירים ${v}x שמאלה.`,
         rows: [R([T(v + 'x', 'x'), T('='), T(D, 'whole'), T(MI), T(v + 'x', 'x')]), R([T(cx(2 * v), 'x'), T('='), T(D, 'whole')])] }], 2 * v, 0, D),
@@ -436,7 +441,7 @@
       C = p * (x - dd) - cost * x;
       if (C < 20 || p === cost * 2) return null;
       A = p - cost; B = -p * dd;
-      text = fill(c.tN, { c: mk('part', cost), p: mk('part', p), d: mk('part', dd), P: mk('key', C) }) + ' נסמן ב־x את מספר ה' + c.many + ' שנקנו.';
+      text = fill(c.tN, { c: mk('part', cost), p: mk('part', p), d: mk('part', dd), P: mk('key', C) }) + ' נסמן ב־x את ' + c.numOf + ' ' + c.bought + '.';
       opts = [{ t: `${p}(x ${MI} ${dd}) ${MI} ${cost}x = ${C}`, c: [A, B, C], ok: true },
         { t: `${p}x ${MI} ${cost}x = ${C}`, c: [A, 0, C], trap: true },
         { t: `${p}(x ${MI} ${dd}) + ${cost}x = ${C}`, c: [p + cost, B, C] },
@@ -450,12 +455,15 @@
     const ch = choice(r, opts);
     const p1 = chPart('איזו משוואה מתאימה לסיפור?', ch, opts[0].t, 'תרגמו כל משפט בסיפור לביטוי עם x.',
       [{ did: 'מתרגמים את הסיפור', why: why1 }], trapT, { k: 'eq' });
-    const p2 = part(ask, num(x, unit), `${x} ${unit}`, `${opts[0].t} ← x = ${x}`, 'פתרו את המשוואה הנכונה.',
+    const p2 = part(ask, num(x, unit), `${x} ${unit}`, `${opts[0].t} ⇒ x = ${x}`, 'פתרו את המשוואה הנכונה.',
       solve(pre, A, B, C), null, { k: 'x' });
     return {
       type: 't3_whicheq', tpl, key: `t3_whicheq:${tpl}:${x}:${C}`,
       text, visual: null, idea: 'כל משפט בסיפור = חלק במשוואה',
-      parts: [p1, p2], data, check: `בדיקה: מציבים x = ${x} במשוואה, ושני האגפים שווים.`
+      parts: [p1, p2], data,
+      check: kind === 'poly' ? `בדיקה: ${data.nA} · ${x + data.k} + ${data.nB} · ${x} = ${C}.`
+        : kind === 'fence' ? `בדיקה: 2 · ${x} + 2 · ${x + data.d} = ${C}.`
+          : `בדיקה: ${data.p} · ${x - data.dd} ${MI} ${data.cost} · ${x} = ${C}.`
     };
   }
 
@@ -478,9 +486,9 @@
         realNosum: `לא ${right}: הם עוקבים, אבל הסכום ${sum}` };
       data = { kind, S: Sm, claim };
       tpl = 'chkConsec';
-      p2 = part('מה המספר האמצעי הנכון?', num(x + 1), `${x + 1}`, `${Sm} : 3 = ${x + 1}`,
+      p2 = part('מה המספר האמצעי בתשובה הנכונה?', num(x + 1), `${x + 1}`, `${Sm} : 3 = ${x + 1}`,
         'בשלושה עוקבים, האמצעי הוא בדיוק הממוצע.',
-        [{ did: `${Sm} : 3`, why: 'הקטן חסר 1 מהאמצעי, והגדול עודף 1. ביחד זה כמו 3 פעמים האמצעי.',
+        [{ did: `${Sm} : 3`, why: 'הקטן קטן ב־1 מהאמצעי, והגדול גדול ב־1. יחד זה כמו 3 פעמים האמצעי.',
           rows: [R([{ fr: [[T(Sm, 'whole')], [T(3)]] }, T('='), T(x + 1, 'key')], 2)] }],
         { text: 'זה המספר הקטן. שואלים על האמצעי.', wrong: x }, { k: 'mid' });
     } else {
@@ -496,7 +504,7 @@
         realNosum: `לא ${right}: השוק קצרה ב־${k}, אבל ההיקף ${per}` };
       data = { kind, k, P, claim };
       tpl = 'chkIso';
-      p2 = part('מה אורך הבסיס הנכון?', num(x, 'ס״מ'), `${x} ס״מ`, `x + 2(x ${MI} ${k}) = ${P} ← x = ${x}`,
+      p2 = part('מה אורך הבסיס בתשובה הנכונה?', num(x, 'ס״מ'), `${x} ס״מ`, `x + 2(x ${MI} ${k}) = ${P} ⇒ x = ${x}`,
         `בסיס x, שוק x ${MI} ${k}. כתבו משוואה להיקף.`,
         solve([{ did: 'בסיס ועוד שתי שוקיים', why: `x + 2(x ${MI} ${k}) = 3x ${MI} ${2 * k}.`,
           rows: [R([X(), T('+'), T('2' + par(1, -k)), T('='), T(P, 'whole')]), R([T('3x', 'x'), T(MI), T(2 * k), T('='), T(P, 'whole')])] }], 3, -2 * k, P),
@@ -524,8 +532,8 @@
   // ריצה בקצב משתנה: בכל דקה עוברים פחות. הגרף עולה ומתעקם (קטעים ישרים לכל דקה)
   function t3_motion(topic, r, used) {
     const c = pickCtx(ctxOf(topic, 'motion'), r, used);
-    const d1 = r.pick([300, 320, 360, 450, 480, 500]), d = r.pick([30, 40, 60, 80]), n = r.pick([4, 5]);
-    if (d1 - (n - 1) * d < 60) return null;
+    const d1 = r.pick([200, 220, 240, 250, 260, 280, 300]), d = r.pick([20, 25, 30, 40]), n = r.pick([4, 5]);
+    if (d1 - (n - 1) * d < 120) return null;                      // ריצה אמיתית: 7–18 קמ״ש
     const step = [...Array(n).keys()].map(i => d1 - i * d), cum = [0];
     step.forEach(s => cum.push(cum[cum.length - 1] + s));
     const D = cum[n], g0 = G(c.f);
@@ -536,7 +544,7 @@
       const o = down ? { m: -step[i], b: D - cum[i] + step[i] * i } : { m: step[i], b: cum[i] - step[i] * i };
       return Object.assign(o, { role: down ? 'part' : 'whole', from: i, to: i + 1 }, lab ? { label: lab } : {});
     };
-    const lines = [Object.assign({ m: D / n, b: 0, role: 'key', from: 0, to: n, label: L.straight }), seg(mid, false, L.curve), seg(n - 2, true, L.fall)];
+    const lines = [Object.assign({ m: D / n, b: 0, role: 'pct', from: 0, to: n, label: L.straight }), seg(mid, false, L.curve), seg(n - 2, true, L.fall)];
     for (let i = 0; i < n; i++) { if (i !== mid) lines.push(seg(i, false)); if (i !== n - 2) lines.push(seg(i, true)); }
     if (!nice(D / n)) return null;
     const pts = [];
@@ -585,44 +593,44 @@
     const c = pickCtx(ctxOf(topic, 'damaged'), r, used);
     const unknownN = r() < 0.5;
     const dd = r.int(2, 6);
-    let p1, p2, text, data, x, key;
+    let p1, p2, text, data, x, key, chk;
     if (unknownN) {
       const cost = r.pick(c.c), p = cost + r.pick([5, 8, 10, 12, 15, 20]); x = r.int(15, 60);
       const P = p * (x - dd) - cost * x;
       if (P <= 0 || (cost === 10 && p === 30 && dd === 3)) return null;
       const A = p - cost;
       text = fill(c.tN, { c: mk('part', cost), p: mk('part', p), d: mk('part', dd), P: mk('key', P) });
-      p1 = part(c.askN, num(x, c.unit), `${x} ${c.unit}`, `${p}(x ${MI} ${dd}) ${MI} ${cost}x = ${P} ← x = ${x}`,
-        `נסמן ב־x את מספר ה${c.many}. הכנסה פחות הוצאה = רווח.`,
+      p1 = part(c.askN, num(x, c.unit), `${x} ${c.unit}`, `${p}(x ${MI} ${dd}) ${MI} ${cost}x = ${P} ⇒ x = ${x}`,
+        `נסמן ב־x את ${c.numOf}. הכנסה פחות הוצאה = רווח.`,
         solve([{ did: 'משוואה: הכנסה פחות הוצאה = רווח', why: `מכרו רק x ${MI} ${dd}. שילמו על כל x. פותחים סוגריים ומכנסים.`,
           rows: [R([T(p + '(x ' + MI + ' ' + dd + ')'), T(MI), T(cost + 'x', 'x'), T('='), T(P, 'key')]), R([T(cx(A), 'x'), T(MI), T(p * dd), T('='), T(P, 'key')])] }], A, -p * dd, P),
         numTrap(P / A, x, `${dd} ${c.many} לא נמכרו. ההכנסה היא רק על x ${MI} ${dd}.`), { k: 'x' });
       const I = p * (x - dd);
       p2 = part('כמה כסף קיבלו מהמכירה?', num(I, '₪'), `${I} ₪`, `${p} · ${x - dd} = ${I}`, `כמה ${c.many} מכרו באמת?`,
         [{ did: `מכרו ${x} ${MI} ${dd} = ${x - dd}`, why: `כל אחד ב־${p} ₪.`, rows: [R([T(p, 'part'), T('·'), T(x - dd, 'whole'), T('='), T(I, 'key')], 4)] }],
-        { text: `${c.broke} ${dd} ולא נמכרו.`, wrong: p * x }, { k: 'income' });
-      data = { v: 'N', cost, p, dd, P }; key = `N:${cost}:${p}:${dd}:${x}`;
+        { text: `${dd} ${c.many} ${c.broke} ולא נמכרו. ההכנסה רק על ${x - dd}.`, wrong: p * x }, { k: 'income' });
+      data = { v: 'N', cost, p, dd, P }; key = `N:${cost}:${p}:${dd}:${x}`; chk = `${p} · ${x - dd} ${MI} ${cost} · ${x} = ${P}`;
     } else {
       const n = r.pick([20, 24, 25, 30, 40, 50]), p = r.pick(c.p); x = r.pick(c.c);
       const P = p * (n - dd) - n * x;
       if (P <= 0 || x >= p || (n === 30 && dd === 5 && p === 25)) return null;
       const I = p * (n - dd);
       text = fill(c.tX, { n: mk('whole', n), p: mk('part', p), d: mk('part', dd), P: mk('key', P) });
-      p1 = part(c.askX, num(x, '₪'), `${x} ₪`, `${p}(${n} ${MI} ${dd}) ${MI} ${n}x = ${P} ← x = ${x}`,
+      p1 = part(c.askX, num(x, '₪'), `${x} ₪`, `${p}(${n} ${MI} ${dd}) ${MI} ${n}x = ${P} ⇒ ${n}x = ${I - P} ⇒ x = ${x}`,
         'הכנסה פחות הוצאה = רווח. ההכנסה רק ממה שנמכר.',
-        solve([{ did: 'משוואה: הכנסה פחות הוצאה = רווח', why: `מכרו ${n} ${MI} ${dd} = ${n - dd}, הכנסה ${I}. מעבירים את ${n}x ימינה.`,
+        solve([{ did: 'הכנסה פחות הוצאה = רווח', why: `מכרו ${n} ${MI} ${dd} = ${n - dd}, הכנסה ${I}. לכן ההוצאה ${n}x היא ${I} ${MI} ${P}.`,
           rows: [R([T(I, 'whole'), T(MI), T(n + 'x', 'x'), T('='), T(P, 'key')]), R([T(n + 'x', 'x'), T('='), T(I), T(MI), T(P)]), R([T(n + 'x', 'x'), T('='), T(I - P, 'whole')])] }], n, 0, I - P),
         numTrap((p * n - P) / n, x, `${dd} ${c.many} לא נמכרו. ההכנסה היא על ${n - dd} בלבד.`), { k: 'x' });
-      p2 = part('כמה שילמו על כל הקנייה?', num(n * x, '₪'), `${n * x} ₪`, `${n} · ${x} = ${n * x}`, `שילמו על כל ה־${n}, גם על אלה ש${c.broke}.`,
-        [{ did: `${n} פעמים ${x}`, why: `קנו ${n} ${c.many}. משלמים גם על מה ש${c.broke}.`, rows: [R([T(n, 'whole'), T('·'), T(x, 'x'), T('='), T(n * x, 'key')], 4)] }],
+      p2 = part(c.costAll, num(n * x, '₪'), `${n * x} ₪`, `${n} · ${x} = ${n * x}`, `שילמו על כל ה־${n}, גם על אלה ש${c.broke}.`,
+        [{ did: `${n} פעמים ${x}`, why: `${c.got} ${n} ${c.many}. משלמים גם על מה ש${c.broke}.`, rows: [R([T(n, 'whole'), T('·'), T(x, 'x'), T('='), T(n * x, 'key')], 4)] }],
         { text: `משלמים על כל ה־${n}, לא רק על מה שנמכר.`, wrong: (n - dd) * x }, { k: 'cost' });
-      data = { v: 'X', n, p, dd, P }; key = `X:${n}:${p}:${dd}:${x}`;
+      data = { v: 'X', n, p, dd, P }; key = `X:${n}:${p}:${dd}:${x}`; chk = `${p} · ${n - dd} ${MI} ${n} · ${x} = ${P}`;
     }
     return {
       type: 't4_damaged', tpl: c.id, key: `t4_damaged:${c.id}:${key}`,
       text, visual: null, idea: 'מוכרים רק מה שנשאר, אבל משלמים על הכול',
       parts: [p1, p2], data,
-      check: 'בדיקה: הכנסה פחות הוצאה צריכה לצאת בדיוק הרווח.'
+      check: `בדיקה: ${chk}.`
     };
   }
 
@@ -631,10 +639,10 @@
     let p1, p2, text, data, x, key;
     if (v === 'A') {
       const a = r.int(2, 9), b = r.int(1, 5); x = r.int(Math.max(6, b + 2), 20);
-      if (a === b || (a === 8 && b === 6)) return null;
+      if (a === b || a === 8 || b === 6) return null;                  // הספר: 8 ו־6
       const P = 4 * x + 2 * a - 2 * b, K = 2 * a - 2 * b, area = (x + a) * (x - b);
       text = `נתון ריבוע. מאריכים שתי צלעות נגדיות ב־${mk('part', a)} ס״מ, ומקצרים את שתי הצלעות האחרות ב־${mk('part', b)} ס״מ. מתקבל מלבן שההיקף שלו ${mk('whole', P)} ס״מ.`;
-      p1 = part('מה אורך הצלע של הריבוע המקורי?', num(x, 'ס״מ'), `${x} ס״מ`, `2(x + ${a}) + 2(x ${MI} ${b}) = ${P} ← x = ${x}`,
+      p1 = part('מה אורך הצלע של הריבוע המקורי?', num(x, 'ס״מ'), `${x} ס״מ`, `2(x + ${a}) + 2(x ${MI} ${b}) = ${P} ⇒ x = ${x}`,
         `נסמן את צלע הריבוע ב־x. צלעות המלבן: x + ${a} ו־x ${MI} ${b}.`,
         solve([{ did: 'היקף המלבן, ופותחים סוגריים', why: `שתי צלעות x + ${a} ושתי צלעות x ${MI} ${b}. יחד: 4x ${K < 0 ? MI : '+'} ${Math.abs(K)}.`,
           rows: [R([T('2' + par(1, a)), T('+'), T('2' + par(1, -b)), T('='), T(P, 'whole')]), R([T('4x', 'x'), T(sg(K)), T(Math.abs(K)), T('='), T(P, 'whole')])] }], 4, K, P),
@@ -647,8 +655,9 @@
     } else {
       const k = r.int(2, 5); x = r.int(3, 15);
       const Gd = (2 * k - 2) * x, Pn = (2 * k + 2) * x;
+      if (Gd === 104) return null;                                     // הספר
       text = `נתון ריבוע שאורך הצלע שלו x ס״מ. מאריכים פי ${mk('part', k)} שתי צלעות נגדיות, ומתקבל מלבן. ההיקף של המלבן גדול ב־${mk('whole', Gd)} ס״מ מההיקף של הריבוע.`;
-      p1 = part('מה x?', num(x, 'ס״מ'), `x = ${x}`, `2 · ${k}x + 2x ${MI} 4x = ${Gd} ← x = ${x}`,
+      p1 = part('מה x?', num(x, 'ס״מ'), `x = ${x}`, `2 · ${k}x + 2x ${MI} 4x = ${Gd} ⇒ x = ${x}`,
         'היקף המלבן פחות היקף הריבוע = ההפרש.',
         solve([{ did: 'היקף מלבן פחות היקף ריבוע', why: `במלבן שתי צלעות ${k}x ושתי צלעות x. בריבוע 4x.`,
           rows: [R([T('2 · ' + k + 'x', 'x'), T('+'), T('2x', 'x'), T(MI), T('4x', 'x'), T('='), T(Gd, 'whole')]), R([T(cx(2 * k - 2), 'x'), T('='), T(Gd, 'whole')])] }], 2 * k - 2, 0, Gd),
@@ -663,7 +672,7 @@
       type: 't4_square', tpl: 'square' + v, key: `t4_square:${key}`,
       text, visual: null, idea: 'מסמנים את צלע הריבוע ב־x, ובונים ממנה את המלבן',
       parts: [p1, p2], data,
-      check: 'בדיקה: מציבים את x בצלעות המלבן ומחשבים שוב את ההיקף.'
+      check: v === 'A' ? `בדיקה: 2 · ${x + data.a} + 2 · ${x - data.b} = ${data.P}.` : `בדיקה: ${2 * data.k * x + 2 * x} ${MI} 4 · ${x} = ${data.G}.`
     };
   }
 
@@ -674,13 +683,13 @@
     if (n2 < 5) return null;
     const a = r.int(3, 12), b = r.int(1, 4), x = r.int(c.x[0], c.x[1]);
     const Cc = n1 * a - n2 * b, P = Cc - g * x;
-    if (P <= 0 || (N === 60 && g === 10 && n1 === 20 && a === 8 && b === 2)) return null;
+    if (P <= 0 || (N === 60 && g === 10)) return null;              // הספר: 60 אריזות, 10 במתנה
     const pct = 100 * n1 / N;
     if (!nice(pct)) return null;
     const v = { N: mk('whole', N), g: mk('part', g), n1: mk('part', n1), a: mk('part', a), b: mk('part', b), P: mk('key', P) };
-    const p1 = part(c.ask, num(x, '₪'), `${x} ₪`, `${n1}(x + ${a}) + ${n2}(x ${MI} ${b}) ${MI} ${N}x = ${P} ← x = ${x}`,
+    const p1 = part(c.ask, num(x, '₪'), `${x} ₪`, `${n1}(x + ${a}) + ${n2}(x ${MI} ${b}) ${MI} ${N}x = ${P} ⇒ x = ${x}`,
       `נסמן ב־x את מחיר הקנייה. ברווח מוכרים ב־x + ${a}, בהפסד ב־x ${MI} ${b}.`,
-      solve([{ did: 'הכנסה פחות הוצאה = רווח', why: `נמכרו ${n1} ועוד ${n2}, כלומר ${n1 + n2}. שילמו על ${N}. לכן נשאר ${MI}${g}x.`,
+      solve([{ did: 'הכנסה פחות הוצאה = רווח, ומכנסים', why: `x: ${n1 + n2}x ${MI} ${N}x = ${cx(-g)}. המספרים: ${n1} · ${a} ${MI} ${n2} · ${b} = ${Cc}.`,
         rows: [R([T(n1 + par(1, a)), T('+'), T(n2 + par(1, -b)), T(MI), T(N + 'x', 'x'), T('='), T(P, 'key')]), R([T(cx(-g), 'x'), T(sg(Cc)), T(Math.abs(Cc)), T('='), T(P, 'key')])] }], -g, Cc, P),
       { text: `מחלקים ב־(${MI}${g}): מינוס חלקי מינוס נותן פלוס.`, wrong: -x }, { k: 'x' });
     const wr = 100 * n1 / (n1 + n2);
