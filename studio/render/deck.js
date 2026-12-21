@@ -27,6 +27,7 @@
     };
     const D = new eng.Deck(`${topic.name} · ${topic.grade}`);
     const label = `${topic.name} · ${topic.grade}`;
+    if (E.generic) return deckG();
     const probs = E.set(topic, seed, [[1, 'part'], [2, seed % 2 ? 'whole' : 'pct'], [3, ['down', 'before', 'up'][seed % 3]]]);
     const extra = E.set(topic, seed + 17, [[2, seed % 2 ? 'pct' : 'whole'], [3, 'down']]);
 
@@ -144,6 +145,81 @@
       s.txt(300, 770, 1320, 70, `תשובה לבדיקה עצמית: ${q.answerText}`, { size: 22, color: C.soft, anim: 'fade', step: s.cur + 1 });
     }
     return D.build('blob');
+
+    // ---------- נושא כללי: שער, רעיון, 3 דוגמאות פתורות (סעיף בכל לחיצה), איפה הטעות, סיכום ----------
+    function deckG() {
+      const P = topic.plans, HEB = 'אבגד';
+      RC.key = C.gold;
+      const probs = E.set(topic, seed, P.board);
+      const imgAt = (s, vis, x, y, w, h) => {
+        if (!vis) return;
+        const asp = S.visAspect(vis); let ww = w, hh = w * asp; if (hh > h) { hh = h; ww = h / asp; }
+        s.s.addImage({ data: S.visImg(vis, styleKey || 'night', 640, Math.round(640 * asp)), x: ww && (x + (w - ww) / 2) / 144, y: y / 144, w: ww / 144, h: hh / 144 });
+      };
+      K.cover(D, { title: `${topic.name} · כיתה ${topic.grade}`, sub: 'ערכה: רוני מודן · שחקים', why: topic.why, hook: topic.hook, emoji: '★', label });
+      {
+        const s = D.slide({ label, trans: 'fade' });
+        K.head(s, 'הרעיון הגדול');
+        s.txt(160, 220, 1600, 170, runs(topic.idea), { size: 66, bold: true, align: 'center', anim: 'zoom', delay: 200 });
+        s.say(topic.ideaSay, 0);
+        topic.method.forEach((m, i) => {
+          s.next();
+          s.rect(200, 450 + i * 180, 1520, 160, { fill: C.panel, r: 0.2, anim: 'rise' });
+          s.txt(240, 462 + i * 180, 1440, 66, `${m.n}. ${m.t}`, { size: 25, bold: true, anim: 'rise', delay: 120 });
+          s.txt(240, 535 + i * 180, 1440, 60, m.why, { size: 22, color: C.soft, anim: 'fade', delay: 300 });
+          s.say(m.t + '. ' + m.why);
+        });
+      }
+      probs.forEach(q => {
+        const s = D.slide({ label, trans: 'push' });
+        K.head(s, 'פותרים יחד', topic.levels[q.level].name);
+        s.txt(100, 150, 1720, 170, runs(q.text), { size: 28, anim: 'fade', spacing: 1.15, fill: C.panel });
+        s.say(E.plain ? E.plain(q.text) : q.text.replace(/⟦\w+\|([^⟧]*)⟧/g, '$1'), 0);
+        imgAt(s, q.visual, 80, 340, 860, 640);
+        let y = 340;
+        const RX = 980, RW = 860, per = Math.max(110, Math.floor(700 / q.parts.length));
+        q.parts.forEach((p, j) => {
+          s.next(); s.say(p.ask);
+          s.txt(RX, y, RW, 60, runs((q.parts.length > 1 ? HEB[j] + '. ' : '') + p.ask), { size: 22, bold: true, color: C.gold, anim: 'rise' });
+          const st = p.steps[p.steps.length - 1];
+          s.txt(RX, y + 58, RW, 50, st.did + (st.why ? ' — ' + st.why : ''), { size: 17, color: C.soft, anim: 'fade', delay: 300 });
+          s.next(); s.say(p.answerText);
+          s.txt(RX + 40, y + Math.min(per - 66, 108), RW - 80, 56, p.answerText, { size: 24, bold: true, color: C.ok, fill: C.panel, align: 'center', valign: 'middle', shapeR: 0.3, anim: 'zoom' });
+          y += per;
+        });
+        if (q.check) s.txt(RX, 1000, RW, 60, '✓ ' + q.check, { size: 18, color: C.ok, align: 'center', anim: 'fade', delay: 300 });
+      });
+      // איפה הטעות?
+      const tq = probs.concat(E.set(topic, seed + 33, [[3, topic.levels['3'].types[0]]])).find(q => q.level >= 2 && q.parts.some(p => p.trap && p.trap.text && p.trap.wrong !== null && p.answer.kind !== 'nums'));
+      if (tq) {
+        const p = tq.parts.find(pp => pp.trap && pp.trap.text && pp.trap.wrong !== null && pp.answer.kind !== 'nums');
+        const wrong = p.answer.kind === 'choice' ? p.answer.options[p.trap.wrong] : S.fmtNum(p.trap.wrong);
+        const s = D.slide({ label, trans: 'wipe' });
+        K.head(s, 'איפה הטעות?', 'מוקש');
+        s.txt(160, 170, 1600, 150, runs(tq.text), { size: 28, anim: 'fade', spacing: 1.15 });
+        s.txt(160, 330, 1600, 70, runs(p.ask), { size: 26, bold: true, color: C.gold, anim: 'fade' });
+        s.say('תלמיד פתר כך. איפה הטעות?', 0);
+        s.txt(360, 420, 1200, 100, runs('תלמיד ענה: ' + wrong), { size: 36, bold: true, color: C.bad, fill: C.panel, align: 'center', valign: 'middle', shapeR: 0.3, anim: 'zoom', delay: 300 });
+        s.next(); s.say(p.trap.text);
+        s.txt(260, 580, 1400, 220, '⚠ ' + p.trap.text, { size: 28, color: C.bad, anim: 'rise' });
+        s.next(); s.txt(260, 830, 1400, 90, `התשובה הנכונה: ${p.answerText}`, { size: 30, bold: true, color: C.ok, anim: 'zoom' });
+      }
+      // סיכום וכרטיס יציאה
+      {
+        const q = E.gen(topic, P.exit[0], seed + 99, P.exit[1]);
+        const s = D.slide({ label, trans: 'circle' });
+        K.head(s, 'מה זוכרים?');
+        s.txt(200, 200, 1520, 150, topic.lesson.summary, { size: 30, bold: true, align: 'center', anim: 'rise' });
+        s.say(topic.lesson.summary, 0);
+        s.next();
+        s.rect(160, 400, 1600, 600, { fill: C.panel, r: 0.06, anim: 'fade' });
+        s.txt(200, 415, 1520, 56, 'כרטיס יציאה', { size: 28, bold: true, color: C.gold, anim: 'fade' });
+        s.txt(200, 475, 1520, 160, runs(q.text), { size: 26, anim: 'rise', spacing: 1.15 });
+        imgAt(s, q.visual, 200, 640, 700, 340);
+        s.txt(940, 650, 780, 330, q.parts.map((p, j) => (q.parts.length > 1 ? HEB[j] + '. ' : '') + p.ask.replace(/⟦\w+\|([^⟧]*)⟧/g, '$1')).join('\n'), { size: 22, anim: 'fade' });
+      }
+      return D.build('blob');
+    }
   }
 
   S.buildDeck = buildDeck;

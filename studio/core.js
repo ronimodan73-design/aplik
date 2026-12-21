@@ -36,7 +36,14 @@
   S.money = v => (Number.isInteger(v) ? S.n(v) : (Math.round(v * 100) / 100).toFixed(2));
 
   // תרגיל בתוך משפט עברי (HTML): עוטפים כך שיוצג משמאל לימין, "60 : 25 = 2.4" ולא הפוך
-  S.ltrMath = html => html.replace(/(?:x|\d+(?:[.,]\d+)*%?)(?:\s*[:=·+\u2212×\-]\s*(?:x|\d+(?:[.,]\d+)*%?))+/g, m => `<bdi dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">${m}</bdi>`);
+  // תרגיל, נקודה (x, y) או מספר שלילי בתוך משפט עברי: נכתבים משמאל לימין
+  const TK = '[\\u2212-]?[\\da-zA-Z\\u03c0(][\\da-zA-Z\\u03c0\\u00b2.,()%]*';
+  const MR = new RegExp('\\(\\s*[\\u2212-]?[\\d.]+\\s*,\\s*[\\u2212-]?[\\d.]+\\s*\\)|' + TK + '(?:\\s*[:=\\u00b7+\\u2212\\u00d7-]\\s*' + TK + ')+|\\u2212\\d[\\d.,]*%?', 'g');
+  S.ltrMath = html => html.replace(MR, m => {
+    const t = m.match(/[.,]+$/), core = t ? m.slice(0, -t[0].length) : m;
+    if (!/[\d\u03c0=]/.test(core)) return m;
+    return `<bdi dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">${core}</bdi>` + (t ? t[0] : '');
+  });
 
   // ---------- צבעי תפקיד: קבועים בכל הסגנונות (שלם כחול, חלק כתום, אחוז ירוק, מוקש אדום) ----------
   // רק הגוון מותאם לרקע כהה או בהיר, כדי שהילד יזהה את אותו צבע בכל תוצר.

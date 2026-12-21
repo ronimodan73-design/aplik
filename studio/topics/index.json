@@ -1,15 +1,74 @@
 {
-  "grades": ["ז׳", "ח׳"],
+  "grades": [
+    "ז׳",
+    "ח׳"
+  ],
   "topics": [
-    { "id": "h8-percent", "grade": "ח׳", "name": "אחוזים", "ready": true },
-    { "id": "h8-ratio", "grade": "ח׳", "name": "יחס ויחס הפוך", "ready": false },
-    { "id": "h8-linear", "grade": "ח׳", "name": "פונקציה קווית", "ready": false },
-    { "id": "h8-stats", "grade": "ח׳", "name": "ממוצע, חציון ושכיח", "ready": false },
-    { "id": "h8-pyth", "grade": "ח׳", "name": "משפט פיתגורס", "ready": false },
-    { "id": "z7-signed", "grade": "ז׳", "name": "מספרים מכוונים", "ready": false },
-    { "id": "z7-oop", "grade": "ז׳", "name": "סדר פעולות", "ready": false },
-    { "id": "z7-eq", "grade": "ז׳", "name": "משוואות", "ready": false },
-    { "id": "z7-angles", "grade": "ז׳", "name": "זוויות ומשולש", "ready": false },
-    { "id": "z7-frac-pct", "grade": "ז׳", "name": "שברים ואחוזים", "ready": false }
+    {
+      "id": "h8-percent",
+      "grade": "ח׳",
+      "name": "אחוזים",
+      "ready": true
+    },
+    {
+      "id": "h8-linear",
+      "grade": "ח׳",
+      "name": "פונקציה קווית",
+      "ready": true
+    },
+    {
+      "id": "h8-stats",
+      "grade": "ח׳",
+      "name": "ממוצע, חציון ושכיח",
+      "ready": true
+    },
+    {
+      "id": "h8-cyl",
+      "grade": "ח׳",
+      "name": "גליל",
+      "ready": true
+    },
+    {
+      "id": "h8-ratio",
+      "grade": "ח׳",
+      "name": "יחס ויחס הפוך",
+      "ready": false
+    },
+    {
+      "id": "h8-pyth",
+      "grade": "ח׳",
+      "name": "משפט פיתגורס",
+      "ready": false
+    },
+    {
+      "id": "z7-signed",
+      "grade": "ז׳",
+      "name": "מספרים מכוונים",
+      "ready": false
+    },
+    {
+      "id": "z7-oop",
+      "grade": "ז׳",
+      "name": "סדר פעולות",
+      "ready": false
+    },
+    {
+      "id": "z7-eq",
+      "grade": "ז׳",
+      "name": "משוואות",
+      "ready": false
+    },
+    {
+      "id": "z7-angles",
+      "grade": "ז׳",
+      "name": "זוויות ומשולש",
+      "ready": false
+    },
+    {
+      "id": "z7-frac-pct",
+      "grade": "ז׳",
+      "name": "שברים ואחוזים",
+      "ready": false
+    }
   ]
 }

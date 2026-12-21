@@ -30,11 +30,12 @@ button.on{outline:3px solid #FFD95A}
 <div id="prog"><i></i></div>
 <div id="bar"></div>
 <div id="msg"></div>
-<script src="core.js?v=1797834850"></script>
-<script src="engines/pwp.js?v=1797834850"></script>
-<script src="render/board.js?v=1797834850"></script>
-<script src="render/print.js?v=1797834850"></script>
-<script src="render/app.js?v=1797834850"></script>
+<script src="core.js?v=1797839920"></script>
+<script src="engines/pwp.js?v=1797839920"></script>
+<script src="render/vis.js?v=1797839920"></script>
+<script src="render/board.js?v=1797839920"></script>
+<script src="render/print.js?v=1797839920"></script>
+<script src="render/app.js?v=1797839920"></script>
 <script>
 (async function () {
   const S = STUDIO, q = new URLSearchParams(location.search);
@@ -44,7 +45,9 @@ button.on{outline:3px solid #FFD95A}
   const msg = (t, ms) => { const m = document.getElementById('msg'); m.textContent = t; m.style.display = t ? 'block' : 'none'; if (ms) setTimeout(() => (m.style.display = 'none'), ms); };
   let topic;
   try { topic = await (await fetch('topics/' + id + '.json', { cache: 'no-cache' })).json(); } catch (e) { msg('הנושא לא נמצא'); return; }
-  const E = S.ENGINES[topic.kind];
+  const loadJs = src => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  if (!S.ENGINES[topic.kind]) { try { await loadJs('engines/' + topic.kind + '.js?v=1797839920'); } catch (e) { msg('המנוע של הנושא לא נטען'); return; } }
+  const E = S.ENGINES[topic.kind], GEN = !!E.generic;
   await Promise.all(['600 40px StudioHand', '700 40px StudioHandLatin', '800 40px Assistant', '400 40px Assistant'].map(f => document.fonts.load(f, 'אבג 123')));
   const logo = new Image(); logo.src = 'logo.png'; await new Promise(r => { logo.onload = logo.onerror = r; });
   const wide = innerWidth > innerHeight * 1.15;
@@ -55,7 +58,7 @@ button.on{outline:3px solid #FFD95A}
 
   if (prod === 'board') {
     // "מורה על הלוח": 3 שאלות ★ ★★ ★★★ שמתנגנות לבד, ואז סיכום
-    const probs = E.set(topic, seed, [[1, 'part'], [2, q.get('b') || (seed % 2 ? 'whole' : 'pct')], [3, q.get('c') || ['down', 'before', 'up'][seed % 3]]]);
+    const probs = GEN ? E.set(topic, seed, topic.plans.board) : E.set(topic, seed, [[1, 'part'], [2, q.get('b') || (seed % 2 ? 'whole' : 'pct')], [3, q.get('c') || ['down', 'before', 'up'][seed % 3]]]);
     const P = S.Player(cv, { theme: style, orient, topic, problems: probs, logo, onTick: (t, d, pl) => { prog.style.width = (100 * t / d) + '%'; pp.textContent = pl ? '⏸ עצירה' : '▶ המשך'; } });
     const pp = btn('⏸ עצירה', () => P.toggle(), 'main');
     let slow = false; const sb = btn('🐢 לאט', () => { slow = !slow; P.setSpeed(slow ? 0.7 : 1); sb.classList.toggle('on', slow); });
@@ -64,7 +67,7 @@ button.on{outline:3px solid #FFD95A}
   } else if (prod === 'video') {
     // סרטון לוח שקט: שאלה אחת, בלי קול ובלי מוזיקה
     const lv = +(q.get('lv') || 3);
-    const type = q.get('ty') || { 1: 'part', 2: (seed % 2 ? 'whole' : 'pct'), 3: ['down', 'before', 'up'][seed % 3] }[lv];
+    const type = q.get('ty') || (GEN ? (topic.plans.video[lv] || topic.plans.video['3'])[1] : { 1: 'part', 2: (seed % 2 ? 'whole' : 'pct'), 3: ['down', 'before', 'up'][seed % 3] }[lv]);
     const probs = [E.gen(topic, lv, seed, type)];
     const opt = { theme: style, orient, topic, problems: probs, logo, short: true };
     let P = S.Player(cv, Object.assign({}, opt, { onTick: (t, d) => (prog.style.width = (100 * t / d) + '%') }));
@@ -83,12 +86,12 @@ button.on{outline:3px solid #FFD95A}
     btn('▶ תצוגה', () => { P.seek(0); P.play(); });
   } else if (prod === 'pptx') {
     // מצגת PowerPoint עריכה: נבנית בדפדפן מהמנוע הקיים של רוני
-    document.getElementById('stage').innerHTML = '<div style="text-align:center;padding:24px;max-width:560px"><div style="font-size:64px">📊</div><h1 style="margin:6px 0">מצגת: ' + topic.name + ' · ' + topic.grade + '</h1><p style="font-size:19px;opacity:.85;line-height:1.5">9 שקופיות: שער ושאלת פתיחה, הרעיון הגדול, 3 דוגמאות פתורות (★ עד ★★★) שנבנות בכל לחיצה, איפה הטעות, 2 שאלות בזק, סיכום וכרטיס יציאה.<br>הקובץ נפתח בפאוורפוינט ובגוגל מצגות, ואפשר לערוך בו הכול.</p></div>';
+    document.getElementById('stage').innerHTML = '<div style="text-align:center;padding:24px;max-width:560px"><div style="font-size:64px">📊</div><h1 style="margin:6px 0">מצגת: ' + topic.name + ' · ' + topic.grade + '</h1><p style="font-size:19px;opacity:.85;line-height:1.5">' + (GEN ? '7 שקופיות: שער ושאלת פתיחה, הרעיון הגדול, 3 דוגמאות פתורות (★ עד ★★★) שנבנות סעיף אחרי סעיף, איפה הטעות, סיכום וכרטיס יציאה.' : '9 שקופיות: שער ושאלת פתיחה, הרעיון הגדול, 3 דוגמאות פתורות (★ עד ★★★) שנבנות בכל לחיצה, איפה הטעות, 2 שאלות בזק, סיכום וכרטיס יציאה.') + '<br>הקובץ נפתח בפאוורפוינט ובגוגל מצגות, ואפשר לערוך בו הכול.</p></div>';
     const load = src => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
     let blob = null;
     const b = btn('⏳ מכינה…', async () => blob && S.deliver(blob, S.fileName(topic, 'מצגת', 0, 'pptx')), 'main'); b.disabled = true;
     try {
-      await load('../pptx/lib/jszip.min.js'); await load('../pptx/lib/pptxgen.bundle.js'); await load('../pptx/engine.js'); await load('render/deck.js?v=1797834850');
+      await load('../pptx/lib/jszip.min.js'); await load('../pptx/lib/pptxgen.bundle.js'); await load('../pptx/engine.js'); await load('render/deck.js?v=1797839920');
       blob = await S.buildDeck(topic, seed, q.get('st') || 'night');
       b.textContent = '⬇ שמירה / שליחה של המצגת'; b.disabled = false;
     } catch (e) { msg('המצגת לא נבנתה: ' + e.message); }

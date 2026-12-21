@@ -9,24 +9,26 @@
 
   // ---------- טקסט מסומן: ⟦role|value⟧ → חלקים צבעוניים ----------
   // יחידות: מילה עברית (RTL, חלקים מימין לשמאל) או רצף מתמטי (LTR), כמו "760 : 20 = 38"
-  const MATHW = /^[\d.,:=·+\-−×%()]+[.,?!]?$/;
+  const MATHW = /^[\da-zA-Zπ².,:=·+\-−×%()√]+[.,?!]?$/;
+  const HEB = /[\u0590-\u05FF]/;
   function parse(text) {
     const units = [];
+    const hebMarks = /⟦\w+\|[^⟧]*[\u0590-\u05FF][^⟧]*⟧/.test(text);   // נוסחה במילים: כל אסימון לבד, מימין לשמאל
     text.split(/\s+/).filter(Boolean).forEach(w => {
       const parts = []; let rest = w; const re = /⟦(\w+)\|([^⟧]*)⟧(%?)/;
       while (rest.length) {
         const m = rest.match(re);
         if (!m) { parts.push({ s: rest }); break; }
         if (m.index > 0) parts.push({ s: rest.slice(0, m.index) });
-        parts.push({ s: m[2] + m[3], role: m[1], ltr: true });
+        parts.push({ s: m[2] + m[3], role: m[1], ltr: !HEB.test(m[2]) });
         rest = rest.slice(m.index + m[0].length);
       }
-      const isMath = parts.every(p => p.role || MATHW.test(p.s));
+      const isMath = parts.every(p => (p.role && p.ltr) || (!p.role && MATHW.test(p.s)));
       // נקודה או פסיק בסוף תרגיל: נכתבים משמאל לתרגיל (סוף המשפט העברי)
       let tail = '';
       if (isMath) { const lp = parts[parts.length - 1]; const m = !lp.role && lp.s.match(/^(.*\d%?)([.,?!])$/); if (m) { lp.s = m[1]; tail = m[2]; } }
       const last = units[units.length - 1];
-      if (isMath && last && last.math && !last.tail) { last.parts.push({ s: ' ', sp: true }); last.parts.push(...parts); last.tail = tail; }
+      if (isMath && !hebMarks && last && last.math && !last.tail) { last.parts.push({ s: ' ', sp: true }); last.parts.push(...parts); last.tail = tail; }
       else units.push({ parts, math: isMath, tail });
     });
     return units;
@@ -42,7 +44,7 @@
     const pace = (opt.speed || 1) * th.pace;
     const FH = (px, w) => `${w || (th.hand ? 600 : 800)} ${px}px ${th.fontHe}`;
     const FM = px => `${th.hand ? 700 : 800} ${px}px ${th.fontMath}`;
-    const roleColor = r => ({ whole: C.whole, part: C.part, pct: C.pct, x: C.key, trap: C.trap, op: C.ink }[r] || C.ink);
+    const roleColor = r => ({ whole: C.whole, part: C.part, pct: C.pct, key: C.key, x: C.key, trap: C.trap, op: C.ink }[r] || C.ink);
     const topic = opt.topic, probs = opt.problems;
     const logo = opt.logo || null;
 
@@ -198,6 +200,7 @@
     const push = (kind, d, data) => { segs.push(Object.assign({ kind, t0: T0, d }, data)); T0 += d; };
     if (opt.intro !== false) push('intro', opt.short ? 4.5 : 7, {});
     probs.forEach((q, pi) => {
+      if (q.parts) { const evs = genericEvs(q); push('prob', evs.end + 1.2, { q, pi, evs: evs.list }); return; }
       const evs = []; let t = 0;
       q.steps.forEach((st, si) => {
         let d = DUR[st.k] || 3;
@@ -209,6 +212,24 @@
     });
     if (opt.outro !== false) push('outro', opt.short ? 4 : 7, {});
     const duration = T0;
+    // ציר זמן לשאלה כללית: קוראים, ולכל סעיף: שאלת הסעיף ← צעדים ← תשובה ← מוקש
+    function genericEvs(q) {
+      const list = []; let t = 0;
+      const add = (k, d, data) => { list.push(Object.assign({ st: { k }, t0: t, d: d / pace }, data)); t += d / pace; };
+      add('q', 3.4 + readT(q.text) * 0.6, {});
+      q.parts.forEach((p, pi) => {
+        add('ask', 2.6 + readT(p.ask) * 0.5, { p, pi });
+        p.steps.forEach((st, si) => {
+          let d = 2.6 + readT(st.did) * 0.4 + readT(st.why) * 0.6;
+          if (st.rows) d += st.rows.reduce((a, r) => a + r.cells.length * 0.42 + (r.cells.some(c => c.fr) ? 2.6 : 0.6) + (r.intent ? 1.2 : 0), 0);
+          add('step', d, { p, pi, sti: si, step: st });
+        });
+        add('ans', 2.6 + readT(p.answerText) * 0.4, { p, pi });
+        if (p.trap && p.trap.text) add('trap', 3.2 + readT(p.trap.text) * 0.7, { p, pi });
+      });
+      if (q.check) add('check', 2.6 + readT(q.check) * 0.6, {});
+      return { list, end: t };
+    }
 
     // ---------- ציור פריים ----------
     function frame(t) {
@@ -218,6 +239,7 @@
       header(seg);
       if (seg.kind === 'intro') intro(lt, seg.d);
       else if (seg.kind === 'outro') outro(lt);
+      else if (seg.q.parts) probG(seg, lt);
       else prob(seg, lt);
       footer();
       // מעבר רך בין קטעים (לא בתחילת הסרטון ולא בסופו)
@@ -251,7 +273,9 @@
       ctx.fillText('ערכה: רוני מודן · שחקים', W / 2, L.foot);
     }
 
+    const GEN = !topic.labels;
     function intro(lt, d) {
+      if (GEN) return introG(lt);
       const cx = W / 2; let y = portrait ? 480 : 300;
       para('הרעיון הגדול', 0, y, W, portrait ? 52 : 44, lt / 0.8, C.soft, { center: true });
       y += portrait ? 150 : 120;
@@ -282,6 +306,7 @@
       });
     }
     function outro(lt) {
+      if (GEN) return outroG(lt);
       let y = portrait ? 520 : 320;
       para('מה זוכרים?', 0, y, W, portrait ? 52 : 44, lt / 0.8, C.soft, { center: true });
       y += portrait ? 160 : 130;
@@ -402,6 +427,135 @@
       const x = L.cx, y = L.cy, w = L.cw;
       ctx.globalAlpha = clamp((lt - 1.2) / 0.5);
       para('קוראים. מה השלם? מה חסר?', x, y + 80, w, portrait ? 42 : 36, (lt - 1.2) / 1.2, C.soft, { center: true });
+      ctx.globalAlpha = 1;
+    }
+
+    // ---------- נושא כללי: פתיחה, שאלה עם תמונה, סעיפים, סיכום ----------
+    function introG(lt) {
+      let y = portrait ? 470 : 280;
+      para('הרעיון הגדול', 0, y, W, portrait ? 52 : 44, lt / 0.8, C.soft, { center: true });
+      y += portrait ? 160 : 130;
+      para(topic.idea, L.pad, y, W - 2 * L.pad, portrait ? 84 : 76, (lt - 0.8) / 1.4, C.ink, { center: true, weight: 800 });
+      if (!opt.short) {
+        y += portrait ? 190 : 140;
+        topic.method.forEach((m, i) => {
+          const t0 = 2.6 + i * 1.4; if (lt < t0) return;
+          const yy = y + i * (portrait ? 150 : 100);
+          para(`${m.n}. ${m.t}`, L.pad + 20, yy, W - 2 * L.pad - 40, portrait ? 44 : 38, (lt - t0) / 1, C.ink, { center: true });
+        });
+      }
+    }
+    function outroG(lt) {
+      let y = portrait ? 520 : 300;
+      para('מה זוכרים?', 0, y, W, portrait ? 52 : 44, lt / 0.8, C.soft, { center: true });
+      y += portrait ? 160 : 130;
+      para(topic.idea, L.pad, y, W - 2 * L.pad, portrait ? 80 : 72, (lt - 0.6) / 1.2, C.ink, { center: true, weight: 800 });
+      y += portrait ? 200 : 150;
+      para(topic.lesson.summary, L.pad + 40, y, W - 2 * L.pad - 80, portrait ? 42 : 36, (lt - 2) / 2.2, C.ink, { center: true });
+    }
+    const G = portrait ? {
+      qx: 60, qw: 960, qy: 210, vis: { x: 60, y: 0, w: 960, h: 0 }, chipY: 0, askY: 0, rowsY: 0, card: { x: 60, y: 1500, w: 960, h: 340 }
+    } : {
+      qx: 50, qw: 1180, qy: 180, vis: { x: 50, y: 0, w: 1180, h: 0 }, chipY: 190, askY: 0, rowsY: 0, card: { x: 1290, y: 600, w: 580, h: 440 }
+    };
+    // גובה השאלה נמדד פעם אחת לכל שאלה (כדי שהתמונה תתחיל מתחתיה)
+    const qHeights = new Map();
+    function qBoxH(q, size) {
+      if (!qHeights.has(q)) { ctx.save(); ctx.globalAlpha = 0; const h = para(q.text, G.qx + 24, -9999, G.qw - 48, size, 1, C.ink); ctx.restore(); qHeights.set(q, h); }
+      return qHeights.get(q);
+    }
+    function probG(seg, lt) {
+      const q = seg.q, evs = seg.evs;
+      const cur = evs.filter(e => lt >= e.t0).pop() || evs[0];
+      const ci = evs.indexOf(cur);
+      // השאלה
+      const qSize = portrait ? 44 : 38;
+      const qh = qBoxH(q, qSize) + qSize * 0.9;
+      rr(G.qx - 10, G.qy - 6, G.qw + 20, qh + 10, 26, th.panel, th.line, 2);
+      para(q.text, G.qx + 24, G.qy + qSize + 8, G.qw - 48, qSize, (lt - evs[0].t0) / 2.4, C.ink);
+      // התמונה: האחרונה שצעד ביקש עד עכשיו, אחרת של השאלה
+      let vis = q.visual, vis0 = evs[0].t0;
+      for (let i = 0; i <= ci; i++) if (evs[i].step && evs[i].step.vis) { vis = evs[i].step.vis; vis0 = evs[i].t0; }
+      const vy = G.qy + qh + 26;
+      let vb;
+      if (portrait) {
+        const vh = vis ? Math.min(460, Math.max(220, W * 0.9 * S.visAspect(vis))) : 0;
+        vb = { x: 60, y: vy, w: 960, h: vh };
+      } else {
+        vb = { x: 50, y: vy, w: 1180, h: Math.max(200, 1030 - vy) };
+      }
+      if (vis) S.drawVis(ctx, vis, vb, th, clamp((lt - vis0) / 1.6));
+      // הכלל (צ׳יפ צהוב) מופיע עם הצעד הראשון
+      const firstAsk = evs.find(e => e.st.k === 'ask');
+      let y = portrait ? vb.y + vb.h + 70 : G.chipY;
+      if (q.idea && firstAsk && lt >= firstAsk.t0) { chipAt(q.idea, lt - firstAsk.t0, portrait ? W / 2 : 1580, y, portrait ? 960 : 580); }
+      y += portrait ? 86 : 90;
+      // שאלת הסעיף הנוכחי
+      if (cur.p) {
+        const lab = q.parts.length > 1 ? 'אבגד'[cur.pi] + '. ' : '';
+        const x = portrait ? 60 : 1290, w = portrait ? 960 : 580;
+        const hh = para(lab + cur.p.ask, x, y, w, portrait ? 42 : 34, (lt - evs.find(e => e.p === cur.p).t0) / 1.2, C.key, { weight: 800 });
+        y += hh + (portrait ? 20 : 14);
+        // שורות החשבון של הצעד הנוכחי (או האחרון שהיו לו שורות באותו סעיף)
+        let rowsEv = null;
+        for (let i = ci; i >= 0 && evs[i].p === cur.p; i--) if (evs[i].step && evs[i].step.rows) { rowsEv = evs[i]; break; }
+        if (rowsEv) {
+          let t0 = rowsEv.t0 + 0.4, ry = y + (portrait ? 60 : 50);
+          const rx = portrait ? W / 2 : 1580, maxW = portrait ? 940 : 560;
+          const cardTop = (portrait ? G.card.y : G.card.y) - 20;
+          rowsEv.step.rows.forEach(row => {
+            const isFr = row.cells.some(c => c.fr);
+            if (isFr) ry += portrait ? 36 : 26;
+            let size = portrait ? 58 : 44;
+            size = fitRow(row, size, maxW - (row.intent ? 160 : 0));
+            if (ry + (isFr ? size * 1.2 : 0) < cardTop) mathRow(row, rx - (row.intent ? 70 : 0), ry, size, t0, lt, 0.4);
+            t0 += row.cells.length * 0.42 + (isFr ? 2.6 : 0.6) + (row.intent ? 1.2 : 0);
+            ry += isFr ? size * 2.5 : size * 1.65;
+          });
+        }
+      }
+      // כרטיס "מה עשינו? / למה?"
+      cardG(cur, lt - cur.t0, q);
+    }
+    function fitRow(row, size, maxW) {
+      const gap = s => s * 0.28;
+      for (let i = 0; i < 12; i++) {
+        const tot = row.cells.reduce((a, c) => a + measTok(c, size).w, 0) + gap(size) * (row.cells.length - 1);
+        if (tot <= maxW || size < 26) break; size *= 0.9;
+      }
+      return size;
+    }
+    function chipAt(text, k, cx, y, maxW) {
+      let size = portrait ? 42 : 34; ctx.font = FH(size, 800);
+      const plain = text.replace(/⟦\w+\|([^⟧]*)⟧/g, '$1');
+      while (ctx.measureText(plain).width + 60 > maxW && size > 20) { size -= 2; ctx.font = FH(size, 800); }
+      const w = Math.min(maxW, ctx.measureText(plain).width + 70);
+      ctx.globalAlpha = clamp(k / 0.5);
+      rr(cx - w / 2, y - size - 6, w, size * 1.55, size * 0.77, th.dark ? 'rgba(255,217,90,0.16)' : 'rgba(176,119,0,0.10)', C.key, 3);
+      para(text, cx - w / 2 + 20, y + 4, w - 40, size, 1, C.key, { center: true, weight: 800 });
+      ctx.globalAlpha = 1;
+    }
+    function cardG(ev, lt, q) {
+      const k = ev.st.k;
+      const x = G.card.x, y = G.card.y, w = G.card.w, h = G.card.h;
+      if (k === 'q') { ctx.globalAlpha = clamp((lt - 1.2) / 0.5); para('קוראים לאט. מה נתון? מה שואלים?', x, y + 90, w, portrait ? 42 : 34, (lt - 1.2) / 1.2, C.soft, { center: true }); ctx.globalAlpha = 1; return; }
+      const trap = k === 'trap', ans = k === 'ans', check = k === 'check';
+      const border = trap ? C.trap : ans ? C.key : check ? C.pct : th.line;
+      ctx.globalAlpha = clamp(lt / 0.4);
+      rr(x, y, w, h, 28, th.dark ? 'rgba(0,0,0,0.22)' : '#FFFFFF', border, trap || ans || check ? 5 : 2);
+      const ds = portrait ? 44 : 36, ws = portrait ? 38 : 31;
+      let yy = y + ds + 26;
+      ctx.font = FH(ws * 0.9, 800); ctx.fillStyle = trap ? C.trap : C.soft; ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(trap ? '⚠ המוקש' : ans ? 'התשובה' : check ? '✓ האם זה הגיוני?' : k === 'ask' ? 'איך מתחילים?' : 'מה עשינו?', x + w - 30, yy - ds * 0.2);
+      yy += ds + 4;
+      if (k === 'ask') { para(ev.p.hint, x + 30, yy, w - 60, ws, (lt - 0.4) / 1.6, C.ink); }
+      else if (k === 'step') {
+        const hh = para(ev.step.did, x + 30, yy, w - 60, ds, lt / 1.1, C.ink, { weight: 800 }); yy += hh + 8;
+        if (ev.step.why) { ctx.font = FH(ws * 0.9, 800); ctx.fillStyle = C.soft; ctx.textAlign = 'right'; ctx.fillText('למה?', x + w - 30, yy); yy += ws * 1.3; para(ev.step.why, x + 30, yy, w - 60, ws, (lt - 1) / 1.8, C.ink); }
+      }
+      else if (ans) para(ev.p.answerText, x + 30, yy + 10, w - 60, ds * 1.05, lt / 1.1, C.key, { weight: 800 });
+      else if (trap) para(ev.p.trap.text, x + 30, yy, w - 60, ws, (lt - 0.2) / 1.8, C.trap);
+      else if (check) para(q.check, x + 30, yy, w - 60, ws, (lt - 0.2) / 1.8, C.ink);
       ctx.globalAlpha = 1;
     }
 
