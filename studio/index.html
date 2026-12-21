@@ -66,7 +66,7 @@ h2 .n{background:var(--key);color:#111;border-radius:50%;width:26px;height:26px;
   <div class="foot">ערכה: רוני מודן · שחקים · כל הזכויות שמורות</div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="core.js?v=1797857300"></script>
+<script src="core.js?v=1797861600"></script>
 <script>
 (async function () {
   const S = STUDIO;
@@ -117,6 +117,17 @@ h2 .n{background:var(--key);color:#111;border-radius:50%;width:26px;height:26px;
   const link = (p, seed, extra) => `${base}out.html?t=${st.topic}&p=${p}&s=${seed}&st=${st.style === 'auto' ? DEF_STYLE[p] : st.style}&e=${S.expiryParam()}${extra || ''}`;
   function kit(seed) {
     const T = idx.topics.find(t => t.id === st.topic);
+    if (T.pack) {   // נושא שהחומרים שלו כבר קיימים: הסטודיו רק מסדר אותם לקישור תלמיד אחד (pack.html)
+      const href = `${base}pack.html?t=${T.id}&e=${S.expiryParam()}`;
+      fetch('topics/' + T.id + '.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+        const ICON = { video: '🎬', board: '🧑‍🏫', app: '📱' };
+        const list = d.items.map((it, n) => `<div class="row"><div class="t"><b>${ICON[it.type]} שלב ${n + 1}</b><small>${it.title}</small></div><a target="_blank" rel="noopener" href="pack.html?t=${T.id}#s=${n + 1}">פתיחה</a></div>`).join('');
+        $('kit').style.display = 'block';
+        $('kit').innerHTML = `<h2>✅ ${T.name} · ${T.grade} · מוכן</h2><div class="row"><div class="t"><b>🔗 קישור תלמיד אחד</b><small>החומרים הקיימים שלך, שלב אחרי שלב. מסך אחד וכפתור אחד</small></div><button class="l sec" data-copy="${href}">קישור לתלמידים</button><a target="_blank" rel="noopener" href="${href}">פתיחה</a></div>${list}`;
+        $('kit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
     const rows = (st.prod === 'kit' ? ['board', 'video', 'pptx', 'plan', 'app'] : [st.prod]).map(p => {
       const P = PRODS.find(x => x.k === p);
       if (p === 'video') return `<div class="row"><div class="t"><b>${P.i} ${P.t}</b><small>שאלה אחת בכל סרטון. בוחרים רמה:</small></div>${[1, 2, 3].map(l => `<a target="_blank" rel="noopener" href="${link('video', seed, '&lv=' + l)}">${'★'.repeat(l)}</a>`).join(' ')}</div>`;

@@ -1,0 +1,41 @@
+{
+ "id": "h8-eq",
+ "kind": "pack",
+ "name": "משוואות",
+ "grade": "ח׳",
+ "source": "חומרים קיימים של רוני מדף הסרטונים ומאפליקציית ח׳ (share/h8kids, apps/h8_mid29). לא נבנה מחדש: הסטודיו רק מסדר אותם לקישור תלמיד אחד",
+ "version": 1,
+ "items": [
+  {
+   "type": "video",
+   "title": "רמה בסיס: פותרים משוואה",
+   "src": "../share/h8kids/vid/eq-basis.mp4"
+  },
+  {
+   "type": "video",
+   "title": "רמה א2: מינוס לפני סוגריים",
+   "src": "../share/h8kids/vid/eq-a2.mp4"
+  },
+  {
+   "type": "video",
+   "title": "רמה א1: נעלם בשני האגפים",
+   "src": "../share/h8kids/vid/eq-a1.mp4"
+  },
+  {
+   "type": "board",
+   "title": "לוח מונפש: משוואות צעד אחר צעד, עם הצהרת כוונות",
+   "href": "../boards/equations-h8.html"
+  },
+  {
+   "type": "board",
+   "title": "לוח מונפש: עוד 8 משוואות",
+   "href": "../boards/equations-h8-more.html"
+  },
+  {
+   "type": "app",
+   "title": "עכשיו תורכם",
+   "practice": "../apps/h8_mid29.html#p=1",
+   "test": "../apps/h8_mid29.html#t=1"
+  }
+ ]
+}

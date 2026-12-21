@@ -1,0 +1,28 @@
+{
+ "id": "h8-graph",
+ "kind": "pack",
+ "name": "קריאת גרף",
+ "grade": "ח׳",
+ "source": "חומרים קיימים של רוני מדף הסרטונים ומאפליקציית ח׳ (share/h8kids, apps/h8_mid29). לא נבנה מחדש: הסטודיו רק מסדר אותם לקישור תלמיד אחד",
+ "version": 1,
+ "items": [
+  {
+   "type": "video",
+   "title": "חלק 1: מ־y ל־x בגרף",
+   "src": "../share/h8kids/vid/graph-1.mp4",
+   "poster": "../share/h8kids/img/graph-1.jpg"
+  },
+  {
+   "type": "video",
+   "title": "חלק 2: מ־x ל־y בגרף",
+   "src": "../share/h8kids/vid/graph-2.mp4",
+   "poster": "../share/h8kids/img/graph-2.jpg"
+  },
+  {
+   "type": "app",
+   "title": "עכשיו תורכם",
+   "practice": "../apps/h8_mid29.html#p=7",
+   "test": "../apps/h8_mid29.html#t=7"
+  }
+ ]
+}
