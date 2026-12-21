@@ -1,6 +1,6 @@
 /* RONI AI STUDIO · מצייר התמונות (VIS) — ערכה: רוני מודן · שחקים
    מצייר אחד לקנבס: הלוח המונפש והסרטון מציירים ישר, האפליקציה והדף מקבלים תמונה (PNG) מאותו ציור.
-   סוגים: strip, freq, bars, pie, cyl, net, graph, xy (ראו ENGINE-CONTRACT.md). */
+   סוגים: strip, freq, bars, pie, cyl, net, graph, xy, ang (ראו ENGINE-CONTRACT.md). */
 (function (root) {
   'use strict';
   const S = root.STUDIO;
@@ -107,6 +107,41 @@
         });
         if (vis.xLabel) { const s = vis.xLabel; txt(s, ax + aw / 2, B.y + B.h - padB * 0.22, fitPx(s, Math.min(30, B.h * 0.06), aw, 400), C.soft); }
         if (vis.yLabel) { const s = vis.yLabel; ctx.save(); ctx.translate(B.x + padL * 0.18, ay - ah / 2); ctx.rotate(-Math.PI / 2); txt(s, 0, 0, fitPx(s, Math.min(28, B.h * 0.055), ah, 400), C.soft); ctx.restore(); }
+        break;
+      }
+      case 'ang': {
+        // זוויות סביב קודקוד: קרניים במעלות (0 = ימינה, נגד כיוון השעון), קשתות עם תווית וסימון זווית ישרה. הציור מדויק במעלות
+        const rot = vis.rot || 0, DG = Math.PI / 180;
+        const rays = vis.rays.map(r => (typeof r === 'number' ? { a: r } : r)), arcs = vis.arcs || [], sqs = vis.sq || [];
+        const below = rays.some(r => Math.sin((r.a + rot) * DG) < -0.05);
+        const capH = vis.caption ? Math.min(34, B.h * 0.13) : 0, H = B.h - capH;
+        const L = Math.min(B.w * 0.44, below ? H * 0.47 : H * (vis.tag !== undefined ? 0.8 : 0.84));
+        const tagged = vis.tag !== undefined;
+        const cx = B.x + B.w / 2, cy = below ? B.y + H / 2 : B.y + H * (tagged ? 0.86 : 0.93);
+        const pt = (ang, r) => [cx + Math.cos((ang + rot) * DG) * r, cy - Math.sin((ang + rot) * DG) * r];
+        const lab = Math.max(15, Math.min(36, L * 0.19)), n = rays.length + arcs.length;
+        arcs.forEach((ar, i) => {
+          const p = appear(rays.length + i, n); if (p <= 0) return;
+          const R = L * (ar.r || 0.32), col = role(ar.role);
+          const c0 = -(ar.a0 + rot) * DG, c1 = -(ar.a0 + (ar.a1 - ar.a0) * p + rot) * DG;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, c0, c1, true); ctx.closePath(); ctx.globalAlpha = 0.16; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1;
+          ctx.beginPath(); ctx.arc(cx, cy, R, c0, c1, true); ctx.strokeStyle = col; ctx.lineWidth = 3.5; ctx.stroke();
+          if (p > 0.6 && ar.label) { const [lx, ly] = pt((ar.a0 + ar.a1) / 2, R + lab * 0.95); txt(ar.label, lx, ly, lab, col); }
+        });
+        sqs.forEach(q => {
+          if (k < 0.7) return;
+          const sz = L * 0.13, p1 = pt(q.a0, sz), p3 = pt(q.a0 + 90, sz), p2 = [p1[0] + p3[0] - cx, p1[1] + p3[1] - cy];
+          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.stroke();
+        });
+        rays.forEach((r, i) => {
+          const p = appear(i, n); if (p <= 0) return;
+          const [x1, y1] = pt(r.a, L * p);
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x1, y1); ctx.strokeStyle = r.role ? role(r.role) : C.ink; ctx.lineWidth = 4; ctx.lineCap = 'round';
+          if (r.dash) ctx.setLineDash([10, 9]); ctx.stroke(); ctx.setLineDash([]);
+        });
+        ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fillStyle = C.ink; ctx.fill();
+        if (vis.tag !== undefined && k > 0.5) { const [tx, ty] = pt(vis.tag, L * 0.86); txt('ישר', tx, ty + (below ? -lab * 0.7 : lab * 0.5), lab * 0.62, C.soft || C.ink); }   // בציור רגיל: מתחת לישר, כדי לא להתנגש בתוויות הזוויות
+        if (vis.caption && k > 0.8) txt(vis.caption, B.x + B.w / 2, B.y + B.h - capH / 2, fitPx(vis.caption, capH * 0.62, B.w * 0.96), C.key);
         break;
       }
       case 'pie': {
@@ -325,7 +360,7 @@
     return c.toDataURL('image/png');
   }
   // יחס גובה/רוחב מתאים לכל סוג
-  const visAspect = v => (!v ? 0 : { strip: 0.28, freq: 0.36, xy: v.rows ? 0.13 * v.rows.length + 0.06 : 0.4, bars: 0.62, pie: 0.55, cyl: v.items && v.items.length > 1 ? 0.55 : 0.7, net: 0.85, graph: 0.78 }[v.kind] || 0.6);
+  const visAspect = v => (!v ? 0 : { strip: 0.28, freq: 0.36, xy: v.rows ? 0.13 * v.rows.length + 0.06 : 0.4, bars: 0.62, pie: 0.55, cyl: v.items && v.items.length > 1 ? 0.55 : 0.7, net: 0.85, graph: 0.78, ang: v.tall ? 0.86 : 0.52 }[v.kind] || 0.6);
 
   S.drawVis = drawVis; S.visImg = visImg; S.visAspect = visAspect; S.fmtNum = fmt;
 })(typeof window !== 'undefined' ? window : globalThis);
