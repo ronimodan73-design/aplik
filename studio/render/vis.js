@@ -47,7 +47,7 @@
         vals.forEach((v, i) => {
           const a = appear(i, n); if (a <= 0) return;
           const rI = Math.floor(i / per), cI = i % per;
-          const x = x0 + cI * (tw + gap), y = y0 + rI * (th2 + gap);   // משמאל לימין, כמו שורת מספרים
+          const x = x0 + (per - 1 - cI) * (tw + gap), y = y0 + rI * (th2 + gap);   // מימין לשמאל, כמו המשפט בעברית
           const rl = vis.roles && vis.roles[i], hl = vis.hl && vis.hl.includes(i);
           ctx.globalAlpha = a;
           rr(x, y, tw, th2, Math.min(18, tw * 0.2), hl ? keyFill : panel, hl ? C.key : rl ? role(rl) : th.line, hl ? 5 : 3);

@@ -489,7 +489,7 @@
       const firstAsk = evs.find(e => e.st.k === 'ask');
       let y = portrait ? vb.y + vb.h + 70 : G.chipY;
       if (q.idea && firstAsk && lt >= firstAsk.t0) { chipAt(q.idea, lt - firstAsk.t0, portrait ? W / 2 : 1580, y, portrait ? 960 : 580); }
-      y += portrait ? 86 : 90;
+      y += portrait ? 110 : 100;
       // שאלת הסעיף הנוכחי
       if (cur.p) {
         const lab = q.parts.length > 1 ? 'אבגד'[cur.pi] + '. ' : '';
@@ -526,13 +526,14 @@
       return size;
     }
     function chipAt(text, k, cx, y, maxW) {
-      let size = portrait ? 42 : 34; ctx.font = FH(size, 800);
+      let size = portrait ? 42 : 34;
       const plain = text.replace(/⟦\w+\|([^⟧]*)⟧/g, '$1');
-      while (ctx.measureText(plain).width + 60 > maxW && size > 20) { size -= 2; ctx.font = FH(size, 800); }
-      const w = Math.min(maxW, ctx.measureText(plain).width + 70);
+      const mw = () => { ctx.font = FH(size, 800); return ctx.measureText(plain).width * 1.12 + 80; };
+      while (mw() > maxW && size > 20) size -= 2;
+      const w = Math.min(maxW, mw());
       ctx.globalAlpha = clamp(k / 0.5);
       rr(cx - w / 2, y - size - 6, w, size * 1.55, size * 0.77, th.dark ? 'rgba(255,217,90,0.16)' : 'rgba(176,119,0,0.10)', C.key, 3);
-      para(text, cx - w / 2 + 20, y + 4, w - 40, size, 1, C.key, { center: true, weight: 800 });
+      para(text, cx - w / 2 - 200, y + 4, w + 400, size, 1, C.key, { center: true, weight: 800 });
       ctx.globalAlpha = 1;
     }
     function cardG(ev, lt, q) {
