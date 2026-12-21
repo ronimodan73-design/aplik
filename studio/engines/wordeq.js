@@ -705,7 +705,137 @@
     };
   }
 
-  const BUILD = { t1_consec, t1_iso, t1_buy, t1_motion, t2_rect, t2_items, t2_divide, t2_motion, t3_whicheq, t3_check, t3_motion, t4_damaged, t4_square, t4_mixed };
+  // =====================================================================
+  // תקציב קבוע (כמו שאלה 39): שתי קניות שונות באותו סכום. x = המחיר של הזול
+  // =====================================================================
+  function t2_budget(topic, r, used) {
+    const c = pickCtx(ctxOf(topic, 't2_budget'), r, used);
+    const s = r.int(c.s[0], c.s[1]), L = r.int(c.L[0], c.L[1]);
+    const b = r.pick([3, 4, 5]), d = r.int(2, b - 1), u = r.pick(c.u);
+    if (L < 2 * s || ((b - d) * L) % s) return null;
+    const a = u * b, cc = a + (b - d) * L / s, Bt = a * s + b * L, M = Bt / b;
+    if (cc > 60 || Bt > 900 || Bt === 160 || (a === 4 && b === 5 && cc === 8 && d === 2)) return null;   // הספר: 160 ₪, 8+2 / 4+5
+    const A = cc - d * u, Bc = d * M;                                 // cc·x + d(M − ux) = Bt ⇒ A·x + Bc = Bt
+    const v = { B: mk('whole', Bt), a: mk('part', a), b: mk('part', b), c: mk('part', cc), d: mk('part', d) };
+    const Le = `${M} ${MI} ${cx(u)}`;
+    const ch1 = choice(r, [{ t: Le, c: [-u, M], ok: true }, { t: `${Bt} ${MI} ${cx(a)}`, c: [-a, Bt], trap: true }, { t: `${M}`, c: [0, M] }]);
+    const p1 = chPart(`נסמן ב־x את המחיר של ${c.sOne}. מה המחיר של ${c.lOneW}? בחרו ביטוי.`, ch1, `${c.lOneW}: ${Le}`,
+      `קודם: כמה כסף נשאר ל־${b} ${c.lMany} אחרי ${a} ${c.sMany}?`,
+      [{ did: `${b} ${c.lMany}: ${Bt} ${MI} ${cx(a)}`, why: `מכל התקציב מורידים את המחיר של ${a} ${c.sMany}, ${a}x.` },
+        { did: `מחלקים ב־${b}`, why: `כל איבר מחלקים ב־${b}: ${Bt} : ${b} = ${M}, וגם ${a}x : ${b} = ${cx(u)}.`,
+          rows: [R([{ fr: [[T(Bt, 'whole'), T(MI), T(cx(a), 'x')], [T(b)]] }, T('='), T(M), T(MI), T(cx(u), 'x')])] }],
+      `${Bt} ${MI} ${a}x הוא המחיר של ${b} ${c.lMany} יחד. צריך לחלק ב־${b}.`, { k: 'L' });
+    const dPar = (d === 1 ? '' : d) + '(' + Le + ')';
+    const p2 = part(`כתבו משוואה לקנייה השנייה ופתרו: מה המחיר של ${c.sOne}?`, num(s, '₪'), `${s} ₪`,
+      `${cc}x + ${dPar} = ${Bt} ⇒ x = ${s}`,
+      `${cc} ${c.sMany} ועוד ${d} ${c.lMany}. כל ${c.lOne} עולה ${Le}.`,
+      solve([{ did: 'כותבים משוואה ומכנסים', why: `${d} כפול הסוגריים: ${d * M} ${MI} ${cx(d * u)}. ואז ${cc}x ${MI} ${d * u}x = ${cx(A)}.`,
+        rows: [R([T(cc + 'x', 'x'), T('+'), T(dPar), T('='), T(Bt, 'whole')]), R([T(cx(A), 'x'), T('+'), T(Bc), T('='), T(Bt, 'whole')])] }], A, Bc, Bt),
+      numTrap((Bt - M) / A, s, `כופלים ב־${d} את כל הסוגריים, גם את ${M}.`), { k: 'x' });
+    const p3 = part(`מה המחיר של ${c.lOneW}?`, num(L, '₪'), `${L} ₪`, `${M} ${MI} ${u} · ${s} = ${L}`,
+      `הציבו את x בביטוי ${Le}.`,
+      [{ did: `מציבים x = ${s}`, why: `x הוא המחיר של ${c.sOne}. את המחיר של ${c.lOne} מחשבים ממנו.`,
+        rows: [R([T(M), T(MI), T(u), T('·'), T(s, 'x'), T('='), T(L, 'key')], 6)] }],
+      { text: `${M} הוא ${Bt} : ${b}, כאילו כל התקציב הולך ל${c.lMany}. מציבים x.`, wrong: M }, { k: 'Lv' });
+    return {
+      type: 't2_budget', tpl: 'bud_' + c.id, key: `t2_budget:${c.id}:${s}:${L}:${a}:${b}:${d}`,
+      text: fill(c.t, v), visual: null,
+      idea: 'אותו תקציב בשתי הקניות: את המחיר השני כותבים בעזרת x',
+      parts: [p1, p2, p3], data: { B: Bt, a, b, c: cc, d },
+      check: `בדיקה: ${a} · ${s} + ${b} · ${L} = ${Bt}, וגם ${cc} · ${s} + ${d} · ${L} = ${Bt}.`
+    };
+  }
+
+  // =====================================================================
+  // 25% יותר או פחות (כמו שאלה 44): פי 1.25 או פי 0.75
+  // =====================================================================
+  const adjOf = (it, cheap) => (cheap ? (it.f ? 'זולה' : 'זול') : (it.f ? 'יקרה' : 'יקר'));
+  function t4_pct25(topic, r, used) {
+    const c = pickCtx(ctxOf(topic, 't4_pct25'), r, used);
+    if (c.mode === 'disc') {
+      const x = r.int(c.x[0], c.x[1]), m = r.pick(c.m), e = r.pick(c.e), n = m + e;
+      const A = m + 0.75 * e, Tt = A * x;
+      if (!Number.isInteger(A) || x === 100) return null;
+      const v = { n: mk('whole', n), m: mk('part', m), T: mk('whole', S.n(Tt)) };
+      const Ts = S.n(Tt), okT = `${m}x + ${e} · 0.75x = ${Ts}`;
+      const ch = choice(r, [
+        { t: okT, c: [A, 0, Tt], ok: true },
+        { t: `${m}x + ${e}(x ${MI} 25) = ${Ts}`, c: [n, -25 * e, Tt], trap: true },
+        { t: `${n} · 0.75x = ${Ts}`, c: [0.75 * n, 0, Tt] },
+        { t: `${m}x + ${e} · 0.25x = ${Ts}`, c: [m + 0.25 * e, 0, Tt] }]);
+      const p1 = chPart(`נסמן ב־x את המחיר המלא של ${c.one}. איזו משוואה מתאימה?`, ch, okT,
+        `כמה ${c.many} קיבלו הנחה? ומה המחיר של ${c.one} אחרי הנחה של 25%?`,
+        [{ did: `${m} במחיר מלא, ${e} בהנחה`, why: `${n} ${MI} ${m} = ${e}. ${m} ${c.many} במחיר מלא, ו־${e} ${c.many} במחיר מוזל.` },
+          { did: 'מחיר בהנחה: 0.75x', why: 'הנחה של 25% = משלמים 75% מהמחיר = פי 0.75. לא מחסירים 25 ₪.' }],
+        '25% הם לא 25 ₪. מחיר אחרי הנחה של 25% הוא 0.75x.', { k: 'eq' });
+      const p2 = part(`פתרו: מה המחיר המלא של ${c.oneW}?`, num(x, '₪'), `${x} ₪`, `${okT} ⇒ ${cx(A)} = ${Ts} ⇒ x = ${x}`,
+        `${e} · 0.75 = ? ואז מכנסים את ה־x.`,
+        solve([{ did: 'כופלים ומכנסים', why: `${e} · 0.75 = ${S.n(0.75 * e)}. ${m}x + ${S.n(0.75 * e)}x = ${cx(A)}.`,
+          rows: [R([T(m + 'x', 'x'), T('+'), T(e + ' · 0.75x', 'x'), T('='), T(Ts, 'whole')]), R([T(cx(A), 'x'), T('='), T(Ts, 'whole')])] }], A, 0, Tt),
+        numTrap(Tt / n, x, `ההנחה רק על ${e} ${c.many}. לא מחלקים את כל הסכום ב־${n}.`) ||
+        numTrap((Tt + 25 * e) / n, x, `25% הם לא 25 ₪. המחיר בהנחה הוא 0.75x, לא x ${MI} 25.`) ||
+        numTrap(Tt / (m + 0.25 * e), x, `בהנחה של 25% משלמים 75%, כלומר 0.75x, לא 0.25x.`), { k: 'x' });
+      return {
+        type: 't4_pct25', tpl: 'p25_' + c.id, key: `t4_pct25:${c.id}:${x}:${m}:${e}`,
+        text: fill(c.t, v), visual: null, idea: '25% הנחה = פי 0.75, לא 25 ₪ פחות',
+        parts: [p1, p2], data: { mode: 'd', m, e, T: Tt },
+        check: `בדיקה: ${m} · ${x} + ${e} · ${S.n(0.75 * x)} = ${Ts}.`
+      };
+    }
+    // שתי קבוצות: x ו־x + k. פריט אחד לכל אחד בקבוצה. מחיר = סכום : כמות
+    const x0 = r.int(c.nX[0], c.nX[1]), k = r.pick(c.k), pQ = r.pick(c.q), pX = r() < 0.5;
+    const cheap = c.cheap ? (pX ? c.cheap === 'A' : c.cheap === 'B') : r() < 0.5;   // cheap: איזה פריט תמיד הזול (ריאליות)
+    const f = cheap ? 0.75 : 1.25, F = cheap ? '0.75' : '1.25', Fw = cheap ? '1.25' : '0.75';
+    const P = pX ? c.A : c.B, Q = pX ? c.B : c.A;
+    const pP = f * pQ, nPv = pX ? x0 : x0 + k, nQv = pX ? x0 + k : x0;
+    const TP = pP * nPv, TQ = pQ * nQv, Qn = f * TQ;
+    if (!Number.isInteger(pP) || TP === 108 || TQ === 120 || TP === TQ) return null;   // הספר: 108 ו־120
+    const TA = pX ? TP : TQ, TB = pX ? TQ : TP;
+    const nPs = pX ? 'x' : `(x + ${k})`, nQs = pX ? `(x + ${k})` : 'x';
+    const nPf = pX ? 'x' : `x + ${k}`, nQf = pX ? `x + ${k}` : 'x';
+    const v = { k: mk('part', k), TA: mk('whole', S.n(TA)), TB: mk('whole', S.n(TB)) };
+    const TPs = S.n(TP), TQs = S.n(TQ);
+    const text = fill(c.t, v) + ` ${P.one} ${adjOf(P, cheap)} ב־${mk('pct', '25%')} ${Q.mi}.`;
+    const okT = `${TPs} : ${nPs} = ${F} · (${TQs} : ${nQs})`;
+    const ch = choice(r, [
+      { t: okT, c: [f, 0, 0], ok: true },
+      { t: `${TPs} : ${nPs} = ${TQs} : ${nQs} ${cheap ? MI : '+'} 25`, c: [1, 0, cheap ? -25 : 25], trap: true },
+      { t: `${TPs} : ${nPs} = ${Fw} · (${TQs} : ${nQs})`, c: [2 - f, 0, 0] },
+      { t: `${TPs} : ${nQs} = ${F} · (${TQs} : ${nPs})`, c: [f, 1, 0] }]);
+    const p1 = chPart(`נסמן ב־x את ${c.xName}. איזו משוואה מתאימה?`, ch, okT,
+      `מחיר של אחד = סכום : כמות. ${P.one} ${adjOf(P, cheap)} ב־25%: פי ${F}.`,
+      [{ did: 'מחיר של אחד = סכום : כמות', why: `${c.A.one}: ${S.n(TA)} : x. ${c.B.one}: ${S.n(TB)} : (x + ${k}).` },
+        { did: `${P.one} = ${F} · ${Q.one}`, why: cheap ? '25% פחות = משלמים 75% מהמחיר = פי 0.75. לא מחסירים 25 ₪.' : '25% יותר = משלמים 125% מהמחיר = פי 1.25. לא מוסיפים 25 ₪.' }],
+      `25% הם לא 25 ₪. 25% ${cheap ? 'פחות' : 'יותר'} = כפול ${F}.`, { k: 'eq' });
+    // כפל בהצלבה: TP · nQ = Qn · nP
+    let A, C, row2, why;
+    if (pX) {            // TP(x + k) = Qn·x  ⇒  (Qn − TP)x = TP·k
+      A = Qn - TP; C = TP * k;
+      row2 = R([T(TPs + 'x', 'x'), T('+'), T(S.n(TP * k)), T('='), T(S.n(Qn) + 'x', 'x')]);
+      why = `${F} · ${TQs} = ${S.n(Qn)}. כפל בהצלבה: ${TPs}(x + ${k}) = ${S.n(Qn)}x. מעבירים את ${TPs}x ימינה.`;
+    } else {             // TP·x = Qn(x + k)  ⇒  (TP − Qn)x = Qn·k
+      A = TP - Qn; C = Qn * k;
+      row2 = R([T(TPs + 'x', 'x'), T('='), T(S.n(Qn) + 'x', 'x'), T('+'), T(S.n(Qn * k))]);
+      why = `${F} · ${TQs} = ${S.n(Qn)}. כפל בהצלבה: ${TPs}x = ${S.n(Qn)}(x + ${k}). מעבירים את ${S.n(Qn)}x שמאלה.`;
+    }
+    const xs = C / A;
+    const st = solve([{ did: 'כופלים בהצלבה ומכנסים', why,
+      rows: [R([{ fr: [[T(TPs, 'whole')], [T(nPf)]] }, T('='), { fr: [[T(S.n(Qn))], [T(nQf)]] }], undefined, `· x(x + ${k})`), row2, R([T(cx(A), 'x'), T('='), T(S.n(C), 'whole')])] }], A, 0, C);
+    st.push({ did: `המחיר של ${P.one}: ${TPs} : ${nPv}`, why: `x = ${xs} הוא ${c.xName}, לא המחיר. מחלקים את הסכום בכמות.`,
+      rows: [R([{ fr: [[T(TPs, 'whole')], [T(nPv)]] }, T('='), T(pP, 'key')], 2)] });
+    const p2 = part(`פתרו: מה המחיר של ${P.oneW}?`, num(pP, '₪'), `${pP} ₪`,
+      `${cx(A)} = ${S.n(C)} ⇒ x = ${xs} ⇒ ${TPs} : ${nPv} = ${pP}`,
+      'כפלו בהצלבה, מצאו את x, ורק אז חשבו את המחיר.', st,
+      numTrap(xs, pP, `x הוא ${c.xName}. שואלים על המחיר.`), { k: 'price' });
+    return {
+      type: 't4_pct25', tpl: 'p25_' + c.id, key: `t4_pct25:${c.id}:${x0}:${k}:${pQ}:${f}:${pX}`,
+      text, visual: null, idea: `25% ${cheap ? 'פחות = פי 0.75' : 'יותר = פי 1.25'}. מחיר = סכום : כמות`,
+      parts: [p1, p2], data: { mode: 'g', TP, TQ, f, k, pX },
+      check: `בדיקה: ${c.A.one} ${S.n(TA)} : ${x0} = ${S.n(TA / x0)}, ${c.B.one} ${S.n(TB)} : ${x0 + k} = ${S.n(TB / (x0 + k))}, ו־${S.n(pQ)} · ${F} = ${S.n(pP)}.`
+    };
+  }
+
+  const BUILD = { t1_consec, t1_iso, t1_buy, t1_motion, t2_rect, t2_items, t2_divide, t2_motion, t3_whicheq, t3_check, t3_motion, t4_damaged, t4_square, t4_mixed, t2_budget, t4_pct25 };
 
   // =====================================================================
   // gen / set
@@ -850,6 +980,22 @@
       const n2 = d.N - d.g - d.n1;
       const g = x => d.n1 * (x + d.a) + n2 * (x - d.b) - d.N * x - d.P, x = solveG(g);
       return { ok: nat(x) && x > d.b, x: { v: x }, pct: { v: 100 * d.n1 / d.N } };
+    },
+    t2_budget: d => {
+      const Lf = y => (d.B - d.a * y) / d.b, g = x => d.c * x + d.d * Lf(x) - d.B, x = solveG(g);
+      return { ok: x > 0 && Lf(x) > x && nice(Lf(x)) && Math.abs(d.a * x + d.b * Lf(x) - d.B) < 1e-6, L: { test: exprIs(Lf) }, x: { v: x }, Lv: { v: Lf(x) } };
+    },
+    t4_pct25: d => {
+      if (d.mode === 'd') {
+        const g = x => d.m * x + d.e * 0.75 * x - d.T, x = solveG(g);
+        return { ok: nat(x), eq: { test: eqIs(g) }, x: { v: x } };
+      }
+      const nP = x => (d.pX ? x : x + d.k), nQ = x => (d.pX ? x + d.k : x);
+      const g = x => d.TP * nQ(x) - d.f * d.TQ * nP(x), x = solveG(g);
+      const holds = c => Array.isArray(c) && c.length === 3 &&
+        Math.abs(d.TP / (c[1] ? nQ(x) : nP(x)) - (c[0] * d.TQ / (c[1] ? nP(x) : nQ(x)) + c[2])) < 1e-9;
+      const price = d.TP / nP(x), other = d.TQ / nQ(x);
+      return { ok: nat(x) && nice(price) && Math.abs(price - d.f * other) < 1e-9, eq: { test: holds }, price: { v: price } };
     }
   };
 
