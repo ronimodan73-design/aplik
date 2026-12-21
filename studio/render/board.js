@@ -26,7 +26,9 @@
       const isMath = parts.every(p => (p.role && p.ltr) || (!p.role && MATHW.test(p.s)));
       // נקודה או פסיק בסוף תרגיל: נכתבים משמאל לתרגיל (סוף המשפט העברי)
       let tail = '';
-      if (isMath) { const lp = parts[parts.length - 1]; const m = !lp.role && lp.s.match(/^(.*\d%?)([.,?!])$/); if (m) { lp.s = m[1]; tail = m[2]; } }
+      if (isMath) { const lp = parts[parts.length - 1]; const m = !lp.role && lp.s.match(/^(.*\d%?)([.,?!])$/); if (m) { lp.s = m[1]; tail = m[2]; } 
+        // מספר מסומן שאחריו נקודה או פסיק ("הוא ⟦pct|5⟧."): גם כאן הסימן עובר לסוף המשפט העברי
+        else if (parts.length > 1 && !lp.role && /^[.,?!]$/.test(lp.s) && parts[parts.length - 2].role) { tail = lp.s; parts.pop(); } }
       // רצף מתמטי משמאל לימין: אופרטור בודד מצטרף רק אם יש מתמטיקה משני צדדיו ("y = 2x"), לא בין מילה עברית לתרגיל
       const opOnly = isMath && parts.every(p => !p.role && /^[=:·+\-−×]+$/.test(p.s));
       const last = units[units.length - 1], prev = units[units.length - 2];
