@@ -45,35 +45,45 @@
       "grade": "ח׳",
       "name": "מערכת צירים, פיתגורס ושטח",
       "ready": true,
-      "pack": true
+      "pack": true,
+      "kit": "h8a2",
+      "kt": "pyth"
     },
     {
       "id": "h8-eq",
       "grade": "ח׳",
       "name": "משוואות",
       "ready": true,
-      "pack": true
+      "pack": true,
+      "kit": "h8a2",
+      "kt": "eq"
     },
     {
       "id": "h8-parallel",
       "grade": "ח׳",
       "name": "זוויות בין ישרים מקבילים",
       "ready": true,
-      "pack": true
+      "pack": true,
+      "kit": "h8a2",
+      "kt": "par"
     },
     {
       "id": "h8-graph",
       "grade": "ח׳",
       "name": "קריאת גרף",
       "ready": true,
-      "pack": true
+      "pack": true,
+      "kit": "h8a2",
+      "kt": "graph"
     },
     {
       "id": "h8-circle",
       "grade": "ח׳",
       "name": "מעגל, עיגול, גליל וחרוט",
       "ready": true,
-      "pack": true
+      "pack": true,
+      "kit": "h8a2",
+      "kt": "circle"
     },
     {
       "id": "z7-adj",

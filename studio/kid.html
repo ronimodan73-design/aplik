@@ -41,7 +41,7 @@ video{object-fit:contain;display:none;background:#000}
     let kit = null; try { kit = await (await fetch('kits/' + kitId + '.json', { cache: 'no-cache' })).json(); } catch (err) {}
     const tp = kit && kit.topics.find(x => x.id === id);
     if (!tp) { document.getElementById('say').textContent = 'הנושא לא נמצא'; return; }
-    topic = { name: tp.name, grade: kit.class };
+    topic = { name: tp.name, grade: q.get('c') === 'all' ? 'ח׳' : kit.class };   // c=all: קישור לכל השכבה, בלי שם ההקבצה
     const nv = tp.steps.filter(x => x.v).length; let iv = 0;
     steps = tp.steps.map((x, k) => {
       const nx = tp.steps[k + 1];

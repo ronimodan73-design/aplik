@@ -48,6 +48,15 @@
      "v": "../share/h8/vid/mishvaot.mp4"
     },
     {
+     "v": "../share/h8kids/vid/eq-basis.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/eq-a2.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/eq-a1.mp4"
+    },
+    {
      "app": "../apps/h8_mid29.html?k=1#p=1"
     },
     {
@@ -193,6 +202,24 @@
     },
     {
      "test": "../apps/h8_mid29.html?k=8t#t=8"
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "name": "קריאת גרף",
+   "steps": [
+    {
+     "v": "../share/h8kids/vid/graph-1.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/graph-2.mp4"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=1#p=7"
+    },
+    {
+     "test": "../apps/h8_mid29.html?k=1t#t=7"
     }
    ]
   }
