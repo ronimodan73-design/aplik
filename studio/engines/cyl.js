@@ -52,7 +52,7 @@
   const rowLit = V => row([T(P(V), 'pct'), T(':'), T('1000'), T('='), T(P(V / 1000), 'key')], 4);
 
   // צעדים קבועים
-  const stCirc = R => ({ did: `היקף הבסיס: 2π · ${n(R)} = ${P(2 * R)}`, why: 'היקף עיגול = 2πr. זה האורך של המלבן, כי הוא מתלפף מסביב לעיגול.', rows: [rowCirc(R)] });
+  const stCirc = (R, rect) => ({ did: `היקף הבסיס: 2π · ${n(R)} = ${P(2 * R)}`, why: rect ? 'היקף עיגול = 2πr. זה האורך של המלבן, כי הוא מתלפף מסביב לעיגול.' : 'היקף עיגול = 2πr. מציבים את הרדיוס, לא את הקוטר.', rows: [rowCirc(R)] });
   const stLat = (R, H, vis) => { const s = { did: 'מעטפת = היקף הבסיס · הגובה', why: 'פורשים את המעטפת למלבן: האורך הוא היקף הבסיס והרוחב הוא הגובה.', rows: [rowLat(R, H)] }; if (vis) s.vis = netVis(n(R), n(H), P(2 * R)); return s; };
   const stBase = R => ({ did: `שטח הבסיס: π · ${n(R)}² = ${P(R * R)}`, why: 'שטח עיגול = πr². כופלים את הרדיוס בעצמו, לא ב־2.', rows: [rowBase(R)] });
   const stVol = (R, H) => ({ did: 'נפח = שטח הבסיס · הגובה', why: 'מערימים שכבות בגודל הבסיס עד הגובה: V = πr²h.', rows: [rowVol(R, H)] });
@@ -75,14 +75,14 @@
           [{ did: 'חילקנו את הקוטר ב־2', why: 'הקוטר עובר מקצה לקצה דרך המרכז. הרדיוס הוא רק מהמרכז לשפה, חצי.', rows: [row([T(n(D), 'whole'), T(':'), T('2'), T('='), T(n(R), 'key')], 4)], vis: cylVis([{ r: n(R), h: n(H) }]) }],
           trapOf(tp, 'diam', vals, D)),
         part('מה היקף הבסיס? (היקף = 2πr)', piAns(2 * R, U.cm), piT(2 * R, U.cm), `2π · ${n(R)} = ${P(2 * R)}`, 'מציבים את הרדיוס בנוסחה 2πr.',
-          [stCirc(R)], trapOf(tp, 'circD', Object.assign({ T: P(2 * D) }, vals), 2 * D)),
+          [stCirc(R, true)], trapOf(tp, 'circD', Object.assign({ T: P(2 * D) }, vals), 2 * D)),
         part('פורשים את המעטפת ומקבלים מלבן. אורכו הוא היקף הבסיס ורוחבו הוא הגובה. מה שטח המלבן?', piAns(2 * R * H, U.cm2), piT(2 * R * H, U.cm2),
           `${P(2 * R)} · ${n(H)} = ${P(2 * R * H)}`, 'שטח מלבן = אורך · רוחב.',
           [{ did: 'פרשנו את המעטפת', why: 'הנייר מתלפף מסביב לבסיס, ולכן אורך המלבן הוא בדיוק היקף הבסיס.', vis: netVis(n(R), n(H), P(2 * R)) },
             { did: 'כפלנו אורך · רוחב', why: 'שטח מלבן = אורך · רוחב. זה שטח המעטפת.', rows: [row([T(P(2 * R), 'pct'), T('·'), T(n(H), 'part'), T('='), T(P(2 * R * H), 'key')], 4)] }],
           trapOf(tp, 'latVol', Object.assign({ T: P(R * R * H) }, vals), R * R * H))
       ],
-      check: `${P(2 * R * H)} גדול מ־${P(2 * R)}, כי כפלנו את ההיקף בגובה ${n(H)}.`
+      check: `בדיקה בנוסחה: 2πrh = 2π · ${n(R)} · ${n(H)} = ${P(2 * R * H)}. יצא אותו דבר.`
     };
   };
 
@@ -102,7 +102,7 @@
           [{ did: 'כפלנו ב־2', why: 'יש בסיס למטה ובסיס למעלה, ושניהם באותו גודל.', rows: [row([T('2'), T('·'), T(P(b), 'pct'), T('='), T(P(2 * b), 'key')], 4)], vis: netVis(n(R), n(H), P(2 * R)) }],
           trapOf(tp, 'oneBase', Object.assign({ T: P(b) }, vals), b)),
         part('מה שטח המעטפת? (מעטפת = 2πrh)', piAns(lat, U.cm2), piT(lat, U.cm2), `2π · ${n(R)} · ${n(H)} = ${P(lat)}`, 'היקף הבסיס כפול הגובה.',
-          [stCirc(R), stLat(R, H)], trapOf(tp, 'no2', Object.assign({ T: P(R * H) }, vals), R * H)),
+          [stCirc(R, true), stLat(R, H)], trapOf(tp, 'no2', Object.assign({ T: P(R * H) }, vals), R * H)),
         part('מה שטח הפנים של כל הגליל?', piAns(2 * b + lat, U.cm2), piT(2 * b + lat, U.cm2), `${P(2 * b)} + ${P(lat)} = ${P(2 * b + lat)}`, 'מחברים את שני הבסיסים ואת המעטפת.',
           [{ did: 'חיברנו בסיסים + מעטפת', why: 'שטח הפנים הוא כל הפריסה: שני העיגולים והמלבן.', rows: [rowSum(2 * b, lat)] }],
           trapOf(tp, 'oneBase', Object.assign({ T: P(b + lat) }, vals), b + lat))
@@ -122,7 +122,7 @@
       part('מה הרדיוס של הבסיס?', numAns(R, U.cm), `${n(R)} ${U.cm}`, `${n(D)} : 2 = ${n(R)}`, 'הרדיוס הוא חצי מהקוטר.',
         [{ did: 'חילקנו את הקוטר ב־2', why: 'הרדיוס הולך מהמרכז לשפה, והוא חצי מהקוטר.', rows: [row([T(n(D), 'whole'), T(':'), T('2'), T('='), T(n(R), 'key')], 4)], vis: cylVis([{ r: n(R), h: n(H) }]) }],
         trapOf(tp, 'diam', vals, D)),
-      part('מה שטח הבסיס? (πr²)', piAns(R * R, U.cm2), piT(R * R, U.cm2), `π · ${n(R)}² = ${P(R * R)}`, 'כופלים את הרדיוס בעצמו.',
+      part('מה שטח הבסיס? (שטח עיגול = πr²)', piAns(R * R, U.cm2), piT(R * R, U.cm2), `π · ${n(R)}² = ${P(R * R)}`, 'כופלים את הרדיוס בעצמו.',
         [stBase(R)], trapOf(tp, 'sq', Object.assign({ T: P(2 * R) }, vals), 2 * R)),
       part('הנפח = שטח הבסיס · הגובה. מה הנפח?', piAns(V, U.cm3), piT(V, U.cm3), `${P(R * R)} · ${n(H)} = ${P(V)}`, 'כופלים את שטח הבסיס בגובה.',
         [stVol(R, H)], trapOf(tp, 'volLat', Object.assign({ T: P(2 * R * H) }, vals), 2 * R * H))
@@ -147,10 +147,10 @@
           [{ did: 'גלגלנו את המלבן סביב העיגול', why: 'AB עוטפת את כל השפה של העיגול פעם אחת, ולכן היא שווה להיקף שלו.' }],
           trapOf(tp, 'netD', vals, ch.wrong)),
         part('חשבו את אורך AB. (היקף = 2πr)', piAns(2 * R, U.cm), piT(2 * R, U.cm), `2π · ${n(R)} = ${P(2 * R)}`, 'מציבים את הרדיוס בנוסחת ההיקף.',
-          [Object.assign(stCirc(R), { vis: netVis(n(R), n(H), P(2 * R), true) })], trapOf(tp, 'circArea', Object.assign({ T: P(R * R) }, vals), R * R)),
+          [Object.assign(stCirc(R, true), { vis: netVis(n(R), n(H), P(2 * R), true) })], trapOf(tp, 'circArea', Object.assign({ T: P(R * R) }, vals), R * R)),
         part('מה שטח המלבן ABCD?', piAns(2 * R * H, U.cm2), piT(2 * R * H, U.cm2), `${P(2 * R)} · ${n(H)} = ${P(2 * R * H)}`, 'אורך AB כפול AD.',
           [{ did: 'AB · AD', why: 'AD הוא גובה הגליל. שטח המלבן הוא שטח המעטפת.', rows: [row([T(P(2 * R), 'pct'), T('·'), T(n(H), 'part'), T('='), T(P(2 * R * H), 'key')], 4)] }],
-          trapOf(tp, 'no2', Object.assign({ T: P(R * H) }, vals), R * H)),
+          trapOf(tp, 'netR', Object.assign({ T: P(R * H) }, vals), R * H)),
         part('מה השטח של שני העיגולים יחד?', piAns(2 * R * R, U.cm2), piT(2 * R * R, U.cm2), `2 · π · ${n(R)}² = ${P(2 * R * R)}`, 'שטח עיגול אחד, ואז כפול 2.',
           [stBase(R), { did: 'כפלנו ב־2', why: 'בפריסה יש שני עיגולים זהים.', rows: [row([T('2'), T('·'), T(P(R * R), 'pct'), T('='), T(P(2 * R * R), 'key')], 4)] }],
           trapOf(tp, 'oneBase', Object.assign({ T: P(R * R) }, vals), R * R))
@@ -287,7 +287,7 @@
     v: k => ({ ok: `להגדיל את הרדיוס פי ${k}, או את הגובה פי ${k * k}`, tr: `להגדיל את הרדיוס פי ${k * k}`, x: `להגדיל את הגובה פי ${k}` })
   };
   B['scale'] = (tp, c, r) => {
-    const R = pickR(r, c.r), H = pickR(r, c.h), k = r.pick([2, 3, 4]);
+    const R = pickR(r, c.r), H = pickR(r, c.h), k = r.pick([2, 3]);
     if (H === R) return null;
     const mv = { r: mk('whole', n(R)), h: mk('part', n(H)), k: mk('pct', n(k)) };
     const vals = { r: n(R), h: n(H), k: n(k), k2: n(k * k) };
@@ -298,12 +298,13 @@
       vis = cylVis([{ r: n(R), h: n(H), label: 'לפני' }, { r: n(R2), h: n(H2), label: 'אחרי' }]);
       idea = c.v === 'h' ? 'h פי k ⇐ מעטפת פי k' : 'r פי k ⇐ מעטפת פי k, בסיס פי k²';
       p1 = part('פי כמה גדל שטח המעטפת?', numAns(k), `פי ${n(k)}`, `${P(L2)} : ${P(L1)} = ${n(k)}`, 'חשבו את המעטפת לפני ואחרי, וחלקו.',
-        [{ did: 'מעטפת לפני ואחרי', why: 'מעטפת = 2πrh. רק גורם אחד בכפל גדל פי k.', rows: [rowLat(R, H), rowLat(R2, H2)] },
-          { did: 'חילקנו אחרי : לפני', why: '“פי כמה” = מחלקים את החדש בישן. ה־π מצטמצם.', rows: [row([frPi(L2, L1), T('='), T(n(k), 'key')], 2)] }],
+        [{ did: 'מעטפת לפני ואחרי', why: `מעטפת = 2πrh. רק ${c.v === 'h' ? 'h' : 'r'} גדל פי ${n(k)}, ולכן גם המעטפת פי ${n(k)}.`, rows: [rowLat(R, H), rowLat(R2, H2)] },
+          { did: 'חילקנו אחרי : לפני', why: 'פי כמה? מחלקים את החדש בישן. ה־π מצטמצם.', rows: [row([frPi(L2, L1), T('='), T(n(k), 'key')], 2)] }],
         c.v === 'r' ? trapOf(tp, 'scaleR', vals, k * k) : trapOf(tp, 'scaleH', vals, 1));
       const o = SC[c.v](k), ch = choice(r, [o.ok, o.tr, o.x], o.ok, o.tr);
-      const T1 = 2 * R * R + L1, T2 = 2 * R2 * R2 + L2;
-      p2 = part(`בכיתה טוענים: גם שטח הפנים כולו גדל פי ${n(k)}. צודקים?`, ch.a, o.ok, `${P(T1)} → ${P(T2)}, פי ${n(r2(T2 / T1))}`, 'שטח הפנים = 2 בסיסים + מעטפת. מה קורה לבסיסים?',
+      const T1 = 2 * R * R + L1, T2 = 2 * R2 * R2 + L2, tq = r2(T2 / T1);
+      vals.why = c.v === 'h' ? 'הבסיסים לא תלויים בגובה, ולכן הם לא גדלים' : `הבסיסים גדלים פי ${n(k * k)}`;
+      p2 = part(`בכיתה טוענים: גם שטח הפנים כולו גדל פי ${n(k)}. צודקים?`, ch.a, o.ok, `${P(T1)} → ${P(T2)}, ${Math.abs(tq - T2 / T1) < 1e-9 ? '' : 'בערך '}פי ${n(tq)}`, 'שטח הפנים = 2 בסיסים + מעטפת. מה קורה לבסיסים?',
         [{ did: 'שטח פנים לפני ואחרי', why: c.v === 'h' ? 'הבסיסים לא תלויים בגובה. רק המעטפת גדלה.' : `שטח עיגול = πr². כשהרדיוס פי ${n(k)}, הבסיס פי ${n(k * k)}.`, rows: [rowSum(2 * R * R, L1), rowSum(2 * R2 * R2, L2)] }],
         trapOf(tp, 'claim', vals, ch.wrong));
     } else {
@@ -315,7 +316,7 @@
           { did: 'חילקנו אחרי : לפני', why: `${n(k)} · ${n(k)} = ${n(k * k)}, כי r² = r · r.`, rows: [row([frPi(V2, V1), T('='), T(n(k * k), 'key')], 2)] }],
         trapOf(tp, 'scaleV', vals, k));
       const o = SC.v(k), ch = choice(r, [o.ok, o.tr, o.x], o.ok, o.tr);
-      p2 = part(`צריך מכל שנפחו פי ${n(k * k)} מהמקורי. מה אפשר לעשות?`, ch.a, o.ok, `r · ${n(k)} ⇒ V · ${n(k * k)} ; h · ${n(k * k)} ⇒ V · ${n(k * k)}`, 'בדקו כל הצעה: מה קורה ל־r² ומה קורה ל־h?',
+      p2 = part(`רוצים כלי חדש שנפחו פי ${n(k * k)} מהמקורי. איזו דרך מתאימה?`, ch.a, o.ok, `r · ${n(k)} ⇒ V · ${n(k * k)} ; h · ${n(k * k)} ⇒ V · ${n(k * k)}`, 'בדקו כל הצעה: מה קורה ל־r² ומה קורה ל־h?',
         [{ did: 'בדקנו את שתי הדרכים', why: `רדיוס פי ${n(k)} נותן r² פי ${n(k * k)}. גובה פי ${n(k * k)} נותן נפח פי ${n(k * k)}.`, rows: [rowVol(k * R, H), rowVol(R, k * k * H)] }],
         trapOf(tp, 'tank', vals, ch.wrong));
     }
@@ -371,7 +372,7 @@
         [{ did: `רדיוס = ${n(D)} : 2 = ${n(R)}`, why: 'AB הוא קוטר הבסיס, והרדיוס חצי ממנו.', vis: cylVis([{ r: n(R), h: n(H) }]) }, stVol(R, H)],
         trapOf(tp, 'diam2', Object.assign({ T: P(D * D * H) }, vals), D * D * H));
     }
-    return { data: { R, H, v: c.v }, text: fill(c.t, mv), idea: 'במלבן ABCD: AB = 2r, BC = h', visual: cylVis([{ r: '?', h: c.v === 'ad' ? '?' : n(H), d: true }]), parts: [p1, p2] };
+    return { data: { R, H, v: c.v }, text: fill(c.t, mv), idea: 'במלבן ABCD: AB = 2r, BC = h', visual: cylVis([{ r: c.v === 'ad' ? n(D) : '?', h: c.v === 'ad' ? '?' : n(H), d: true }]), parts: [p1, p2] };
   };
 
   // ★★★ גובה שתלוי ברדיוס (h = r או h = 2r)
@@ -433,7 +434,7 @@
   B['pyth'] = (tp, c, r) => {
     let D, H, AC;
     if (c.v === 'mid') { const R0 = pickR(r, c.r); D = 2 * R0; H = pickR(r, c.h); AC = 0; }
-    else { const t = r.pick(TRIP); [D, H, AC] = t; if (c.dmax && D > c.dmax) return null; }
+    else { const t = r.pick(c.tri || TRIP); [D, H, AC] = t; }
     const R = D / 2;
     if (H === R) return null;
     const V = R * R * H, Sa = R * H;
@@ -536,7 +537,7 @@
         part('מה הנפח של כל הצורה?', piAns(V, U.cm3), piT(V, U.cm3), `π · ${n(R)}² · ${n(H)} + π · ${n(ri)}² · ${n(h)} = ${P(V)}`, 'נפח של כל גליל, ואז מחברים.',
           [{ did: 'נפח כל גליל', why: 'הצורה בנויה משני גלילים, ולכן הנפח הוא הסכום.', rows: [rowVol(R, H), rowVol(ri, h), rowSum(R * R * H, ri * ri * h)] }]),
         part(c.q2, piAns(A, U.cm2), piT(A, U.cm2), `π · ${n(R)}² + 2π · ${n(R)} · ${n(H)} + 2π · ${n(ri)} · ${n(h)} = ${P(A)}`, 'מה רואים מלמעלה? ומה מסביב?',
-          [{ did: 'מלמעלה רואים עיגול גדול אחד', why: 'הגג של הגליל הקטן ממלא בדיוק את החור שהוא מסתיר בגדול.', rows: [rowBase(R)] },
+          [{ did: 'מלמעלה רואים עיגול גדול אחד', why: 'הגליל הקטן מסתיר עיגול מהגג הגדול, אבל הגג שלו מכסה אותו בדיוק. יחד: עיגול גדול אחד.', rows: [rowBase(R)] },
             { did: 'שתי מעטפות', why: 'מסביב רואים את המעטפת של כל גליל. התחתית לא מכוסה.', rows: [rowLat(R, H), rowLat(ri, h)] },
             { did: 'מחברים', why: 'עיגול גדול + מעטפת גדולה + מעטפת קטנה.', rows: [rowSum(R * R, 2 * R * H, 2 * ri * h)] }],
           trapOf(tp, 'combo', vals, W))

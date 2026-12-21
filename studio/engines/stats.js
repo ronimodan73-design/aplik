@@ -42,6 +42,7 @@
     'חיות': 'חיה אחת', 'ספרים': 'ספר אחד', 'משולשים': 'משולש אחד', 'בקבוקים': 'בקבוק אחד', 'דקות': 'דקה אחת', 'קפיצות': 'קפיצה אחת' };
   const numA = (v, c) => { const a = { kind: 'num', value: r2(v) }; if (c && c.unit && !c.pre) a.unit = c.unit; return a; };
   const cnt = v => ({ kind: 'num', value: v });
+  const cy = v => (v === 1 ? 'y' : n(v) + 'y');   // מקדם של y: 1y נכתב y
 
   // אפשרויות בחירה עם מפתח, מעורבבות. key נשמר כדי ש־verify יבדוק לפי המשמעות
   function choice(r, opts, correctKey, trapKey) {
@@ -121,14 +122,14 @@
     const parts = [
       P('כמה נתונים יש ברשימה?', cnt(k), `${k} נתונים`, `סופרים: ${k} נתונים`, 'ספרו את המספרים.',
         [{ did: 'סופרים את הנתונים', why: `${k} הוא מספר אי־זוגי, ולכן יש נתון אחד בדיוק באמצע.`, vis: strip(vals, { roles: allRole(k, 'pct') }) }]),
-      P('באיזה מקום בתור נמצא האמצע?', cnt(posTxt), `במקום ה־${posTxt}`, `(${k} + 1) : 2 = ${posTxt}`, `כמה נתונים צריכים להיות לפני האמצע, וכמה אחריו?`,
+      P('אחרי שמסדרים את הנתונים, באיזה מקום יהיה הנתון האמצעי?', cnt(posTxt), `במקום ה־${posTxt}`, `(${k} + 1) : 2 = ${posTxt}`, `כמה נתונים צריכים להיות לפני האמצע, וכמה אחריו?`,
         [{ did: `${mid} נתונים לפני, ${mid} נתונים אחרי`, why: `לאמצע יש אותו מספר נתונים מכל צד. לכן הוא במקום ה־${posTxt}.`, rows: [{ cells: [FR([T(k, 'pct'), O('+'), T(1)], [T(2)]), O('='), T(posTxt, 'key')], res: 2 }] }]),
       P('סדרו את הנתונים מהקטן לגדול. איזה נתון נמצא באמצע?', numA(Md, c), uTxt(Md, c), `${s.map(n).join(', ')} ← ${n(Md)}`, 'קודם מסדרים, רק אחר כך מחפשים את האמצע.',
         [{ did: 'מסדרים מהקטן לגדול', why: 'החציון הוא האמצע של הנתונים לפי הגודל, לא לפי הסדר שבו נכתבו.', vis: strip(s, { roles: allRole(k, 'whole') }) },
          { did: `האמצע: הנתון במקום ה־${posTxt}`, why: 'זה החציון.', vis: strip(s, { hl: [mid], caption: `חציון ${n(Md)}` }) }],
         { text: `לוקחים את האמצע בלי לסדר ומקבלים ${n(vals[mid])}. קודם מסדרים!`, wrong: vals[mid] }),
       P('כמה נתונים גדולים מהחציון?', cnt(mid), `${mid} נתונים`, `${k} − 1 = ${k - 1}, ${k - 1} : 2 = ${mid}`, 'הסתכלו על הרשימה המסודרת.',
-        [{ did: 'סופרים מימין לחציון', why: 'החציון מחלק את הנתונים לשני חצאים שווים.', vis: strip(s, { hl: s.map((v, i) => i).filter(i => i > mid), roles: { [mid]: 'key' } }) }])
+        [{ did: 'סופרים את הנתונים שאחרי החציון', why: 'החציון מחלק את הנתונים לשני חצאים שווים.', vis: strip(s, { hl: s.map((v, i) => i).filter(i => i > mid), roles: { [mid]: 'key' } }) }])
     ];
     return { tpl: c.id, text: `${c.intro} ${listTxt(vals)}.`, visual: strip(vals, { roles: allRole(k, 'whole') }), idea: IDEA.median, parts,
       check: `יש ${mid} נתונים קטנים מ־${n(Md)} ו־${mid} נתונים גדולים ממנו.`, data: { vals } };
@@ -179,7 +180,7 @@
         [{ did: `מסמנים כל ${n(x)}`, why: 'סופרים כמה פעמים חוזר נתון. כך נמצא את השכיח.', vis: strip(vals, { hl: xi }) }]),
       P('איזה נתון מופיע הכי הרבה פעמים? הוא השכיח.', numA(m, c), uTxt(m, c), `${n(m)} מופיע 3 פעמים ← השכיח ${n(m)}`, 'בדקו כל נתון: כמה פעמים הוא מופיע?',
         [{ did: `${n(m)} מופיע 3 פעמים`, why: 'אף נתון אחר לא מופיע 3 פעמים.', vis: strip(vals, { hl: mi }) }],
-        { text: 'עונים 3, כלומר מספר הפעמים. השכיח הוא הנתון עצמו, לא כמה פעמים הוא מופיע.', wrong: 3 }),
+        { text: `3 הוא מספר הפעמים, לא הנתון. השכיח הוא הנתון שחוזר: ${n(m)}.`, wrong: 3 }),
       P('נבו כתב: השכיח הוא 3. מה נכון?', ch, ch.options[ch.correct], `השכיח = ${n(m)}`, 'השכיח הוא נתון מהרשימה.',
         [{ did: 'מבדילים בין הנתון לבין מספר הפעמים', why: `3 הוא מספר הפעמים. השכיח הוא הנתון שחוזר: ${n(m)}.` }],
         { text: 'מבלבלים בין השכיח לבין מספר הפעמים שהוא מופיע.', wrong: trapIdx })
@@ -201,17 +202,18 @@
     if (Md === Mo) return null;
     const ss = sorted(vals);
     const mids = k % 2 ? [(k - 1) / 2] : [k / 2 - 1, k / 2];
+    const um = k % 2 ? vals[mids[0]] : (vals[mids[0]] + vals[mids[1]]) / 2;   // האמצע בלי לסדר
     const parts = [
       P('מה הממוצע?', numA(M, c), uTxt(M, c), `${n(s)} : ${k} = ${n(M)}`, 'חברו את כל הנתונים וחלקו במספר הנתונים.',
         [{ did: 'מחברים את כל הנתונים', why: 'הממוצע מתחיל מהסכום.', rows: [{ cells: [sumTok(vals), O('='), T(n(s), 'part')], res: 2 }] },
          { did: `מחלקים ב־${k}`, why: `יש ${k} נתונים, וכל אחד מקבל חלק שווה מהסכום.`, rows: [{ cells: [FR([T(n(s), 'part')], [T(k, 'pct')]), O('='), T(n(M), 'key')], res: 2 }] }],
-        { text: `מחלקים ב־${k - 1} כי שוכחים נתון שחוזר פעמיים. סופרים כל נתון, גם אם הוא חוזר.`, wrong: r2(s / (k - 1)) }),
+        { text: `סופרים את ${n(Mo)} פעם אחת בלבד ומחלקים ב־${k - 1}. כל נתון נספר, גם אם הוא חוזר: מחלקים ב־${k}.`, wrong: r2(s / (k - 1)) }),
       P('מה החציון?', numA(Md, c), uTxt(Md, c), `${ss.map(n).join(', ')} ← ${n(Md)}`, 'סדרו מהקטן לגדול ומצאו את האמצע.',
         [{ did: 'מסדרים ומוצאים את האמצע', why: k % 2 ? 'מספר אי־זוגי של נתונים: יש נתון אחד באמצע.' : 'מספר זוגי של נתונים: החציון הוא ממוצע שני האמצעיים.', vis: strip(ss, { hl: mids, caption: `חציון ${n(Md)}` }) }],
-        vals[mids[0]] !== Md && sorted(vals)[0] !== vals[mids[0]] ? { text: `לוקחים את האמצע בלי לסדר ומקבלים ${n(vals[mids[0]])}.`, wrong: vals[mids[0]] } : null),
+        um !== Md && nice2(um) ? { text: `לוקחים את האמצע בלי לסדר ומקבלים ${n(um)}. קודם מסדרים מהקטן לגדול.`, wrong: r2(um) } : null),
       P('מה השכיח?', numA(Mo, c), uTxt(Mo, c), `${n(Mo)} מופיע פעמיים`, 'איזה נתון חוזר?',
         [{ did: `${n(Mo)} מופיע פעמיים`, why: 'כל שאר הנתונים מופיעים פעם אחת בלבד.', vis: strip(vals, { hl: vals.map((v, i) => (v === Mo ? i : -1)).filter(i => i >= 0) }) }],
-        Mo !== 2 ? { text: 'עונים 2, מספר הפעמים. השכיח הוא הנתון עצמו.', wrong: 2 } : null)
+        Mo !== 2 ? { text: `2 הוא מספר הפעמים, לא הנתון. השכיח הוא ${n(Mo)}.`, wrong: 2 } : null)
     ];
     if (parts[1].trap && parts[1].trap.wrong === Md) parts[1].trap = null;
     return { tpl: c.id, text: `${c.intro} ${listTxt(vals)}.`, visual: strip(vals, { roles: allRole(k, 'whole') }), idea: IDEA.all, parts,
@@ -247,7 +249,7 @@
         [{ did: 'כופלים כל ערך במספר הפעמים שלו', why: `ערך שמופיע 3 פעמים נכנס לסכום 3 פעמים. כך מקבלים את סכום כל ${N} הנתונים.`, rows: [{ cells: [T(prod, 'whole'), O('='), T(n(s), 'part')], res: 2 }] },
          { did: `מחלקים ב־${N}`, why: `יש ${N} נתונים, לא ${vals.length}. העמודות הן רק סוגי הערכים.`, rows: [{ cells: [FR([T(n(s), 'part')], [T(N, 'pct')]), O('='), T(n(M), 'key')], res: 2 }] }],
         { text: `מחלקים ב־${vals.length}, מספר העמודות, ומקבלים ${n(wrongM)}. מחלקים במספר כל ה${c.ent}: ${N}.`, wrong: wrongM }),
-      P('מה החציון?', numA(Md, c), uTxt(Md, c), `האמצע: מקום ${pos} ← ${n(Md)}`, `חפשו את המקום האמצעי מתוך ${N}. ספרו מצטבר משמאל לימין בטבלה.`,
+      P('מה החציון?', numA(Md, c), uTxt(Md, c), `האמצע: מקום ${pos} ← ${n(Md)}`, `חפשו את המקום האמצעי מתוך ${N}. ספרו מצטבר בטבלה, מימין לשמאל.`,
         [{ did: `האמצע: מקום ${pos}`, why: N % 2 ? `${N} אי־זוגי: יש נתון אחד באמצע.` : `${N} זוגי: מחפשים שני נתונים אמצעיים.` },
          { did: 'סופרים מצטבר עד שמגיעים לאמצע', why: 'הטבלה כבר מסודרת מהקטן לגדול, ולכן אפשר לספור.', vis: Object.assign({}, vis, { hl: mdCol }) }],
         midCol !== Md ? { text: `לוקחים את העמודה האמצעית בטבלה, ${n(midCol)}. החציון הוא אמצע הנתונים, לא אמצע הטבלה.`, wrong: r2(midCol) } : null)
@@ -276,7 +278,7 @@
       P('מה הממוצע?', numA(M, c), uTxt(M, c), `(${prod}) : ${N} = ${n(M)}`, 'כל ערך כפול גובה העמודה שלו, ואז מחלקים בסך הכול.',
         [{ did: 'כופלים ערך · גובה עמודה ומחברים', why: 'כך מקבלים את סכום כל הנתונים.', rows: [{ cells: [T(prod, 'whole'), O('='), T(n(s), 'part')], res: 2 }] },
          { did: `מחלקים ב־${N}`, why: 'מחלקים במספר הנתונים, כלומר בסכום הגבהים.', rows: [{ cells: [FR([T(n(s), 'part')], [T(N, 'pct')]), O('='), T(n(M), 'key')], res: 2 }] }],
-        { text: `מחלקים במספר העמודות, ${vals.length}, ומקבלים ${n(r2(s / vals.length))}.`, wrong: r2(s / vals.length) })
+        { text: `מחלקים במספר העמודות, ${vals.length}, ומקבלים ${n(r2(s / vals.length))}. מחלקים במספר כל הנתונים: ${N}.`, wrong: r2(s / vals.length) })
     ];
     return { tpl: c.id, text: `${c.intro} הנתונים בדיאגרמת העמודות.`, visual: vis, idea: IDEA.all, parts,
       check: 'השכיח הוא ערך שמתחת לעמודה, לא גובה של עמודה.', data: { vals, freqs } };
@@ -302,17 +304,18 @@
     if (!Number.isInteger(kq) || kq < 2) return null;
     const midLabel = k % 2 ? vals[(k - 1) / 2] : null;
     const labels = vals.map(n);
-    const vis = { kind: 'pie', labels, pcts: pcts.slice() };
-    const visY = { kind: 'pie', labels, pcts: pcts.slice() };
+    const pY = pcts.slice(); pY[yi] = 'y';
+    const vis = { kind: 'pie', labels, pcts: pY };          // בשאלה: האחוז החסר מסומן y
+    const visY = { kind: 'pie', labels, pcts: pcts.slice() }; // בפתרון: האחוז נחשף
     const known = pcts.filter((p, i) => i !== yi);
     const cumTxt = [];
     let cc = 0; for (let i = 0; i < k; i++) { cc += pcts[i]; cumTxt.push(cc); if (cc > 50) break; }
     const parts = [
-      P(`כמה אחוזים הם התלמידים שהתשובה שלהם ${n(vals[yi])}? (זה y)`, { kind: 'num', value: y, unit: '%' }, `${y}%`, `100 − (${known.join(' + ')}) = ${y}`, 'כל העוגה היא 100%.',
-        [{ did: 'כל העוגה = 100%', why: 'מחסירים מ־100 את כל האחוזים הידועים.', rows: [{ cells: [T(100, 'pct'), O('−'), T(known.join(' + '), 'pct'), O('='), T(y, 'key')], res: 4 }], vis: visY }],
+      P(`איזה אחוז מהתלמידים ענו ${n(vals[yi])}? בדיאגרמה הוא מסומן y.`, { kind: 'num', value: y, unit: '%' }, `${y}%`, `100 − (${known.join(' + ')}) = ${y}`, 'כל העוגה היא 100%.',
+        [{ did: 'כל העוגה = 100%', why: 'מחסירים מ־100 את כל האחוזים הידועים.', rows: [{ cells: [T(100, 'pct'), O('−'), O('('), T(known.join(' + '), 'pct'), O(')'), O('='), T(y, 'key')], res: 6 }], vis: visY }],
         { text: `עוצרים בסכום הידוע, ${sum(known)}%. צריך את מה שחסר עד 100%.`, wrong: sum(known) }),
       P(`מה החציון של ${c.what}?`, numA(Md, c), uTxt(Md, c), `מצטבר: ${cumTxt.map(v => v + '%').join(', ')} ← ${n(Md)}`, 'סדרו מהקטן לגדול וחברו אחוזים עד שעוברים 50%.',
-        [{ did: 'מחברים אחוזים מהערך הקטן', why: 'החציון הוא הנתון שבאמצע, כלומר במקום של 50% מהתלמידים.', rows: [{ cells: [T(cumTxt.map(v => v + '%').join(' ← '), 'pct')] }] },
+        [{ did: 'מחברים אחוזים מהערך הקטן', why: 'החציון הוא הנתון שבאמצע, כלומר במקום של 50% מהתלמידים.', rows: [{ cells: [T(cumTxt.map(v => v + '%').join(' → '), 'pct')] }] },
          { did: `עוברים את 50% אצל ${n(Md)}`, why: `לכן החציון הוא ${n(Md)}.` }],
         midLabel !== null && midLabel !== Md ? { text: `לוקחים את הערך האמצעי בעוגה, ${n(midLabel)}. החציון נקבע לפי האחוזים.`, wrong: midLabel } : null),
       P(`ידוע ש־${kq} תלמידים ענו ${n(vals[qi])}. כמה תלמידים השתתפו בסקר?`, cnt(N), `${N} תלמידים`, `${kq} : ${S.dec(pcts[qi])} = ${N}`, `${kq} תלמידים הם ${pcts[qi]}% מכולם. מה השלם?`,
@@ -322,7 +325,7 @@
         { text: `כופלים ${kq} · ${S.dec(pcts[qi])} במקום לחלק. ${kq} הוא החלק, לא השלם.`, wrong: r2(kq * pcts[qi] / 100) })
     ];
     if (parts[2].trap && parts[2].trap.wrong === N) parts[2].trap = null;
-    return { tpl: c.id, text: `${c.intro} התוצאות בדיאגרמת העוגה. המספר בכל חלק = ${c.what}.`, visual: vis, idea: IDEA.median, parts,
+    return { tpl: c.id, text: `${c.intro} התוצאות בדיאגרמת העוגה. במקרא: ${c.what}, ואחוז התלמידים שענו כך.`, visual: vis, idea: IDEA.median, parts,
       check: 'סכום כל האחוזים בעוגה הוא 100%.', data: { vals, pcts, yi, qi, kq } };
   }
 
@@ -379,22 +382,22 @@
     const wM = op === '·' ? M + a : M, wMd = op === '·' ? Md + a : Md;
     if (wM === M2 || wMd === Md2) return null;
     const opTxt = op === '·' ? `· ${a}` : `${op} ${a}`;
-    const whyM = op === '·' ? `כל נתון גדל פי ${a}, ולכן גם הסכום פי ${a}. מחלקים באותה כמות: הממוצע פי ${a}.` :
-      `כל נתון ${op === '+' ? 'גדל' : 'קטן'} ב־${a}, אז הסכום ב־${k}·${a}. מחלקים ב־${k}, והממוצע ${op === '+' ? 'גדל' : 'קטן'} ב־${a}.`;
+    const whyM = op === '·' ? `כל נתון גדל פי ${a}, ולכן גם הסכום גדל פי ${a}. מחלקים באותה כמות: הממוצע גדל פי ${a}.` :
+      `כל נתון ${op === '+' ? 'גדל' : 'קטן'} ב־${a}, ולכן הסכום ${op === '+' ? 'גדל' : 'קטן'} ב־${k}·${a}. מחלקים ב־${k}: הממוצע ${op === '+' ? 'גדל' : 'קטן'} ב־${a}.`;
     const parts = [
       P('מה הממוצע החדש?', numA(M2, cc), uTxt(M2, cc), `${n(M)} ${opTxt} = ${n(M2)}`, 'מה קרה לכל נתון? אותו דבר קורה לממוצע.',
         [{ did: `כל נתון ${opTxt}`, why: whyM, vis: strip(nv, { roles: allRole(k, 'whole') }) },
          { did: `${n(M)} ${opTxt} = ${n(M2)}`, why: 'לא צריך לחשב הכול מחדש.', rows: [{ cells: [T(n(M), 'key'), O(op), T(a, 'pct'), O('='), T(n(M2), 'key')], res: 4 }] }],
-        { text: op === '·' ? `מוסיפים ${a} במקום לכפול: ${n(M)} + ${a} = ${n(wM)}.` : `חושבים שהממוצע לא משתנה, ${n(M)}. כל הנתונים זזו, אז גם הממוצע.`, wrong: wM }),
+        { text: op === '·' ? `מוסיפים ${a} במקום לכפול: ${n(M)} + ${a} = ${n(wM)}.` : `משאירים את הממוצע ${n(M)}. כל הנתונים זזו, ולכן גם הממוצע זז.`, wrong: wM }),
       P('מה החציון החדש?', numA(Md2, cc), uTxt(Md2, cc), `${n(Md)} ${opTxt} = ${n(Md2)}`, 'הסדר של הנתונים לא השתנה. מה קרה לנתון האמצעי?',
         [{ did: 'הסדר נשאר אותו סדר', why: `האמצע נשאר אותו נתון, והוא ${op === '·' ? `גדל פי ${a}` : (op === '+' ? `גדל ב־${a}` : `קטן ב־${a}`)}.`, vis: strip(sorted(nv), { hl: k % 2 ? [(k - 1) / 2] : [k / 2 - 1, k / 2] }) },
          { did: `${n(Md)} ${opTxt} = ${n(Md2)}`, why: 'גם החציון עובר את אותו שינוי.', rows: [{ cells: [T(n(Md), 'key'), O(op), T(a, 'pct'), O('='), T(n(Md2), 'key')], res: 4 }] }],
-        { text: op === '·' ? `מוסיפים ${a} במקום לכפול: ${n(wMd)}.` : `משאירים את החציון ${n(Md)}. גם הנתון האמצעי זז.`, wrong: wMd })
+        { text: op === '·' ? `מוסיפים ${a} במקום לכפול: ${n(Md)} + ${a} = ${n(wMd)}.` : `משאירים את החציון ${n(Md)}. גם הנתון האמצעי זז.`, wrong: wMd })
     ];
     const intro = c.base ? b.intro : c.intro;
     return { tpl: c.id, text: `${intro} ${listTxt(vals)}. הממוצע ${mk('key', n(M))}, החציון ${mk('key', n(Md))}. ${fill(c.ev, { a: mk('pct', a), b: mk('pct', a) })}`,
       visual: strip(vals, { roles: allRole(k, 'whole') }), idea: 'משנים כל נתון באותה פעולה ← הממוצע והחציון משתנים באותה פעולה', parts,
-      check: op === '·' ? `גם ${n(M2)} וגם ${n(Md2)} גדלו פי ${a}.` : `הממוצע והחציון זזו ב־${a}, בדיוק כמו כל נתון.`, data: { vals, op, a } };
+      check: op === '·' ? `הממוצע והחציון גדלו פי ${a}, בדיוק כמו כל נתון.` : `הממוצע והחציון ${op === '+' ? 'גדלו' : 'קטנו'} ב־${a}, בדיוק כמו כל נתון.`, data: { vals, op, a } };
   }
 
   function b_claim(topic, r, used) {
@@ -445,14 +448,14 @@
       const opts = [
         { k: 'toV', t: `השכיח יהיה ${n(v)}: הוא יופיע ${g2} פעמים` },
         { k: 'stay', t: `השכיח נשאר ${n(Mo)}: הוא עדיין הכי גבוה` },
-        { k: 'none', t: 'לא יהיה שכיח: נוסף ערך חדש' }];
+        { k: 'none', t: 'לא יהיה שכיח: שתי עמודות יהיו באותו גובה' }];
       const { ans: ch, trapIdx } = choice(r, opts, changes ? 'toV' : 'stay', changes ? 'stay' : 'toV');
       const vis = { kind: 'bars', labels: vals.map(n), values: freqs.slice(), xLabel: c.head[0], yLabel: c.head[1] };
       const parts = [
-        P('מה השכיח עכשיו?', { kind: 'num', value: Mo }, uTxt(Mo, c), `העמודה הגבוהה: ${n(Mo)}`, 'חפשו את העמודה הגבוהה ביותר.',
+        P('מה השכיח לפני התוספת?', { kind: 'num', value: Mo }, uTxt(Mo, c), `העמודה הגבוהה: ${n(Mo)}`, 'חפשו את העמודה הגבוהה ביותר.',
           [{ did: 'העמודה הגבוהה ביותר', why: `הערך ${n(Mo)} מופיע ${fM} פעמים, יותר מכל ערך אחר.`, vis: Object.assign({}, vis, { hl: [vals.indexOf(Mo)] }) }],
           { text: `עונים ${fM}, גובה העמודה. השכיח הוא הערך שמתחת לה.`, wrong: fM }),
-        P('נועה טוענת: אחרי התוספת השכיח לא ישתנה. מה נכון?', ch, ch.options[ch.correct], `${n(v)}: ${freqs[vi]} + ${kk} = ${g2}, ${n(Mo)}: ${fM}`, `כמה פעמים יופיע ${n(v)} אחרי התוספת?`,
+        P('נועה טוענת: אחרי התוספת השכיח לא ישתנה. מה נכון?', ch, ch.options[ch.correct], `${n(v)} יופיע ${g2} פעמים, ${n(Mo)} מופיע ${fM} פעמים ← השכיח ${n(changes ? v : Mo)}`, `כמה פעמים יופיע ${n(v)} אחרי התוספת?`,
           [{ did: `${freqs[vi]} + ${kk} = ${g2}`, why: `העמודה של ${n(v)} עולה ל־${g2}.`, vis: Object.assign({}, vis, { values: freqs2.slice(), hl: [vi] }) },
            { did: changes ? `${g2} > ${fM}` : `${g2} < ${fM}`, why: changes ? `עכשיו ${n(v)} מופיע הכי הרבה פעמים, ולכן השכיח השתנה.` : `${n(Mo)} עדיין מופיע הכי הרבה פעמים.` }],
           { text: changes ? 'חושבים שהשכיח קבוע. בודקים מחדש את הגבהים אחרי כל תוספת.' : 'חושבים שכל תוספת משנה את השכיח. משווים גבהים.', wrong: trapIdx })
@@ -474,7 +477,7 @@
       P('מה החציון?', numA(Md, L), uTxt(Md, L), `(${n(a)} + ${n(b)}) : 2 = ${n(Md)}`, 'סדרו. יש 6 נתונים: מה עושים עם שני האמצעיים?',
         [{ did: 'מסדרים: שני נתונים באמצע', why: '6 הוא מספר זוגי, ולכן יש שני נתונים אמצעיים.', vis: strip(ss, { hl: [2, 3] }) },
          { did: 'ממוצע של שני האמצעיים', why: 'החציון באמצע הדרך ביניהם.', rows: [{ cells: [FR([T(n(a), 'whole'), O('+'), T(n(b), 'whole')], [T(2, 'pct')]), O('='), T(n(Md), 'key')], res: 2 }] }],
-        { text: `בוחרים ${n(a)}, רק אחד מהאמצעיים.`, wrong: a }),
+        { text: `בוחרים רק אחד מהאמצעיים, ${n(a)}. כשמספר הנתונים זוגי, החציון הוא הממוצע של שניהם.`, wrong: a }),
       P('נועה טוענת: החציון הוא תמיד אחד מהנתונים. האם היא צודקת?', ch, ch.options[ch.correct], `${n(Md)} לא ברשימה`, 'בדקו: האם החציון שמצאתם מופיע ברשימה?',
         [{ did: `${n(Md)} לא מופיע ברשימה`, why: 'כשמספר הנתונים זוגי, החציון יכול להיות מספר שלא נמדד בכלל.' }],
         { text: 'חושבים שהחציון חייב להיות נתון מהרשימה. זה נכון רק כשמספר הנתונים אי־זוגי.', wrong: trapIdx })
@@ -503,7 +506,7 @@
       P(`מה הערך החסר?`, numA(x, c), uTxt(x, c), `${n(tot)} − ${n(sk)} = ${n(x)}`, 'כמה חסר לסכום הידוע כדי להגיע לסכום הדרוש?',
         [{ did: 'סכום הנתונים הידועים', why: 'מחברים את כל מה שכבר ידוע.', rows: [{ cells: [sumTok(known), O('='), T(n(sk), 'part')], res: 2 }] },
          { did: 'מה שחסר = הערך החסר', why: 'הסכום הכולל פחות מה שכבר יש.', rows: [{ cells: [T(n(sk), 'part'), O('+'), T('x', 'x'), O('='), T(n(tot), 'part')], intent: '− ' + n(sk) }, { cells: [T('x', 'x'), O('='), T(n(x), 'key')], res: 2 }] }],
-        { text: `עונים ${n(M)}, כמו הממוצע. הנתון החסר לא חייב להיות שווה לממוצע.`, wrong: M })
+        { text: `חושבים שהערך החסר שווה לממוצע, ${n(M)}. הוא לא חייב להיות שווה לממוצע.`, wrong: M })
     ];
     return { tpl: c.id, text: fill(c.t, { k: mk('pct', k), k1: mk('pct', k - 1), M: mk('key', n(M)), L: listTxt(known) }), visual: strip(known.concat(['?']), { roles: Object.assign(allRole(k - 1, 'whole'), { [k - 1]: 'x' }) }),
       idea: 'סכום = ממוצע · כמות', parts, check: `בדיקה: ${n(tot)} : ${k} = ${n(M)}.`, data: { known, M } };
@@ -566,10 +569,10 @@
       const y = r.int(2, 10), N = Nk + y; freqs[yi] = y;
       const Md = median(expand(vals, freqs)); if (!nice2(Md)) return null;
       const parts = [
-        P('מצאו את y.', { kind: 'num', value: y }, `y = ${y}`, `${N} − ${Nk} = ${y}`, `כל ה${c.ent} יחד הם ${N}.`,
+        P('מצאו את y.', { kind: 'num', value: y }, `y = ${y}`, `${N} − ${Nk} = ${y}`, `סך כל ה${c.ent}: ${N}.`,
           [{ did: `סכום השורה התחתונה = ${N}`, why: 'כל מספר בשורה התחתונה סופר חלק מהנתונים, ויחד הם כל הנתונים.',
             rows: [{ cells: [T(Nk, 'pct'), O('+'), T('y', 'x'), O('='), T(N, 'pct')], intent: '− ' + Nk }, { cells: [T('y', 'x'), O('='), T(y, 'key')], res: 2 }] }],
-          { text: `עונים ${N}, את הסך הכול. y הוא רק החלק החסר.`, wrong: N }),
+          { text: `${N} הוא הסך הכול. y הוא רק החלק שחסר.`, wrong: N }),
         P('מה החציון?', numA(Md, c), uTxt(Md, c), `${N} נתונים ← ${n(Md)}`, 'הכניסו את y לטבלה וספרו מצטבר עד האמצע.',
           [{ did: N % 2 ? `האמצע: מקום ${(N + 1) / 2}` : `האמצע: מקום ${N / 2} ו־${N / 2 + 1}`, why: 'הטבלה מסודרת מהקטן לגדול, ולכן סופרים מצטבר.', vis: vis(freqs, vals.indexOf(Md) >= 0 ? vals.indexOf(Md) : undefined) }])
       ];
@@ -587,18 +590,20 @@
       const Md = median(expand(vals, freqs)); if (!nice2(Md)) return null;
       const prodK = vals.map((v, i) => (i === yi ? null : `${n(v)}·${freqs[i]}`)).filter(Boolean).join(' + ');
       const parts = [
-        P('מצאו את y.', { kind: 'num', value: y }, `y = ${y}`, `${n(Sk)} + ${n(vy)}y = ${n(M)}(${Nk} + y) ← y = ${y}`, 'כתבו משוואה: סכום כל הנתונים : מספר הנתונים = הממוצע.',
+        P('מצאו את y.', { kind: 'num', value: y }, `y = ${y}`, `${n(Sk)} + ${cy(vy)} = ${M === 1 ? '' : n(M)}(${Nk} + y) ← y = ${y}`, 'כתבו משוואה: סכום כל הנתונים : מספר הנתונים = הממוצע.',
           [{ did: 'בונים משוואת ממוצע', why: `הסכום: ${prodK} = ${n(Sk)}, ועוד ${n(vy)}·y. הכמות: ${Nk} + y.`,
-            rows: [{ cells: [FR([T(n(Sk), 'part'), O('+'), T(n(vy) + 'y', 'x')], [T(Nk, 'pct'), O('+'), T('y', 'x')]), O('='), T(n(M), 'key')], intent: `· (${Nk} + y)` },
-                   { cells: [T(n(Sk), 'part'), O('+'), T(n(vy) + 'y', 'x'), O('='), T(n(M * Nk), 'part'), O('+'), T(n(M) + 'y', 'x')], intent: `− ${n(M)}y − ${n(Sk)}` }] },
-           { did: `מכנסים איברים: ${n(co)}y = ${n(rhs)}`, why: `מחלקים ב־${n(co)} כדי ש־y יישאר לבד.`,
-            rows: [{ cells: [T(n(co) + 'y', 'x'), O('='), T(n(rhs), 'part')], intent: ': ' + n(co) },
+            rows: [{ cells: [FR([T(n(Sk), 'part'), O('+'), T(cy(vy), 'x')], [T(Nk, 'pct'), O('+'), T('y', 'x')]), O('='), T(n(M), 'key')], intent: `· (${Nk} + y)` },
+                   { cells: [T(n(Sk), 'part'), O('+'), T(cy(vy), 'x'), O('='), T(n(M * Nk), 'part'), O('+'), T(cy(M), 'x')], intent: `− ${cy(M)} − ${n(Sk)}` }] },
+           co === 1 ? { did: `מכנסים איברים: y = ${n(rhs)}`, why: 'אחרי שמעבירים אגפים, y כבר לבד.',
+            rows: [{ cells: [T('y', 'x'), O('='), T(y, 'key')], res: 2 }] } :
+           { did: `מכנסים איברים: ${cy(co)} = ${n(rhs)}`, why: `מחלקים ב־${n(co)} כדי ש־y יישאר לבד.`,
+            rows: [{ cells: [T(cy(co), 'x'), O('='), T(n(rhs), 'part')], intent: ': ' + n(co) },
                    { cells: [FR([T(n(co), 'pct', true), T('y', 'x')], [T(n(co), 'pct', true)], true), O('='), FR([T(n(rhs), 'part')], [T(n(co), 'pct')]), O('='), T(y, 'key')], res: 4 }] }],
-          { text: 'מחלקים רק במספר הנתונים הידועים. גם y נתונים נכנסים לכמות!', wrong: r2((M * Nk - Sk) / vy) }),
+          { text: `מחלקים רק ב־${Nk}, מספר הנתונים הידועים. גם y הנתונים החסרים נכנסים לכמות.`, wrong: r2((M * Nk - Sk) / vy) }),
         P('מה החציון?', numA(Md, c), uTxt(Md, c), `${NN} נתונים ← ${n(Md)}`, 'הכניסו את y לטבלה. כמה נתונים עכשיו? איפה האמצע?',
           [{ did: `${NN} נתונים`, why: 'סופרים מצטבר בטבלה המסודרת עד המקום האמצעי.', vis: vis(freqs, vals.indexOf(Md) >= 0 ? vals.indexOf(Md) : undefined) }])
       ];
-      if (parts[0].trap.wrong === y) parts[0].trap = null;
+      if (parts[0].trap.wrong === y || parts[0].trap.wrong <= 0) parts[0].trap = null;
       return { tpl: c.id + '-m', text: fill(c.t, { v: mk('whole', n(vy)) }) + ` הממוצע הוא ${mk('key', n(M))}.`, visual: vis(fy), idea: 'ממוצע = סכום : כמות, גם כשחסר נתון', parts,
         check: `בדיקה: הסכום חלקי ${NN} יוצא ${n(M)}.`, data: { v: 'mean', vals, freqs, yi, M } };
     }
@@ -609,9 +614,9 @@
     if (ymin === null || ymin < 2) return null;
     for (let y = ymin; y <= 60; y++) if (med(y) !== vy) return null;
     const { ans: ch, trapIdx } = choice(r, [
-      { k: 'yes', t: `כן: עוד ${n(vy)} רק מחזקים את האמצע` },
+      { k: 'yes', t: `כן: האמצע נשאר בתוך הנתונים של ${n(vy)}` },
       { k: 'no', t: 'לא: יותר נתונים מזיזים את האמצע' },
-      { k: 'maybe', t: 'רק אם y זוגי' }], 'yes', 'no');
+      { k: 'maybe', t: 'רק אם y זוגי: אחרת אין נתון אחד באמצע' }], 'yes', 'no');
     const fmin = freqs.slice(); fmin[yi] = ymin;
     const Nmin = Nk + ymin;
     const parts = [
@@ -619,9 +624,9 @@
         [{ did: `בלי y החציון ${n(med(0))}`, why: `צריך מספיק ${c.ent} עם הערך ${n(vy)}, כדי שהאמצע ייפול עליהם.`, vis: vis(fy) },
          { did: `y = ${ymin - 1} ← החציון ${n(med(ymin - 1))}`, why: 'עוד לא מספיק.' },
          { did: `y = ${ymin} ← החציון ${n(vy)}`, why: `${Nmin} נתונים, והאמצע נופל על ${n(vy)}.`, vis: vis(fmin, yi) }],
-        { text: `עוצרים ב־y = ${ymin - 1}. בודקים את האמצע בכל פעם מחדש.`, wrong: ymin - 1 }),
-      P(`אם y גדול יותר מ־${ymin}, האם החציון יישאר ${n(vy)}?`, ch, ch.options[ch.correct], `y גדול יותר ← החציון ${n(vy)}`, `מה קורה לאמצע כשמוסיפים עוד ${n(vy)}?`,
-        [{ did: `מוסיפים עוד ${n(vy)}`, why: `האמצע זז לכיוון ${n(vy)} ונשאר עליו.` }],
+        { text: `עוצרים ב־y = ${ymin - 1}, אבל אז החציון עוד ${n(med(ymin - 1))}. בודקים את האמצע בכל ניסיון.`, wrong: ymin - 1 }),
+      P(`אם y גדול יותר מ־${ymin}, האם החציון יישאר ${n(vy)}?`, ch, ch.options[ch.correct], `y גדול יותר ← החציון ${n(vy)}`, `מה קורה לאמצע כשמוסיפים עוד נתונים של ${n(vy)}?`,
+        [{ did: `מוסיפים עוד נתונים של ${n(vy)}`, why: `האמצע זז לכיוון הנתונים של ${n(vy)} ונשאר בתוכם.` }],
         { text: 'חושבים שכל נתון חדש מזיז את החציון למקום אחר.', wrong: trapIdx })
     ];
     return { tpl: c.id + '-d', text: fill(c.t, { v: mk('whole', n(vy)) }), visual: vis(fy), idea: IDEA.median, parts,
@@ -642,17 +647,17 @@
       { k: 'avg', t: 'כן: החציון שווה לממוצע שמצאנו' },
       { k: 'mid', t: 'כן: זה אמצע בין שני הממוצעים' }], 'no', 'avg');
     const parts = [
-      P('מה הממוצע של כולם יחד?', numA(M, c), uTxt(M, c), `(${n1}·${m1} + ${n2}·${m2}) : ${N} = ${n(M)}`, 'מצאו את הסכום של כל קבוצה: ממוצע · כמות.',
+      P(`מה הממוצע של כל ${c.all || 'הנתונים'} יחד?`, numA(M, c), uTxt(M, c), `(${n1}·${m1} + ${n2}·${m2}) : ${N} = ${n(M)}`, 'מצאו את הסכום של כל קבוצה: ממוצע · כמות.',
         [{ did: 'סכום כל קבוצה = ממוצע · כמות', why: `${n1}·${m1} = ${n(S1)} ו־${n2}·${m2} = ${n(S2)}.`, rows: [{ cells: [T(`${n1}·${m1}`, 'pct'), O('+'), T(`${n2}·${m2}`, 'pct'), O('='), T(n(S1 + S2), 'part')], res: 4 }] },
          { did: `מחלקים ב־${N}`, why: 'סכום כל הנתונים חלקי מספר כל הנתונים.', rows: [{ cells: [FR([T(n(S1 + S2), 'part')], [T(n1, 'pct'), O('+'), T(n2, 'pct')]), O('='), T(n(M), 'key')], res: 2 }] }],
         { text: `עושים ממוצע של שני הממוצעים: ${n(wrong)}. בקבוצות יש מספר שונה של נתונים, ולכן זה לא נכון.`, wrong: r2(wrong) }),
-      P('אפשר לדעת מה החציון של כולם יחד?', ch, ch.options[ch.correct], 'לא. חסרים הנתונים עצמם.', 'מה צריך כדי למצוא חציון?',
+      P(`אפשר לדעת מה החציון של כל ${c.all || 'הנתונים'} יחד?`, ch, ch.options[ch.correct], 'לא. חסרים הנתונים עצמם.', 'מה צריך כדי למצוא חציון?',
         [{ did: 'לחציון צריך את כל הנתונים בסדר', why: 'יש לנו רק סכומים וכמויות. אי אפשר לדעת מי באמצע.' }],
         { text: 'חושבים שהחציון שווה לממוצע. אלה שני מדדים שונים.', wrong: trapIdx })
     ];
     return { tpl: c.id, text: fill(c.t, { n1: mk('pct', n1), n2: mk('pct', n2), m1: mk('key', m1), m2: mk('key', m2) }), visual: null,
       idea: 'ממוצע משותף = (סכום 1 + סכום 2) : (כמות 1 + כמות 2)', parts,
-      check: `${n(M)} נמצא בין ${Math.min(m1, m2)} ל־${Math.max(m1, m2)}, קרוב יותר לקבוצה הגדולה.`, data: { n1, n2, m1, m2 } };
+      check: `${n(M)} נמצא בין ${Math.min(m1, m2)} ל־${Math.max(m1, m2)}, קרוב יותר לממוצע של הקבוצה הגדולה.`, data: { n1, n2, m1, m2 } };
   }
 
   function b_best(topic, r, used) {
@@ -689,15 +694,15 @@
     if (key === 'mean' && Mo !== Math.min(...vals)) return null;
     const opts = {
       median: [{ k: 'median', t: 'החציון: הנתון הקיצוני לא מזיז אותו' }, { k: 'mean', t: 'הממוצע: הוא משתמש בכל הנתונים' }, { k: 'mode', t: 'השכיח: הוא חוזר הכי הרבה' }],
-      mode: [{ k: 'mode', t: 'השכיח: המידה שהכי הרבה צריכים' }, { k: 'mean', t: `הממוצע: ${n(M)}` }, { k: 'median', t: 'החציון: הוא באמצע' }],
+      mode: [{ k: 'mode', t: 'השכיח: המידה שהכי הרבה צריכים' }, { k: 'mean', t: `הממוצע: הוא מתחשב בכל השחקנים` }, { k: 'median', t: 'החציון: הוא באמצע' }],
       mean: [{ k: 'mean', t: `הממוצע: ממוצע · ${c.N} = הכמות לכולם` }, { k: 'mode', t: 'השכיח: מה שחוזר הכי הרבה' }, { k: 'median', t: 'החציון: הנתון שבאמצע' }]
     }[key];
     const trapK = { median: 'mean', mode: 'mean', mean: 'mode' }[key];
     const { ans: ch, trapIdx } = choice(r, opts, key, trapK);
     const ss = sorted(vals), k = vals.length;
-    const whyBest = { median: `הממוצע ${n(M)} גדול כמעט מכל הנתונים בגלל נתון אחד קיצוני. השכיח הוא הנתון הקטן.`,
-      mode: `הממוצע ${n(M)} הוא מידה שלא קיימת. צריך את המידה שהכי הרבה אנשים לובשים.`,
-      mean: `ממוצע · ${c.N} נותן את הסך הכול. השכיח הוא רק הנתון הקטן.` }[key];
+    const whyBest = { median: `הממוצע ${n(M)} גדול מכל הנתונים חוץ מאחד, בגלל הנתון הקיצוני. השכיח ${n(Mo)} הוא הנתון הקטן ביותר.`,
+      mode: `הממוצע ${n(M)} הוא מידה שלא קיימת. צריך את המידה שהכי הרבה שחקנים לובשים.`,
+      mean: `ממוצע · ${c.N} נותן את הסך הכול. השכיח ${n(Mo)} הוא הנתון הקטן ביותר, ולפיו לא יהיה מספיק.` }[key];
     const parts = [
       P('מצאו את הממוצע, החציון והשכיח.', { kind: 'nums', fields: [{ label: 'ממוצע', value: r2(M) }, { label: 'חציון', value: Md }, { label: 'שכיח', value: Mo }] },
         `ממוצע ${n(M)}, חציון ${n(Md)}, שכיח ${n(Mo)}`, `${n(sum(vals))} : ${k} = ${n(M)}; חציון ${n(Md)}; שכיח ${n(Mo)}`, 'כל מדד בדרך שלו: סכום וחילוק, סידור, ספירה.',

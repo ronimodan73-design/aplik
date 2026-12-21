@@ -114,8 +114,8 @@
         rows: [R([T(nn(m), 'pct'), T('·'), T(pn(x2), 'whole'), T(b > 0 ? '+' : MI), T(Math.abs(b), 'part'), T('='), T(nn(y2), 'key')], 6)] }],
       { text: `שכחו את ה־${b > 0 ? '+' : MI} ${Math.abs(b)} שבסוף המשוואה.`, wrong: m * x2 }, { k: 'y', L: 'A', x: x2 });
     const xc = [-1, 0, 1].find(x => x !== x1 && x !== x2);
-    const p3 = part(`השוו עמודה אחת: בכמה y של ${e1} ${big} מ־y של ${e0}?`, num(Math.abs(b)), `ב־${Math.abs(b)}, בכל עמודה`,
-      b > 0 ? `${nn(m * xc + b)} ${MI} ${pn(m * xc)} = ${b}` : `${nn(m * xc)} ${MI} ${pn(m * xc + b)} = ${-b}`, 'בחרו עמודה אחת והחסירו: הגדול פחות הקטן.',
+    const p3 = part(`בחרו עמודה אחת. בכמה y של ${e1} ${big} מ־y של ${e0}?`, num(Math.abs(b)), `ב־${Math.abs(b)}, בכל עמודה`,
+      b > 0 ? `${nn(m * xc + b)} ${MI} ${pn(m * xc)} = ${b}` : `${nn(m * xc)} ${MI} ${pn(m * xc + b)} = ${-b}`, 'החסירו בעמודה שבחרתם: הגדול פחות הקטן.',
       [{ did: `בעמודה x = ${nn(xc)}: מחסירים`, why: `ההפרש הוא ${Math.abs(b)}, כי לכל y של ${e1} ${b > 0 ? 'מוסיפים' : 'מחסירים'} ${Math.abs(b)}.`,
         rows: [b > 0 ? R([T(nn(m * xc + b)), T(MI), T(pn(m * xc)), T('='), T(b, 'part')], 4) : R([T(nn(m * xc)), T(MI), T(pn(m * xc + b)), T('='), T(-b, 'part')], 4)], vis: xyVis(['x', e0, e1], [xs, xs.map(x => m * x), xs.map(x => m * x + b)], xs.indexOf(xc)) }],
       { text: `${nn(m)} הוא השיפוע: כמה y גדל כש־x גדל ב־1. ההפרש בין השורות הוא b.`, wrong: Math.abs(m) }, { k: 'diff', A: 'A', B: 'B0' });
@@ -133,9 +133,9 @@
     return {
       type: 't1_table', tpl: 't1_table', key: `t1_table:${m}:${b}`,
       text: `בטבלה שתי פונקציות: ${eqM(m, 0)} ו־${eqM(m, b)}. בכל שורה חסר מספר אחד.`,
-      visual: vis, idea: `y = mx + b: כל y גדל ב־b לעומת y = mx`,
+      visual: vis, idea: 'y = mx + b: כל y משתנה ב־b לעומת y = mx',
       parts: [p1, p2, p3, p4], data: { L: { A: { m, b }, B0: { m, b: 0 } } },
-      check: `בכל עמודה ההפרש בין השורות הוא אותו מספר: ${nn(b)}.`
+      check: `בכל עמודה ההפרש בין השורות הוא אותו מספר: ${Math.abs(b)}.`
     };
   }
 
@@ -154,7 +154,7 @@
       `לכו ל־x = 1 ו${yB >= 0 ? 'עלו' : 'רדו'} עד הישר.`,
       [{ did: `B = ${pt(1, yB)}`, why: `מעל x = 1 הישר נמצא בגובה ${nn(yB)}.`, vis: gAdd(g, { hlPoints: ['B'] }) }],
       null, { k: 'y', L: 'A', x: 1 });
-    const p3 = part(`עברנו מ־A ל־B: x גדל ב־1. בכמה השתנה y?${m < 0 ? ' (ירידה כותבים עם מינוס)' : ''}`, num(m), `${m > 0 ? 'גדל' : 'ירד'} ב־${Math.abs(m)}, כלומר ${nn(m)}`,
+    const p3 = part(`עברנו מ־A ל־B: x גדל ב־1. בכמה השתנה y?${m < 0 ? ' (ירידה כותבים עם מינוס)' : ''}`, num(m), m > 0 ? `y גדל ב־${m}` : `y ירד ב־${-m}, כלומר השינוי הוא ${nn(m)}`,
       `${nn(yB)} ${MI} ${pn(yA)} = ${nn(m)}`, 'החסירו: y של B פחות y של A.',
       [{ did: 'מחסירים: y של B פחות y של A', why: m > 0 ? 'הישר עולה, ולכן השינוי חיובי.' : 'הישר יורד, ולכן השינוי שלילי.', rows: [R([T(nn(yB), 'whole'), T(MI), T(pn(yA), 'part'), T('='), T(nn(m), 'pct')], 4)] }],
       m < 0 ? { text: 'הישר יורד משמאל לימין, ולכן השינוי במינוס.', wrong: -m } : (yB !== m ? { text: 'שואלים בכמה y השתנה, לא מה y של B.', wrong: yB } : null), { k: 'm', L: 'A' });
@@ -234,7 +234,7 @@
     const p2 = part('כתבו את המשוואה y = mx + b.', nums(m, b), eq(m, b), has0 ? `b = y(0) = ${nn(b)} ← ${eq(m, b)}` : `b = ${nn(ys[0])} ${MI} ${pn(m)} = ${nn(b)} ← ${eq(m, b)}`,
       has0 ? 'b הוא y כאשר x = 0. חפשו בטבלה.' : 'אין x = 0 בטבלה. חזרו צעד אחד אחורה מ־x = 1.',
       [has0 ? { did: `כאשר x = 0, y = ${nn(b)}`, why: 'b הוא y של הנקודה על ציר y, כאשר x = 0.' }
-        : { did: 'חוזרים מ־x = 1 ל־x = 0: מחסירים m', why: 'כש־x קטן ב־1, y משתנה ב־m בכיוון ההפוך.', rows: [R([T('b', 'part'), T('='), T(nn(ys[0])), T(MI), T(pn(m), 'pct'), T('='), T(nn(b), 'key')], 6)] },
+        : { did: 'חוזרים מ־x = 1 ל־x = 0: מחסירים m', why: `כש־x קטן ב־1, y ${m > 0 ? 'קטן' : 'גדל'} ב־${Math.abs(m)}.`, rows: [R([T('b', 'part'), T('='), T(nn(ys[0])), T(MI), T(pn(m), 'pct'), T('='), T(nn(b), 'key')], 6)] },
         { did: eq(m, b), why: 'מציבים m ו־b בתבנית y = mx + b.', rows: [eqRow(m, b)] }],
       has0 ? null : { text: 'b הוא y כאשר x = 0, לא y הראשון בטבלה.', wrong: ys[0], field: 1 }, { k: 'eq', L: 'A' });
     const K = r.pick([8, 10, 12, 20]);
@@ -275,7 +275,7 @@
     const p2 = part(`מה y של הישר כאשר x = ${nn(K)}?`, num(yK), `y = ${nn(yK)}`, `${nn(m)} · ${pn(K)} ${b > 0 ? '+' : MI} ${Math.abs(b)} = ${nn(yK)}`,
       'הנקודה מחוץ לגרף. השתמשו במשוואה.',
       [{ did: `מציבים x = ${nn(K)}`, why: 'המשוואה עובדת גם רחוק מהגרף.', rows: [R([T(nn(m), 'pct'), T('·'), T(pn(K), 'whole'), T(b > 0 ? '+' : MI), T(Math.abs(b), 'part'), T('='), T(nn(yK), 'key')], 6)] }],
-      { text: 'שכחו להוסיף את b.', wrong: m * K }, { k: 'y', L: 'A', x: K });
+      { text: 'שכחו את b.', wrong: m * K }, { k: 'y', L: 'A', x: K });
     return {
       type: 't2_graph', tpl: 't2_graph', key: `t2_graph:${m}:${b}`,
       text: `הישר בגרף עובר בנקודות P${pt(x1, y1)} ו־Q${pt(x2, y2)}.`, visual: g,
@@ -363,31 +363,34 @@
         const fake = r() < 0.5 && Math.abs(m) !== ad;
         const p = fake ? Math.abs(m) : ad;
         const txt = `לכל x, y של B ${big} ב־${p} מ־y של A.`;
-        return fake ? { kind, p, t: txt, truth: false, good: `ההפרש הוא ${ad}, ההפרש בין ה־b`, myth: `ההפרש שווה לשיפוע ${nn(m)}`, myth2: 'הישרים לא מקבילים' }
-          : { kind, p, t: txt, truth: true, good: `ההפרש בין ה־b הוא ${ad} בכל x`, myth: 'ההפרש גדל כש־x גדל', myth2: `השיפוע הוא ${ad}` };
+        const hint = 'בחרו עמודה בטבלה והשוו את y של A ואת y של B: הגדול פחות הקטן.';
+        return fake ? { kind, p, t: txt, truth: false, hint, good: `ההפרש בין ה־b הוא ${ad}`, myth: `ההפרש שווה לשיפוע ${nn(m)}`, myth2: 'הישרים לא מקבילים' }
+          : { kind, p, t: txt, truth: true, hint, good: `ההפרש בין ה־b הוא ${ad} בכל x`, myth: 'ההפרש גדל כש־x גדל', myth2: `השיפוע הוא ${ad}` };
       }
       case 'shift': {
         const tr = r() < 0.5;
-        return { kind, p: tr ? d : -d, t: `את הגרף של B מקבלים מהזזת A ${units(ad)} ${tr ? word(d) : word(-d)}.`, truth: tr,
+        return { kind, p: tr ? d : -d, hint: 'השוו את b של A ואת b של B.', t: `את הגרף של B מקבלים מהזזת A ${units(ad)} ${tr ? word(d) : word(-d)}.`, truth: tr,
           good: `b ${d > 0 ? 'גדל' : 'קטן'} מ־${nn(b1)} ל־${nn(b2)}`,
           myth: tr ? 'ההזזה היא ימינה' : 'b קובע רק את השיפוע', myth2: tr ? 'השיפוע גדל' : 'הישרים נחתכים' };
       }
       case 'slope': {
         const tr = r() < 0.5;
         const hi = d > 0 ? 'B' : 'A';
-        return tr ? { kind, p: 0, t: 'לשני הגרפים אותו שיפוע.', truth: true, good: `לשניהם m = ${nn(m)}`, myth: 'b שונה, ולכן השיפוע שונה', myth2: 'יש להם אותו b' }
-          : { kind, p: 1, t: `השיפוע של ${hi} גדול יותר, כי ה־b שלו גדול יותר.`, truth: false, good: `לשניהם m = ${nn(m)}, b לא משנה שיפוע`, myth: 'b גדול נותן ישר תלול', myth2: 'השיפוע של שניהם 0' };
+        const hint = 'השוו את m של A ואת m של B.';
+        return tr ? { kind, p: 0, hint, t: 'לשני הגרפים אותו שיפוע.', truth: true, good: `לשניהם m = ${nn(m)}`, myth: 'b שונה, ולכן השיפוע שונה', myth2: 'יש להם אותו b' }
+            : { kind, p: 1, hint, t: `השיפוע של ${hi} גדול יותר, כי ה־b שלו גדול יותר.`, truth: false, good: `לשניהם m = ${nn(m)}, b לא משנה שיפוע`, myth: 'b גדול נותן ישר תלול', myth2: 'השיפוע של שניהם 0' };
       }
       case 'meet': {
         const tr = r() < 0.5;
-        return tr ? { kind, p: 0, t: 'הגרפים לא נפגשים אף פעם.', truth: true, good: 'הם מקבילים: אותו m, b שונה', myth: 'כל שני ישרים נחתכים', myth2: 'יש להם אותו b' }
-          : { kind, p: 1, t: 'הגרפים נחתכים בנקודה אחת.', truth: false, good: 'הם מקבילים: אותו m, b שונה', myth: 'כל שני ישרים נחתכים', myth2: 'הם נחתכים בשתי נקודות' };
+        const hint = 'האם לשני הישרים אותו m? מה זה אומר?';
+        return tr ? { kind, p: 0, hint, t: 'הגרפים לא נפגשים אף פעם.', truth: true, good: 'הם מקבילים: אותו m, b שונה', myth: 'כל שני ישרים נחתכים', myth2: 'יש להם אותו b' }
+            : { kind, p: 1, hint, t: 'הגרפים נחתכים בנקודה אחת.', truth: false, good: 'הם מקבילים: אותו m, b שונה', myth: 'כל שני ישרים נחתכים', myth2: 'יש להם אותו b' };
       }
       default: {          // rate: p = השינוי ב־y של B כש־x גדל ב־1, לפי הטענה
         const tr = r() < 0.5 || b2 <= 0 || b2 === Math.abs(m);
-        const up = m > 0 ? 'גדל' : 'קטן';
-        return tr ? { kind, p: m, t: `כש־x גדל ב־1, y של B ${up} ב־${Math.abs(m)}.`, truth: true, good: `השיפוע של B הוא ${nn(m)}`, myth: `y משתנה ב־b, כלומר ב־${nn(b2)}`, myth2: `ה־b של B הוא ${nn(m)}` }
-          : { kind, p: b2, t: `כש־x גדל ב־1, y של B גדל ב־${b2}.`, truth: false, good: `השינוי הוא השיפוע ${nn(m)}, לא b`, myth: `b = ${b2} הוא הקצב`, myth2: `השיפוע הוא ${b2}` };
+        const up = m > 0 ? 'גדל' : 'קטן', hint = 'מה השיפוע של B? הוא אומר כמה y משתנה כש־x גדל ב־1.';
+        return tr ? { kind, p: m, hint, t: `כש־x גדל ב־1, y של B ${up} ב־${Math.abs(m)}.`, truth: true, good: `השיפוע של B הוא ${nn(m)}`, myth: `y משתנה ב־b, כלומר ב־${nn(b2)}`, myth2: `ה־b של B הוא ${nn(m)}` }
+            : { kind, p: b2, hint, t: `כש־x גדל ב־1, y של B גדל ב־${b2}.`, truth: false, good: `השינוי הוא השיפוע ${nn(m)}, לא b`, myth: `b = ${b2} הוא הקצב`, myth2: 'y של B לא משתנה' };
       }
     }
   }
@@ -409,7 +412,9 @@
     if (b2 === b1 || fromBook(m, b1) || fromBook(m, b2) || Math.abs(b2 - b1) === Math.abs(m)) return null;
     const xs = [-1, 0, 1, 2];
     const vis = xyVis(['x', 'A: ' + eq(m, b1), 'B: ' + eq(m, b2)], [xs, xs.map(x => m * x + b1), xs.map(x => m * x + b2)]);
-    const kinds = r.shuffle(['diff', 'shift', 'slope', 'meet', 'rate']).slice(0, 2);
+    let kinds = r.shuffle(['diff', 'shift', 'slope', 'meet', 'rate']);
+    if (kinds.slice(0, 2).includes('slope') && kinds.slice(0, 2).includes('meet')) kinds = [kinds[0], kinds[2]];   // שתי טענות כמעט זהות
+    kinds = kinds.slice(0, 2);
     const parts = kinds.map(kd => {
       const c = claim(kd, r, m, b1, b2);
       const ch = choice(r, [
@@ -420,7 +425,7 @@
       const g = graph([-3, 3], gy.y, gy.yStep,
         [{ m, b: b1, role: 'whole', label: 'A' }, { m, b: b2, role: 'part', label: 'B' }], [{ x: 0, y: b1, role: 'whole' }, { x: 0, y: b2, role: 'part' }]);
       return part(`טענה: ${c.t} נכונה או לא? בחרו גם את הנימוק.`, ch.ans, ch.ans.options[ch.ans.correct], `${VERD(c.truth)}: ${c.good}`,
-        'השוו את m ואת b של שתי המשוואות.',
+        c.hint,
         [{ did: `m: ${nn(m)} ו־${nn(m)}. b: ${nn(b1)} ו־${nn(b2)}`, why: 'אותו m = ישרים מקבילים. ההפרש בין ה־b = ההזזה.', vis: g },
           { did: `הטענה ${VERD(c.truth)}`, why: c.good + '.' }],
         chTrap(ch, 'הנימוק חשוב: m קובע תלילות, b קובע הזזה למעלה או למטה.'), { k: 'claim', c: { kind: c.kind, p: c.p }, codes: ch.codes });
@@ -476,7 +481,7 @@
       { t: 'לא. שיפוע = שינוי ב־y חלקי שינוי ב־x', c: 'dydx', ok: true },
       { t: 'כן. שיפוע = y חלקי x של נקודה', c: 'yx', trap: true },
       { t: 'לא. שיפוע = שינוי ב־x חלקי שינוי ב־y', c: 'dxdy' }]);
-    const p1 = part(`טענה: השיפוע הוא y : x של B, כלומר ${nn(y2)} : ${x2} = ${nn(r2(ratio))}. נכון?`, ch.ans, ch.ans.options[ch.ans.correct],
+    const p1 = part(`טענה: השיפוע הוא y : x של B, כלומר ${nn(y2)} : ${x2} = ${nn(r2(ratio))}. נכון? בחרו גם את הנימוק.`, ch.ans, ch.ans.options[ch.ans.correct],
       'שיפוע = (שינוי ב־y) : (שינוי ב־x)', 'בדקו: האם הישר עובר בראשית הצירים?',
       [{ did: `הישר לא עובר ב־(0, 0)`, why: `b = ${nn(b)}. y : x עובד רק כשהישר יוצא מהראשית.`, vis: gAdd(g, { points: [{ x: 0, y: b, role: 'part', label: 'b' }] }) }],
       chTrap(ch, 'y : x נותן שיפוע רק כש־b = 0.'), { k: 'slopeDef', codes: ch.codes });
@@ -508,7 +513,7 @@
       for (const bA of cx.bA) for (const TA of cx.TA) for (const bB of cx.bB) for (const TB of cx.TB) {
         if (bB >= bA || TB <= TA || bA % TA || bB % TB) continue;
         const sA = bA / TA, sB = bB / TB; if (sA <= sB) continue;
-        const Xc = (bA - bB) / (sA - sB); if (!Number.isInteger(Xc) || Xc <= 0 || Xc >= TA) continue;
+        const Xc = (bA - bB) / (sA - sB); if (!Number.isInteger(Xc) || Xc < 2 || Xc >= TA) continue;   // חיתוך ב־x = 1 קל מדי (ו״אחרי 1 שעות״)
         const Y = bA - sA * Xc; if (Y <= 0 || Y === Xc) continue;
         out.push({ A: { m: -sA, b: bA }, B: { m: -sB, b: bB }, X: Xc, Y, xmax: TB, ymax: bA });
       }
@@ -558,7 +563,7 @@
       const mA = Math.abs(c.A.m), mB = Math.abs(c.B.m);
       return part(cx.fastQ, ch.ans, ch.ans.options[ch.ans.correct], `${mA} מול ${mB} ${cx.rateU}`, 'השוו את התלילות של הישרים, לא את נקודת ההתחלה.',
         [{ did: `קצב: ${cx.nA} ${mA}, ${cx.nB} ${mB} ${cx.rateU}`, why: 'הקצב הוא השיפוע: כמה y משתנה בכל יחידה של x.' },
-          { did: `${down ? cx.nA : cx.nB} מהיר יותר`, why: `${Math.max(mA, mB)} גדול מ־${Math.min(mA, mB)}. ישר תלול יותר = קצב מהיר יותר.` }],
+          { did: `הקצב של ${down ? cx.nA : cx.nB} מהיר יותר`, why: `${Math.max(mA, mB)} גדול מ־${Math.min(mA, mB)}. ישר תלול יותר = קצב מהיר יותר.` }],
         chTrap(ch, 'בחיתוך הערכים שווים, לא הקצבים.'), { k: 'faster', A: 'A', B: 'B', codes: ch.codes });
     };
     const rate = () => {
@@ -620,9 +625,9 @@
         { t: fill(cx.meet, v), c: [c.X, c.Y], ok: true },
         { t: fill(cx.meet, { X: c.Y, Y: c.X }), c: [c.Y, c.X], trap: true },
         { t: fill(cx.alt, v), c: [0, c.Y] }]);
-      return part('מה מייצגת נקודת החיתוך?', ch.ans, ch.ans.options[ch.ans.correct], `${pt(c.X, c.Y)}`, 'x = מספר הפעמים, y = המחיר. מה שווה בחיתוך?',
+      return part('מה מייצגת נקודת החיתוך?', ch.ans, ch.ans.options[ch.ans.correct], `${pt(c.X, c.Y)}`, `x = ${cx.xl}, y = המחיר. מה שווה בחיתוך?`,
         [{ did: `החיתוך: ${pt(c.X, c.Y)}`, why: `ב־${c.X} ${cx.xu} ${cx.both} אותו מחיר.`, vis: gAdd(g, { hlPoints: [pt(c.X, c.Y)] }) }],
-        chTrap(ch, 'המספר הראשון הוא x (כמה פעמים), השני הוא y (המחיר).'), { k: 'cross', A: 'A', B: 'B', codes: ch.codes });
+        chTrap(ch, `המספר הראשון הוא x (${cx.xl}), השני הוא y (המחיר).`), { k: 'cross', A: 'A', B: 'B', codes: ch.codes });
     };
     const cheap = () => {
       const N = c.X + r.int(1, Math.max(1, c.xmax - c.X));
@@ -635,17 +640,17 @@
         `${N} גדול מ־${c.X}. מה קורה אחרי נקודת החיתוך?`,
         [{ did: `${N} ${cx.xu} זה אחרי החיתוך`, why: `אחרי ${c.X} ${cx.xu} הישר של ${cx.nA} עולה לאט יותר ונשאר מתחת.` },
           { did: `${cx.nA}: ${pa} ₪. ${cx.nB}: ${pb} ₪`, why: `${c.A.m} · ${N} + ${c.A.b} = ${pa}, ו־${c.B.m} · ${N} = ${pb}.` }],
-        chTrap(ch, `${cx.feeW} זה רק בהתחלה. אחרי החיתוך המחיר לכל פעם קובע.`), { k: 'cheaper', A: 'A', B: 'B', N, codes: ch.codes });
+        chTrap(ch, `את ${cx.feeD} משלמים רק פעם אחת. אחרי החיתוך המחיר לכל ${cx.one} קובע.`), { k: 'cheaper', A: 'A', B: 'B', N, codes: ch.codes });
     };
     const eqA = () => part(`כתבו את המשוואה של ${cx.nA}.`, nums(c.A.m, c.A.b), eq(c.A.m, c.A.b), `m = ${c.A.m}, b = ${c.A.b}`,
-      `b = ${cx.feeW}. m = המחיר לכל פעם.`,
-      [{ did: `b = ${c.A.b}`, why: `${cx.feeW} משלמים גם כש־x = 0.` }, { did: `m = ${c.A.m}`, why: 'כל פעם מוסיפה את אותו סכום.', rows: [eqRow(c.A.m, c.A.b)] }],
-      { text: `m הוא המחיר לכל פעם, b הוא ${cx.feeW}.`, wrong: c.A.b, field: 0 }, { k: 'eq', L: 'A' });
+      `b = ${cx.feeD}. m = המחיר לכל ${cx.one}.`,
+      [{ did: `b = ${c.A.b}`, why: `את ${cx.feeD} משלמים גם כש־x = 0.` }, { did: `m = ${c.A.m}`, why: `על כל ${cx.one} משלמים עוד ${c.A.m} ₪.`, rows: [eqRow(c.A.m, c.A.b)] }],
+      { text: `m הוא המחיר לכל ${cx.one}, b הוא ${cx.feeD}.`, wrong: c.A.b, field: 0 }, { k: 'eq', L: 'A' });
     const costA = () => {
       const K = r.int(c.xmax + 1, c.xmax + 6), y = c.A.m * K + c.A.b;
-      return part(`כמה יעלו ${mk('whole', K)} ${cx.xu} ב${cx.nA}?`, num(y, '₪'), `${y} ₪`, `${c.A.m} · ${K} + ${c.A.b} = ${y}`, `${cx.feeW} ועוד ${K} פעמים ${c.A.m}.`,
+      return part(`כמה יעלו ${mk('whole', K)} ${cx.xu} ב${cx.nA}?`, num(y, '₪'), `${y} ₪`, `${c.A.m} · ${K} + ${c.A.b} = ${y}`, `${cx.feeD} ועוד ${K} פעמים ${c.A.m}.`,
         [{ did: `מציבים x = ${K}`, why: `המשוואה: ${eq(c.A.m, c.A.b)}.`, rows: [R([T(c.A.m, 'pct'), T('·'), T(K, 'whole'), T('+'), T(c.A.b, 'part'), T('='), T(y, 'key')], 6)] }],
-        { text: `שכחו את ${cx.feeW}.`, wrong: c.A.m * K }, { k: 'y', L: 'A', x: K });
+        { text: `שכחו את ${cx.feeD}.`, wrong: c.A.m * K }, { k: 'y', L: 'A', x: K });
     };
     const p1 = r.pick([mean, cheap])();
     const p2 = r.pick([eqA, costA])();
@@ -681,7 +686,7 @@
         rows: [R([T('m', 'pct'), T('='), F([T(nn(y2) + ' ' + MI + ' ' + nn(y1))], [T(x2 + ' ' + MI + ' ' + x1)]), T('='), F([T(nn(dy))], [T(dx)]), T('='), T(nn(m), 'key')], 6)] },
         { did: `מציבים את A${pt(x1, y1)}`, why: 'הנקודה על הישר, ולכן היא מקיימת את המשוואה. נשאר רק b.',
           rows: [R([T(nn(y1), 'whole'), T('='), T(pn(m), 'pct'), T('·'), T(x1, 'whole'), T('+'), T('b', 'part')]), R([T('b', 'part'), T('='), T(nn(y1)), T(MI), T(pn(mx1)), T('='), T(nn(b), 'key')], 6)] },
-        { did: eq(m, b), why: m < 0 ? 'm שלילי כי y יורד. b הוא הערך בהתחלה.' : 'b הוא הערך בהתחלה, x = 0.', rows: [eqRow(m, b)], vis: gAdd(g, { lines: [{ m, b, role: 'whole' }], points: [{ x: 0, y: b, role: 'part', label: 'b' }] }) }],
+        { did: eq(m, b), why: m < 0 ? 'm שלילי כי y יורד. b הוא y כאשר x = 0.' : 'b הוא y כאשר x = 0, ההתחלה.', rows: [eqRow(m, b)], vis: gAdd(g, { lines: [{ m, b, role: 'whole' }], points: [{ x: 0, y: b, role: 'part', label: 'b' }] }) }],
       m < 0 ? { text: 'y קטן כש־x גדל, ולכן m שלילי.', wrong: -m, field: 0 } : (yx !== m ? { text: 'שיפוע הוא לא y : x של נקודה אחת.', wrong: yx, field: 0 } : null), { k: 'eq', L: 'A' });
     let p2;
     if (m < 0) {
@@ -689,7 +694,7 @@
       p2 = part(cx.zeroQ, num(x0, cx.xu), fill(cx.zeroA, { X: nn(x0) }), `0 = ${nn(m)}x + ${b} ← x = ${nn(x0)}`, 'שם y = 0. הציבו y = 0 ופתרו.',
         [{ did: 'מציבים y = 0', why: `${cx.zeroW}: אז y = 0.`, rows: [R([T('0', 'whole'), T('='), T(nn(m), 'pct'), T('·'), X(), T('+'), T(b, 'part')], undefined, MI + ' ' + b)] },
           { did: `מחסירים ${b} ומחלקים ב־${pn(m)}`, why: 'כך x נשאר לבד.', rows: [R([T(nn(-b)), T('='), T(nn(m), 'pct'), T('·'), X()], undefined, ': ' + pn(m)), R([X(), T('='), F([T(nn(-b))], [T(pn(m), 'pct')]), T('='), T(nn(x0), 'key')], 4)] }],
-        { text: 'זה b, הערך בהתחלה. מחפשים מתי y = 0.', wrong: b }, { k: 'zero', L: 'A' });
+        { text: `${b} הוא b: הערך כאשר x = 0. מחפשים את x שבו y = 0.`, wrong: b }, { k: 'zero', L: 'A' });
     } else {
       const K = x2 + r.pick([4, 6, 8]), yK = r2(m * K + b);
       p2 = part(fill(cx.valQ, { K: mk('whole', K) }), num(yK, cx.yu), `${nn(yK)} ${cx.yu}`, `${nn(m)} · ${K} + ${b} = ${nn(yK)}`, `הציבו x = ${K} במשוואה.`,
