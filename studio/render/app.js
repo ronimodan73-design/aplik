@@ -12,7 +12,7 @@
   function App(el, topic, seed, styleKey, logo) {
     if (S.ENGINES[topic.kind].generic) return AppG(el, topic, seed, styleKey, logo);
     const E = S.ENGINES[topic.kind], th = S.theme(styleKey || 'white');
-    const TOTAL = 12;
+    const TEST = !!S.APP_TEST, TOTAL = TEST ? 8 : 12, PLAN = [1, 1, 2, 2, 3, 3, 3, 4];
     let level = 1, streak = 0, miss = 0, n = 0, score = 0, s = seed, q = null, tries = 0, hintStep = 0;
     const stats = {};
     el.innerHTML = `<style>${css(th)}</style><div class="app"><div class="top"><img src="logo.png" alt=""><div class="tt">${esc(topic.name)} · ${esc(topic.grade)}</div><div class="lvl" id="lvl"></div></div><div class="prog"><i id="pg"></i></div><main id="m"></main><div class="ft">ערכה: רוני מודן · שחקים</div></div>`;
@@ -21,12 +21,12 @@
 
     function start() {
       setTop();
-      M.innerHTML = `<div class="card c"><div class="big"><span class="r-whole">${esc(topic.labels.whole)}</span> · <span class="r-pct">${esc(topic.labels.pct)}</span> = <span class="r-part">${esc(topic.labels.part)}</span></div><p class="soft">${esc(topic.ideaSay)}</p><button class="go" id="go">מתחילים</button></div>`;
+      M.innerHTML = `<div class="card c"><div class="big"><span class="r-whole">${esc(topic.labels.whole)}</span> · <span class="r-pct">${esc(topic.labels.pct)}</span> = <span class="r-part">${esc(topic.labels.part)}</span></div><p class="soft">${TEST ? '📝 בחנו את עצמכם: 8 שאלות, בלי רמזים. בסוף רואים מה חזק אצלכם ומה כדאי לחזק.' : esc(topic.ideaSay)}</p><button class="go" id="go">${TEST ? 'מתחילים את הבוחן' : 'מתחילים'}</button></div>`;
       M.querySelector('#go').onclick = next;
     }
     function next() {
       if (n >= TOTAL) return end();
-      s = (s * 48271) % 2147483647; tries = 0; hintStep = 0;
+      s = (s * 48271) % 2147483647; tries = 0; hintStep = 0; if (TEST) { level = PLAN[n] || 3; setTop(); }
       const L = topic.levels[level];
       const spot = level >= 2 && n % 4 === 3;        // "איפה הטעות?" — פעם ב־4 שאלות
       q = E.gen(topic, level, s);
@@ -36,14 +36,14 @@
         ${q.type === 'compare' ? '<div class="two" id="store"><button class="ghost" data-st="a">חנות א׳</button><button class="ghost" data-st="b">חנות ב׳</button></div><p class="soft">איפה זול יותר? ובכמה שקלים?</p>' : ''}
         <div class="row"><input id="a" inputmode="decimal" autocomplete="off" placeholder="התשובה" aria-label="התשובה"><span class="u">${q.type === 'pct' ? '%' : (q.unit === '₪' ? '₪' : '')}</span></div>
         <button class="go" id="ok">בודקים</button>
-        <div class="sub"><button class="ghost" id="h">רמז</button><button class="ghost" id="show">הראה לי</button></div>
+        ${TEST ? '' : '<div class="sub"><button class="ghost" id="h">רמז</button><button class="ghost" id="show">הראה לי</button></div>'}
         <div id="fb"></div></div>`;
       let store = null;
       M.querySelectorAll('[data-st]').forEach(b => (b.onclick = () => { store = b.dataset.st; M.querySelectorAll('[data-st]').forEach(x => x.classList.toggle('on', x === b)); }));
       q._store = () => store;
       const inp = M.querySelector('#a'); inp.focus({ preventScroll: true });
       inp.onkeydown = e => { if (e.key === 'Enter') check(); };
-      M.querySelector('#ok').onclick = check; M.querySelector('#h').onclick = hint; M.querySelector('#show').onclick = showMe;
+      M.querySelector('#ok').onclick = check; if (!TEST) { M.querySelector('#h').onclick = hint; M.querySelector('#show').onclick = showMe; }
       void L;
     }
     const num = v => parseFloat(String(v).replace(/[^\d.\-−]/g, '').replace('−', '-'));
@@ -66,6 +66,11 @@
       }
       tries++; streak = 0;
       stats[q.type] = stats[q.type] || { ok: 0, bad: 0 }; stats[q.type].bad++;
+      if (TEST) {
+        n++; setTop(); M.querySelector('#ok').disabled = true;
+        fb.innerHTML = `<div class="bad">✗ לא נכון. התשובה: <b>${esc(q.answerText)}</b></div><button class="go" id="nx">לשאלה הבאה</button>`;
+        fb.querySelector('#nx').onclick = next; return;
+      }
       const isTrap = q.trap && q.trap.wrong !== null && Math.abs(v - q.trap.wrong) < 0.011;
       const decTrap = q.type === 'pct' && Math.abs(v - q.X / 100) < 0.0011;
       fb.innerHTML = decTrap ? `<div class="bad">כמעט! ${esc(S.dec(q.X))} = ${q.X}%. התשובה צריכה להיות באחוזים.</div>` : isTrap ? `<div class="bad">⚠ נפלת במוקש: ${esc(q.trap.text)}</div>` : `<div class="bad">עוד לא. ${tries === 1 ? 'מה השלם? מה חסר?' : 'בואו נראה יחד.'}</div>`;
@@ -101,7 +106,7 @@
       setTop();
       const weak = Object.entries(stats).filter(([, v]) => v.bad > v.ok).map(([k]) => SKILL[k]);
       const strong = Object.entries(stats).filter(([, v]) => v.ok > 0 && v.bad === 0).map(([k]) => SKILL[k]);
-      M.innerHTML = `<div class="card c"><div class="big">${score} / ${TOTAL}</div><p>הגעת לרמה <b>${esc(topic.levels[level].name)}</b></p>
+      M.innerHTML = `<div class="card c"><div class="big">${score} / ${TOTAL}</div>${TEST ? '<p>סיימתם את הבוחן!</p>' : `<p>הגעת לרמה <b>${esc(topic.levels[level].name)}</b></p>`}
         ${strong.length ? `<p class="good">חזק אצלך: ${esc(strong.join(', '))}</p>` : ''}
         ${weak.length ? `<p class="bad">כדאי לחזק: ${esc(weak.join(', '))}</p>` : '<p class="good">אין מיומנות שצריך לחזק 👏</p>'}
         <button class="go" id="again">עוד סבב</button></div>`;
@@ -145,7 +150,7 @@ table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,
   // ---------- אפליקציה לנושא כללי: שאלה עם תמונה, סעיף אחרי סעיף על אותו מסך ----------
   function AppG(el, topic, seed, styleKey, logo) {
     const E = S.ENGINES[topic.kind], th = S.theme(styleKey || 'white');
-    const TOTAL = 10, HEB = 'אבגד';
+    const TEST = !!S.APP_TEST, TOTAL = TEST ? 8 : 10, HEB = 'אבגד', PLAN = [1, 1, 2, 2, 3, 3, 3, 4];
     let level = 1, streak = 0, miss = 0, n = 0, score = 0, s = seed, q = null, pi = 0, tries = 0, qBad = 0, missedQ = false;
     const stats = {};
     el.innerHTML = `<style>${css(th)}${cssG(th)}</style><div class="app"><div class="top"><img src="logo.png" alt=""><div class="tt">${esc(topic.name)} · ${esc(topic.grade)}</div><div class="lvl" id="lvl"></div></div><div class="prog"><i id="pg"></i></div><main id="m"></main><div class="ft">ערכה: רוני מודן · שחקים</div></div>`;
@@ -158,12 +163,12 @@ table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,
 
     function start() {
       setTop();
-      M.innerHTML = `<div class="card c"><div class="big ideaG">${marks(topic.idea)}</div><p class="soft">${esc(topic.ideaSay)}</p><button class="go" id="go">מתחילים</button></div>`;
+      M.innerHTML = `<div class="card c"><div class="big ideaG">${marks(topic.idea)}</div><p class="soft">${TEST ? '📝 בחנו את עצמכם: 8 שאלות, בלי רמזים. בסוף רואים מה חזק אצלכם ומה כדאי לחזק.' : esc(topic.ideaSay)}</p><button class="go" id="go">${TEST ? 'מתחילים את הבוחן' : 'מתחילים'}</button></div>`;
       M.querySelector('#go').onclick = next;
     }
     function next() {
       if (n >= TOTAL) return end();
-      s = (s * 48271) % 2147483647; pi = 0; tries = 0; qBad = 0; missedQ = false;
+      s = (s * 48271) % 2147483647; pi = 0; tries = 0; qBad = 0; missedQ = false; if (TEST) { level = PLAN[n] || 3; setTop(); }
       q = E.gen(topic, level, s);
       if (level >= 2 && n % 4 === 3) { const sp = spotPart(q); if (sp) return spotTheTrap(sp); }
       render();
@@ -178,7 +183,7 @@ table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,
       M.innerHTML = `<div class="card"><p class="q">${marks(q.text)}</p>${img(q.visual)}${done}
         <div class="ask">${q.parts.length > 1 ? `<span class="pn">${HEB[pi]}</span>` : ''}${marks(p.ask)}</div>
         <div id="hint"></div>${inp}
-        <div class="sub"><button class="ghost" id="h">רמז</button><button class="ghost" id="show">הראה לי</button></div>
+        ${TEST ? '' : '<div class="sub"><button class="ghost" id="h">רמז</button><button class="ghost" id="show">הראה לי</button></div>'}
         <div id="fb"></div></div>`;
       if (a.kind === 'choice') M.querySelectorAll('.opt').forEach(b => (b.onclick = () => check(+b.dataset.i, b)));
       else {
@@ -186,7 +191,7 @@ table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,
         M.querySelectorAll('input').forEach((x, i, all) => (x.onkeydown = e => { if (e.key === 'Enter') { if (i < all.length - 1) all[i + 1].focus(); else check(); } }));
         const f = M.querySelector('#a0'); if (f && pi > 0) f.focus({ preventScroll: true });
       }
-      M.querySelector('#h').onclick = hint; M.querySelector('#show').onclick = showMe;
+      if (!TEST) { M.querySelector('#h').onclick = hint; M.querySelector('#show').onclick = showMe; }
     }
     function check(choice, btn) {
       const p = q.parts[pi], a = p.answer, fb = M.querySelector('#fb');
@@ -210,19 +215,19 @@ table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,
         n++;
         const up = streak >= 3 && level < 4; if (up) { level++; streak = 0; }
         setTop();
-        M.querySelector('.sub').remove();
+        const sb = M.querySelector('.sub'); if (sb) sb.remove();
         fb.innerHTML = `${up ? `<div class="up">עלית לרמה ${esc(topic.levels[level].name)} 🎉</div>` : ''}<div class="good">✓ נכון! ${esc(p.answerText)}${q.check ? `<div class="soft">${esc(q.check)}</div>` : ''}</div><button class="go" id="nx">לשאלה הבאה</button>`;
         M.querySelectorAll('#ok,.opt').forEach(b => (b.disabled = true));
         fb.querySelector('#nx').onclick = next; fb.querySelector('#nx').focus({ preventScroll: true });
         return;
       }
-      tries++; qBad++; streak = 0;
-      fb.innerHTML = trapHit ? `<div class="bad">⚠ נפלת במוקש: ${esc(p.trap.text)}</div>` : `<div class="bad">עוד לא. ${tries === 1 ? esc(p.hint) : 'בואו נראה יחד.'}</div>`;
+      tries++; qBad++; streak = 0; if (TEST) tries = 2;
+      fb.innerHTML = TEST ? `<div class="bad">✗ לא נכון.</div>` : trapHit ? `<div class="bad">⚠ נפלת במוקש: ${esc(p.trap.text)}</div>` : `<div class="bad">עוד לא. ${tries === 1 ? esc(p.hint) : 'בואו נראה יחד.'}</div>`;
       if (tries === 2) {
         if (!missedQ) { missedQ = true; miss++; if (miss >= 2 && level > 1) { level--; miss = 0; setTop(); } }
         fb.insertAdjacentHTML('beforeend', `<div class="soft">התשובה: <b>${esc(p.answerText)}</b></div><button class="go alt" id="cont">הבנתי, ממשיכים</button>`);
         fb.querySelector('#cont').onclick = () => { pi++; tries = 0; if (pi < q.parts.length) render(); else { n++; st.bad++; setTop(); next(); } };
-        showMe();
+        if (TEST) { M.querySelectorAll('#ok,.opt').forEach(b => (b.disabled = true)); fb.querySelector('#cont').textContent = 'ממשיכים'; } else showMe();
       }
     }
     function hint() {
@@ -264,7 +269,7 @@ table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,
       setTop();
       const weak = Object.entries(stats).filter(([, v]) => v.bad > v.ok).map(([k]) => k);
       const strong = Object.entries(stats).filter(([, v]) => v.ok > 0 && v.bad === 0).map(([k]) => k);
-      M.innerHTML = `<div class="card c"><div class="big">${score} / ${TOTAL}</div><p>הגעת לרמה <b>${esc(topic.levels[level].name)}</b></p>
+      M.innerHTML = `<div class="card c"><div class="big">${score} / ${TOTAL}</div>${TEST ? '<p>סיימתם את הבוחן!</p>' : `<p>הגעת לרמה <b>${esc(topic.levels[level].name)}</b></p>`}
         ${strong.length ? `<p class="good">חזק אצלך: ${esc(strong.join(', '))}</p>` : ''}
         ${weak.length ? `<p class="bad">כדאי לחזק: ${esc(weak.join(', '))}</p>` : '<p class="good">אין מיומנות שצריך לחזק 👏</p>'}
         <button class="go" id="again">עוד סבב</button></div>`;

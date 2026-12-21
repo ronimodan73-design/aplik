@@ -26,7 +26,7 @@ iframe{position:fixed;top:84px;left:0;width:100%;height:calc(100% - 84px);border
 <div id="top"><div id="what"><small id="ttl"></small><b id="say"></b></div><button id="next">הבא ←</button></div>
 <div id="dots"></div>
 <iframe id="fr" allow="autoplay"></iframe>
-<div id="end"><div>🎉</div><h1>סיימת את כל השלבים!</h1><p>ערכה: רוני מודן · שחקים</p></div>
+<div id="end"><div>🎉</div><h1>סיימתם את כל השלבים!</h1><p>ערכה: רוני מודן · שחקים</p></div>
 <script src="core.js?v=1797841881"></script>
 <script>
 (async function () {
@@ -44,7 +44,8 @@ iframe{position:fixed;top:84px;left:0;width:100%;height:calc(100% - 84px);border
     { src: base + '&p=video&lv=1', say: '🎬 סרטון ★: צפו עד הסוף', btn: 'לסרטון הבא ←' },
     { src: base + '&p=video&lv=2', say: '🎬 סרטון ★★: צפו עד הסוף', btn: 'לסרטון הבא ←' },
     { src: base + '&p=video&lv=3', say: '🎬 סרטון ★★★: צפו עד הסוף', btn: 'עכשיו תורכם ←' },
-    { src: base + '&p=app', say: '✍️ עכשיו תורכם: פותרים לבד', btn: 'סיימתי ✓' }
+    { src: base + '&p=app', say: '✍️ עכשיו תורכם: פותרים לבד', btn: 'לבוחן ←' },
+    { src: `out.html?t=${id}&s=${seed + 7}${e}&kid=1&p=app&test=1`, say: '📝 בחנו את עצמכם: 8 שאלות', btn: 'סיימתי ✓' }
   ];
   const fr = document.getElementById('fr'), say = document.getElementById('say'), nx = document.getElementById('next'), dots = document.getElementById('dots');
   dots.innerHTML = steps.map(() => '<i></i>').join('');
