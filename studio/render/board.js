@@ -139,7 +139,7 @@
         const wd = tk.fr[1].reduce((a, t) => a + measTok(t, fs).w, 0) + (tk.fr[1].length - 1) * 10;
         return { w: Math.max(wn, wd) + 30, fr: true };
       }
-      ctx.font = FM(size); return { w: ctx.measureText(tk.t).width };
+      ctx.font = tk.t === 'x' ? `italic 800 ${size * 1.05}px "Assistant", serif` : FM(size); return { w: ctx.measureText(tk.t).width };
     }
     function drawTok(tk, x, y, size, cutK) {
       if (tk.fr) {
@@ -153,7 +153,7 @@
         ctx.beginPath(); ctx.moveTo(x + 6, bar); ctx.lineTo(x + w - 6, bar); ctx.stroke();
         return;
       }
-      ctx.font = FM(size); ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.font = tk.t === 'x' ? `italic 800 ${size * 1.05}px "Assistant", serif` : FM(size); ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = roleColor(tk.r); ctx.fillText(tk.t, x, y);
     }
     function strike(x, y, w, size, k) {   // קו צמצום אדום באלכסון
@@ -309,7 +309,7 @@
       if (er && lt >= er.t0) mathRow({ cells: er.st.eq }, L.remCx, L.remY, portrait ? 52 : 44, er.t0, lt, 0.32);
       // טבלה
       const stb = since('table');
-      if (stb >= 0) drawTable(q, stb);
+      if (stb >= 0) drawTable(q, stb, since('ans') >= 0);
       // משוואות: המרה לעשרוני, משפט במילים, מספרים, חילוק כשבר עם קו צמצום
       const conv = ev('conv');
       let ey = L.eqY0;
@@ -354,8 +354,9 @@
         x -= ws[i] + gap;
       });
     }
-    function drawTable(q, k) {
-      const tb = S.ENGINES.pwp.table(q);
+    function drawTable(q, k, solved) {
+      const tb = Object.assign({}, S.ENGINES.pwp.table(q));
+      if (solved) { if (tb.whole === null) tb.whole = '✓' + S.n(q.W); if (tb.part === null) tb.part = '✓' + S.money(q.P); if (tb.pct === null) tb.pct = '✓' + q.X + '%'; }
       const cols = [['whole', topic.labels.whole, tb.whole], ['part', topic.labels.part, tb.part], ['pct', topic.labels.pct, tb.pct]];
       const tw = L.tw, cw = tw / 3, x0 = L.tx, y0 = L.ty;
       const rh1 = portrait ? 76 : 64, rh2 = portrait ? 104 : 90;
@@ -370,8 +371,8 @@
         rr(x + 6, y0 + rh1 + 8, cw - 12, rh2, 16, th.panel, col, 3);
         if (vk > 0) {
           ctx.globalAlpha = clamp(k / 0.5) * vk;
-          const missing = val === null;
-          ctx.font = missing ? FM(portrait ? 70 : 60) : FM(portrait ? 62 : 54); ctx.fillStyle = missing ? C.key : col; ctx.direction = 'ltr';
+          const missing = val === null, got = typeof val === 'string' && val[0] === '✓'; if (got) val = val.slice(1);
+          ctx.font = missing ? FM(portrait ? 70 : 60) : FM(portrait ? 62 : 54); ctx.fillStyle = missing || got ? C.key : col; ctx.direction = 'ltr';
           ctx.fillText(missing ? '?' : val, x + cw / 2, y0 + rh1 + 8 + rh2 / 2 + 4);
           ctx.globalAlpha = clamp(k / 0.5);
         }
