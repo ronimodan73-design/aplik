@@ -568,26 +568,102 @@
     return { duration, frame, W, H, segs, theme: th };
   }
 
+  // ---------- קריינות: הקול המובנה של המכשיר (חינם, בלי שרת). הסרטון שקט עד שלוחצים 🔊 ----------
+  const SAYL = { x: 'איקס', y: 'וואי', m: 'אֶם', b: 'בִּי', h: 'אֵייץ׳', r: 'אָר', n: 'אֶן', A: 'אֵיי', B: 'בִּי', C: 'סִי', D: 'דִּי', E: 'אִי' };
+  function speakable(s) {
+    s = String(s || '').replace(/⟦[^|⟧]*\|([^⟧]*)⟧/g, '$1').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF★⭐]/gu, '');
+    s = s.replace(/סמ["״]ק/g, 'סנטימטר מעוקב').replace(/סמ["״]ר/g, 'סנטימטר רבוע').replace(/ס["״]מ/g, 'סנטימטר').replace(/מ["״]ר/g, 'מטר רבוע').replace(/ק["״]מ/g, 'קילומטר').replace(/ש["״]ח/g, 'שקלים').replace(/מ["״]ל/g, 'מיליליטר');
+    s = s.replace(/←|→|\|/g, ', ').replace(/["״׳']/g, ' ');
+    s = s.replace(/≠/g, ' לא שווה ').replace(/=/g, ' שווה ').replace(/[·×]/g, ' כפול ').replace(/÷/g, ' חלקי ').replace(/(\d)\s*:\s*(?=\d)/g, '$1 חלקי ');
+    s = s.replace(/\+/g, ' ועוד ').replace(/([0-9A-Za-z)²%])\s*[−-]\s*(?=[0-9A-Za-z(])/g, '$1 פחות ').replace(/[−-]\s*(?=[0-9A-Za-z(])/g, ' מינוס ');
+    s = s.replace(/%/g, ' אחוז').replace(/²/g, ' בריבוע').replace(/³/g, ' בשלישית').replace(/π/g, ' פאי').replace(/√/g, ' שורש ').replace(/₪/g, ' שקלים').replace(/°/g, ' מעלות');
+    s = s.replace(/\s:\s/g, ' חלקי ').replace(/(פאי|\d|\s|^)([xyrh]{2,3})(?![A-Za-z])/g, (m0, a, l) => a + ' ' + l.split('').join(' '));
+    s = s.replace(/(^|[^A-Za-z])([xymbhrnA-E])(?![A-Za-z])/g, (m0, a, c) => a + ' ' + (SAYL[c] || c) + ' ');
+    s = s.replace(/([?!:])\s*\./g, '$1');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  function cuesOf(B, topic) {
+    const out = [], add = (t, s) => { s = speakable(s); if (s) out.push({ t, s }); };
+    B.segs.forEach(seg => {
+      if (seg.kind === 'intro') add(seg.t0, (topic.name || '') + '. ' + (topic.ideaSay || ''));
+      else if (seg.kind === 'outro') add(seg.t0, 'כל הכבוד!');
+      else if (seg.kind === 'prob') (seg.evs || []).forEach(ev => {
+        const T = seg.t0 + ev.t0, st = ev.st || {}, q = seg.q;
+        if (!q.parts) { // שאלת אחוזים: לכל צעד יש "מה עשינו" ו"למה"
+          if (st.k === 'q') add(T, 'קוראים את השאלה. ' + (q.text || ''));
+          else if (st.k === 'ans') add(T, 'התשובה: ' + (q.answerText || st.did || ''));
+          else if (st.k === 'trap') add(T, 'זהירות, מוקש! ' + ((q.trap && q.trap.text) || st.why || ''));
+          else add(T, (st.did || '') + '. ' + (st.why || ''));
+          return;
+        }
+        if (st.k === 'q') add(T, q.text || '');
+        else if (st.k === 'ask') add(T, ev.p.ask);
+        else if (st.k === 'step') add(T, ev.step.did + '. ' + (ev.step.why || ''));
+        else if (st.k === 'ans') add(T, 'התשובה: ' + ev.p.answerText);
+        else if (st.k === 'trap') add(T, 'זהירות, מוקש! ' + ev.p.trap.text);
+        else if (st.k === 'check') add(T, q.check);
+      });
+    });
+    return out;
+  }
+  let heVoice = null;
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const vs = speechSynthesis.getVoices();
+    heVoice = vs.find(v => /^he|^iw/i.test(v.lang)) || null;
+    return heVoice;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+
   // ---------- נגן לדף: מתנגן לבד, מהירות, עצירה, קפיצה לשאלה ----------
   function Player(canvas, opt) {
     let B = Board(canvas, opt), t = 0, playing = true, last = null, speed = opt.rate || 1, raf = 0;
     const onTick = opt.onTick || (() => {});
+    // קול: כשהוא דלוק, הלוח מחכה שהמשפט ייגמר לפני הצעד הבא
+    let voice = false, cues = [], ci = 0, talking = false;
+    const hush = () => { talking = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); };
+    const resync = () => { ci = 0; while (ci < cues.length && cues[ci].t < t - 0.05) ci++; };
+    function say(text) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'he-IL'; if (heVoice || pickVoice()) u.voice = heVoice;
+      u.rate = speed < 1 ? 0.82 : 0.95;
+      talking = true; u.onend = u.onerror = () => { talking = false; };
+      speechSynthesis.speak(u);
+    }
     function loop(ts) {
       if (last === null) last = ts;
       const dt = (ts - last) / 1000; last = ts;
-      if (playing) { t = Math.min(B.duration, t + dt * speed); if (t >= B.duration) playing = false; }
+      if (playing) {
+        let nt = Math.min(B.duration, t + dt * speed);
+        if (voice) {
+          if (ci < cues.length && nt >= cues[ci].t) {
+            if (talking) nt = Math.max(t, cues[ci].t - 0.01); // מחכים לסוף המשפט הקודם
+            else { say(cues[ci].s); ci++; }
+          }
+          if (nt >= B.duration && talking) nt = B.duration - 0.01;
+        }
+        t = nt; if (t >= B.duration) playing = false;
+      }
       B.frame(t); onTick(t, B.duration, playing);
       raf = requestAnimationFrame(loop);
     }
     raf = requestAnimationFrame(loop);
     return {
       get t() { return t; }, get duration() { return B.duration; }, board: () => B,
-      play() { if (t >= B.duration) t = 0; playing = true; }, pause() { playing = false; },
+      play() { if (t >= B.duration) t = 0; playing = true; resync(); }, pause() { playing = false; hush(); },
       toggle() { if (playing) this.pause(); else this.play(); return playing; },
-      seek(v) { t = clamp(v, 0, B.duration); },
+      seek(v) { hush(); t = clamp(v, 0, B.duration); resync(); },
       setSpeed(v) { speed = v; },
-      jump(i) { const s = B.segs.filter(x => x.kind === 'prob')[i]; if (s) t = s.t0 + 0.01; },
-      stop() { cancelAnimationFrame(raf); }
+      jump(i) { const s = B.segs.filter(x => x.kind === 'prob')[i]; if (s) { hush(); t = s.t0 + 0.01; resync(); } },
+      get voice() { return voice; },
+      setVoice(on) {
+        if (!('speechSynthesis' in window)) return false;
+        voice = !!on; hush();
+        if (voice) { cues = cuesOf(B, opt.topic || {}); resync(); speechSynthesis.speak(new SpeechSynthesisUtterance('')); }
+        return voice;
+      },
+      hasHebrew: () => !!(heVoice || pickVoice()),
+      stop() { cancelAnimationFrame(raf); hush(); }
     };
   }
 
@@ -615,5 +691,5 @@
     return { blob: new Blob(chunks, { type: type.split(';')[0] }), ext: type.startsWith('video/mp4') ? 'mp4' : 'webm', duration: B.duration };
   }
 
-  S.Board = Board; S.Player = Player; S.record = record;
+  S.Board = Board; S.Player = Player; S.record = record; S.speakable = speakable; S.cuesOf = cuesOf;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -14,14 +14,14 @@
 @font-face{font-family:"Assistant";src:url(fonts/assistant-latin-800-normal.woff2) format("woff2");font-weight:800}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0E1318;color:#F4F1E8;font-family:Assistant,Arial,sans-serif}
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:84px}
-canvas{max-width:100vw;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);display:block;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-#bar{position:fixed;left:0;right:0;bottom:0;height:84px;display:flex;gap:10px;align-items:center;justify-content:center;background:rgba(14,19,24,.92);padding:0 10px env(safe-area-inset-bottom)}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:var(--bh,84px)}
+canvas{max-width:100vw;max-height:calc(100vh - var(--bh,84px));max-height:calc(100dvh - var(--bh,84px));display:block;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#bar{position:fixed;left:0;right:0;bottom:0;min-height:84px;flex-wrap:wrap;row-gap:6px;padding-top:8px!important;padding-bottom:max(8px,env(safe-area-inset-bottom))!important;display:flex;gap:10px;align-items:center;justify-content:center;background:rgba(14,19,24,.92);padding:0 10px env(safe-area-inset-bottom)}
 button{font-family:inherit;font-weight:800;font-size:20px;border:0;border-radius:16px;padding:12px 18px;background:#24303B;color:#F4F1E8;cursor:pointer;min-height:52px}
 button.main{background:#FFD95A;color:#111;min-width:120px;font-size:22px}
 button.on{outline:3px solid #FFD95A}
 @media (max-width:560px){#bar{gap:6px;padding:0 6px env(safe-area-inset-bottom)}#bar button{font-size:17px;padding:10px 11px;border-radius:14px;white-space:nowrap;flex:0 1 auto}#bar button.main{min-width:0;font-size:18px}}
-#prog{position:fixed;left:0;right:0;bottom:84px;height:5px;background:#24303B}#prog>i{display:block;height:100%;width:0;background:#FFD95A}
+#prog{position:fixed;left:0;right:0;bottom:var(--bh,84px);height:5px;background:#24303B}#prog>i{display:block;height:100%;width:0;background:#FFD95A}
 #msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#24303B;padding:10px 18px;border-radius:14px;font-size:18px;display:none;max-width:92vw;text-align:center}
 .doc{background:#fff;color:#16202c}
 </style>
@@ -31,12 +31,12 @@ button.on{outline:3px solid #FFD95A}
 <div id="prog"><i></i></div>
 <div id="bar"></div>
 <div id="msg"></div>
-<script src="core.js?v=1797841879"></script>
-<script src="engines/pwp.js?v=1797841879"></script>
-<script src="render/vis.js?v=1797841879"></script>
-<script src="render/board.js?v=1797841879"></script>
-<script src="render/print.js?v=1797841879"></script>
-<script src="render/app.js?v=1797841879"></script>
+<script src="core.js?v=1797841880"></script>
+<script src="engines/pwp.js?v=1797841880"></script>
+<script src="render/vis.js?v=1797841880"></script>
+<script src="render/board.js?v=1797841880"></script>
+<script src="render/print.js?v=1797841880"></script>
+<script src="render/app.js?v=1797841880"></script>
 <script>
 (async function () {
   const S = STUDIO, q = new URLSearchParams(location.search);
@@ -47,7 +47,7 @@ button.on{outline:3px solid #FFD95A}
   let topic;
   try { topic = await (await fetch('topics/' + id + '.json', { cache: 'no-cache' })).json(); } catch (e) { msg('הנושא לא נמצא'); return; }
   const loadJs = src => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
-  if (!S.ENGINES[topic.kind]) { try { await loadJs('engines/' + topic.kind + '.js?v=1797841879'); } catch (e) { msg('המנוע של הנושא לא נטען'); return; } }
+  if (!S.ENGINES[topic.kind]) { try { await loadJs('engines/' + topic.kind + '.js?v=1797841880'); } catch (e) { msg('המנוע של הנושא לא נטען'); return; } }
   const E = S.ENGINES[topic.kind], GEN = !!E.generic;
   await Promise.all(['600 40px StudioHand', '700 40px StudioHandLatin', '800 40px Assistant', '400 40px Assistant'].map(f => document.fonts.load(f, 'אבג 123')));
   const logo = new Image(); logo.src = 'logo.png'; await new Promise(r => { logo.onload = logo.onerror = r; });
@@ -56,6 +56,21 @@ button.on{outline:3px solid #FFD95A}
   const bar = document.getElementById('bar'), cv = document.getElementById('cv'), prog = document.querySelector('#prog>i');
   const btn = (txt, fn, cls) => { const b = document.createElement('button'); b.textContent = txt; if (cls) b.className = cls; b.onclick = fn; bar.appendChild(b); return b; };
   document.title = `${topic.name} ${topic.grade} · ערכה: רוני מודן`;
+  // 🔊 קריינות: כבויה כברירת מחדל (הסרטונים שקטים), ומי שרוצה לוחץ
+  function voiceBtn(P, isVideo) {
+    if (!('speechSynthesis' in window)) return;
+    const vb = btn('🔇 בלי קול', () => {
+      const on = P.setVoice(!P.voice);
+      vb.textContent = on ? '🔊 עם קול' : '🔇 בלי קול'; vb.classList.toggle('on', on);
+      if (on) {
+        P.seek(0); P.play();
+        if (!P.hasHebrew()) msg('במכשיר הזה אין קול בעברית מותקן, אז ההקראה עלולה להישמע לא נכון.', 5000);
+        else if (isVideo) msg('הקול נשמע כאן בדף. הסרטון שנשמר נשאר שקט.', 4000);
+      }
+    });
+  }
+  const fitBar = () => document.documentElement.style.setProperty('--bh', bar.offsetHeight + 'px');
+  addEventListener('resize', fitBar); setTimeout(fitBar, 0); setTimeout(fitBar, 600);
 
   if (prod === 'board') {
     // "מורה על הלוח": 3 שאלות ★ ★★ ★★★ שמתנגנות לבד, ואז סיכום
@@ -64,6 +79,7 @@ button.on{outline:3px solid #FFD95A}
     const pp = btn('⏸ עצירה', () => P.toggle(), 'main');
     let slow = false; const sb = btn('🐢 לאט', () => { slow = !slow; P.setSpeed(slow ? 0.7 : 1); sb.classList.toggle('on', slow); });
     ['★', '★★', '★★★'].forEach((s, i) => btn(s, () => { P.jump(i); P.play(); }));
+    voiceBtn(P);
     cv.onclick = () => P.toggle();
   } else if (prod === 'video') {
     // סרטון לוח שקט: שאלה אחת, בלי קול ובלי מוזיקה
@@ -85,6 +101,7 @@ button.on{outline:3px solid #FFD95A}
       } catch (e) { msg(e.message); go.disabled = false; go.textContent = '🎬 הפקת סרטון'; }
     }, 'main');
     btn('▶ תצוגה', () => { P.seek(0); P.play(); });
+    voiceBtn(P, true);
   } else if (prod === 'pptx') {
     // מצגת PowerPoint עריכה: נבנית בדפדפן מהמנוע הקיים של רוני
     document.getElementById('stage').innerHTML = '<div style="text-align:center;padding:24px;max-width:560px"><div style="font-size:64px">📊</div><h1 style="margin:6px 0">מצגת: ' + topic.name + ' · ' + topic.grade + '</h1><p style="font-size:19px;opacity:.85;line-height:1.5">' + (GEN ? '7 שקופיות: שער ושאלת פתיחה, הרעיון הגדול, 3 דוגמאות פתורות (★ עד ★★★) שנבנות סעיף אחרי סעיף, איפה הטעות, סיכום וכרטיס יציאה.' : '9 שקופיות: שער ושאלת פתיחה, הרעיון הגדול, 3 דוגמאות פתורות (★ עד ★★★) שנבנות בכל לחיצה, איפה הטעות, 2 שאלות בזק, סיכום וכרטיס יציאה.') + '<br>הקובץ נפתח בפאוורפוינט ובגוגל מצגות, ואפשר לערוך בו הכול.</p></div>';
@@ -92,7 +109,7 @@ button.on{outline:3px solid #FFD95A}
     let blob = null;
     const b = btn('⏳ מכינה…', async () => blob && S.deliver(blob, S.fileName(topic, 'מצגת', 0, 'pptx')), 'main'); b.disabled = true;
     try {
-      await load('../pptx/lib/jszip.min.js'); await load('../pptx/lib/pptxgen.bundle.js'); await load('../pptx/engine.js'); await load('render/deck.js?v=1797841879');
+      await load('../pptx/lib/jszip.min.js'); await load('../pptx/lib/pptxgen.bundle.js'); await load('../pptx/engine.js'); await load('render/deck.js?v=1797841880');
       blob = await S.buildDeck(topic, seed, q.get('st') || 'night');
       b.textContent = '⬇ שמירה / שליחה של המצגת'; b.disabled = false;
     } catch (e) { msg('המצגת לא נבנתה: ' + e.message); }
