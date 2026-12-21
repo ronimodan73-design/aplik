@@ -37,7 +37,7 @@
     canvas.width = W; canvas.height = H;
     const C = th.c;
     const pace = (opt.speed || 1) * th.pace;
-    const FH = (px, w) => `${w || (th.hand ? 400 : 800)} ${px}px ${th.fontHe}`;
+    const FH = (px, w) => `${w || (th.hand ? 600 : 800)} ${px}px ${th.fontHe}`;
     const FM = px => `${th.hand ? 700 : 800} ${px}px ${th.fontMath}`;
     const roleColor = r => ({ whole: C.whole, part: C.part, pct: C.pct, x: C.key, trap: C.trap, op: C.ink }[r] || C.ink);
     const topic = opt.topic, probs = opt.problems;
@@ -62,7 +62,7 @@
         grd.addColorStop(0, 'rgba(255,255,255,0.05)'); grd.addColorStop(1, 'rgba(0,0,0,0.25)');
         g.fillStyle = grd; g.fillRect(0, 0, W, H);
         for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(255,255,255,${0.015 + r() * 0.035})`; g.fillRect(r() * W, r() * H, 1 + r() * 2.2, 1 + r() * 2.2); }
-        for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(255,255,255,0.018)'; g.beginPath(); g.ellipse(r() * W, r() * H, 120 + r() * 260, 30 + r() * 60, r() * 3, 0, 7); g.fill(); }
+        for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(255,255,255,0.008)'; g.beginPath(); g.ellipse(r() * W, r() * H, 120 + r() * 260, 30 + r() * 60, r() * 3, 0, 7); g.fill(); }
       } else if (th.texture === 'grid') {
         g.strokeStyle = th.line; g.lineWidth = 1; g.globalAlpha = 0.55;
         for (let x = 0; x < W; x += 36) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
@@ -112,7 +112,7 @@
       lines.forEach((ln, i) => {
         const ly = y + i * lh; const kk = clamp((k * total - done) / ln.w); done += ln.w;
         const right = opts.center ? x + w / 2 + ln.w / 2 : x + w;
-        reveal(right - ln.w, ly - size, ln.w, lh, kk, true, () => {
+        reveal(right - ln.w, ly - size, ln.w, lh, kk, !(ln.words.length === 1 && ln.words[0].u.math), () => {
           let xx = right;
           ln.words.forEach(({ u, w: uw }) => {
             if (u.math) { let xl = xx - uw; u.parts.forEach(p => { ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight); const pw = ctx.measureText(p.s).width; drawPart(p, xl + pw, ly); xl += pw; }); xx -= uw; }
