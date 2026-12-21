@@ -17,7 +17,8 @@ html,body{margin:0;height:100%;background:#0E1318;color:#F4F1E8;font-family:Assi
 #next{font-family:inherit;font-weight:800;font-size:20px;border:0;border-radius:16px;padding:12px 16px;min-height:54px;background:#FFD95A;color:#111;cursor:pointer;white-space:nowrap}
 #dots{position:fixed;top:76px;left:0;right:0;height:8px;display:flex;gap:3px;z-index:2}
 #dots i{flex:1;background:#24303B}#dots i.on{background:#FFD95A}
-iframe{position:fixed;top:84px;left:0;width:100%;height:calc(100% - 84px);border:0;background:#0E1318}
+iframe,video{position:fixed;top:84px;left:0;width:100%;height:calc(100% - 84px);border:0;background:#0E1318}
+video{object-fit:contain;display:none;background:#000}
 #end{position:fixed;inset:84px 0 0 0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
 #end div{font-size:72px}#end h1{margin:0;font-size:30px}#end p{margin:0;font-size:19px;color:#9FB3C8;font-weight:400}
 </style>
@@ -25,7 +26,7 @@ iframe{position:fixed;top:84px;left:0;width:100%;height:calc(100% - 84px);border
 <body>
 <div id="top"><div id="what"><small id="ttl"></small><b id="say"></b></div><button id="next">הבא ←</button></div>
 <div id="dots"></div>
-<iframe id="fr" allow="autoplay"></iframe>
+<iframe id="fr" allow="autoplay"></iframe><video id="vd" controls playsinline preload="metadata"></video>
 <div id="end"><div>🎉</div><h1>סיימתם את כל השלבים!</h1><p>ערכה: רוני מודן · שחקים</p></div>
 <script src="core.js?v=1797841881"></script>
 <script>
@@ -33,27 +34,49 @@ iframe{position:fixed;top:84px;left:0;width:100%;height:calc(100% - 84px);border
   const S = STUDIO, q = new URLSearchParams(location.search);
   if (!S.checkExpiry(q)) return;
   const id = q.get('t') || 'h8-linear', e = q.get('e') ? '&e=' + q.get('e') : '';
-  let topic = { name: '', grade: '' };
-  try { topic = await (await fetch('topics/' + id + '.json', { cache: 'no-cache' })).json(); } catch (err) {}
+  let topic = { name: '', grade: '' }, steps = null;
+  const kitId = q.get('k');
+  if (kitId) {
+    // ערכה קיימת מהמפעלים (לוח, סרטונים ואפליקציה שכבר נבנו): לא בונים פעמיים
+    let kit = null; try { kit = await (await fetch('kits/' + kitId + '.json', { cache: 'no-cache' })).json(); } catch (err) {}
+    const tp = kit && kit.topics.find(x => x.id === id);
+    if (!tp) { document.getElementById('say').textContent = 'הנושא לא נמצא'; return; }
+    topic = { name: tp.name, grade: kit.class };
+    const nv = tp.steps.filter(x => x.v).length; let iv = 0;
+    steps = tp.steps.map((x, k) => {
+      const nx = tp.steps[k + 1];
+      const btn = !nx ? 'סיימתי ✓' : nx.v ? (x.v ? 'לסרטון הבא ←' : 'לסרטון ←') : nx.app ? 'עכשיו תורכם ←' : nx.test ? 'לבוחן ←' : nx.board ? 'ללוח הבא ←' : 'הבא ←';
+      if (x.board) return { src: x.board, say: '👀 צפו במורה על הלוח', btn };
+      if (x.v) { iv++; return { video: x.v, say: `🎬 סרטון ${iv} מתוך ${nv}: צפו עד הסוף`, btn }; }
+      if (x.app) return { src: x.app, say: '✍️ עכשיו תורכם: פותרים לבד', btn };
+      return { src: x.test, say: '📝 בחנו את עצמכם', btn };
+    });
+  } else {
+    try { topic = await (await fetch('topics/' + id + '.json', { cache: 'no-cache' })).json(); } catch (err) {}
+    const seed = 1, base = `out.html?t=${id}&s=${seed}${e}&kid=1`;
+    // הסדר הקבוע: המורה על הלוח ← 3 סרטונים ★ ★★ ★★★ ← מתרגלים באפליקציה ← בוחן
+    steps = [
+      { src: base + '&p=board', say: '👀 צפו במורה על הלוח', btn: 'לסרטון ←' },
+      { src: base + '&p=video&lv=1', say: '🎬 סרטון ★: צפו עד הסוף', btn: 'לסרטון הבא ←' },
+      { src: base + '&p=video&lv=2', say: '🎬 סרטון ★★: צפו עד הסוף', btn: 'לסרטון הבא ←' },
+      { src: base + '&p=video&lv=3', say: '🎬 סרטון ★★★: צפו עד הסוף', btn: 'עכשיו תורכם ←' },
+      { src: base + '&p=app', say: '✍️ עכשיו תורכם: פותרים לבד', btn: 'לבוחן ←' },
+      { src: `out.html?t=${id}&s=${seed + 7}${e}&kid=1&p=app&test=1`, say: '📝 בחנו את עצמכם: 8 שאלות', btn: 'סיימתי ✓' }
+    ];
+  }
   document.title = `${topic.name} ${topic.grade} · ערכה: רוני מודן`;
   document.getElementById('ttl').textContent = `${topic.name} · ${topic.grade}`;
-  const seed = 1, base = `out.html?t=${id}&s=${seed}${e}&kid=1`;
-  // הסדר הקבוע: המורה על הלוח ← 3 סרטונים ★ ★★ ★★★ ← מתרגלים באפליקציה
-  const steps = [
-    { src: base + '&p=board', say: '👀 צפו במורה על הלוח', btn: 'לסרטון ←' },
-    { src: base + '&p=video&lv=1', say: '🎬 סרטון ★: צפו עד הסוף', btn: 'לסרטון הבא ←' },
-    { src: base + '&p=video&lv=2', say: '🎬 סרטון ★★: צפו עד הסוף', btn: 'לסרטון הבא ←' },
-    { src: base + '&p=video&lv=3', say: '🎬 סרטון ★★★: צפו עד הסוף', btn: 'עכשיו תורכם ←' },
-    { src: base + '&p=app', say: '✍️ עכשיו תורכם: פותרים לבד', btn: 'לבוחן ←' },
-    { src: `out.html?t=${id}&s=${seed + 7}${e}&kid=1&p=app&test=1`, say: '📝 בחנו את עצמכם: 8 שאלות', btn: 'סיימתי ✓' }
-  ];
-  const fr = document.getElementById('fr'), say = document.getElementById('say'), nx = document.getElementById('next'), dots = document.getElementById('dots');
+  const fr = document.getElementById('fr'), vd = document.getElementById('vd'), say = document.getElementById('say'), nx = document.getElementById('next'), dots = document.getElementById('dots'), end = document.getElementById('end');
   dots.innerHTML = steps.map(() => '<i></i>').join('');
   let i = 0;
   function show() {
-    if (i >= steps.length) { fr.style.display = 'none'; document.getElementById('end').style.display = 'flex'; say.textContent = 'כל הכבוד!'; nx.textContent = '↺ מההתחלה'; return; }
-    fr.style.display = 'block'; document.getElementById('end').style.display = 'none';
-    fr.src = steps[i].src; say.textContent = steps[i].say; nx.textContent = steps[i].btn;
+    vd.pause();
+    if (i >= steps.length) { fr.style.display = 'none'; vd.style.display = 'none'; end.style.display = 'flex'; say.textContent = 'כל הכבוד!'; nx.textContent = '↺ מההתחלה'; return; }
+    end.style.display = 'none';
+    const st = steps[i];
+    if (st.video) { fr.style.display = 'none'; fr.src = 'about:blank'; vd.style.display = 'block'; vd.src = st.video; }
+    else { vd.style.display = 'none'; vd.removeAttribute('src'); vd.load(); fr.style.display = 'block'; fr.src = st.src; }
+    say.textContent = st.say; nx.textContent = st.btn;
     [...dots.children].forEach((d, k) => d.classList.toggle('on', k <= i));
   }
   nx.onclick = () => { try { fr.contentWindow.speechSynthesis && fr.contentWindow.speechSynthesis.cancel(); } catch (err) {} i = i >= steps.length ? 0 : i + 1; show(); };

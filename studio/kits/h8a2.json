@@ -1,0 +1,200 @@
+{
+ "class": "ח׳ א2",
+ "topics": [
+  {
+   "id": "pct",
+   "name": "אחוזים",
+   "steps": [
+    {
+     "board": "../boards/table-pct.html"
+    },
+    {
+     "v": "../share/h8kids/vid/n-pct-1.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-pct-2.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-pct-3.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-disc-1.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-disc-2.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-disc-3.mp4"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=0#p=0"
+    },
+    {
+     "test": "../apps/h8_mid29.html?k=0t#t=0"
+    }
+   ]
+  },
+  {
+   "id": "eq",
+   "name": "משוואות",
+   "steps": [
+    {
+     "board": "../boards/equations-h8.html"
+    },
+    {
+     "board": "../boards/equations-h8-more.html"
+    },
+    {
+     "v": "../share/h8/vid/mishvaot.mp4"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=1#p=1"
+    },
+    {
+     "test": "../apps/h8_mid29.html?k=1t#t=1"
+    }
+   ]
+  },
+  {
+   "id": "par",
+   "name": "זוויות בין ישרים מקבילים",
+   "steps": [
+    {
+     "v": "../share/h8kids/vid/n-parallel-1.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-parallel-2.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-parallel-3.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-parallel-4.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-parallel-5.mp4"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=2#p=2"
+    },
+    {
+     "test": "../apps/h8_mid29.html?k=2t#t=2"
+    }
+   ]
+  },
+  {
+   "id": "ratio",
+   "name": "יחס",
+   "steps": [
+    {
+     "v": "../share/h8kids/vid/n-ratio-1.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-ratio-2.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-ratio-3.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-ratio-4.mp4"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=3#p=3"
+    },
+    {
+     "test": "../apps/h8_mid29.html?k=3t#t=3"
+    }
+   ]
+  },
+  {
+   "id": "pyth",
+   "name": "מערכת צירים ופיתגורס",
+   "steps": [
+    {
+     "board": "../boards/table-coord.html"
+    },
+    {
+     "v": "../share/h8kids/vid/n-pyth-1.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-pyth-2.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-pyth-3.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-pyth-4.mp4"
+    },
+    {
+     "v": "../share/h8/vid/meshulash-pitagoras.mp4"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=4#p=4"
+    },
+    {
+     "test": "../apps/h8_mid29.html?k=4t#t=4"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "name": "סטטיסטיקה: שכיח, חציון וממוצע",
+   "steps": [
+    {
+     "board": "../boards/table-rel.html"
+    },
+    {
+     "v": "../share/h8kids/vid/n-stats-1.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-stats-2.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-stats-3.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-stats-4.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-stats-5.mp4"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=5#p=5"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=6#p=6"
+    },
+    {
+     "test": "../apps/h8_mid29.html?k=5t#t=5"
+    }
+   ]
+  },
+  {
+   "id": "circle",
+   "name": "מעגל ועיגול",
+   "steps": [
+    {
+     "v": "../share/h8kids/vid/n-circle-1.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-circle-2.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-circle-3.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-circle-4.mp4"
+    },
+    {
+     "v": "../share/h8kids/vid/n-circle-5.mp4"
+    },
+    {
+     "app": "../apps/h8_mid29.html?k=8#p=8"
+    },
+    {
+     "test": "../apps/h8_mid29.html?k=8t#t=8"
+    }
+   ]
+  }
+ ]
+}
