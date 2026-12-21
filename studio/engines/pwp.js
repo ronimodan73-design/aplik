@@ -24,14 +24,17 @@
   // מסמנים בטקסט את מספרי התפקיד: ⟦role|value⟧ — המציירים צובעים לפי התפקיד
   const mark = (role, val) => `⟦${role}|${val}⟧`;
 
-  function pickTemplate(topic, type, r) { return r.pick(topic.templates[type]); }
+  function pickTemplate(topic, type, r, used) {
+    const all = topic.templates[type], fresh = used ? all.filter(t => !used.has(t.t)) : all;
+    return r.pick(fresh.length ? fresh : all);
+  }
 
-  function gen(topic, level, seed, typeHint) {
+  function gen(topic, level, seed, typeHint, used) {
     const r = S.rng(seed);
     const L = topic.levels[String(level)];
     const type = typeHint || r.pick(L.types);
     for (let attempt = 0; attempt < 60; attempt++) {
-      const q = build(topic, L, type, r, level);
+      const q = build(topic, L, type, r, level, used);
       if (q && verify(q) && !avoided(topic, q)) { q.seed = seed; return q; }
     }
     throw new Error('לא נמצאו מספרים מתאימים ל־' + type);
@@ -41,8 +44,8 @@
     return (topic.avoid || []).some(a => a.type === q.type && a.W === q.W && (a.X === undefined || a.X === q.X));
   }
 
-  function build(topic, L, type, r, level) {
-    const tp = pickTemplate(topic, type, r);
+  function build(topic, L, type, r, level, used) {
+    const tp = pickTemplate(topic, type, r, used);
     const [lo, hi, st] = tp.W;
     const lab = topic.labels;
     const q = { type, level, unit: tp.unit, tp, labelWhole: tp.whole, labelPart: tp.part, topic: topic.id };
@@ -50,7 +53,7 @@
     let X, W, P, D = null, dir = null, R;
 
     if (type === 'part' || type === 'whole' || type === 'pct') {
-      X = r.pick(pcts);
+      X = r.pick(pcts.filter(p => p >= (tp.pmin || 0)).length ? pcts.filter(p => p >= (tp.pmin || 0)) : pcts);
       const cands = multiples(lo, hi, st, need(X));
       if (!cands.length) return null;
       W = r.pick(cands); P = W * X / 100;
@@ -230,11 +233,25 @@
   // סט שאלות לרמות: לוח/סרטון = רמה אחת בכל שאלה; דף עבודה = 10+10
   function set(topic, seed, plan) {
     const out = []; let s = seed;
-    for (const [level, type] of plan) { out.push(gen(topic, level, s, type)); s = (s * 7919 + 104729) % 2147483647; }
+    const used = new Set();
+    for (const [level, type] of plan) { const q = gen(topic, level, s, type, used); used.add(q.tp.t); out.push(q); s = (s * 7919 + 104729) % 2147483647; }
     return out;
   }
 
-  const ENGINE = { gen, set, table, verify, plain: t => t.replace(/⟦\w+\|([^⟧]*)⟧/g, '$1') };
+  // פתרון בשורה אחת לדף התשובות
+  function oneLine(q) {
+    const m = S.money, Rd = dec(q.R);
+    switch (q.type) {
+      case 'part': case 'down': case 'up': return `${n(q.W)} · ${Rd} = ${m(q.P)}`;
+      case 'whole': case 'before': return `${n(q.P)} : ${Rd} = ${m(q.W)}`;
+      case 'pct': return `${n(q.P)} : ${n(q.W)} = ${dec(q.X)} = ${q.X}%`;
+      case 'twice': return `${n(q.W)} · ${dec(100 + q.D)} · ${dec(100 - q.D)} = ${m(q.P)}`;
+      case 'compare': return `${n(q.W)} · ${Rd} = ${m(q.A)}`;
+    }
+    return '';
+  }
+
+  const ENGINE = { gen, set, table, verify, oneLine, plain: t => t.replace(/⟦\w+\|([^⟧]*)⟧/g, '$1') };
   S.ENGINES.pwp = ENGINE;
   if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 })(typeof window !== 'undefined' ? window : globalThis);

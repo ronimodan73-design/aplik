@@ -30,11 +30,11 @@ button.on{outline:3px solid #FFD95A}
 <div id="prog"><i></i></div>
 <div id="bar"></div>
 <div id="msg"></div>
-<script src="core.js?v=1797834327"></script>
-<script src="engines/pwp.js?v=1797834327"></script>
-<script src="render/board.js?v=1797834327"></script>
-<script src="render/print.js?v=1797834327"></script>
-<script src="render/app.js?v=1797834327"></script>
+<script src="core.js?v=1797834481"></script>
+<script src="engines/pwp.js?v=1797834481"></script>
+<script src="render/board.js?v=1797834481"></script>
+<script src="render/print.js?v=1797834481"></script>
+<script src="render/app.js?v=1797834481"></script>
 <script>
 (async function () {
   const S = STUDIO, q = new URLSearchParams(location.search);
@@ -88,7 +88,7 @@ button.on{outline:3px solid #FFD95A}
     let blob = null;
     const b = btn('⏳ מכינה…', async () => blob && S.deliver(blob, S.fileName(topic, 'מצגת', 0, 'pptx')), 'main'); b.disabled = true;
     try {
-      await load('../pptx/lib/jszip.min.js'); await load('../pptx/lib/pptxgen.bundle.js'); await load('../pptx/engine.js'); await load('render/deck.js?v=1797834327');
+      await load('../pptx/lib/jszip.min.js'); await load('../pptx/lib/pptxgen.bundle.js'); await load('../pptx/engine.js'); await load('render/deck.js?v=1797834481');
       blob = await S.buildDeck(topic, seed, q.get('st') || 'night');
       b.textContent = '⬇ שמירה / שליחה של המצגת'; b.disabled = false;
     } catch (e) { msg('המצגת לא נבנתה: ' + e.message); }

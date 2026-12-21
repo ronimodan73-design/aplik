@@ -25,11 +25,7 @@
       const tbl = q.level < 4 ? `<table class="t"><tr><th class="h-whole">${esc(topic.labels.whole)}</th><th class="h-part">${esc(topic.labels.part)}</th><th class="h-pct">${esc(topic.labels.pct)}</th></tr><tr><td></td><td></td><td></td></tr></table>` : '';
       return `<div class="task"><div class="tn">${i + 1}</div><div class="tb"><div class="lv">${esc(lv(q.level))}</div><p>${marks(q.text)}</p>${tbl}<div class="lines"><i></i><i></i></div><div class="ans">תשובה: __________</div></div></div>`;
     };
-    const sol = (q, i) => {
-      const eq = q.steps.find(s => s.k === 'eq');
-      const row = eq && eq.rows.filter(r => !r.words).map(r => r.cells.map(c => (c.fr ? `(${c.fr[0].map(t => t.t).join(' ')}) : ${c.fr[1].map(t => t.t).join(' ')}` : c.t)).join(' ') + (r.intent ? ` | ${r.intent}` : '')).pop();
-      return `<li><b>${i + 1}.</b> ${esc(q.answerText)} ${row ? `<span class="sl">${math(row)}</span>` : ''}</li>`;
-    };
+    const sol = (q, i) => `<li><b>${i + 1}.</b> ${esc(q.answerText)} <span class="sl">${math(E.oneLine(q))}</span></li>`;
     const L = topic.lesson;
     const plan = `
 <section class="page">${hdr('מערך שיעור')}
