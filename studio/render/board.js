@@ -255,9 +255,11 @@
       ctx.font = FH(portrait ? 54 : 46, 800); ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = C.ink; ctx.textBaseline = 'alphabetic';
       ctx.fillText(`${topic.name} · ${topic.grade}`, W - L.pad, y);
       if (seg.kind === 'prob') {
-        const lv = topic.levels[String(seg.q.level)]; const tag = lv ? lv.name : '';
+        const lv = topic.levels[String(seg.q.level)]; let tag = lv ? lv.name : '';
         const hw = ctx.measureText(`${topic.name} · ${topic.grade}`).width;
-        ctx.font = FH(portrait ? 34 : 30, 800); const tw = ctx.measureText(tag).width + 40;
+        ctx.font = FH(portrait ? 34 : 30, 800); let tw = ctx.measureText(tag).width + 40;
+        const logoR = L.pad + (portrait ? 190 : 160);
+        if (W - L.pad - hw - 30 - tw < logoR) { tag = tag.split(' ')[0]; tw = ctx.measureText(tag).width + 40; }
         const bx = W - L.pad - hw - 30 - tw;
         rr(bx, y - (portrait ? 46 : 40), tw, portrait ? 58 : 52, 29, th.dark ? 'rgba(255,217,90,0.18)' : 'rgba(176,119,0,0.12)', null);
         ctx.fillStyle = C.key; ctx.textAlign = 'center'; ctx.fillText(tag, bx + tw / 2, y - 4);

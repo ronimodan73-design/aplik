@@ -235,6 +235,9 @@ table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,
       ov.innerHTML = `<canvas></canvas><button class="go" id="cl">הבנתי, חוזרים לשאלה</button>`;
       el.appendChild(ov);
       const P = S.Player(ov.querySelector('canvas'), { theme: styleKey === 'chalk' ? 'chalk' : 'white', orient: 'portrait', topic, problems: [q], logo, intro: false, outro: false });
+      // מתחילים מהסעיף שהתלמיד נמצא בו (הקריאה של השאלה רק בסעיף הראשון)
+      const sg = P.board().segs.find(x => x.kind === 'prob'), e = sg && sg.evs.find(x => x.st.k === 'ask' && x.pi === pi);
+      if (e && pi > 0) P.seek(sg.t0 + e.t0);
       ov.querySelector('#cl').onclick = () => { P.stop(); ov.remove(); };
     }
     // "איפה הטעות?": סעיף שיש לו מוקש עם תשובה שגויה ברורה
