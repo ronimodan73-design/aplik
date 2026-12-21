@@ -27,9 +27,12 @@
       // נקודה או פסיק בסוף תרגיל: נכתבים משמאל לתרגיל (סוף המשפט העברי)
       let tail = '';
       if (isMath) { const lp = parts[parts.length - 1]; const m = !lp.role && lp.s.match(/^(.*\d%?)([.,?!])$/); if (m) { lp.s = m[1]; tail = m[2]; } }
-      const last = units[units.length - 1];
-      if (isMath && !hebMarks && last && last.math && !last.tail) { last.parts.push({ s: ' ', sp: true }); last.parts.push(...parts); last.tail = tail; }
-      else units.push({ parts, math: isMath, tail });
+      // רצף מתמטי משמאל לימין: אופרטור בודד מצטרף רק אם יש מתמטיקה משני צדדיו ("y = 2x"), לא בין מילה עברית לתרגיל
+      const opOnly = isMath && parts.every(p => !p.role && /^[=:·+\-−×]+$/.test(p.s));
+      const last = units[units.length - 1], prev = units[units.length - 2];
+      const sp = { s: ' ', sp: true };
+      if (isMath && !opOnly && !hebMarks && last && last.opOnly && prev && prev.math && !prev.opOnly && !prev.tail) { units.pop(); prev.parts.push(sp, ...last.parts, sp, ...parts); prev.tail = tail; }
+      else units.push({ parts, math: isMath, tail, opOnly });
     });
     return units;
   }
