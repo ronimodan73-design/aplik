@@ -8,8 +8,10 @@
   const ease = k => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
 
   // ---------- טקסט מסומן: ⟦role|value⟧ → חלקים צבעוניים ----------
+  // יחידות: מילה עברית (RTL, חלקים מימין לשמאל) או רצף מתמטי (LTR), כמו "760 : 20 = 38"
+  const MATHW = /^[\d.,:=·+\-−×%()]+[.,?!]?$/;
   function parse(text) {
-    const words = [];
+    const units = [];
     text.split(/\s+/).filter(Boolean).forEach(w => {
       const parts = []; let rest = w; const re = /⟦(\w+)\|([^⟧]*)⟧(%?)/;
       while (rest.length) {
@@ -19,9 +21,12 @@
         parts.push({ s: m[2] + m[3], role: m[1], ltr: true });
         rest = rest.slice(m.index + m[0].length);
       }
-      words.push(parts);
+      const isMath = parts.every(p => p.role || MATHW.test(p.s));
+      const last = units[units.length - 1];
+      if (isMath && last && last.math) { last.parts.push({ s: ' ', sp: true }); last.parts.push(...parts); }
+      else units.push({ parts, math: isMath });
     });
-    return words;
+    return units;
   }
 
   function Board(canvas, opt) {
@@ -40,8 +45,8 @@
 
     // ---------- פריסה ----------
     const L = portrait ? {
-      pad: 60, qy: 180, qh: 272, bx: 60, bw: 960, tx: 90, tw: 900, ty: 410, chipCx: 540, chipW: 960, chipY: 664,
-      remCx: 540, remY: 748, eqCx: 520, eqY0: 840, cx: 60, cy: 1400, cw: 960, ch: 400, foot: 1880
+      pad: 60, qy: 236, qh: 272, bx: 60, bw: 960, tx: 90, tw: 900, ty: 452, chipCx: 540, chipW: 960, chipY: 706,
+      remCx: 540, remY: 788, eqCx: 520, eqY0: 874, cx: 60, cy: 1420, cw: 960, ch: 400, foot: 1880
     } : {
       pad: 50, qy: 196, qh: 212, bx: 50, bw: 1180, tx: 1290, tw: 580, ty: 140, chipCx: 1580, chipW: 580, chipY: 384,
       remCx: 1580, remY: 466, eqCx: 640, eqY0: 470, cx: 1290, cy: 520, cw: 580, ch: 470, foot: 1056
@@ -90,24 +95,28 @@
       const words = parse(text); const sp = size * 0.32; const lh = size * 1.38;
       const meas = parts => parts.reduce((a, p) => { ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight); return a + ctx.measureText(p.s).width; }, 0);
       const lines = []; let cur = [], cw = 0;
-      words.forEach(wd => { const ww = meas(wd); if (cur.length && cw + sp + ww > w) { lines.push({ words: cur, w: cw }); cur = []; cw = 0; } cur.push({ parts: wd, w: ww }); cw += (cur.length > 1 ? sp : 0) + ww; });
+      words.forEach(u => { const ww = meas(u.parts); if (cur.length && cw + sp + ww > w) { lines.push({ words: cur, w: cw }); cur = []; cw = 0; } cur.push({ u, w: ww }); cw += (cur.length > 1 ? sp : 0) + ww; });
       if (cur.length) lines.push({ words: cur, w: cw });
       const total = lines.reduce((a, l) => a + l.w, 0) || 1; let done = 0;
+      const drawPart = (p, xr, ly) => {   // xr = קצה ימני של החלק
+        ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight);
+        const pw = ctx.measureText(p.s).width;
+        if (p.sp) return pw;
+        ctx.fillStyle = p.role ? roleColor(p.role) : (color || C.ink);
+        const ltr = p.ltr || MATHW.test(p.s);
+        ctx.direction = ltr ? 'ltr' : 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+        ctx.fillText(p.s, xr, ly);
+        if (p.role) ctx.fillRect(xr - pw, ly + size * 0.14, pw, Math.max(3, size * 0.07));
+        return pw;
+      };
       lines.forEach((ln, i) => {
         const ly = y + i * lh; const kk = clamp((k * total - done) / ln.w); done += ln.w;
         const right = opts.center ? x + w / 2 + ln.w / 2 : x + w;
         reveal(right - ln.w, ly - size, ln.w, lh, kk, true, () => {
           let xx = right;
-          ln.words.forEach(wd => {
-            wd.parts.forEach(p => {
-              ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight);
-              const pw = ctx.measureText(p.s).width;
-              ctx.fillStyle = p.role ? roleColor(p.role) : (color || C.ink);
-              ctx.direction = p.ltr ? 'ltr' : 'rtl'; ctx.textAlign = p.ltr ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
-              ctx.fillText(p.s, p.ltr ? xx - pw : xx, ly);
-              if (p.role) { ctx.fillRect(xx - pw, ly + size * 0.14, pw, Math.max(3, size * 0.07)); }
-              xx -= pw;
-            });
+          ln.words.forEach(({ u, w: uw }) => {
+            if (u.math) { let xl = xx - uw; u.parts.forEach(p => { ctx.font = p.role ? FM(size * 1.04) : FH(size, opts.weight); const pw = ctx.measureText(p.s).width; drawPart(p, xl + pw, ly); xl += pw; }); xx -= uw; }
+            else u.parts.forEach(p => { xx -= drawPart(p, xx, ly); });
             xx -= sp;
           });
         });
@@ -284,8 +293,9 @@
       rr(L.bx - 10, L.qy - qSize - 24, L.bw + 20, L.qh, 26, th.panel, th.line, 2);
       para(q.text, L.bx + 20, L.qy + 6, L.bw - 40, qSize, since('q') / 2.6, C.ink);
       // השלם = 100%
-      const sw = since('whole');
-      if (sw >= 0) chip(q.type === 'twice' ? 'שני שלמים: לפני ואחרי השינוי הראשון' : `השלם: ${q.labelWhole} = 100%`, sw, C.whole);
+      const sw = since('whole'), sru = since('rule');
+      if (sru >= 0) chip(ev('rule').st.did, sru, C.key);
+      else if (sw >= 0) chip(q.type === 'twice' ? 'שני שלמים: לפני ואחרי השינוי הראשון' : `השלם: ${q.labelWhole} = 100%`, sw, C.whole);
       // כמה אחוז משלמים
       const er = ev('remain');
       if (er && lt >= er.t0) mathRow({ cells: er.st.eq }, L.remCx, L.remY, portrait ? 52 : 44, er.t0, lt, 0.32);
@@ -317,7 +327,7 @@
       while (ctx.measureText(text).width + 60 > L.chipW && size > 22) { size -= 2; ctx.font = FH(size, 800); }
       const w = ctx.measureText(text).width + 60, x = L.chipCx - w / 2, y = L.chipY;
       ctx.globalAlpha = clamp(k / 0.5);
-      rr(x, y - size - 4, w, size * 1.5, size * 0.75, th.dark ? 'rgba(140,200,255,0.14)' : 'rgba(31,95,209,0.08)', color, 3);
+      rr(x, y - size - 4, w, size * 1.5, size * 0.75, color === C.key ? (th.dark ? 'rgba(255,217,90,0.16)' : 'rgba(176,119,0,0.10)') : (th.dark ? 'rgba(140,200,255,0.14)' : 'rgba(31,95,209,0.08)'), color, 3);
       ctx.fillStyle = color; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.fillText(text, x + w / 2, y + 6);
       ctx.globalAlpha = 1;
     }

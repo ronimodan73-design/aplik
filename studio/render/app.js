@@ -1,0 +1,138 @@
+/* RONI AI STUDIO · אפליקציית תרגול — ערכה: רוני מודן · שחקים
+   מסך אחד, כפתור אחד ברור. מסתגלת: 3 הצלחות ברצף ← רמה למעלה; 2 טעויות ← רמה למטה.
+   טעות שהיא "המוקש" מקבלת הסבר על המוקש עצמו. סולם רמזים: מה השלם? ← הטבלה ← "הראה לי" (הלוח המונפש של אותה שאלה).
+   בסוף: אבחון — איזו מיומנות חסרה. בלי AI ובלי רשת. */
+(function (root) {
+  'use strict';
+  const S = root.STUDIO;
+  const SKILL = { part: 'חלק מכמות (כפל)', whole: 'מציאת השלם (חילוק)', pct: 'כמה אחוז (חילוק)', down: 'מחיר אחרי הנחה', up: 'מחיר אחרי התייקרות', before: 'מחיר לפני שינוי', twice: 'שני שינויים ברצף', compare: 'השוואת מחירים' };
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const marks = t => esc(t).replace(/⟦(\w+)\|([^⟧]*)⟧(%?)/g, (m, r, v, p) => `<b class="r-${r}">${v}${p}</b>`);
+
+  function App(el, topic, seed, styleKey, logo) {
+    const E = S.ENGINES[topic.kind], th = S.theme(styleKey || 'white');
+    const TOTAL = 12;
+    let level = 1, streak = 0, miss = 0, n = 0, score = 0, s = seed, q = null, tries = 0, hintStep = 0;
+    const stats = {};
+    el.innerHTML = `<style>${css(th)}</style><div class="app"><div class="top"><img src="logo.png" alt=""><div class="tt">${esc(topic.name)} · ${esc(topic.grade)}</div><div class="lvl" id="lvl"></div></div><div class="prog"><i id="pg"></i></div><main id="m"></main><div class="ft">ערכה: רוני מודן · שחקים</div></div>`;
+    const M = el.querySelector('#m');
+    const setTop = () => { el.querySelector('#lvl').textContent = topic.levels[level].name; el.querySelector('#pg').style.width = (100 * n / TOTAL) + '%'; };
+
+    function start() {
+      setTop();
+      M.innerHTML = `<div class="card c"><div class="big">${esc(topic.idea)}</div><p class="soft">${esc(topic.ideaSay)}</p><button class="go" id="go">מתחילים</button></div>`;
+      M.querySelector('#go').onclick = next;
+    }
+    function next() {
+      if (n >= TOTAL) return end();
+      s = (s * 48271) % 2147483647; tries = 0; hintStep = 0;
+      const L = topic.levels[level];
+      const spot = level >= 2 && n % 4 === 3;        // "איפה הטעות?" — פעם ב־4 שאלות
+      q = E.gen(topic, level, s);
+      if (spot && q.trap && q.trap.wrong !== null) return spotTheTrap();
+      M.innerHTML = `<div class="card"><p class="q">${marks(q.text)}</p>
+        <div id="hint"></div>
+        <div class="row"><input id="a" inputmode="decimal" autocomplete="off" placeholder="התשובה" aria-label="התשובה"><span class="u">${q.type === 'pct' ? '%' : (q.unit === '₪' ? '₪' : '')}</span></div>
+        <button class="go" id="ok">בודקים</button>
+        <div class="sub"><button class="ghost" id="h">רמז</button><button class="ghost" id="show">הראה לי</button></div>
+        <div id="fb"></div></div>`;
+      const inp = M.querySelector('#a'); inp.focus({ preventScroll: true });
+      inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+      M.querySelector('#ok').onclick = check; M.querySelector('#h').onclick = hint; M.querySelector('#show').onclick = showMe;
+      void L;
+    }
+    const num = v => parseFloat(String(v).replace(/[^\d.\-−]/g, '').replace('−', '-'));
+    function check() {
+      const v = num(M.querySelector('#a').value);
+      if (isNaN(v)) return;
+      const fb = M.querySelector('#fb');
+      const want = q.type === 'compare' ? q.answer : q.short;
+      if (Math.abs(v - want) < 0.011) {
+        if (tries === 0) { score++; streak++; miss = 0; }
+        stats[q.type] = stats[q.type] || { ok: 0, bad: 0 }; stats[q.type].ok++;
+        const chk = q.steps.find(x => x.k === 'check');
+        fb.innerHTML = `<div class="good">✓ נכון! ${esc(q.answerText)}${chk ? `<div class="soft">${esc(chk.why)}</div>` : ''}</div><button class="go" id="nx">לשאלה הבאה</button>`;
+        n++; if (streak >= 3 && level < 4) { level++; streak = 0; fb.insertAdjacentHTML('afterbegin', `<div class="up">עלית לרמה ${esc(topic.levels[level].name)} 🎉</div>`); }
+        setTop(); fb.querySelector('#nx').onclick = next; fb.querySelector('#nx').focus();
+        M.querySelector('#ok').disabled = true;
+        return;
+      }
+      tries++; streak = 0;
+      stats[q.type] = stats[q.type] || { ok: 0, bad: 0 }; stats[q.type].bad++;
+      const isTrap = q.trap && q.trap.wrong !== null && Math.abs(v - q.trap.wrong) < 0.011;
+      fb.innerHTML = isTrap ? `<div class="bad">⚠ נפלת במוקש: ${esc(q.trap.text)}</div>` : `<div class="bad">עוד לא. ${tries === 1 ? 'מה השלם? מה חסר?' : 'בואי נראה יחד.'}</div>`;
+      if (tries === 1) hint(); else if (tries >= 2) { miss++; if (miss >= 2 && level > 1) { level--; miss = 0; setTop(); } showMe(); }
+    }
+    function hint() {
+      const H = M.querySelector('#hint'); hintStep++;
+      const tb = E.table(q);
+      if (hintStep === 1) H.innerHTML = `<div class="hint">השלם: <b class="r-whole">${esc(q.labelWhole)}</b> = 100%</div>`;
+      else H.innerHTML = q.level < 4 ? `<table class="t"><tr><th class="h-whole">${esc(topic.labels.whole)}</th><th class="h-part">${esc(topic.labels.part)}</th><th class="h-pct">${esc(topic.labels.pct)}</th></tr><tr><td class="r-whole">${tb.whole ?? '?'}</td><td class="r-part">${tb.part ?? '?'}</td><td class="r-pct">${tb.pct ?? '?'}</td></tr></table><div class="hint">${esc((q.steps.find(x => x.k === 'rule') || {}).did || '')}</div>` : `<div class="hint">${esc(q.steps.find(x => x.k === 'whole').why)}</div>`;
+    }
+    // "הראה לי": הלוח המונפש של אותה שאלה בדיוק, באותם מספרים
+    function showMe() {
+      const ov = document.createElement('div'); ov.className = 'ov';
+      ov.innerHTML = `<canvas></canvas><button class="go" id="cl">הבנתי, חוזרת לשאלה</button>`;
+      el.appendChild(ov);
+      const P = S.Player(ov.querySelector('canvas'), { theme: styleKey === 'chalk' ? 'chalk' : 'white', orient: 'portrait', topic, problems: [q], logo, intro: false, outro: false });
+      ov.querySelector('#cl').onclick = () => { P.stop(); ov.remove(); };
+    }
+    function spotTheTrap() {
+      M.innerHTML = `<div class="card"><div class="tag">איפה הטעות?</div><p class="q">${marks(q.text)}</p>
+        <div class="wrong">תלמיד ענה: <b>${S.money(q.trap.wrong)}${q.type === 'pct' ? '' : (q.unit === '₪' ? ' ₪' : '')}</b></div>
+        <div class="two"><button class="go" id="y">נכון</button><button class="go alt" id="n">לא נכון</button></div><div id="fb"></div></div>`;
+      const fin = ok => {
+        if (ok) { score++; streak++; } else streak = 0;
+        n++; setTop();
+        M.querySelector('#fb').innerHTML = `<div class="${ok ? 'good' : 'bad'}">${ok ? '✓ נכון! זו טעות.' : 'זו טעות.'} ${esc(q.trap.text)}</div><div class="soft">התשובה הנכונה: ${esc(q.answerText)}</div><button class="go" id="nx">לשאלה הבאה</button>`;
+        M.querySelector('#nx').onclick = next; M.querySelectorAll('.two button').forEach(b => (b.disabled = true));
+      };
+      M.querySelector('#y').onclick = () => fin(false); M.querySelector('#n').onclick = () => fin(true);
+    }
+    function end() {
+      setTop();
+      const weak = Object.entries(stats).filter(([, v]) => v.bad > v.ok).map(([k]) => SKILL[k]);
+      const strong = Object.entries(stats).filter(([, v]) => v.ok > 0 && v.bad === 0).map(([k]) => SKILL[k]);
+      M.innerHTML = `<div class="card c"><div class="big">${score} / ${TOTAL}</div><p>הגעת לרמה <b>${esc(topic.levels[level].name)}</b></p>
+        ${strong.length ? `<p class="good">חזק אצלך: ${esc(strong.join(', '))}</p>` : ''}
+        ${weak.length ? `<p class="bad">כדאי לחזק: ${esc(weak.join(', '))}</p>` : '<p class="good">אין מיומנות שצריך לחזק 👏</p>'}
+        <button class="go" id="again">עוד סבב</button></div>`;
+      M.querySelector('#again').onclick = () => { n = 0; score = 0; streak = 0; for (const k in stats) delete stats[k]; next(); };
+    }
+    start();
+  }
+
+  function css(th) {
+    const c = th.c, dark = th.dark;
+    return `
+.app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:${th.bg};color:${c.ink};font-family:Assistant,Arial,sans-serif;padding:10px 14px 20px}
+.top{display:flex;align-items:center;gap:10px}.top img{height:38px;background:#fff;border-radius:10px;padding:3px}.tt{font-size:22px;font-weight:800;flex:1}
+.lvl{font-weight:800;color:${c.key};font-size:16px;white-space:nowrap}
+.prog{height:8px;border-radius:8px;background:${dark ? 'rgba(255,255,255,.12)' : '#E3E8EE'};margin:10px 0 14px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:${c.key};transition:width .4s}
+main{flex:1}
+.card{background:${dark ? 'rgba(0,0,0,.22)' : '#fff'};border:2px solid ${dark ? 'rgba(255,255,255,.12)' : '#E3E8EE'};border-radius:22px;padding:18px}
+.card.c{text-align:center}.big{font-size:40px;font-weight:800;margin:8px 0}
+.q{font-size:23px;line-height:1.55;margin:0 0 12px}
+.r-whole{color:${c.whole}}.r-part{color:${c.part}}.r-pct{color:${c.pct}}b.r-whole,b.r-part,b.r-pct{text-decoration:underline;text-underline-offset:4px}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}.row input{flex:1;font-size:30px;font-weight:800;padding:12px;border-radius:16px;border:3px solid ${c.key};text-align:center;direction:ltr;background:${dark ? '#0006' : '#fff'};color:${c.ink};min-width:0;font-family:inherit}
+.u{font-size:28px;font-weight:800}
+button{font-family:inherit;cursor:pointer}
+.go{width:100%;font-size:24px;font-weight:800;border:0;border-radius:18px;padding:16px;background:${c.key};color:#111;margin-top:8px;min-height:60px}
+.go:disabled{opacity:.45}.go.alt{background:${c.whole};color:#fff}
+.sub{display:flex;gap:8px;margin-top:8px}.ghost{flex:1;font-size:19px;font-weight:800;border:2px solid ${dark ? 'rgba(255,255,255,.25)' : '#C9D3DC'};background:transparent;color:${c.ink};border-radius:14px;padding:10px;min-height:50px}
+.good{color:${c.pct};font-weight:800;font-size:20px;margin:10px 0}.bad{color:${c.trap};font-weight:800;font-size:19px;margin:10px 0;line-height:1.5}
+.up{background:${c.key};color:#111;border-radius:12px;padding:8px;font-weight:800;text-align:center}
+.soft{color:${c.soft};font-size:17px;font-weight:400}
+.hint{font-size:19px;font-weight:800;color:${c.key};margin:6px 0}
+table.t{width:100%;border-collapse:separate;border-spacing:6px 4px;font-weight:800;margin:4px 0}table.t th{color:#fff;border-radius:10px;padding:6px;font-size:17px}
+table.t td{text-align:center;font-size:24px;border:2px solid ${dark ? 'rgba(255,255,255,.2)' : '#C9D3DC'};border-radius:10px;padding:6px;direction:ltr}
+.h-whole{background:${c.whole}}.h-part{background:${c.part}}.h-pct{background:${c.pct}}
+.tag{display:inline-block;background:${c.trap};color:#fff;font-weight:800;border-radius:12px;padding:4px 12px;margin-bottom:8px}
+.wrong{font-size:22px;margin:8px 0;color:${c.trap}}.two{display:flex;gap:10px}
+.ov{position:fixed;inset:0;background:#0E1318;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;gap:8px}
+.ov canvas{max-width:100%;max-height:calc(100dvh - 100px);max-height:calc(100vh - 100px)}.ov .go{max-width:520px}
+.ft{text-align:center;color:${c.soft};font-size:13px;margin-top:14px}`;
+  }
+
+  S.App = App;
+})(typeof window !== 'undefined' ? window : globalThis);

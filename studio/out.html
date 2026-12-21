@@ -33,6 +33,8 @@ button.on{outline:3px solid #FFD95A}
 <script src="core.js"></script>
 <script src="engines/pwp.js"></script>
 <script src="render/board.js"></script>
+<script src="render/print.js"></script>
+<script src="render/app.js"></script>
 <script>
 (async function () {
   const S = STUDIO, q = new URLSearchParams(location.search);
@@ -79,6 +81,29 @@ button.on{outline:3px solid #FFD95A}
       } catch (e) { msg(e.message); go.disabled = false; go.textContent = '🎬 הפקת סרטון'; }
     }, 'main');
     btn('▶ תצוגה', () => { P.seek(0); P.play(); });
+  } else if (prod === 'pptx') {
+    // מצגת PowerPoint עריכה: נבנית בדפדפן מהמנוע הקיים של רוני
+    document.getElementById('stage').innerHTML = '<div style="text-align:center;padding:24px;max-width:560px"><div style="font-size:64px">📊</div><h1 style="margin:6px 0">מצגת: ' + topic.name + ' · ' + topic.grade + '</h1><p style="font-size:19px;opacity:.85;line-height:1.5">9 שקופיות: שער ושאלת פתיחה, הרעיון הגדול, 3 דוגמאות פתורות (★ עד ★★★) שנבנות בכל לחיצה, איפה הטעות, 2 שאלות בזק, סיכום וכרטיס יציאה.<br>הקובץ נפתח בפאוורפוינט ובגוגל מצגות, ואפשר לערוך בו הכול.</p></div>';
+    const load = src => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+    let blob = null;
+    const b = btn('⏳ מכינה…', async () => blob && S.deliver(blob, S.fileName(topic, 'מצגת', 0, 'pptx')), 'main'); b.disabled = true;
+    try {
+      await load('../pptx/lib/jszip.min.js'); await load('../pptx/lib/pptxgen.bundle.js'); await load('../pptx/engine.js'); await load('render/deck.js');
+      blob = await S.buildDeck(topic, seed, q.get('st') || 'night');
+      b.textContent = '⬇ שמירה / שליחה של המצגת'; b.disabled = false;
+    } catch (e) { msg('המצגת לא נבנתה: ' + e.message); }
+  } else if (prod === 'plan') {
+    // מערך שיעור + דף משימות 10 לכיתה ו־10 לבית + תשובות
+    const base = location.href.split('?')[0].replace(/#.*/, '');
+    const L = p => `${base}?t=${id}&p=${p}&s=${seed}&st=${style}${q.get('e') ? '&e=' + q.get('e') : ''}`;
+    const links = `לוח מונפש: ${L('board')}<br>אפליקציית תרגול: ${L('app')}`;
+    const out = S.buildPrint(topic, seed, style, links);
+    document.body.className = 'doc';
+    document.body.innerHTML = `<style>${out.css}</style><div id="tools"><button onclick="print()">🖨 הדפסה / שמירה כ־PDF</button></div>${out.html}`;
+  } else if (prod === 'app') {
+    document.body.style.background = S.theme(style).bg;
+    document.body.innerHTML = '<div id="app"></div>';
+    S.App(document.getElementById('app'), topic, seed, style, logo);
   }
 })();
 </script>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1318">
+<title>RONI AI STUDIO · ערכה: רוני מודן</title>
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:"Assistant";src:url(fonts/assistant-hebrew-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(fonts/assistant-hebrew-800-normal.woff2) format("woff2");font-weight:800;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";src:url(fonts/assistant-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Assistant";src:url(fonts/assistant-latin-800-normal.woff2) format("woff2");font-weight:800}
+@font-face{font-family:"StudioHand";src:url(fonts/gveret-levin-hebrew-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0E1318;--card:#161E26;--line:#26323D;--ink:#F4F1E8;--soft:#A9B4BE;--key:#FFD95A;--whole:#8CC8FF;--part:#FFB25C;--pct:#7BE3A6}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1F3A2E 0,transparent 60%),radial-gradient(900px 500px at -10% 10%,#17263D 0,transparent 55%),var(--bg);color:var(--ink);font-family:Assistant,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.hero{display:flex;align-items:center;gap:14px;margin:6px 0 6px}
+.hero img{height:52px;background:#fff;border-radius:14px;padding:4px}
+.hero h1{margin:0;font-size:30px;letter-spacing:.5px;direction:ltr;text-align:right}
+.hero .by{color:var(--soft);font-size:15px}
+.tag{font-family:StudioHand,Assistant;font-size:27px;color:var(--key);margin:6px 0 16px;line-height:1.3}
+.tag b{color:var(--whole);font-weight:400}.tag i{color:var(--pct);font-style:normal}.tag u{color:var(--part);text-decoration:none}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin:12px 0}
+h2{margin:0 0 10px;font-size:19px;color:var(--soft);display:flex;gap:8px;align-items:center}
+h2 .n{background:var(--key);color:#111;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:inherit;font-weight:800;font-size:19px;border:2px solid var(--line);background:#0E1318;color:var(--ink);border-radius:16px;padding:12px 16px;cursor:pointer;min-height:52px}
+.chip.on{border-color:var(--key);background:#2A2610;color:var(--key)}
+.chip.soon{opacity:.55;font-weight:400}.chip.soon small{display:block;font-size:12px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.prod{font-family:inherit;text-align:right;border:2px solid var(--line);background:#0E1318;color:var(--ink);border-radius:18px;padding:12px;cursor:pointer;min-height:92px}
+.prod .i{font-size:28px}.prod b{display:block;font-size:18px;margin-top:2px}.prod small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+.prod.on{border-color:var(--key);background:#2A2610}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.s{font-family:inherit;border:2px solid var(--line);border-radius:16px;padding:6px 10px 6px 6px;background:#0E1318;color:var(--ink);display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;font-size:16px;min-height:50px}
+.s i{width:34px;height:34px;border-radius:10px;display:inline-block;border:1px solid #fff3}
+.s.on{border-color:var(--key)}
+.go{width:100%;font-family:inherit;font-size:24px;font-weight:800;border:0;border-radius:20px;padding:18px;background:var(--key);color:#111;cursor:pointer;margin-top:6px;min-height:64px}
+#kit .row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 2px}
+#kit .row:last-child{border:0}
+#kit .row .t{flex:1}#kit .row b{font-size:18px}#kit .row small{display:block;color:var(--soft)}
+#kit a,#kit button.l{font-family:inherit;text-decoration:none;font-weight:800;font-size:17px;color:#111;background:var(--key);border:0;border-radius:14px;padding:10px 14px;white-space:nowrap;cursor:pointer;min-height:46px;display:inline-flex;align-items:center}
+#kit button.l.sec{background:#26323D;color:var(--ink)}
+.note{color:var(--soft);font-size:15px;line-height:1.5}
+.ok{color:var(--pct)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#26323D;color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:800;display:none;z-index:9}
+.foot{text-align:center;color:var(--soft);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><img src="logo.png" alt="שחקים"><div><h1>RONI AI STUDIO</h1><div class="by">ערכה: רוני מודן · שחקים</div></div></div>
+  <div class="tag">בוחרים נושא, והסטודיו מפיק: <b>לוח</b>, <i>סרטון</i>, <u>מצגת</u>, דף ואפליקציה. בלי טוקנים.</div>
+
+  <section><h2><span class="n">1</span>כיתה</h2><div class="chips" id="grades"></div></section>
+  <section><h2><span class="n">2</span>נושא</h2><div class="chips" id="topics"></div><p class="note" id="soonNote" style="display:none"></p></section>
+  <section><h2><span class="n">3</span>מה להפיק?</h2><div class="prods" id="prods"></div></section>
+  <section><h2><span class="n">4</span>סגנון</h2><div class="sw" id="styles"></div></section>
+  <button class="go" id="go">✨ הפיקי</button>
+
+  <section id="kit" style="display:none"></section>
+  <p class="note">כל תוצר נבנה בדפדפן מתוך קובץ הנושא, ולכן "מספרים חדשים" או "סגנון אחר" לא עולים כלום. אותו קישור תמיד נותן את אותו תוצר. הקישורים לתלמידים פתוחים 3 חודשים.</p>
+  <div class="foot">ערכה: רוני מודן · שחקים · כל הזכויות שמורות</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="core.js"></script>
+<script>
+(async function () {
+  const S = STUDIO;
+  const PRODS = [
+    { k: 'kit', i: '🧰', t: 'ערכה מלאה', d: 'כל החמישה, מאותם מספרים' },
+    { k: 'board', i: '🧑‍🏫', t: 'לוח מונפש', d: 'מורה על הלוח: מה עשינו ולמה' },
+    { k: 'video', i: '🎬', t: 'סרטון לוח גיר', d: 'שקט, בכתב יד, לטלפון' },
+    { k: 'pptx', i: '📊', t: 'מצגת', d: 'פאוורפוינט עריך, שלב בכל לחיצה' },
+    { k: 'plan', i: '📝', t: 'מערך ודף 10+10', d: 'לכיתה, לבית ותשובות' },
+    { k: 'app', i: '📱', t: 'אפליקציית תרגול', d: 'מסתגלת, עם "הראה לי"' }
+  ];
+  const DEF_STYLE = { board: 'white', video: 'chalk', pptx: 'night', plan: 'white', app: 'white' };
+  const idx = await (await fetch('topics/index.json', { cache: 'no-cache' })).json();
+  const st = { grade: 'ח׳', topic: 'h8-percent', prod: 'kit', style: 'auto' };
+  try { Object.assign(st, JSON.parse(localStorage.getItem('roniStudio') || '{}')); } catch (e) {}
+  const save = () => localStorage.setItem('roniStudio', JSON.stringify(st));
+  const $ = id => document.getElementById(id);
+  const toast = t => { const x = $('toast'); x.textContent = t; x.style.display = 'block'; setTimeout(() => (x.style.display = 'none'), 2200); };
+
+  function render() {
+    $('grades').innerHTML = idx.grades.map(g => `<button class="chip ${st.grade === g ? 'on' : ''}" data-g="${g}">${g}</button>`).join('');
+    const list = idx.topics.filter(t => t.grade === st.grade);
+    if (!list.some(t => t.id === st.topic && t.ready)) { const r = list.find(t => t.ready); st.topic = r ? r.id : ''; }
+    $('topics').innerHTML = list.map(t => `<button class="chip ${t.ready ? '' : 'soon'} ${st.topic === t.id ? 'on' : ''}" data-t="${t.id}" data-ready="${t.ready}">${t.name}${t.ready ? '' : '<small>בקרוב</small>'}</button>`).join('');
+    $('prods').innerHTML = PRODS.map(p => `<button class="prod ${st.prod === p.k ? 'on' : ''}" data-p="${p.k}"><div class="i">${p.i}</div><b>${p.t}</b><small>${p.d}</small></button>`).join('');
+    $('styles').innerHTML = `<button class="s ${st.style === 'auto' ? 'on' : ''}" data-s="auto"><i style="background:conic-gradient(#1F3A2E,#FFFFFF,#101B2D,#FBF8EF,#2A2826,#EAF6F5,#1F3A2E)"></i>הכי מתאים</button>` +
+      Object.entries(S.THEMES).map(([k, v]) => `<button class="s ${st.style === k ? 'on' : ''}" data-s="${k}"><i style="background:linear-gradient(135deg,${v.swatch[0]} 55%,${v.swatch[1]} 55%)"></i>${v.name}</button>`).join('') +
+      `<button class="s" data-s="surprise"><i style="background:#26323D;display:flex;align-items:center;justify-content:center">🎲</i>הפתעה</button>`;
+    $('go').disabled = !st.topic;
+    save();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.g) { st.grade = b.dataset.g; render(); }
+    else if (b.dataset.t) {
+      if (b.dataset.ready === 'false') { const n = $('soonNote'); n.style.display = 'block'; n.innerHTML = `הנושא "${b.textContent.replace('בקרוב', '')}" עוד לא מוכן. כדי להוסיף אותו, כתבי לי בצ׳אט: <b>"סטודיו: ${b.textContent.replace('בקרוב', '')}"</b>. אני כותבת את התוכן המומחה פעם אחת, ומאז הוא מופק כאן בלי טוקנים.`; return; }
+      st.topic = b.dataset.t; $('soonNote').style.display = 'none'; render();
+    }
+    else if (b.dataset.p) { st.prod = b.dataset.p; render(); }
+    else if (b.dataset.s) {
+      if (b.dataset.s === 'surprise') { const ks = Object.keys(S.THEMES); st.style = ks[Math.floor(Math.random() * ks.length)]; toast('סגנון: ' + S.THEMES[st.style].name); }
+      else st.style = b.dataset.s;
+      render();
+    }
+  });
+
+  const base = location.href.replace(/index\.html.*$/, '').replace(/[?#].*$/, '');
+  const link = (p, seed, extra) => `${base}out.html?t=${st.topic}&p=${p}&s=${seed}&st=${st.style === 'auto' ? DEF_STYLE[p] : st.style}&e=${S.expiryParam()}${extra || ''}`;
+  function kit(seed) {
+    const T = idx.topics.find(t => t.id === st.topic);
+    const rows = (st.prod === 'kit' ? ['board', 'video', 'pptx', 'plan', 'app'] : [st.prod]).map(p => {
+      const P = PRODS.find(x => x.k === p);
+      if (p === 'video') return `<div class="row"><div class="t"><b>${P.i} ${P.t}</b><small>שאלה אחת בכל סרטון. בוחרים רמה:</small></div>${[1, 2, 3].map(l => `<a target="_blank" rel="noopener" href="${link('video', seed, '&lv=' + l)}">${'★'.repeat(l)}</a>`).join(' ')}</div>`;
+      const href = link(p, seed);
+      const share = p === 'board' || p === 'app' ? `<button class="l sec" data-copy="${href}">קישור לתלמידים</button>` : '';
+      return `<div class="row"><div class="t"><b>${P.i} ${P.t}</b><small>${P.d}</small></div>${share}<a target="_blank" rel="noopener" href="${href}">פתיחה</a></div>`;
+    }).join('');
+    $('kit').style.display = 'block';
+    $('kit').innerHTML = `<h2>✅ ${T.name} · ${T.grade} · מוכן</h2>${rows}<div class="row"><div class="t"><small>אותם חומרים עם מספרים אחרים, בלי AI</small></div><button class="l" id="again">🎲 מספרים חדשים</button></div>`;
+    $('again').onclick = () => { kit(S.newSeed()); toast('מספרים חדשים ✓'); };
+    $('kit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast('הקישור הועתק'); } catch (err) { prompt('העתיקי את הקישור:', b.dataset.copy); }
+  });
+  $('go').onclick = () => kit(S.newSeed());
+  render();
+})();
+</script>
+</body>
+</html>
