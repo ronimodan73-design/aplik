@@ -1,0 +1,78 @@
+[
+ {
+  "style": "paper",
+  "duration": 6,
+  "params": {
+   "title": "פיצה אחת. 4 חלקים שווים.",
+   "title2": "חלק אחד מתוך 4.",
+   "parts": 4,
+   "take": 1
+  }
+ },
+ {
+  "style": "morph",
+  "duration": 7.5,
+  "params": {
+   "title": "שעה אחת. 60 דקות.",
+   "title2": "רבע שעה = 15 דקות",
+   "from": "pizza",
+   "to": "clock",
+   "whole": "60",
+   "result": "15",
+   "parts": 4,
+   "take": 1
+  }
+ },
+ {
+  "style": "unroll",
+  "duration": 8,
+  "params": {
+   "title": "אותו רבע. עכשיו באחוזים.",
+   "title2": "רבע = 25%",
+   "from": "clock",
+   "whole": "100%",
+   "result": "25%",
+   "parts": 4,
+   "take": 1
+  }
+ },
+ {
+  "style": "pause",
+  "duration": 5.5,
+  "params": {
+   "title": "השלם השתנה.",
+   "question": "מה לא השתנה?",
+   "shape": "bar",
+   "parts": 4,
+   "take": 1
+  }
+ },
+ {
+  "style": "reveal",
+  "duration": 6.5,
+  "enter": "paper",
+  "params": {
+   "title": "השבר לא השתנה: רבע.",
+   "subtitle": "בכל פעם חילקנו את השלם ב־4.",
+   "parts": 4,
+   "take": 1,
+   "rows": [
+    {
+     "whole": "פיצה אחת",
+     "part": "רבע פיצה",
+     "shape": "pizza"
+    },
+    {
+     "whole": "60 דקות",
+     "part": "15 דקות",
+     "shape": "circle"
+    },
+    {
+     "whole": "100%",
+     "part": "25%",
+     "shape": "bar"
+    }
+   ]
+  }
+ }
+]

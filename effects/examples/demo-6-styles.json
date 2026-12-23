@@ -1,0 +1,18 @@
+[
+  {"style": "shapes", "duration": 4.2, "caption": "צורות",
+   "params": {"title": "מה זה 25%?", "subtitle": "עיגול אחד = תלמיד אחד", "total": 20, "fill": 5, "cols": 5,
+              "legend": "20 תלמידים בכיתה", "result": "5 מתוך 20 = 25%"}},
+  {"style": "chart", "duration": 4.2, "caption": "מספרים",
+   "params": {"title": "y = 2x", "subtitle": "כל עמודה היא ערך של y", "labels": ["x=1", "x=2", "x=3", "x=4"],
+              "values": [2, 4, 6, 8], "max": 8, "note": "בכל צעד y גדל ב־2 = השיפוע"}},
+  {"style": "stickmen", "duration": 3.8, "caption": "דמויות",
+   "params": {"title": "מי אכל יותר פיצה?", "a": [3, 4], "b": [6, 8], "result": "אותה כמות בדיוק!"}},
+  {"style": "layers3d", "duration": 4.0, "caption": "בפנים",
+   "params": {"title": "מה יש בתוך התיבה?", "subtitle": "תיבה 4 × 3 × 2", "a": 4, "b": 3,
+              "layers": ["שכבה 1: 12 קוביות", "שכבה 2: 12 קוביות"], "result": "נפח = 12 + 12 = 24"}},
+  {"style": "map", "duration": 4.0, "caption": "מקומות",
+   "params": {"from": "בית הספר", "to": "הבית", "info": "1.2 ק״מ · הליכה במהירות 4 קמ״ש",
+              "result": "זמן = 1.2 ÷ 4 = 0.3 שעה = 18 דקות"}},
+  {"style": "photo", "duration": 3.0, "caption": "צילום",
+   "params": {"title": "כמה דם שותה יתוש?", "subtitle": "תמונה אמיתית + שאלה מתמטית"}}
+]

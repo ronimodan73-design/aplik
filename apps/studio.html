@@ -133,6 +133,7 @@ footer{text-align:center;color:#7c6b9e;font-size:13px;margin-top:22px}
   <label class="lb">✨ מה לשנות בתמונה? (בינה)</label><input id="eTxt" class="cap" placeholder="למשל: תהפוך אותו לאסטרונאוט בחלל">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="opt" style="text-align:center;background:#10a37f" onclick="editPhoto('gpt')">ChatGPT</button><button class="opt" style="text-align:center;background:#1a73e8" onclick="editPhoto('gemini')">Gemini</button></div>
   <div class="opt" style="text-align:center;position:relative;overflow:hidden">🔁 להחליף בתמונה הערוכה<input type="file" id="repIn" class="ovf" accept="image/*" onclick="this.value=''"></div>
+  <label for="fFx" style="display:block;margin:10px 4px 4px;font-weight:bold">✨ איזה אפקט לתמונה הזאת?</label><select id="fFx" style="width:100%;min-height:48px;font:inherit;font-size:17px;border-radius:12px;padding:8px 12px;margin-bottom:10px;background:#fff;color:#1e1b4b" onchange="photos[fIdx].fxs=this.value||null;drawIdle()"></select>
   <button class="opt" style="background:#7c3aed;text-align:center;font-weight:bold" onclick="$('ovFocus').classList.remove('on');thumbs();drawIdle()">סיום</button></div></div>
 <div class="ov" id="ovScript" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" style="max-height:92vh;overflow:auto">
   <h3>📝 ספרי לבינה מה הרעיון</h3>
@@ -192,7 +193,7 @@ function liveVideo(item,key,lb){if(!item||!item.vid)return;const v=item.vid;
 function stopVideos(){photos.forEach(p=>p.vid&&p.vid.pause());liveKey=null;liveItem=null}
 function loadImg(f){return new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.src=u;r(c)};im.onerror=()=>{toast('תמונה אחת לא נפתחה, דילגתי עליה');r(null)};im.src=u})}
-let fIdx=0;function focusOpen(i){fIdx=i;const p=photos[i];$('fImg').src=p.src;$('fMark').style.display=p.fx==null?'none':'block';$('ovFocus').classList.add('on');setTimeout(placeMark,60)}
+let fIdx=0;function focusOpen(i){fIdx=i;const p=photos[i];$('fFx').innerHTML='<option value="">אוטומטי (הסטודיו בוחר)</option>'+Object.entries(FXLIST).filter(([k])=>!(NEEDS[k]&&i<NEEDS[k])&&!(k==='frames'&&photos.length<5)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('fFx').value=p.fxs||'';$('fFx').disabled=!!p.vid;$('fImg').src=p.src;$('fMark').style.display=p.fx==null?'none':'block';$('ovFocus').classList.add('on');setTimeout(placeMark,60)}
 function placeMark(){const p=photos[fIdx],im=$('fImg');if(p.fx==null)return;$('fMark').style.left=(im.offsetLeft+p.fx*im.clientWidth)+'px';$('fMark').style.top=(im.offsetTop+p.fy*im.clientHeight)+'px';$('fMark').style.display='block'}
 function thumbs(){$('thumbs').innerHTML=photos.map((p,i)=>`<div class="th" onclick="focusOpen(${i})"><img src="${p.src}">${p.fx!=null?'<i style="position:absolute;top:2px;right:3px;font-style:normal">💛</i>':''}${p.vid?'<i style="position:absolute;bottom:2px;right:4px;font-style:normal">🎬</i>':''}<b onclick="event.stopPropagation();delPhoto(${i})">✖</b></div>`).join('')}
 $('fImg').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),p=photos[fIdx];p.fx=clamp((e.clientX-r.left)/r.width,0,1);p.fy=clamp((e.clientY-r.top)/r.height,0,1);placeMark();if(!playing)drawIdle()});
@@ -205,7 +206,7 @@ async function editPhoto(app){const want=$('eTxt').value.trim()||'תהפוך א�
   setTimeout(()=>window.open(url,'_blank'),400)}
 $('repIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const img=await loadImg(f);if(!img)return;const o=photos[fIdx];img.fx=o.fx;img.fy=o.fy;img.fxs=o.fxs;photos[fIdx]=img;$('fImg').src=img.src;thumbs();drawIdle();toast('✅ התמונה הוחלפה')});
 /* ===== תסריט בינה ===== */
-const FXLIST={sticker:'הילד נגזר כמדבקה עם מסגרת לבנה',behind:'טקסט ענק מאחורי הראש של הילד',kb:'תמונה מלאה עם זום קולנועי',polaroid:'פולארואיד שנזרק על ערימה',flip:'היפוך תלת־ממדי',collage:'קולאז׳ של 3 תמונות',iris:'חשיפה בצורת לב/יהלום/כוכב',tunnel:'מנהרת מסגרות בעומק',carousel:'קרוסלה מסתובבת',duo:'חצי צבע חצי שחור־לבן',zoomthru:'זום שעובר דרך התמונה',shapeframe:'תמונה בתוך מסגרת זהב',film:'פס צילום של סרט',colorpop:'צבע שנשפך על שחור־לבן',triple:'שחור־לבן / צבע / חום',kaleido:'קליידוסקופ',line:'חבל של זיכרונות',plane:'מטוס נייר מביא את התמונה',heart:'לב עם זום לפנים',page:'תמונה שנפתחת כמו דף מתגלגל',frames:'מסגרות שמתמלאות אחת אחרי השנייה (עד 8 תמונות)',ring:'תמונה בעיגול צבעוני עם זיקוקים (לרגע שיא)',freeze:'פריז קומי עם תקליט נשרט (רק לרגע מצחיק)'};
+const FXLIST={sticker:'הילד נגזר כמדבקה עם מסגרת לבנה',behind:'טקסט ענק מאחורי הראש של הילד',kb:'תמונה מלאה עם זום קולנועי',polaroid:'פולארואיד שנזרק על ערימה',flip:'היפוך תלת־ממדי',collage:'קולאז׳ של 3 תמונות',iris:'חשיפה בצורת לב/יהלום/כוכב',tunnel:'מנהרת מסגרות בעומק',carousel:'קרוסלה מסתובבת',duo:'חצי צבע חצי שחור־לבן',zoomthru:'זום שעובר דרך התמונה',shapeframe:'תמונה בתוך מסגרת זהב',film:'פס צילום של סרט',colorpop:'צבע שנשפך על שחור־לבן',triple:'שחור־לבן / צבע / חום',kaleido:'קליידוסקופ',line:'חבל של זיכרונות',strips:'התמונה נפתחת מפסים',cube:'קובייה שמסתובבת לאט לתמונה הבאה',fan:'התמונה נפתחת כמו מניפה',plane:'מטוס נייר מביא את התמונה',heart:'לב עם זום לפנים',page:'תמונה שנפתחת כמו דף מתגלגל',frames:'מסגרות שמתמלאות אחת אחרי השנייה (עד 8 תמונות)',ring:'תמונה בעיגול צבעוני עם זיקוקים (לרגע שיא)',freeze:'פריז קומי עם תקליט נשרט (רק לרגע מצחיק)'};
 function scriptPrompt(idea,n){return `אתה עורך קליפים מקצועי. כתוב תסריט לקליפ אנכי בעברית לפי הרעיון: "${idea}".
 יש ${n} תמונות לפי הסדר (תמונה 1 עד ${n}). התמונה האחרונה היא רגע השיא. ${n>1?`לכל אחת מהתמונות 1 עד ${n-1} כתוב כתובית ובחר אפקט.`:''}
 אפקטים מותרים: ${Object.entries(FXLIST).map(([k,v])=>k+' = '+v).join('; ')}.
@@ -302,7 +303,7 @@ function styleOf0(i,n){const o=photos[i]&&photos[i].fxs;if(o&&!(photos[i].vid)&&
 function drawFreeze(i,lb,pulse){const img=photos[i];if(lb<1){kb(img,lb,i,pulse);return}photo(img,1.16+.1*Math.exp(-(lb-1)*8),0,0,0);
   cx.save();cx.globalCompositeOperation='saturation';cx.fillStyle='#777';cx.fillRect(0,0,W,H);cx.restore();cx.fillStyle='rgba(255,225,150,.14)';cx.fillRect(0,0,W,H);
   text('⏸ רגע…',150,40,1,1,'rgba(220,38,38,.92)');}
-function drawRapid(rb,n,t){const k=Math.floor(rb*2),lf=rb*2-k,img=photos[k%n];photo(img,1.28-.18*eob(lf/.5),0,0,(k%2?1:-1)*.02);grade(.2);
+function drawRapid(rb,n,t){const k=Math.floor(rb/2),lf=rb/2-k,a=clamp(lf/.35,0,1);if(k>0&&a<1)photo(photos[(k-1)%n],1.14,0,0,0);cx.save();cx.globalAlpha=k>0?a:1;photo(photos[k%n],1.08+.06*lf,0,0,0);cx.restore();grade(.2);
   cx.fillStyle=`rgba(253,224,71,${rb/4*.3})`;cx.fillRect(0,0,W,H);
   if(rb>=1){const c=4-Math.floor(rb);text(String(c),H*.5,300,1+.4*Math.exp(-(rb%1)*6),1,null,'#fde047')}}
 function drawMosaic(lb,n){cx.fillStyle='#000';cx.fillRect(0,0,W,H);const cols=Math.max(2,Math.round(Math.sqrt(n*W/H))),rows=Math.ceil(n/cols),tw=W/cols,th=H/rows,zz=1.1-.05*lb;
@@ -342,8 +343,8 @@ function emoji(e,x,y,size,sc,alpha,rot){cx.save();cx.globalAlpha=alpha;cx.transl
 
 
 /* ======= אפקטים מקצועיים ======= */
-const STY=['kb','polaroid','page','sticker','frames','line','ring','collage','plane','iris','behind','tunnel','carousel','duo','zoomthru','shapeframe','film','colorpop','triple','kaleido'];
-const NEEDS={page:1,frames:4,collage:2,carousel:2,flip:1,iris:1,zoomthru:1,plane:1};
+const STY=['kb','polaroid','page','sticker','frames','line','ring','collage','plane','fan','iris','behind','cube','tunnel','strips','carousel','duo','zoomthru','shapeframe','film','colorpop','triple','kaleido'];
+const NEEDS={page:1,strips:1,cube:1,frames:4,collage:2,carousel:2,flip:1,iris:1,zoomthru:1,plane:1};
 function leak(k){if(k<=0)return;cx.save();cx.globalCompositeOperation='screen';const x=W*(1.2-k*1.4),g=cx.createRadialGradient(x,H*.35,10,x,H*.35,H*.7);g.addColorStop(0,`rgba(255,170,60,${.75*k})`);g.addColorStop(.5,`rgba(255,60,130,${.35*k})`);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.restore()}
 function kb(img,lb,i,pulse){const dir=i%2?-1:1,z=1.08+(dir>0?lb*.035:(4-lb)*.035)+.035*pulse;photo(img,z*(1+.12*Math.exp(-lb*5)),dir*(lb-2)*12,0,dir*.012*(lb-2))}
 function drawFlip(i,lb,pulse){const k=clamp(lb/.6,0,1),a=k*Math.PI;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(k>=1){kb(photos[i],lb,i,pulse);return}
@@ -467,6 +468,17 @@ function drawRing(i,lb,pulse){const img=photos[i],x=W/2,y=H*.42,r=Math.max(1,eas
   cx.save();cx.beginPath();cx.arc(x,y,r,0,7);cx.clip();cx.drawImage(img,clamp(x-fx*dw,x+r-dw,x-r),clamp(y-fy*dh,y+r-dh,y-r),dw,dh);cx.restore();
   const g=cx.createConicGradient(lb*.25,x,y);['#ef4444','#f59e0b','#fde047','#22c55e','#3b82f6','#a855f7','#ec4899','#ef4444'].forEach((c,k)=>g.addColorStop(k/7,c));
   cx.save();cx.strokeStyle=g;cx.lineWidth=Math.min(30,r*.12);cx.shadowColor='#f9a8d4';cx.shadowBlur=30;cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke();cx.shadowBlur=0;cx.fillStyle='#fffbe6';for(let k=0;k<18;k++){const a=k*Math.PI/9+lb*.12;cx.beginPath();cx.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,Math.min(6,r*.03),0,7);cx.fill()}cx.restore()}
+/* פסים, קובייה ומניפה בקצב איטי (מהסרטון שרוני שלחה, 23.12.2026) */
+const soft=ease;
+function fullPage(img){if(!img.pg){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),put=(im,s,y)=>g.drawImage(im,(W-im.width*s)/2,y-im.height*s/2,im.width*s,im.height*s);
+  if(img.width/img.height<1.05)put(img,Math.max(W/img.width,H/img.height)*1.05,H/2);else{const b=blurOf(img);put(b,Math.max(W/b.width,H/b.height)*1.2,H/2);g.fillStyle='rgba(0,0,0,.38)';g.fillRect(0,0,W,H);put(img,W/img.width*1.04,H*.45)}img.pg=c}return img.pg}
+function under(i){if(i>0)cx.drawImage(fullPage(photos[i-1]),0,0);else{cx.fillStyle='#14121f';cx.fillRect(0,0,W,H)}}
+function drawStrips(i,lb){under(i);const pg=fullPage(photos[i]),m=5,w=W/m;for(let q=0;q<m;q++){const e=soft((lb-q*.22)/1.3),h=H*e,x=W-(q+1)*w;if(h>0){const y=q%2?0:H-h;cx.drawImage(pg,x,y,w+1,h,x,y,w+1,h)}}}
+function drawCube(i,lb){cx.fillStyle='#100d1c';cx.fillRect(0,0,W,H);const k=soft(lb/1.7),pg=fullPage(photos[i]);if(k>=1){cx.drawImage(pg,0,0);return}const a=k*Math.PI/2,Z=1700,hw=W/2,z0=.86+.14*Math.abs(2*k-1);
+  const face=(p,b)=>{const N=48,pt=u=>{const lx=(u-.5)*W,X=lx*Math.cos(b)+hw*Math.sin(b),D=hw-(hw*Math.cos(b)-lx*Math.sin(b)),f=Z/(Z+D);return[W/2+X*f*z0,f*z0]};for(let q=0;q<N;q++){const A=pt(q/N),B=pt((q+1)/N);if(B[0]<=A[0])continue;const f=(A[1]+B[1])/2;cx.drawImage(p,q*W/N,0,W/N,H,A[0],H/2-H*f/2,B[0]-A[0]+1,H*f);cx.fillStyle=`rgba(0,0,0,${.55*Math.abs(Math.sin(b))})`;cx.fillRect(A[0],H/2-H*f/2,B[0]-A[0]+1,H*f)}};
+  const A=a,B=a-Math.PI/2;if(Math.abs(A)>Math.abs(B)){face(fullPage(photos[i-1]),A);face(pg,B)}else{face(pg,B);face(fullPage(photos[i-1]),A)}}
+function drawFan(i,lb){const img=photos[i],k=soft((lb-.3)/1.5),w=W*.6,h=w*1.5;bgBlur(img);cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(0,0,W,H);const one=(rot,dx,dy,sc,dim)=>{cx.save();cx.translate(W/2+dx,H*.43+dy);cx.rotate(rot);cx.scale(sc,sc);cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=26;cx.fillStyle='#fff';rr(-w/2-10,-h/2-10,w+20,h+20,30);cx.fill();cx.shadowBlur=0;rr(-w/2,-h/2,w,h,22);cx.clip();clipImg(img,-w/2,-h/2,w,h,1.05);if(dim){cx.fillStyle=`rgba(0,0,0,${dim})`;cx.fillRect(-w/2,-h/2,w,h)}cx.restore()};
+  [[-.3,-150,-40],[.3,150,-40],[-.16,-85,-20],[.16,85,-20]].forEach(([r,x,y])=>one(r*k,x*k,y*k,.9,.28));one(0,0,0,1+.015*lb,0)}
 function words(s,lb,ct){const w=(s||'').split(' ');return w.slice(0,Math.max(1,Math.min(w.length,Math.floor((lb-ct)*3)+1))).join(' ')}
 
 function blurOf(img){if(!img.bl){const c=document.createElement('canvas'),k=40/Math.max(img.width,img.height);c.width=Math.max(2,Math.round(img.width*k));c.height=Math.max(2,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.bl=c}return img.bl}
@@ -489,15 +501,11 @@ function drawCarousel(i,lb){const n=photos.length;bgBlur(photos[i]);const off=1-
     cx.save();cx.translate(x,H*.44);cx.scale(sc*sq,sc);cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=30;cx.fillStyle='#fff';cx.fillRect(-w/2-6,-h/2-6,w+12,h+12);cx.shadowBlur=0;clipImg(photos[j],-w/2,-h/2,w,h);
     cx.fillStyle=`rgba(0,0,0,${(1-z)*.3})`;cx.fillRect(-w/2,-h/2,w,h);cx.restore()})}
 function whip(dir,lb){if(lb>=.3)return;const k=1-lb/.3;cx.save();for(let s=1;s<=5;s++){cx.globalAlpha=.16;cx.drawImage(cv,dir*k*55*s,0)}cx.restore()}
-function glitch(seed,amt){if(amt<=0)return;for(let k=0;k<9;k++){const y=rnd(seed+k)*H,h=18+rnd(seed+k+50)*70,o=(rnd(seed+k+90)-.5)*90*amt;cx.drawImage(cv,0,y,W,h,o,y,W,h)}
-  cx.save();cx.globalCompositeOperation='screen';cx.globalAlpha=.35*amt;cx.fillStyle='#ff0050';cx.fillRect(-8*amt,0,W,H);cx.fillStyle='#00e5ff';cx.fillRect(8*amt,0,W,H);cx.restore()}
-
 const GR=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),d=g.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);return c})();
 let GRP=null;
-function filmFx(t){const f=Math.floor(t*24);if(!GRP)GRP=cx.createPattern(GR,'repeat');cx.save();cx.globalCompositeOperation='overlay';cx.globalAlpha=.13;const ox=(rnd(f)*256)|0,oy=(rnd(f+7)*256)|0;
+function filmFx(t){const f=0;if(!GRP)GRP=cx.createPattern(GR,'repeat');cx.save();cx.globalCompositeOperation='overlay';cx.globalAlpha=.13;const ox=(rnd(f)*256)|0,oy=(rnd(f+7)*256)|0;
   cx.translate(-ox,-oy);cx.fillStyle=GRP;cx.fillRect(ox,oy,W,H);cx.restore();
-  if(rnd(Math.floor(t*10))>.72){const x=rnd(Math.floor(t*10)+3)*W;cx.fillStyle='rgba(255,255,255,.22)';cx.fillRect(x,0,1.5,H)}
-  cx.fillStyle=`rgba(255,240,220,${.025*rnd(f+11)})`;cx.fillRect(0,0,W,H)}
+}
 function frame(t,beat){frameCore(t,beat);if(photos.length)filmFx(t)}
 function frameCore(t,beat){const {n,C,T}=plan(),b=t/beat,fb=b-Math.floor(b),pulse=Math.exp(-fb*7);cx.fillStyle='#000';cx.fillRect(0,0,W,H);
   if(!n){text('הוסיפו תמונות 📸',H/2,60,1,1);return}
@@ -511,17 +519,17 @@ function frameCore(t,beat){const {n,C,T}=plan(),b=t/beat,fb=b-Math.floor(b),puls
     letterbox(clamp(1.3-b/6,0,1));return}
   if(b>=C-4&&b<C){drawRapid(b-(C-4),n,t);return}
   if(b<C){const i=Math.floor((b-8)/4),lb=(b-8)-i*4,img=photos[i],dir=i%2?-1:1,st=img.vid?'kb':styleOf(i,n);liveVideo(img,'m'+i,lb);
-    if(st==='kb')kb(img,lb,i,pulse);else if(st==='freeze')drawFreeze(i,lb,pulse);else if(st==='polaroid')drawPolaroid(i,lb);else if(st==='page')drawPage(i,lb);else if(st==='frames')drawFrames(i,lb,pulse);else if(st==='ring')drawRing(i,lb,pulse);else if(st==='collage')drawCollage(i,lb,pulse);else if(st==='carousel')drawCarousel(i,lb);
+    if(st==='kb')kb(img,lb,i,pulse);else if(st==='freeze')drawFreeze(i,lb,pulse);else if(st==='polaroid')drawPolaroid(i,lb);else if(st==='page')drawPage(i,lb);else if(st==='frames')drawFrames(i,lb,pulse);else if(st==='ring')drawRing(i,lb,pulse);else if(st==='strips')drawStrips(i,lb);else if(st==='cube')drawCube(i,lb);else if(st==='fan')drawFan(i,lb);else if(st==='collage')drawCollage(i,lb,pulse);else if(st==='carousel')drawCarousel(i,lb);
     else if(st==='flip')drawFlip(i,lb,pulse);else if(st==='iris')drawIris(i,lb,pulse);else if(st==='zoomthru')drawZoomThru(i,lb,pulse);else if(st==='film')drawFilm(i,lb);else if(st==='shapeframe')drawShapeFrame(i,lb,pulse);else if(st==='colorpop')drawColorPop(i,lb,pulse);else if(st==='duo')drawDuo(i,lb,pulse);else if(st==='heart')drawHeart(i,lb,pulse);else if(st==='tunnel')drawTunnel(i,lb);else if(st==='line')drawLine(i,lb,pulse);else if(st==='sticker')drawSticker(i,lb,pulse);else if(st==='behind')drawBehind(i,lb,pulse);else if(st==='plane')drawPlane(i,lb,pulse);else if(st==='triple')drawTriple(i,lb,pulse);else drawKaleido(i,lb,pulse);
     grade(.12);dust(t,30,'#fff7cc');if(st==='kb')whip(dir,lb);leak(1-lb/.6);
     const ct=st==='behind'?99:st==='page'?1.2:st==='frames'?1:st==='ring'?.8:st==='plane'?1.2:st==='triple'?1.4:st==='collage'?2.4:st==='kaleido'?1.6:st==='freeze'?1.25:.3,k=eob((lb-ct)/.55);text(words(caps.mont[i],lb,ct),H*.82,60,.5+.5*k,clamp((lb-ct)*4,0,1),st==='freeze'?'rgba(220,38,38,.92)':['rgba(219,39,119,.88)','rgba(124,58,237,.88)','rgba(234,88,12,.88)'][i%3]);
     emoji(TH.e,W-80,110,70,1+.15*pulse,.85,0);storyBar(b,C,n);if(st!=='frames'&&st!=='ring')chapterCard(i,lb,n);
     return}
-  if(b<C+8){const lb=b-C,sh=14*pulse;liveVideo(last,'hero',1.5);cx.save();cx.translate((rnd(Math.floor(b)*3)-.5)*sh,(rnd(Math.floor(b)*7)-.5)*sh);photo(last,1.1+lb*.03+.06*pulse,0,0,0);cx.restore();grade(.25);dust(t,70,'#fde047');
+  if(b<C+8){const lb=b-C;liveVideo(last,'hero',1.5);cx.save();photo(last,1.1+lb*.03+.06*pulse,0,0,0);cx.restore();grade(.25);dust(t,70,'#fde047');
 
     text(caps.c1,H*.55,70,eob(lb/.5),clamp(lb*4,0,1),'rgba(0,0,0,.5)');
     text(caps.c2,H*.71,118,eob((lb-1)/.6)*(1+.05*pulse),clamp((lb-1)*4,0,1),'rgba(124,58,237,.9)','#fde047');
-    if(lb>=4){const k=eob((lb-4)/.6);emoji(TH.ce,W/2,H*.3,200,k*(1+.08*pulse),1,Math.sin(t*20)*.08*Math.exp(-(lb-4)*2));text(caps.tag,H*.86,54,k,1,'rgba(219,39,119,.85)')}
+    if(lb>=4){const k=eob((lb-4)/.6);emoji(TH.ce,W/2,H*.3,200,k*(1+.04*pulse),1,0);text(caps.tag,H*.86,54,k,1,'rgba(219,39,119,.85)')}
     confetti(lb*beat);return}
   const lb=b-C-8;drawMosaic(lb,n);dust(t,50,'#fde68a');cx.fillStyle=`rgba(0,0,0,${clamp((lb-1)*.4,0,.55)})`;cx.fillRect(0,H*.37,W,H*.2);
   text(caps.outro,H*.46,74,eob((lb-1)/.6),clamp((lb-1)*3,0,1),null,'#fde047');text('ערכה: רוני מודן · שחקים',H*.9,30,1,clamp(lb-1,0,1)*.9);letterbox(clamp(lb/2,0,1))}

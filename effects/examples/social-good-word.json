@@ -1,0 +1,66 @@
+[
+ {
+  "style": "words",
+  "duration": 5,
+  "params": {
+   "text": "מילה אחת יכולה לשנות יום שלם.",
+   "hot": [
+    "אחת"
+   ]
+  }
+ },
+ {
+  "style": "chat",
+  "duration": 6.5,
+  "params": {
+   "title": "שתי הודעות קצרות.",
+   "messages": [
+    {
+     "text": "היה כיף איתך היום בהפסקה"
+    },
+    {
+     "text": "וואו, עשית לי את היום",
+     "me": true
+    }
+   ]
+  }
+ },
+ {
+  "style": "swap",
+  "duration": 6.5,
+  "enter": "paper",
+  "params": {
+   "before": "במקום לחשוב",
+   "from": "לא נעים לי",
+   "to": "כתבתי",
+   "after": "זה לוקח רגע אחד."
+  }
+ },
+ {
+  "style": "lights",
+  "duration": 8,
+  "params": {
+   "title": "מילה טובה אחת",
+   "title2": "עוברת הלאה."
+  }
+ },
+ {
+  "style": "gather",
+  "duration": 7,
+  "params": {
+   "title": "כל אחד מאיתנו",
+   "title2": "יכול להתחיל."
+  }
+ },
+ {
+  "style": "words",
+  "duration": 5.5,
+  "enter": "paper",
+  "params": {
+   "text": "למי תכתבו היום מילה טובה?",
+   "hot": [
+    "היום"
+   ]
+  }
+ }
+]

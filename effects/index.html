@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>קטלוג האפקטים של רוני</title>
+<style>
+@font-face{font-family:R;src:url(fonts/rubik-hebrew-700-normal.woff2);font-weight:700;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:R;src:url(fonts/rubik-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:R;src:url(fonts/rubik-hebrew-900-normal.woff2);font-weight:900;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:R;src:url(fonts/rubik-latin-900-normal.woff2);font-weight:900}
+*{box-sizing:border-box}body{margin:0;background:#1f3d45;color:#fff;font:700 17px/1.45 R,sans-serif}
+main{max-width:1060px;margin:auto;padding:14px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+h1{font:900 28px/1.15 R;margin:4px 0}h2{font:900 20px R;margin:16px 0 8px}p{margin:4px 0}
+#c{display:block;height:min(50vh,620px);width:auto;aspect-ratio:9/16;margin:auto;border-radius:20px;background:#000}
+.row{display:flex;flex-wrap:wrap;gap:8px}button,select,input{font:inherit;min-height:46px;border-radius:14px;border:0;padding:8px 14px}
+button{background:#355a63;color:#fff;cursor:pointer}button[aria-pressed=true]{background:#f5c15a;color:#22303c}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+select,input{background:#fff;color:#22303c;width:100%;font-size:18px}label{display:block;margin-top:10px}
+.go{background:#d8432f;font-size:19px;width:100%;min-height:56px}.two{background:#f5c15a;color:#22303c;width:100%}
+summary{min-height:46px;padding:10px 0;font:900 20px R;cursor:pointer}#msg{min-height:26px;color:#ffe0a0}
+a{color:#ffe0a0}.g{color:#bcd3d8;margin:10px 0 4px}
+@media(min-width:820px){main{grid-template-columns:380px minmax(0,1fr)}.view{position:sticky;top:14px;align-self:start}#c{height:min(80vh,640px)}}
+</style></head><body><main>
+<section class="view"><canvas id="c" width="1080" height="1920" role="img" aria-label="תצוגת הסרטון"></canvas><p id="msg" role="status"></p></section>
+<section>
+<h1>קטלוג האפקטים</h1><p>בוחרים אירוע, ורואים מיד.</p>
+<label for="ev">האירוע</label><select id="ev"></select>
+<h2>המראה</h2><div class="row" id="looks"></div>
+<label for="ti">הכותרת</label><input id="ti" maxlength="28"><label for="su">שורה שנייה</label><input id="su" maxlength="34">
+<details><summary>שינוי האפקטים (עד 3)</summary><div id="fx"></div></details>
+<details><summary>שינוי הרקע והטקסט</summary><p class="g">רקע</p><div class="row" id="bg"></div><p class="g">הטקסט</p><div class="row" id="tx"></div><label for="extra">מה כתוב על השלט, או כמה נרות</label><input id="extra" maxlength="8"></details>
+<details><summary>סרטון מכמה חלקים</summary><p id="cnt">אין עדיין חלקים.</p><div class="row"><button id="add">הוספת החלק הזה</button><button id="play">הצגת הכול</button><button id="clear">ריקון</button></div></details>
+<h2>מסיימים</h2>
+<button class="go" id="save">שמירת הסרטון</button><p></p><button class="two" id="copy">העתקת בקשה לכלי בינה</button>
+<p class="g">הסרטון נשמר בלי קול. תמונות של תלמידים מוסיפים ב<a href="../apps/studio.html">סטודיו החלומות</a>.</p><p class="g">ערכה: רוני מודן · שחקים</p>
+</section></main>
+<script src="styles.js"></script><script src="effects.js"></script><script src="social.js"></script><script src="events.js"></script><script src="plus.js"></script><script src="looks.js"></script>
+<script>{
+const $=i=>document.getElementById(i),S={look:0,bg:'sky',fx:[],text:'rise'};let list=[],scenes=[],T=6,t0=0,rec=null,all=false;const msg=s=>$('msg').textContent=s;
+const name=f=>f.id||f,btn=(box,txt,on,f)=>{const b=document.createElement('button');b.textContent=txt;b.setAttribute('aria-pressed',on);b.onclick=f;box.append(b)};
+const cur=()=>{const x=$('extra').value.trim(),n=parseInt(x);return{style:'event',duration:6,fx:S.fx.map(f=>{const o=typeof f==='object'?{...f}:{id:f};if(x&&o.id==='sign')o.text=x;if(n>0&&['cake','count'].includes(o.id))o.count=Math.min(n,13);if(n>0&&o.id==='hanukkiah')o.count=Math.min(n,8);return o}),params:{bg:S.bg,text:S.text,title:$('ti').value.trim(),subtitle:$('su').value.trim()}}};
+function show(sc){try{const n=setScenes(sc);scenes=sc;T=n;t0=performance.now();msg('')}catch(e){msg(e.message.replace(/סצנה \d+ \(\w+\): /g,'').replace(/"(\w+)"/g,(m,k)=>FX_INFO[k]?`"${FX_INFO[k].name}"`:m).trim())}}
+const preview=()=>{all=false;show([cur()])};
+function paint(){const L=LOOKS[$('ev').value];$('looks').replaceChildren();L.forEach((l,i)=>btn($('looks'),l[0],i===S.look,()=>pick(i)));
+ $('bg').replaceChildren();Object.entries(BGS).forEach(([k,v])=>btn($('bg'),v[0],S.bg===k,()=>{S.bg=k;paint();preview()}));
+ $('tx').replaceChildren();Object.entries(TEXT_FX).forEach(([k,v])=>btn($('tx'),v,S.text===k,()=>{S.text=k;paint();preview()}));
+ const G={};Object.entries(FX_INFO).forEach(([k,v])=>(G[v.group]=G[v.group]||[]).push([k,v.name]));$('fx').replaceChildren();
+ Object.entries(G).forEach(([g,a])=>{const p=document.createElement('p');p.className='g';p.textContent=g;const r=document.createElement('div');r.className='row';a.forEach(([k,n])=>{const on=S.fx.some(f=>name(f)===k);btn(r,n,on,()=>{if(on)S.fx=S.fx.filter(f=>name(f)!==k);else{if(S.fx.length>2)return msg('אפשר עד 3 אפקטים יחד. מורידים אחד ומוסיפים אחר.');S.fx=[...S.fx,k];if(LIGHT_ONLY.has(k)&&!(BGS[S.bg]||[])[1])S.bg='night'}paint();preview()})});$('fx').append(p,r)})}
+function pick(i){S.look=i;const l=LOOKS[$('ev').value][i];S.bg=l[1];S.fx=[...l[2]];S.text=l[3];$('ti').value=l[4];$('su').value=l[5];$('extra').value='';paint();preview()}
+Object.keys(LOOKS).forEach(k=>$('ev').add(new Option(k,k)));$('ev').onchange=()=>pick(0);['ti','su','extra'].forEach(i=>$(i).oninput=preview);
+const count=()=>$('cnt').textContent=list.length?`בסרטון ${list.length===1?'חלק אחד':list.length+' חלקים'}, ${list.length*6} שניות.`:'אין עדיין חלקים.';
+$('add').onclick=()=>{list.push(cur());count()};$('clear').onclick=()=>{list=[];count();preview()};$('play').onclick=()=>{if(!list.length)return msg('קודם מוסיפים חלק אחד.');all=true;show(list)};
+$('copy').onclick=async()=>{const sc=list.length?list:[cur()],txt=`תבנה לי סרטון ל"${$('ev').value}" במפעל האפקטים של רוני.\nההוראות: https://ronimodan73-design.github.io/aplik/effects/README.md\nהבחירה שלי:\n${JSON.stringify(sc)}`;try{await navigator.clipboard.writeText(txt);msg('הבקשה הועתקה. מדביקים אותה בקלוד, ב־ChatGPT או בג׳מיני.')}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove();msg('הבקשה הועתקה.')}};
+$('save').onclick=()=>{if(rec)return;if(!window.MediaRecorder||!cv.captureStream)return msg('הדפדפן הזה לא שומר וידאו. פותחים בכרום.');show(list.length?list:[cur()]);
+ const ty=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x)),ch=[];rec=new MediaRecorder(cv.captureStream(30),{mimeType:ty,videoBitsPerSecond:8e6});rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ rec.onstop=async()=>{const ext=ty.includes('mp4')?'mp4':'webm',f=new File(ch,`סרטון ${$('ev').value}.${ext}`,{type:ty.split(';')[0]});rec=null;$('save').disabled=false;const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg('הסרטון נשמר בהורדות של הטלפון.')};
+ $('save').disabled=true;t0=performance.now();rec.start();msg('שומר… משאירים את הדף פתוח.')};
+function tick(n){let t=(n-t0)/1000;if(rec&&rec.state==='recording'){if(t>=T){draw(T-.01);rec.stop()}else msg(`שומר… ${Math.round(t/T*100)}%. משאירים את הדף פתוח.`)}if(t>T)t=rec?T-.01:t%T;if(scenes.length)draw(Math.max(0,t));requestAnimationFrame(tick)}
+$('ev').value='יום הולדת';pick(0);document.fonts.ready.then(()=>requestAnimationFrame(tick));
+}</script></body></html>
