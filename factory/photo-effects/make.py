@@ -62,7 +62,7 @@ def paste(d, im, cx, cy, a):
 
 class Film:
     def __init__(s, path):
-        s.c, s.ph, d, s.T, s.end = load(path); s.P = [Photo(os.path.join(d, x['file']), x.get('focus', (.5, .5)), x.get('zoom', 1)) for x in s.ph]
+        s.c, s.ph, d, s.T, s.end = load(path); s.P = [Photo(os.path.join(d, x['file']), x.get('focus', (.5, .5)), x.get('zoom', 1), x.get('hole')) for x in s.ph]
         s.logo = cv2.cvtColor(cv2.imread(os.path.join(HERE, 'logo.png'), -1), cv2.COLOR_BGRA2RGBA)
 
     def at(s, t):
@@ -90,8 +90,8 @@ class Film:
 
 
 def part(path, k, n):
-    f = Film(path); N = round(f.end * FPS); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
-        '-maxrate', '7M', '-bufsize', '14M', '-pix_fmt', 'yuv420p', '-threads', '1', f'{HERE}/out/p{k}.mp4'], stdin=subprocess.PIPE)
+    f = Film(path); N = round(f.end * FPS); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
+        '-maxrate', '4M', '-bufsize', '8M', '-pix_fmt', 'yuv420p', '-threads', '1', f'{HERE}/out/p{k}.mp4'], stdin=subprocess.PIPE)
     for i in range(N * k // n, N * (k + 1) // n): p.stdin.write(f.at(i / FPS).tobytes())
     p.stdin.close(); sys.exit(p.wait())
 

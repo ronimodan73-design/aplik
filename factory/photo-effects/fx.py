@@ -75,16 +75,18 @@ mix = lambda a, b, x: cv2.addWeighted(a, 1 - x, b, x, 0)
 
 class Photo:
     """כל הגרסאות של תמונה אחת, מוכנות פעם אחת."""
-    def __init__(s, path, focus=(.5, .5), zoom=1.):
+    def __init__(s, path, focus=(.5, .5), zoom=1., hole=None):
         im = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_COLOR)
         if im is None: raise SystemExit('לא הצלחתי לפתוח את התמונה: ' + path)
         h, w = im.shape[:2]; big = max(W / w, H / h); fit = min(W / w, H / h)
         res = lambda k: cv2.resize(im, (max(1, round(w * k)), max(1, round(h * k))), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
-        b = res(big); x = round((b.shape[1] - W) * focus[0]); y = round((b.shape[0] - H) * focus[1]); full = b[y:y + H, x:x + W].copy()
+        b = res(big); x = round((b.shape[1] - W) * focus[0]); y = round((b.shape[0] - H) * focus[1]); full = b[y:y + H, x:x + W].copy(); k = big
+        T = lambda k, x, y: None if not hole else np.array(hole, float) * k * [w, h] - [x, y]  # פתח בתמונה (שער, חלון) שהמצלמה נכנסת דרכו
+        s.hole = T(big, x, y)
         s.pic = full  # התמונה עצמה, בלי הרקע המטושטש
         if fit / big < .84:  # תמונה שוכבת: רואים את כולה, על רקע מטושטש שלה. אף אחד לא נחתך
             c = res(min(fit * max(1, zoom), big)); x = round((c.shape[1] - W) * focus[0]); c = c[:H, x:x + W]  # zoom: כמה להתקרב, focus: לאן
-            bg = dim(soft(full, 60), .62); y = (H - c.shape[0]) // 2; bg[y:y + c.shape[0]] = c; full = bg; s.pic = c.copy()
+            bg = dim(soft(full, 60), .62); y = (H - c.shape[0]) // 2; bg[y:y + c.shape[0]] = c; full = bg; s.hole = T(min(fit * max(1, zoom), big), x, -y); s.pic = c.copy()
         s.wide = s.pic.shape[0] < H * .8; s.thumb = Card(s.pic); s.tround = Card(s.pic, 46); s.tgray = Card(cv2.cvtColor(cv2.cvtColor(s.pic, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)); s.k = 1.35 if s.wide else 1
         s.full = full; s.card = Card(full); s.round = Card(full, 46)
         s.blur = soft(full, 34); s.gray = cv2.cvtColor(cv2.cvtColor(full, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); s.gcard = Card(s.gray)
@@ -298,12 +300,25 @@ def glow(p, A, B, pool):
     return cv2.add(d, cv2.resize(q, (W, H)))
 
 
+def gate(p, A, B, pool):
+    """המצלמה נכנסת דרך שער או חלון שבתמונה A, ובצד השני מחכה B."""
+    h = A.hole if A.hole is not None else np.array([[W * .3, H * .35], [W * .7, H * .35], [W * .7, H * .65], [W * .3, H * .65]])
+    if getattr(A, 'gcut', None) is None:
+        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.int32(h * 16)], 255, cv2.LINE_AA, 4); A.gcut = cv2.GaussianBlur(m, (0, 0), 5)
+    c = (h.min(0) + h.max(0)) / 2; z = 14 ** ease(p); q = ease(seg(p, .12, .5)); d = h.max(0) - h.min(0)
+    f = lambda z: (lambda x: (1 + x ** -6) ** (-1 / 6))(max(d[0] / W, d[1] / H) * z * 1.25); s, s0 = f(z), f(1); k = clamp((s - s0) / (1 - s0)); cx, cy = lerp(c[0], W / 2, k), lerp(c[1], H / 2, k)
+    a = cv2.warpAffine(A.full, np.array([[z, 0, cx - z * c[0]], [0, z, cy - z * c[1]]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    m = cv2.warpAffine(A.gcut, np.array([[z, 0, cx - z * c[0]], [0, z, cy - z * c[1]]]), (W, H), flags=cv2.INTER_LINEAR).astype(np.float32) / 255 * q; m = np.maximum(m, ease(seg(p, .6, .85)))
+    b = cv2.warpAffine(B.full, np.array([[s, 0, cx - s * W / 2], [0, s, cy - s * H / 2]]), (W, H), flags=cv2.INTER_AREA if s < .6 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    return cv2.blendLinear(b, a, m, 1 - m)
+
+
 # שם: (פונקציה, שם בעברית, משך בשניות, מסחרר?)
 FX = {
     'glass': (glass, 'מסגרת מרחפת', 1.9, 0), 'nested': (nested, 'תמונה בתוך תמונה', 2.4, 1), 'strips': (strips, 'רצועות', 1.5, 0),
     'wall3d': (wall3d, 'קיר תמונות מסתובב', 3.8, 0), 'flight': (flight, 'מעוף בין תמונות', 3.2, 0), 'fan': (fan, 'מניפה צבעונית', 3.8, 0),
     'blinds': (blinds, 'תריס נפתח', 2.2, 0), 'frames': (frames, 'מסגרת בתוך מסגרת', 2.4, 0), 'swing': (swing, 'סיבוב מהיר', 1.2, 1),
-    'window': (window, 'חלון בשחור־לבן', 2.8, 0), 'kaleido': (kaleido, 'קליידוסקופ ונצנוצים', 3.2, 1), 'puzzle': (puzzle, 'פאזל שמתחבר', 3.0, 0), 'glow': (glow, 'אור חם', 2.4, 0)}
+    'window': (window, 'חלון בשחור־לבן', 2.8, 0), 'kaleido': (kaleido, 'קליידוסקופ ונצנוצים', 3.2, 1), 'puzzle': (puzzle, 'פאזל שמתחבר', 3.0, 0), 'gate': (gate, 'נכנסים דרך השער', 2.6, 0), 'glow': (glow, 'אור חם', 2.4, 0)}
 
 
 def frame(name, p, A, B, pool):
