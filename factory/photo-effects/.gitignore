@@ -1,0 +1,7 @@
+out/
+photos/*
+!photos/.gitignore
+__pycache__/
+*.mp3
+*.wav
+*.m4a
