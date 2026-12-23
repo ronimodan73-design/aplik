@@ -17,7 +17,7 @@ select{font:inherit;font-size:17px;height:48px;border-radius:14px;border:0;paddi
 #msg{min-height:30px;font-size:18px;margin:6px 0;text-align:center}#msg:not(:empty){background:#2a1450;border-radius:14px;padding:12px}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 #songs button{margin-top:10px;font-size:17px;min-height:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;font-size:15px}footer img{height:38px;background:#fff;border-radius:8px;padding:4px}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-body.on main{display:none}#show{display:none;height:100dvh;flex-direction:column;align-items:center;gap:8px;padding:8px;background:#000}#show video{flex:1;min-height:0;width:100%;object-fit:contain}
+body.kit #other,body.kit #prev,body.kit .row,body.kit #back{display:none}body.closed #have{display:none!important}body.on main{display:none}#show{display:none;height:100dvh;flex-direction:column;align-items:center;gap:8px;padding:8px;background:#000}#show video{flex:1;min-height:0;width:100%;object-fit:contain}
 #yt{width:min(100%,356px);height:200px;flex:none}#bar{display:flex;gap:8px;width:min(100%,520px);flex:none}#bar button{min-height:46px;font-size:16px;padding:8px}#hint{font-size:17px;color:#ffd97a;text-align:center}#hint:empty{display:none}
 body.on #show{display:flex}
 @media(orientation:landscape){#show{display:none}body.on #show{display:grid;grid-template:1fr auto auto/1fr 300px;gap:10px}#show video{grid-row:1/4;height:calc(100dvh - 16px)}#yt{width:300px;align-self:end}#bar{width:300px}}
@@ -35,7 +35,7 @@ body.on #show{display:flex}
 <footer><img src="../h8/logo.png" alt="שחקים"><span>ערכה: רוני מודן</span></footer></main>
 <section id="show"><video id="v" playsinline muted preload="auto"></video><div id="yt"></div><div id="hint" role="status"></div><div id="bar"><button id="again">מהתחלה</button><button id="full">מסך מלא</button><button id="back">חזרה</button></div></section>
 <script>
-const $=i=>document.getElementById(i),v=$('v'),q=new URLSearchParams(location.search);let P=null,src='',song='',ready=false,ended=false,tm;
+const $=i=>document.getElementById(i),v=$('v'),q=new URLSearchParams(location.search);let KIT=null,noYT=false,P=null,src='',song='',ready=false,ended=false,tm;
 const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 for(let s=0;s<=240;s+=5)$('from').add(new Option(s?'מהדקה '+mm(s):'מההתחלה',s));
 function setFrom(t){t=Math.max(0,Math.round(+t||0));if(![...$('from').options].some(o=>+o.value===t))$('from').add(new Option('מהדקה '+mm(t),t));$('from').value=t}
@@ -53,20 +53,29 @@ $('other').onclick=()=>{$('url').value='';setFrom(0);check()};$('prev').onclick=
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(src.startsWith('blob:'))URL.revokeObjectURL(src);src=URL.createObjectURL(f);e.target.value='';$('msg').textContent='';step(2)};
 $('demo').onclick=()=>{src='demo.mp4';$('msg').textContent='';step(2)};
 v.onerror=()=>{if(document.body.classList.contains('on')){back();$('msg').textContent='הסרטון הזה לא נפתח כאן. נסי סרטון אחר, בסוג MP4.'}};
-const s0=document.createElement('script');s0.src='https://www.youtube.com/iframe_api';s0.onerror=()=>$('msg').textContent='יוטיוב לא נפתח. בודקים שיש אינטרנט ושיוטיוב לא חסום ברשת.';document.head.append(s0);window.onYouTubeIframeAPIReady=()=>ready=true;
+const s0=document.createElement('script');s0.src='https://www.youtube.com/iframe_api';s0.onerror=()=>{noYT=true;if(KIT)return;$('msg').textContent='יוטיוב לא נפתח. בודקים שיש אינטרנט ושיוטיוב לא חסום ברשת.'};document.head.append(s0);window.onYouTubeIframeAPIReady=()=>ready=true;
 const ERR={2:'הקישור לשיר לא תקין.',100:'השיר הזה נמחק או פרטי.',101:'בעל השיר לא מרשה לנגן אותו מחוץ ליוטיוב. נסי גרסה אחרת של השיר.',150:'בעל השיר לא מרשה לנגן אותו מחוץ ליוטיוב. נסי גרסה אחרת של השיר.'};
 function wait(){clearTimeout(tm);$('hint').textContent='';tm=setTimeout(()=>{if(P&&v.paused&&!ended)$('hint').textContent='לחצי על ▶ בחלון של יוטיוב, והסרטון יתחיל יחד איתו'},2500)}
 // השיר קובע: הסרטון רץ רק כשהשיר באמת מתנגן, ועוצר איתו
 function state(e){const S=YT.PlayerState;if(e.data===S.PLAYING){$('hint').textContent='';if(ended){ended=false;v.currentTime=0}v.play();const d=P.getVideoData&&P.getVideoData();remember(d&&d.title)}
  else if(e.data===S.PAUSED||e.data===S.BUFFERING)v.pause();else if(e.data===S.ENDED&&!ended){P.seekTo(+$('from').value,true);P.playVideo()}}
 v.onended=()=>{ended=true;if(P)P.pauseVideo();$('hint').textContent='הסוף'};
-$('go').onclick=()=>{if(!ready){$('msg').textContent='יוטיוב עוד נטען. נסי שוב בעוד רגע.';return}
+$('go').onclick=()=>{if(!ready&&KIT&&noYT){alone();return}if(!ready){$('msg').textContent='יוטיוב עוד נטען. נסי שוב בעוד רגע.';return}
  document.body.classList.add('on');ended=false;v.src=src;v.load();wait();const d=document.createElement('div');$('yt').replaceChildren(d);
- P=new YT.Player(d,{width:'100%',height:'200',videoId:song,playerVars:{autoplay:1,start:+$('from').value,playsinline:1,rel:0},events:{onReady:e=>e.target.playVideo(),onStateChange:state,onError:e=>{const m=ERR[e.data]||'יוטיוב לא הצליח לנגן את השיר. נסי שיר אחר.';back();$('msg').textContent=m}}})};
+ P=new YT.Player(d,{width:'100%',height:'200',videoId:song,playerVars:{autoplay:1,start:+$('from').value,playsinline:1,rel:0},events:{onReady:e=>e.target.playVideo(),onStateChange:state,onError:e=>{if(KIT){alone();return}const m=ERR[e.data]||'יוטיוב לא הצליח לנגן את השיר. נסי שיר אחר.';back();$('msg').textContent=m}}})};
+// השיר חסום? מנגנים את הקליפ עם הקול שלו, כדי שאף אחד לא ייתקע
+function alone(){clearTimeout(tm);KIT.solo=true;if(P&&P.destroy)P.destroy();P=null;$('yt').replaceChildren();$('yt').style.display='none';document.body.classList.add('on');if(!v.src)v.src=src;v.muted=false;$('hint').textContent='';
+ v.play().catch(()=>{$('hint').textContent='לחצי על "מהתחלה"'})}
+// קישור קבוע: ?k=שם. השיר והקליפ נקראים מ-clips.json
+async function kit(k){let c;try{c=(await(await fetch('clips.json',{cache:'no-store'})).json())[k]}catch(e){}if(!c)return;
+ if(c.until&&new Date()>new Date(c.until+'T23:59:59')){step(2);document.body.classList.add('kit','song','closed');$('h2').textContent='הקישור נסגר';return}
+ $('url').value='https://youtu.be/'+c.song;setFrom(c.from);check();document.title=c.title;
+ let ok=false;try{ok=(await fetch(c.clip,{method:'HEAD'})).ok}catch(e){}if(!ok)return;
+ KIT=c;src=c.clip;document.body.classList.add('kit');$('h2').textContent=c.title;$('go').textContent='▶ לצפייה';step(2)}
 function back(){clearTimeout(tm);if(document.fullscreenElement)document.exitFullscreen();document.body.classList.remove('on');v.pause();if(P&&P.destroy)P.destroy();P=null;$('yt').replaceChildren();$('hint').textContent=''}
-$('back').onclick=back;$('again').onclick=()=>{if(!P||!P.seekTo)return;ended=false;v.currentTime=0;P.seekTo(+$('from').value,true);P.playVideo();wait()};
+$('back').onclick=back;$('again').onclick=()=>{if(KIT&&KIT.solo){ended=false;$('hint').textContent='';v.currentTime=0;v.play();return}if(!P||!P.seekTo)return;ended=false;v.currentTime=0;P.seekTo(+$('from').value,true);P.playVideo();wait()};
 if(document.documentElement.requestFullscreen)$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else $('full').remove();
 // שיר שהגיע בקישור, או בשיתוף ישיר מיוטיוב לאפליקציה
 const got=q.get('s')?'https://youtu.be/'+q.get('s')+'?t='+(parseInt(q.get('t'))||0):[q.get('url'),q.get('text'),q.get('title')].filter(Boolean).join(' ');
-const g=got&&parse(got);if(g){$('url').value='https://youtu.be/'+g.id;setFrom(g.t);check()}drawSongs();
+const g=got&&parse(got);if(g){$('url').value='https://youtu.be/'+g.id;setFrom(g.t);check()}drawSongs();if(Object.hasOwn(Object.fromEntries(q),'k'))kit(q.get('k'));
 </script></body></html>
