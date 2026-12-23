@@ -21,6 +21,7 @@ body.kit #other,body.kit #prev,body.kit .row,body.kit #back{display:none}body.lo
 #yt{width:min(100%,356px);height:200px;flex:none}#bar{display:flex;gap:8px;width:min(100%,520px);flex:none}#bar button{min-height:46px;font-size:16px;padding:8px}#hint{font-size:17px;color:#ffd97a;text-align:center}#hint:empty{display:none}
 body.on #show{display:flex}
 @media(orientation:landscape){#show{display:none}body.on #show{display:grid;grid-template:1fr auto auto/1fr 300px;gap:10px}#show video{grid-row:1/4;height:calc(100dvh - 16px)}#yt{width:300px;align-self:end}#bar{width:300px}}
+@media(orientation:portrait){body.kit.on #show{display:grid;grid-template:minmax(0,1fr) auto auto/200px minmax(0,1fr);gap:8px;background:#fcf0e2}body.kit #show video{grid-column:1/3;width:100%;height:100%;min-height:0}body.kit #yt{width:200px}body.kit #bar{flex-direction:column;justify-content:center;width:100%}body.kit #hint{grid-column:1/3;grid-row:2;color:#5c3a2c;font-size:15px}body.kit #yt[style*=none]+#hint+#bar{grid-column:1/3;flex-direction:row}}
 </style></head><body data-step="1">
 <script>if(new URLSearchParams(location.search).has("k"))document.body.classList.add("load")</script>
 <main>
