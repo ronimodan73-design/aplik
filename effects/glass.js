@@ -95,8 +95,8 @@ const BASE=[{x:0,y:-.04,z:.45,ry:-.14,rz:-.03,s:.80},{x:-.27,y:.80,z:-.5,ry:.40,
 const mat=(x,y,z)=>{const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y),e=Math.cos(z),f=Math.sin(z);
  return new Float32Array([e*c,f*c,-d,e*d*b-f*a,f*d*b+e*a,c*b,e*d*a+f*b,f*d*a-e*b,c*a])};
 const poses=(t,hh)=>{const L=[];for(let i=0;i<8;i++){const g=i%3,B=BASE[g],lead=i<3;
- const inn=at(t,.7+g*.55,2.5+g*.55),fl=Math.sin(t*.7+g*2.1);
- let o={x:B.x,y:B.y+fl*.025,z:mix(-3.2,B.z,inn),rx:.05*Math.sin(t*.6+g),ry:B.ry+.09*Math.sin(t*.55+g),rz:B.rz,s:B.s,bend:mix(.05,.85,at(t,2.6,5.6)),petal:0,back:lead&&g?1:0,al:lead?inn:0,i,g,solo:0};
+ const inn=g?at(t,.5+g*.5,2.2+g*.5):at(t,-.6,2),fl=Math.sin(t*.7+g*2.1);
+ let o={x:B.x,y:B.y+fl*.025,z:mix(g?-3.2:-1.1,B.z,inn),rx:.05*Math.sin(t*.6+g),ry:B.ry+.09*Math.sin(t*.55+g),rz:B.rz,s:B.s,bend:mix(.05,.85,at(t,2.6,5.6)),petal:0,back:lead&&g?1:0,al:lead?(g?inn:1):0,i,g,solo:0};
  const slot=[0,5,3,1,4,6,2,7][i],k=at(t,6.2+i*.09,8.5+i*.09);
  if(k>0){let th=Math.PI/2+slot*TAU/8;let rz=th-Math.PI/2;if(rz>Math.PI)rz-=TAU;const turn=.16*Math.max(0,t-6.2);th+=turn;rz+=turn;
   const breathe=1+.03*Math.sin(t*1.1),R=.565*breathe;
