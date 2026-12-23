@@ -75,15 +75,17 @@ mix = lambda a, b, x: cv2.addWeighted(a, 1 - x, b, x, 0)
 
 class Photo:
     """כל הגרסאות של תמונה אחת, מוכנות פעם אחת."""
-    def __init__(s, path, focus=(.5, .5)):
+    def __init__(s, path, focus=(.5, .5), zoom=1.):
         im = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_COLOR)
         if im is None: raise SystemExit('לא הצלחתי לפתוח את התמונה: ' + path)
         h, w = im.shape[:2]; big = max(W / w, H / h); fit = min(W / w, H / h)
         res = lambda k: cv2.resize(im, (max(1, round(w * k)), max(1, round(h * k))), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
         b = res(big); x = round((b.shape[1] - W) * focus[0]); y = round((b.shape[0] - H) * focus[1]); full = b[y:y + H, x:x + W].copy()
+        s.pic = full  # התמונה עצמה, בלי הרקע המטושטש
         if fit / big < .84:  # תמונה שוכבת: רואים את כולה, על רקע מטושטש שלה. אף אחד לא נחתך
-            c = res(min(fit * 1.0, 3)); bg = dim(soft(full, 60), .62); y = (H - c.shape[0]) // 2; x = (W - c.shape[1]) // 2
-            bg[max(0, y):y + c.shape[0], max(0, x):x + c.shape[1]] = c[:H, :W]; full = bg
+            c = res(min(fit * max(1, zoom), big)); x = round((c.shape[1] - W) * focus[0]); c = c[:H, x:x + W]  # zoom: כמה להתקרב, focus: לאן
+            bg = dim(soft(full, 60), .62); y = (H - c.shape[0]) // 2; bg[y:y + c.shape[0]] = c; full = bg; s.pic = c.copy()
+        s.wide = s.pic.shape[0] < H * .8; s.thumb = Card(s.pic); s.tround = Card(s.pic, 46); s.tgray = Card(cv2.cvtColor(cv2.cvtColor(s.pic, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)); s.k = 1.35 if s.wide else 1
         s.full = full; s.card = Card(full); s.round = Card(full, 46)
         s.blur = soft(full, 34); s.gray = cv2.cvtColor(cv2.cvtColor(full, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); s.gcard = Card(s.gray)
         s.blurcard = Card(dim(cv2.GaussianBlur(cv2.resize(full, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 5), .42), 11)
@@ -99,12 +101,19 @@ def once(key, fn):
     return _c[key]
 black = lambda: np.zeros((H, W, 3), np.uint8)
 SH = None
-def shadow(d, M, a=.55):
+def shadow(d, c, M, a=.55):
     global SH
     if SH is None:
         m = np.zeros((H // 4 + 80, W // 4 + 80), np.uint8); m[40:-40, 40:-40] = 255
         SH = Card(np.zeros(m.shape + (3,), np.uint8), mask=cv2.GaussianBlur(m, (0, 0), 13))
-    put(d, SH, M @ np.array([[4, 0, -160], [0, 4, -130], [0, 0, 1.]]), a)
+    put(d, SH, M @ np.diag([c.w / W, c.h / H, 1.]) @ np.array([[4, 0, -160], [0, 4, -130], [0, 0, 1.]]), a)
+
+
+def grow(d, c, cx, cy, s, rot, k, a=1., sh=0.):
+    """תמונה בלי שוליים, שהרקע שלה מופיע (k) רק כשהיא ממלאת את המסך."""
+    M = at(c.thumb, cx, cy, s, rot)
+    if sh > 0: shadow(d, c.thumb, M, sh)
+    put(d, c.thumb, M, a); put(d, c.card, at(c.card, cx, cy, s, rot), min(a, k))
 
 
 # ───────── האפקטים ─────────
@@ -113,8 +122,8 @@ def nested(p, A, B, pool):
     for k, c in enumerate(L):
         z = 3.2 ** (s - k) * (1 if k == 0 else out3(seg(p, .04 * k, .3 + .04 * k)))
         if k == 0 or z > .03:
-            if k + 1 < 4 and s - k > 1.35: continue
-            put(d, c.card, at(c.card, W / 2, H / 2, z * (1 + .004 * math.sin(math.pi * p)), 34 * (k - s)), clamp((z - .03) / .06))
+            if k + 1 < 4 and s - k > (1.9 if L[k + 1].wide else 1.35): continue
+            grow(d, c, W / 2, H / 2, z * (1 + .004 * math.sin(math.pi * p)), 34 * (k - s), 1 if k == 0 else seg(z, .55, 1) if k == 3 else 0, clamp((z - .03) / .06))
     return d
 
 
@@ -131,10 +140,16 @@ def strips(p, A, B, pool):
 def wall3d(p, A, B, pool):
     o = others(A, B, pool); g = 26; tw, th = W // 2, H // 2; S = (tw * 3 + g * 2, th * 3 + g * 2)
     def build(mid):
-        w = np.full((S[1], S[0], 3), 14, np.uint8)
+        w = np.full((S[1], S[0], 3), 14, np.uint8); j = 0
         for i in range(9):
-            c = mid if i == 4 else o[(i if i < 4 else i - 1) % len(o)]; x, y = (i % 3) * (tw + g), (i // 3) * (th + g)
-            w[y:y + th, x:x + tw] = c.card.lv[1][0]
+            x, y = (i % 3) * (tw + g), (i // 3) * (th + g)
+            if i == 4: w[y:y + th, x:x + tw] = mid.card.lv[1][0]; continue
+            c = o[j % len(o)]; j += 1; n = 2 if c.wide else 1; h = (th - g * (n - 1)) // n
+            for q in range(n):  # תמונות שוכבות: שתיים בתא
+                if q: 
+                    k = next((k for k in range(j, j + len(o)) if o[k % len(o)].wide), j); c = o[k % len(o)]; j = k + 1
+                m = c.pic; z = max(tw / m.shape[1], h / m.shape[0]); m = cv2.resize(m, (math.ceil(m.shape[1] * z), math.ceil(m.shape[0] * z)), interpolation=cv2.INTER_AREA)
+                a, b = (m.shape[1] - tw) // 2, (m.shape[0] - h) // 2; w[y + q * (h + g):y + q * (h + g) + h, x:x + tw] = m[b:b + h, a:a + tw]
         return Card(w, 30)
     first = p < .5; mid = A if first else B; wl = once(('w', id(mid), id(o[0])), lambda: build(mid))
     z = lerp(2, .5, ease(seg(p, 0, .3))) if first else lerp(.5, 2, ease(seg(p, .7, 1)))
@@ -157,9 +172,9 @@ def flight(p, A, B, pool):
         put(q, c, Q @ V @ np.array([[1, 0, -cx * .55], [0, 1, -cy * .55], [0, 0, 1.]]) @ at(c, x, y, 3.4, 8 - 5 * (i % 4)), clamp(u * 1.6))
     d = cv2.resize(q, (W, H), interpolation=cv2.INTER_LINEAR); T = V @ np.array([[1, 0, -cx], [0, 1, -cy], [0, 0, 1.]])
     P = [(o[0], 1350, 700, .92, -7), (o[1 % len(o)], -60, 2130, .9, 9), (o[2 % len(o)], 1230, 2750, .95, 4), (o[3 % len(o)], 2560, 1750, .9, 16), (o[4 % len(o)], 1100, 4850, .9, 6)]
-    for c, x, y, s, a in P: put(d, c.round, T @ at(c.round, x, y, s, a), clamp(u * 2))
+    for c, x, y, s, a in P: put(d, c.tround, T @ at(c.tround, x, y, s * (1.1 if c.wide else 1), a), clamp(u * 2))
     for c, x, y, a in ((A, 0, 0, 0), (B, 2500, 3900, 14)):
-        M = T @ at(c.card, x, y, 1, a); edge = clamp(u * 6); put(d, c.round, M); put(d, c.card, M, 1 - edge)
+        edge = clamp(u * 6); put(d, c.tround, T @ at(c.tround, x, y, 1, a)); put(d, c.card, T @ at(c.card, x, y, 1, a), 1 - edge)
     return d
 
 
@@ -168,14 +183,14 @@ def fan(p, A, B, pool):
     cs = [(A, 330, 560, .5, -4), (o[0], 790, 800, .44, 5), (o[1 % len(o)], 470, 1420, .48, 3)]
     sw = math.sin(math.pi * seg(p, .2, .8)); 
     for i, (c, x, y, s, r) in enumerate(cs):
-        e = k if i == 0 else out3(seg(p, .08 + .06 * i, .34 + .06 * i)); X, Y, Sz, R = (lerp(W / 2, x, e), lerp(H / 2, y, e), lerp(1, s, e), r * e) if i == 0 else (x + (1 - e) * (900 if i == 1 else -900), y, s, r)
-        M = at(c.card, X, Y, Sz, R)
-        if e > .05: shadow(d, M, .5 * e)
-        put(d, c.card, M); put(d, c.gcard, M, k)
+        e = k if i == 0 else out3(seg(p, .08 + .06 * i, .34 + .06 * i)); X, Y, Sz, R = (lerp(W / 2, x, e), lerp(H / 2, y, e), lerp(1, s * c.k, e), r * e) if i == 0 else (x + (1 - e) * (900 if i == 1 else -900), y, s * c.k, r)
+        M = at(c.thumb, X, Y, Sz, R)
+        if e > .05: shadow(d, c.thumb, M, .5 * e)
+        put(d, c.thumb, M); put(d, c.tgray, M, k)
         for j in range(5):  # מניפה צבעונית
             t = (j - 2) / 2; a = out3(seg(p, .26 + .03 * j, .42 + .03 * j)); f = [B, A, o[0], o[1 % len(o)], o[2 % len(o)]][(j + i * 2) % 5]
-            put(d, f.card, at(f.card, X + t * 150 * s * 2 * sw, Y + 40 + abs(t) * 40 * sw, s * .5 * max(.01, a), t * 24 * sw + R), clamp(a * 5))
-    if q > 0: M = at(B.card, lerp(330, W / 2, q), lerp(600, H / 2, q), lerp(.25, 1, q), -4 * (1 - q)); shadow(d, M, .6 * (1 - q)); put(d, B.card, M, clamp(q * 8))
+            put(d, f.thumb, at(f.thumb, X + t * 150 * s * 2 * sw, Y + 40 + abs(t) * 40 * sw, s * .56 * f.k * max(.01, a), t * 24 * sw + R), clamp(a * 5))
+    if q > 0: grow(d, B, lerp(330, W / 2, q), lerp(600, H / 2, q), lerp(.25, 1, q), -4 * (1 - q), seg(q, .7, 1), clamp(q * 8), .6 * (1 - q))
     return d
 
 
@@ -195,9 +210,8 @@ def blinds(p, A, B, pool):
 def frames(p, A, B, pool):
     o = others(A, B, pool); d = mix(A.full, dim(A.full, .7), ease(seg(p, 0, .4))); L = [o[0], A, o[1 % len(o)], o[-1], B]
     for i, c in enumerate(L):
-        e = ease(seg(p, .02 + i * .09, .62 + i * .095)); M = at(c.card, W / 2, H / 2, max(.001, e), 0)
-        if .02 < e < .999: shadow(d, M, .7 * min(1, e * 4))
-        put(d, c.card, M, clamp(e * 12))
+        e = ease(seg(p, .02 + i * .09, .62 + i * .095)); last = i == 4
+        grow(d, c, W / 2, H / 2, max(.001, e), 0, seg(e, .6, 1) if last else 0, clamp(e * 12), .7 * min(1, e * 4) * (1 - seg(e, .95, 1)) if e > .02 else 0)
     return d
 
 
@@ -212,7 +226,7 @@ def swing(p, A, B, pool):
 
 def window(p, A, B, pool):
     d = mix(A.full, dim(A.full, .28), ease(seg(p, 0, .25))); e = out3(seg(p, .12, .42)); g = ease(seg(p, .66, .96)); c = ease(seg(p, .56, .84))
-    w, h = lerp(W * .78 * e, W, g), lerp(H * .5 * min(1, e * 1.3), H, g); x0, x1 = round((W - w) / 2), round((W + w) / 2); y0, y1 = round((H - h) / 2), round((H + h) / 2)
+    w, h = lerp(W * .78 * e, W, g), lerp(min(H * .5, B.pic.shape[0] * .94) * min(1, e * 1.3), H, g); x0, x1 = round((W - w) / 2), round((W + w) / 2); y0, y1 = round((H - h) / 2), round((H + h) / 2)
     if w > 4 and h > 4:
         z = 1 + .1 * (1 - ease(seg(p, .12, .96))); src = B.gray if c == 0 else B.full if c == 1 else mix(B.gray, B.full, c)
         s = cv2.warpAffine(src, np.array([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), borderMode=cv2.BORDER_REPLICATE); t = round(7 * (1 - g))
@@ -244,7 +258,7 @@ def sparkle(d, p, k, n=70, seed=3):
 
 def glass(p, A, B, pool):
     d = mix(A.full, A.blur, ease(seg(p, .3, .75))); e = out3(seg(p, .02, .5)); g = ease(seg(p, .55, 1)); s = lerp(.66, 1, g)
-    M = at(B.card, lerp(W * 1.75, W / 2 - 40 * (1 - g), e), H / 2 - 30 * (1 - g) + 40 * (1 - e), s, (1 - e) * 9); shadow(d, M, .85 * (1 - g)); put(d, B.card, M); return d
+    grow(d, B, lerp(W * 1.75, W / 2 - 40 * (1 - g), e), H / 2 - 30 * (1 - g) + 40 * (1 - e), s * lerp(1.25 if B.wide else 1, 1, g), (1 - e) * 9, seg(g, .5, 1), 1, .85 * (1 - g)); return d
 
 
 def _stars():

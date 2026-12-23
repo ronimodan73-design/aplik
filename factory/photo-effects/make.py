@@ -62,7 +62,7 @@ def paste(d, im, cx, cy, a):
 
 class Film:
     def __init__(s, path):
-        s.c, s.ph, d, s.T, s.end = load(path); s.P = [Photo(os.path.join(d, x['file']), x.get('focus', (.5, .5))) for x in s.ph]
+        s.c, s.ph, d, s.T, s.end = load(path); s.P = [Photo(os.path.join(d, x['file']), x.get('focus', (.5, .5)), x.get('zoom', 1)) for x in s.ph]
         s.logo = cv2.cvtColor(cv2.imread(os.path.join(HERE, 'logo.png'), -1), cv2.COLOR_BGRA2RGBA)
 
     def at(s, t):
