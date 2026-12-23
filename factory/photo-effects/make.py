@@ -12,8 +12,11 @@ FONT = os.path.join(HERE, '../class-video/fonts/Rubik-700.ttf')
 CALM = ['glass', 'wall3d', 'window', 'flight', 'strips', 'fan', 'blinds', 'puzzle', 'frames']
 
 
+SOFT = ['fade', 'gentle', 'mosaic', 'glow', 'gate', 'window']
+
+
 def load(path):
-    c = json.load(open(path, encoding='utf8')); base = os.path.dirname(os.path.abspath(path)); d = os.path.join(base, c.get('photos_dir', 'photos'))
+    c = json.load(open(path, encoding='utf8')); fx.CALM[0] = bool(c.get('calm')); base = os.path.dirname(os.path.abspath(path)); d = os.path.join(base, c.get('photos_dir', 'photos'))
     ph = c.get('photos') or [{'file': os.path.basename(f)} for f in sorted(glob.glob(d + '/*')) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))]
     ph = [{'file': x} if isinstance(x, str) else x for x in ph]
     if len(ph) < 2: sys.exit('צריך לפחות 2 תמונות בתיקייה ' + d)
@@ -21,6 +24,9 @@ def load(path):
     if miss: sys.exit('חסרות תמונות: ' + ', '.join(miss))
     n = len(ph) - 1; e = c.get('effects', 'auto'); e = [] if e == 'auto' else list(e); bad = [x for x in e if x not in FX]
     if bad: sys.exit('אין אפקט בשם: ' + ', '.join(bad) + '. הרשימה: python3 make.py list')
+    if c.get('calm'):  # מצב רגוע: רק מעברים שלא מסחררים. לפני הסוף, קיר של כולם
+        e = [x if x in SOFT else 'gentle' for x in e][:n]
+        while len(e) < n: e.append('mosaic' if len(e) == n - 1 and n > 5 and 'mosaic' not in e else 'gentle' if len(e) % 3 == 2 else 'fade')
     pool = [x for x in CALM if x not in e]; i = 0
     while len(e) < n:
         if len(e) == n - 1 and n > 2 and 'glow' not in e: e.append('glow'); break   # לפני התמונה האחרונה: אור חם
@@ -34,7 +40,7 @@ def load(path):
         sec = x.get('sec') or max(c.get('hold', 1.6), len(x.get('caption', '')) * .11 + 1 if x.get('caption') else 0)
         if k == 0 and c.get('title'): sec = max(sec, 2.6)
         add('hold', R(sec), i=k)
-        if k < n: add('fx', R(FX[e[k]][2] * c.get('slow', 1)), i=k, name=e[k])
+        if k < n: add('fx', R(FX[e[k]][2] * c.get('slow', 1) * (1.6 if c.get('calm') and e[k] in ('gate', 'glow') else 1)), i=k, name=e[k])
     if c.get('end_text') or c.get('credit', True): add('end', R(3.4), i=n)
     return c, ph, d, T, t
 
@@ -73,7 +79,7 @@ class Film:
             return d
         d = P[i].full
         if q['kind'] == 'hold':
-            z = 1 + .025 * np.sin(np.pi * p) ** 2; d = cv2.warpAffine(d, np.array([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            z = 1 + (0 if s.c.get('calm') else .025) * np.sin(np.pi * p) ** 2; d = cv2.warpAffine(d, np.array([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             a = min(seg(u, .05, .35), seg(D - u, 0, .25))
             if i == 0 and s.c.get('title'):
                 paste(d, text(s.c['title'], 118), W / 2, 300, a)
@@ -100,7 +106,9 @@ def video(path, n=os.cpu_count() or 2):
     c, *_, end = load(path); ps = [subprocess.Popen([sys.executable, __file__, 'part', path, str(k), str(n)]) for k in range(n)]
     if any([p.wait() for p in ps]): sys.exit('הפקת הסרטון נכשלה')
     open(f'{HERE}/out/l.txt', 'w').write(''.join(f"file 'p{k}.mp4'\n" for k in range(n))); o = f'{HERE}/out/video.mp4'; cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', f'{HERE}/out/l.txt']
-    if c.get('music'): cmd += ['-stream_loop', '-1', '-i', os.path.join(os.path.dirname(os.path.abspath(path)), c['music']), '-map', '0:v', '-map', '1:a', '-t', f'{end:.3f}', '-af', f'loudnorm=I=-16:TP=-1.5,afade=t=out:st={end - 2:.2f}:d=2', '-c:a', 'aac', '-b:a', '160k']
+    if c.get('music') == 'canon':  # מוזיקת רקע רגועה וחופשית, באורך הסרטון
+        subprocess.run([sys.executable, f'{HERE}/canon.py', f'{end:.2f}', f'{HERE}/out/canon.wav'] + ([c['soundfont']] if c.get('soundfont') else []), check=True); c['music'] = f'{HERE}/out/canon.wav'
+    if c.get('music'): cmd += ['-stream_loop', '-1', '-i', os.path.join(os.path.dirname(os.path.abspath(path)), c['music']), '-map', '0:v', '-map', '1:a', '-t', f'{end:.3f}', '-af', f'loudnorm=I=-17:TP=-1.5:LRA=11,afade=t=out:st={end - 2:.2f}:d=2', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k']
     subprocess.run(cmd + ['-c:v', 'copy', '-movflags', '+faststart', o], check=True); [os.remove(x) for x in glob.glob(f'{HERE}/out/p*.mp4') + [f'{HERE}/out/l.txt']]
     print(f'מוכן: {o} ({end:.0f} שניות)')
 

@@ -95,6 +95,7 @@ class Photo:
 
 
 others = lambda A, B, pool: [x for x in pool if x is not A and x is not B] or [A, B]
+CALM = [False]
 _c = {}
 def once(key, fn):
     if key not in _c:
@@ -305,7 +306,7 @@ def gate(p, A, B, pool):
     h = A.hole if A.hole is not None else np.array([[W * .3, H * .35], [W * .7, H * .35], [W * .7, H * .65], [W * .3, H * .65]])
     if getattr(A, 'gcut', None) is None:
         m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.int32(h * 16)], 255, cv2.LINE_AA, 4); A.gcut = cv2.GaussianBlur(m, (0, 0), 5)
-    c = (h.min(0) + h.max(0)) / 2; z = 14 ** ease(p); q = ease(seg(p, .12, .5)); d = h.max(0) - h.min(0)
+    c = (h.min(0) + h.max(0)) / 2; z = (3 if CALM[0] else 14) ** ease(p); q = ease(seg(p, .12, .5)); d = h.max(0) - h.min(0)
     f = lambda z: (lambda x: (1 + x ** -6) ** (-1 / 6))(max(d[0] / W, d[1] / H) * z * 1.25); s, s0 = f(z), f(1); k = clamp((s - s0) / (1 - s0)); cx, cy = lerp(c[0], W / 2, k), lerp(c[1], H / 2, k)
     a = cv2.warpAffine(A.full, np.array([[z, 0, cx - z * c[0]], [0, z, cy - z * c[1]]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     m = cv2.warpAffine(A.gcut, np.array([[z, 0, cx - z * c[0]], [0, z, cy - z * c[1]]]), (W, H), flags=cv2.INTER_LINEAR).astype(np.float32) / 255 * q; m = np.maximum(m, ease(seg(p, .6, .85)))
@@ -313,8 +314,30 @@ def gate(p, A, B, pool):
     return cv2.blendLinear(b, a, m, 1 - m)
 
 
+# ── מעברים רגועים: בלי סיבוב, בלי תנועה מהירה ──
+def fade(p, A, B, pool):
+    return mix(A.full, B.full, ease(p))
+
+
+def gentle(p, A, B, pool):
+    """התמונה החדשה מופיעה במקום, קטנה במעט, וגדלה לאט."""
+    d = mix(A.full, A.blur, ease(seg(p, 0, .5))); e = ease(seg(p, .1, .5)); g = ease(seg(p, .4, 1)); grow(d, B, W / 2, H / 2, lerp(.9, 1, g), 0, seg(g, .3, 1), e, .6 * e * (1 - g)); return d
+
+
+def mosaic(p, A, B, pool):
+    """קיר עומד של כל התמונות. שום דבר לא זז, רק מופיע ונעלם."""
+    def build():
+        n = len(pool); c = 3 if n <= 21 else 4; g = 14; rows = math.ceil(n / c); w = (W - g * (c + 1)) / c; h = min(w * .8, (H - 260 - g * (rows + 1)) / rows); d = np.full((H, W, 3), (34, 20, 18), np.uint8); y0 = (H - rows * (h + g) + g) / 2
+        for i, x in enumerate(pool):
+            m = x.pic; z = max(w / m.shape[1], h / m.shape[0]); m = cv2.resize(m, (math.ceil(m.shape[1] * z), math.ceil(m.shape[0] * z)), interpolation=cv2.INTER_AREA); a, b = int((m.shape[1] - w) / 2), int((m.shape[0] - h) * (.5 if x.wide else .42))
+            row = i // c; k = c if row < rows - 1 else n - c * (rows - 1); X = int((W - k * (w + g) + g) / 2 + (k - 1 - i % c) * (w + g)); Y = int(y0 + row * (h + g)); d[Y:Y + int(h), X:X + int(w)] = m[b:b + int(h), a:a + int(w)]
+        return d
+    w = once(('mosaic', len(pool)), build); return mix(A.full, w, ease(seg(p, 0, .22))) if p < .7 else mix(w, B.full, ease(seg(p, .78, 1)))
+
+
 # שם: (פונקציה, שם בעברית, משך בשניות, מסחרר?)
 FX = {
+    'fade': (fade, 'התחלפות רכה', 1.3, 0), 'gentle': (gentle, 'הופעה עדינה', 1.7, 0), 'mosaic': (mosaic, 'קיר של כולם, עומד', 6.0, 0),
     'glass': (glass, 'מסגרת מרחפת', 1.9, 0), 'nested': (nested, 'תמונה בתוך תמונה', 2.4, 1), 'strips': (strips, 'רצועות', 1.5, 0),
     'wall3d': (wall3d, 'קיר תמונות מסתובב', 3.8, 0), 'flight': (flight, 'מעוף בין תמונות', 3.2, 0), 'fan': (fan, 'מניפה צבעונית', 3.8, 0),
     'blinds': (blinds, 'תריס נפתח', 2.2, 0), 'frames': (frames, 'מסגרת בתוך מסגרת', 2.4, 0), 'swing': (swing, 'סיבוב מהיר', 1.2, 1),
