@@ -7,7 +7,7 @@ python render.py scenes.json out.mp4                      סרטון בלי סא
   --sheet sheet.png             דף פריימים לבדיקה עצמית (ציון 1–10 בשישה מדדים)
   --preview 1,2.5               שמירת פריימים בודדים בלבד, בלי סרטון
 """
-import json, math, subprocess, pathlib, argparse, tempfile
+import base64, json, math, mimetypes, subprocess, pathlib, argparse, tempfile
 from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -19,10 +19,15 @@ def load(path, bpm):
     for s in scenes:
         img = s.get('params', {}).get('image')
         if img and not img.startswith(('http', 'data:', 'file:')):
-            s['params']['image'] = (base / img).as_uri()
+            f = base / img
+            if not f.is_file():
+                raise SystemExit(f'התמונה לא נמצאה: {img}')
+            s['params']['image'] = f.as_uri()
+            if s['style'] == 'glass':  # הזכוכית צריכה את התמונה בתוך הדף
+                s['params']['image'] = f"data:{mimetypes.guess_type(f.name)[0] or 'image/jpeg'};base64," + base64.b64encode(f.read_bytes()).decode()
         if bpm:  # חיתוך על הביט
             beat = 60 / bpm
-            fn = math.ceil if s['style'] in ('paper', 'morph', 'unroll', 'pause', 'reveal', 'words', 'swap', 'chat', 'lights', 'gather', 'event') else round  # באפקטי הנייר לא מקצרים
+            fn = math.ceil if s['style'] in ('paper', 'morph', 'unroll', 'pause', 'reveal', 'words', 'swap', 'chat', 'lights', 'gather', 'event', 'glass') else round  # באפקטי הנייר לא מקצרים
             s['duration'] = max(2, fn(round(s['duration'] / beat, 6))) * beat
     return scenes
 
@@ -37,7 +42,7 @@ def main():
     a = ap.parse_args()
     scenes = load(a.scenes, a.bpm)
     with sync_playwright() as p:
-        b = p.chromium.launch(args=['--allow-file-access-from-files'])
+        b = p.chromium.launch(args=['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
         pg = b.new_page(viewport={'width': 1080, 'height': 1920})
         pg.on('pageerror', lambda e: print('שגיאת מנוע:', e))
         pg.goto((HERE / 'render.html').as_uri())
@@ -45,6 +50,7 @@ def main():
         pg.wait_for_function("document.fonts.status==='loaded'")
         total = pg.evaluate("s=>setScenes(s)", scenes)
         pg.evaluate("LOGO.decode()")
+        pg.evaluate("glassReady()")  # תמונות של אפקט הזכוכית
         pg.wait_for_timeout(300)
         canvas = pg.locator('#c')
 
