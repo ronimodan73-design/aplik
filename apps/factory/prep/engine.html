@@ -96,6 +96,11 @@ svg{display:block;max-width:100%;margin:6px auto}
 body:has(.spbtn){padding-bottom:64px}
 #spcv{flex:1;width:100%;touch-action:none;background-color:#fff;background-image:linear-gradient(#e0e7ff 1px,transparent 1px),linear-gradient(90deg,#e0e7ff 1px,transparent 1px);background-size:24px 24px}
 
+.gbig{background:linear-gradient(135deg,#f5b82e,#d98a12);color:#0f2742;font-size:23px;padding:28px 20px}
+.gdots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.gdots button{border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:12px;padding:11px 2px;font-size:14px;font-weight:bold;cursor:pointer}.gdots .d{background:#166534;border-color:#86efac}.gdots .c{border-color:#f5b82e;color:#fde08a}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ggrid button{border:0;border-radius:14px;background:rgba(255,255,255,.94);color:#0f2742;padding:13px 10px;font-size:16px;font-weight:bold;text-align:right;cursor:pointer}.ggrid span{margin-left:7px}
+.cmp{table-layout:fixed;font-size:15px;margin-top:8px}.cmp th:first-child{width:24%}.cmp td{padding:0;height:1px}.rv{width:100%;height:100%;min-height:54px;border:0;background:#fdf0d5;font:inherit;color:#1f2937;padding:8px 6px;line-height:1.45;cursor:pointer}.rv b{display:none;font-weight:normal}.rv i{font-style:normal;font-weight:bold;color:#8a5a1c}.rv.on{background:#f0fdf4}.rv.on i{display:none}.rv.on b{display:block}.rvc{border-radius:12px;margin-top:10px;padding:12px;text-align:right}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px}.brand img{height:34px;background:#fff;border-radius:8px;padding:3px 6px}
 </style>
 </head>
 <body>
@@ -156,9 +161,9 @@ function les(k){LI=k;var L=LS.s[k],q=L[2],op=sh(q[1].map(function(t,j){return {t
 function lpick(b){var q=LS.s[LI][2],ok=b.dataset.c==='1';
  document.querySelectorAll('.opt').forEach(function(o){o.disabled=true;if(o.dataset.c==='1')o.classList.add('ok');});if(!ok)b.classList.add('no');
  var last=LI==LS.s.length-1;
- document.getElementById('ex').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><b class="h">'+(ok?'✅ נכון!':'❌ לא נורא – מסתכלים שוב על הציור:')+'</b>'+F(q[2])+'</div>'+
+ document.getElementById('ex').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><b class="h">'+(ok?'✅ נכון!':(D.guided?'❌ לא נורא – קוראים שוב את הקטע:':'❌ לא נורא – מסתכלים שוב על הציור:'))+'</b>'+F(q[2])+'</div>'+
  (ok?'':'<button class="next" style="background:#f59e0b" onclick="les(LI)">🔁 לנסות שוב את השלב</button>')+
- '<button class="next" onclick="'+(last?'start(Q.filter(function(x){return x.t==LS.topic;}),\'all\')':'les(LI+1)')+'">'+(last?'🧠 עכשיו לשאלות של הנושא ←':'לשלב הבא ←')+'</button>';}
+ '<button class="next" onclick="'+(last?(D.guided?'gd(Math.max(gd(),LESS.indexOf(LS)+1));':'')+'start(Q.filter(function(x){return x.t==LS.topic;}),\'all\')':'les(LI+1)')+'">'+(last?'🧠 עכשיו לשאלות של הנושא ←':'לשלב הבא ←')+'</button>';}
 function TH(x){return D.why?'<span class="topic">📌 נושא: '+x.t+' <span style="float:left;color:#fde68a">'+stars(x.l)+'</span></span>':'<span class="tag">'+x.t+'</span><span class="lvl">'+stars(x.l)+'</span>';}
 function WHY(x,k){if(!D.why||!x.w||!k||!x.w[k-1])return '';return '<div class="why"><span class="ch">❌ בחרת: '+F(x.o[k])+'</span>'+F(x.w[k-1]).replace('⚠️','<br>⚠️').replace('🔍','<br>🔍')+'</div>';}
 function learn(){var M=D.maxL||3,nm=D.lvNames||{},h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>📚 למד אותי</span></div>'+
@@ -192,7 +197,26 @@ function stars(l){var M=D.maxL||3;return '★'.repeat(l)+'☆'.repeat(Math.max(0
 function LB(n){var L=LESS[n];return '<button class="btn" style="background:'+(L.c||'#be185d')+'" onclick="LS=LESS['+n+'];les(0)">'+L.t+'<small>'+(L.sub||'שלב אחר שלב · ציור + שאלת הבנה בכל שלב')+'</small></button>';}
 function lmenu(){var h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>'+(D.lessonMenu.t||'איך פותרים?')+'</span></div><div class="sub">'+(D.lessonMenu.hint||'בחרו נושא – רואים דוגמה מונפשת, ואז מנסים לבד')+'</div>';LESS.forEach(function(_,n){h+=LB(n);});app.innerHTML=h;window.scrollTo(0,0);}
 function lvmenu(){var M=D.maxL||3,nm=D.lvNames||{},h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>תרגול לפי רמות</span></div><div class="sub">מתחילים ב־★ ועולים רמה כשמרגישים בטוחים</div>';for(var l=1;l<=M;l++){var n=Q.filter(function(q){return q.l==l;}).length;h+='<button class="btn" style="background:'+['#16a34a','#0891b2','#7c3aed','#be123c'][l-1]+'" onclick="start(sh(Q.filter(function(q){return q.l=='+l+';})),\'all\')">'+(nm[l]||stars(l))+'<small>'+n+' שאלות · הסבר צעד אחר צעד אחרי כל תשובה</small></button>';}app.innerHTML=h;window.scrollTo(0,0);}
+/* בית מודרך (D.guided): כפתור אחד גדול "מתחילים כאן / ממשיכים", והשאר קטן למטה. D.compare = טבלאות השוואה שנחשפות בלחיצה */
+var GK='prep_'+(location.pathname.split('/').pop()||'x');
+function gd(v){try{if(v!==undefined)localStorage.setItem(GK,v);return +localStorage.getItem(GK)||0;}catch(e){return window._gd=(v!==undefined?v:window._gd||0);}}
+function gstart(n){LS=LESS[n];les(0);}
+function gtopic(t){start(Q.filter(function(q){return q.t==t;}),'all');}
+function ghome(){var n=gd(),N=LESS.length,dn=n>=N;
+ var h='<h1>'+D.icon+' '+D.title+'</h1><div class="sub">'+(D.sub||'')+'</div>'+
+ '<button class="tab gbig" onclick="'+(dn?"start(mock(),'test')":'gstart('+n+')')+'">'+(dn?'🏁 מוכנים? מבחן דמה':(n?'▶ ממשיכים: ':'▶ מתחילים כאן: ')+LESS[n].t)+'<small>'+(dn?'20 שאלות, ציון ומשוב אישי':'קטעים קצרים, ושאלה אחת אחרי כל קטע')+'</small></button><div class="gdots">';
+ LESS.forEach(function(L,k){h+='<button class="'+(k<n?'d':k==n?'c':'')+'" onclick="gstart('+k+')">'+(k<n?'✓<br>':'')+L.t.split(' · ')[0]+'</button>';});
+ h+='</div><div class="sub" style="margin:16px 0 6px">עוד תרגול</div><div class="ggrid">';
+ [['✍️','נכון / לא נכון','gtopic(\'נכון או לא נכון\')'],['⚖️','השוואות','cmp(0)'],['🔤','מילים','flash()'],['⚡','בזק עם שעון','blitz()'],['📘','סיכום','summary()'],['💡','טיפים','tips()'],['🧠','כל השאלות','start(Q,\'all\')'],['🏁','מבחן דמה','start(mock(),\'test\')']].forEach(function(b){h+='<button onclick="'+b[2]+'"><span>'+b[0]+'</span>'+b[1]+'</button>';});
+ app.innerHTML=h+'</div>';window.scrollTo(0,0);}
+function cmp(k){var c=D.compare[k],h='<div class="top"><button class="back" onclick="home()">→ תפריט</button><span>השוואה '+(k+1)+' / '+D.compare.length+'</span></div><div class="card sum"><h3>'+F(c[0])+'</h3>'+(c[4]?D.svg[c[4]]:'')+'<p>🤔 חושבים מה התשובה, ואז לוחצים על המשבצת.</p><table class="cmp"><tr>';
+ c[1].forEach(function(t){h+='<th>'+t+'</th>';});h+='</tr>';
+ c[2].forEach(function(r){h+='<tr><th>'+r[0]+'</th><td><button class="rv" onclick="rv(this)"><i>?</i><b>'+r[1]+'</b></button></td><td><button class="rv" onclick="rv(this)"><i>?</i><b>'+r[2]+'</b></button></td></tr>';});
+ h+='</table><button class="rv rvc" onclick="rv(this)"><i>🎯 מה המסקנה? לחצו לגילוי</i><b>🎯 <u>מסקנה:</u> '+c[3]+'</b></button><button class="back" style="background:#8a5a1c;margin-top:10px" onclick="document.querySelectorAll(\'.rv\').forEach(rv)">👀 לגלות הכול</button></div>'+
+ '<button class="next" onclick="'+(k<D.compare.length-1?'cmp('+(k+1)+')':'gtopic(\'השוואות\')')+'">'+(k<D.compare.length-1?'להשוואה הבאה ←':'🧠 עכשיו לשאלות על ההשוואות ←')+'</button>';app.innerHTML=h;window.scrollTo(0,0);}
+function rv(b){b.classList.add('on');}
 function home(){
+ if(D.guided){ghome();return;}
  if(D.tabs){var nq=Q.length,tn=(D.mockWant?Object.keys(D.mockWant).reduce(function(s,k){return s+D.mockWant[k];},0):20);
   app.innerHTML='<h1>'+D.icon+' '+D.title+'</h1><div class="sub">'+(D.sub||'')+'</div>'+
   '<button class="tab b1 b1h" style="background:linear-gradient(135deg,#db2777,#9d174d)" onclick="lmenu()">👀 הראה לי<small>דוגמאות מונפשות על ציר המספרים – רואים איך פותרים, צעד אחר צעד, ואז מנסים לבד</small></button>'+
@@ -247,7 +271,7 @@ function pick(b){
  var all=document.querySelectorAll('.opt'),ok=b.dataset.c==='1',x=list[i];
  all.forEach(function(o){o.disabled=true;if(o.dataset.c==='1')o.classList.add('ok');});
  if(ok)good++;else{b.classList.add('no');wrong.push(x);x._c=+b.dataset.k;}
- document.getElementById('ex').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><b class="h">'+(ok?'✅ נכון! בואו נבין למה:':'❌ לא נורא! בואו נבין מה קרה:')+'</b>'+(ok?'':WHY(x,+b.dataset.k))+'<div class="qr">📝 <b>התרגיל:</b> '+F(x.q)+'<br>🎯 <b>התשובה הנכונה:</b> '+F(x.o[0])+'</div><b>👣 '+(D.why?'למה זו התשובה הנכונה – צעד אחר צעד:':'הפתרון צעד אחר צעד:')+'</b>'+EX(x.e)+'</div>'+
+ document.getElementById('ex').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><b class="h">'+(ok?'✅ נכון! בואו נבין למה:':'❌ לא נורא! בואו נבין מה קרה:')+'</b>'+(ok?'':WHY(x,+b.dataset.k))+'<div class="qr">📝 <b>'+(D.qw||'התרגיל')+':</b> '+F(x.q)+'<br>🎯 <b>התשובה הנכונה:</b> '+F(x.o[0])+'</div><b>👣 '+(D.why||D.guided?'למה זו התשובה הנכונה – צעד אחר צעד:':'הפתרון צעד אחר צעד:')+'</b>'+EX(x.e)+'</div>'+
  '<button class="next" onclick="nxt()">'+(i<list.length-1?'לשאלה הבאה ←':'לתוצאות 🏁')+'</button>';
 }
 function nxt(){i++;if(i<list.length)ask();else end();}
@@ -320,7 +344,7 @@ function end(){
   if(strong.length)h+='<div class="fb ok">✅ <b>יודעים טוב:</b> '+strong.join(' · ')+'</div>';
   weak.forEach(function(t){h+='<div class="fb no">📘 <b>לחזק: '+t+'</b> ('+tp[t][0]+'/'+tp[t][1]+')<br>💡 '+F((D.know&&D.know[t])||'כדאי לקרוא שוב את הסיכום של הנושא הזה.')+'</div>';});
   if(!weak.length)h+='<div class="fb ok">🌟 לא היו טעויות – כל הכבוד!</div>';
-  else if(lv[ML][1]&&lv[ML][0]<lv[ML][1]&&lv[1][0]==lv[1][1])h+='<div class="fb">🎯 הבסיס חזק! עכשיו כדאי לתרגל שאלות '+'★'.repeat(ML)+' – לקרוא את השאלה לאט ולצייר.</div>';
+  else if(lv[ML][1]&&lv[ML][0]<lv[ML][1]&&lv[1][0]==lv[1][1])h+='<div class="fb">🎯 הבסיס חזק! עכשיו כדאי לתרגל שאלות '+'★'.repeat(ML)+' – '+(D.endTip||'לקרוא את השאלה לאט ולצייר.')+'</div>';
   else if(lv[1][0]<lv[1][1])h+='<div class="fb">🎯 כדאי להתחיל מהבסיס: לקרוא את הסיכום, ואז לתרגל את הטעויות.</div>';
  }
  if(wrong.length){
