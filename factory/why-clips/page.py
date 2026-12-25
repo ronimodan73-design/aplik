@@ -27,16 +27,17 @@ subprocess.run(['python3','tools/add_expiry.py','--until','2027-03-31',OUT],chec
 
 # דף הבית לתלמיד: כפתורים גדולים ומרווחים, לפי מה עושים
 C=[('רואים',[('h8-films.html','▶','סרטונים קצרים','משולש · פיתגורס · עיגול','y'),('../share/h8kids/videos.html','▶','עוד סרטונים','לכל נושא במבחן','')]),
- ('מתרגלים',[('../apps/h8_tri.html','△','שטח משולש','אפליקציה','o'),('../apps/h8_mid29.html','✓','מתאמנים למבחן','אפליקציה · כל הנושאים','b')]),
+ ('מתרגלים',[('../apps/h8_tri.html','△','שטח משולש','אפליקציה','o'),('../apps/h8_mid29.html','✓','מתאמנים למבחן','אפליקציה · כל הנושאים','b'),('../apps/h8_cyl.html','⌭','גליל: נפח ושטח','אפליקציה · הקבצה א1','p')]),
  ('מדפיסים',[('../share/h8kids/review.html','≡','דף חזרה','עם תשובות בסוף','')])]
-b=''.join('<h2>%s</h2>'%t+''.join(f'<a class="c {k}" href="{u}"><i>{ic}</i><span><b>{n}</b><small>{d}</small></span></a>' for u,ic,n,d,k in L) for t,L in C)
+CY='<svg width="28" height="32" viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="2.6"><ellipse cx="14" cy="6" rx="11" ry="4"/><path d="M3 6v20c0 2.2 4.9 4 11 4s11-1.8 11-4V6"/></svg>'
+b=''.join('<h2>%s</h2>'%t+''.join(f'<a class="c {k}" href="{u}"><i>{ic if ic!=chr(0x232D) else CY}</i><span><b>{n}</b><small>{d}</small></span></a>' for u,ic,n,d,k in L) for t,L in C)
 H=f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מוכנים למבחן · ח׳</title><meta property="og:type" content="website"><meta property="og:title" content="מוכנים למבחן · מתמטיקה ח׳"><meta property="og:description" content="סרטונים קצרים, אפליקציות ודף חזרה"><meta property="og:image" content="{URL}share/h8kids/vid/why-og.jpg"><meta property="og:url" content="{URL}s/h8.html">
 <style>*{{box-sizing:border-box}}body{{margin:0;background:#17382a;color:#fdfbf2;font-family:Assistant,Rubik,Arial,sans-serif}}.w{{max-width:520px;margin:0 auto;padding:22px 20px 34px}}
 header{{display:flex;justify-content:space-between;align-items:center;gap:12px}}header img{{height:44px;background:#fff;border-radius:10px;padding:5px 8px}}h1{{font-size:29px;line-height:1.25;margin:0}}.s{{font-size:19px;color:#ffe27a;margin:12px 0 0}}
 h2{{font-size:20px;font-weight:600;color:#b9d6c6;margin:32px 0 12px}}.c{{display:flex;align-items:center;gap:18px;min-height:92px;padding:16px 20px;margin:0 0 16px;border-radius:20px;background:#28543f;color:inherit;text-decoration:none}}
 .c i{{flex:none;width:54px;height:54px;border-radius:50%;background:#17382a;display:grid;place-items:center;font-style:normal;font-size:25px;font-weight:700}}.c b{{display:block;font-size:24px;line-height:1.25}}.c small{{font-size:17px;color:#d5e8dc}}
-.y{{background:#ffe27a;color:#17382a}}.y i{{color:#ffe27a}}.y small{{color:#33513f}}.o i{{color:#ffb43c}}.b i{{color:#7cc8ff}}footer{{text-align:center;font-size:14px;color:#b9d6c6;margin-top:34px}}</style></head><body><div class="w">
+.y{{background:#ffe27a;color:#17382a}}.y i{{color:#ffe27a}}.y small{{color:#33513f}}.o i{{color:#ffb43c}}.b i{{color:#7cc8ff}}.p i{{color:#d9a6ff}}footer{{text-align:center;font-size:14px;color:#b9d6c6;margin-top:34px}}</style></head><body><div class="w">
 <header><h1>מוכנים למבחן</h1><img src="../share/h8kids/logo.png" alt="שחקים"></header><p class="s">מתחילים בכפתור הצהוב</p>{b}<footer>ערכה: רוני מודן · שחקים</footer></div></body></html>'''
 open('s/h8.html','w',encoding='utf8').write(H)
 subprocess.run(['python3','tools/add_expiry.py','--until','2027-03-31','s/h8.html'],check=True)
