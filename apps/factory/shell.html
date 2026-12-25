@@ -227,7 +227,7 @@ function menu(){clearTimeout(SCT);$('#sc').textContent='';const tl=store.get('te
 function start(l){const L=LEVELS[l];S={mode:'lv',l,i:0,score:0,n:TOTAL,streak:0};
  if(L.ladder){const list=[],meta=[];L.ladder.forEach(e=>{for(let k=0;k<e.n;k++){list.push(e.g);meta.push(e);}});S.list=list;S.meta=meta;S.n=list.length;}next();}
 function next(){if(S.q)S.i++;if(S.i>=S.n)return S.mode==='test'?(S.tq!=null?endTQ():endTest()):S.mode==='warm'?endWarm():S.mode==='chk'?endChk():S.mode==='guide'?endGuide():S.mode==='chp'?endChp():end();S.q=S.list?S.list[S.i]():LEVELS[S.l].g();S.tries=0;S.done=false;S.si=0;S.wkOpen=false;S.stepNext=false;S.chainBad=false;S.askTries=0;
- const me=S.meta?S.meta[S.i]:null;S.ph=me?(me.h||0):S.mode==='warm'||S.mode==='chk'||S.mode==='guide'?1:0;S.ai=0;S.crk=[];S.askDone=!(S.q.ask||S.q.crack)||S.mode==='test'||S.mode==='chk'||(me&&me.a===0);
+ const me=S.meta?S.meta[S.i]:null;S.ph=me?(me.h||0):S.mode==='chk'&&APP.easy&&S.i===0?2:S.mode==='warm'||S.mode==='chk'||S.mode==='guide'?1:0;S.ai=0;S.crk=[];S.askDone=!(S.q.ask||S.q.crack)||S.mode==='test'||S.mode==='chk'||(me&&me.a===0);
  const gk=S.mode==='lv'?(S.list?S.list[S.i]:LEVELS[S.l].g):null;S.demoOn=false;S.lad=0;if(gk&&gk!==S.lastG){S.lastG=gk;S.fk=0;const e=demoEx(gk);if(e){S.demoQ=e;S.demoOn=true;}}else if(gk)S.fk=(S.fk||0)+1;
  S.fadeN=gk&&!S.q.steps&&S.fk<3?Math.max(0,wSteps(S.q).length-1-S.fk):0;draw();}
 /* ===== 🧩 דוגמה שנעלמת בהדרגה + 🪜 סולם רמזים (נבנים אוטומטית מ־work) ===== */
@@ -366,7 +366,7 @@ function chkGen(n){const c=RECAP[n];if(c.chk&&c.chk.length){const L=c.chk;return
  const all=chkPool().filter(p=>p.rcs.has(n)),short=all.filter(p=>!p.st),pool=short.length?short:all;if(!pool.length)return null;
  return ()=>{for(let k=0;k<30;k++){const q=pick(pool).g();if(rcOf(q)===n)return q;}return pick(pool).g();};}
 function chkStart(n){const G=chkGen(n),N=RECAP.length;if(!G)return n<N-1?recap(n+1):warm();
- const list=[G,G,G];S={mode:'chk',card:n,i:0,score:0,n:3,list,extra:0,streak:0,gen:G};next();}
+ const list=Array(APP.chkN||3).fill(G);S={mode:'chk',card:n,i:0,score:0,n:APP.chkN||3,list,extra:0,streak:0,gen:G};next();}
 function endChk(){$('#sc').textContent='';const n=S.card,N=RECAP.length,c=RECAP[n],all=S.score>=S.n;
  V.innerHTML=`<div class="card pop" style="text-align:center"><span class="kind">בדיקת הבנה · הסבר ${n+1} מתוך ${N}</span><h2>${all?'הבנתם! 🎉':'עכשיו זה יושב 💪'}</h2><div class="big">${S.score} / ${S.n}</div>
  <p>${all?'כל השאלות נכונות בניסיון הראשון.':'טעות היא חלק מהלמידה. תיקנתם, וזה מה שחשוב.'}</p>
@@ -505,14 +505,14 @@ $('#home').onclick=menu;menu();if(/quick/.test(location.hash)&&typeof QUICK!=='u
 /* ===== הקראה בקול + תשובה בדיבור (נוסף 7.12.2026). חינם: הקול של הדפדפן, בלי שרת ===== */
 (()=>{
  const tb=$('#ttsb'),mb=$('#micb'),SS=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const say=t=>String(t).replace(/(\d)\s*·\s*(\d)/g,'$1 כפול $2').replace(/·/g,' כפול ').replace(/=/g,' שווה ').replace(/\+/g,' ועוד ')
+ const say=t=>(APP.sayRH?String(t).replace(/r/g,' אָר ').replace(/h/g,' אֵייץ׳ '):String(t)).replace(/(\d)\s*·\s*(\d)/g,'$1 כפול $2').replace(/·/g,' כפול ').replace(/=/g,' שווה ').replace(/\+/g,' ועוד ')
   .replace(/[−–-](?=\s*\d)/g,' מינוס ').replace(/(\d)\s*:\s*(\d)/g,'$1 חלקי $2').replace(/(\d)\s*\/\s*(\d)/g,'$1 חלקי $2').replace(/(\d)x\b/g,'$1 איקס').replace(/\bx\b/g,' איקס ').replace(/\by\b/g,' וַיי ')
   .replace(/π/g,' פאי ').replace(/²/g,' בריבוע ').replace(/°/g,' מעלות ').replace(/_{2,}/g,' ... ').replace(/\s+/g,' ').trim();
  const txt=el=>el?el.innerText.replace(/\s+/g,' ').trim():'';
  let heV=null;const pickV=()=>{const vs=SS?SS.getVoices():[];heV=vs.find(v=>/^he|^iw/i.test(v.lang))||null;};
  if(SS){pickV();SS.onvoiceschanged=pickV;tb.hidden=false;
   tb.onclick=()=>{if(SS.speaking){SS.cancel();return;}
-   const q=V.querySelector('.qtext')||V.querySelector('h2');if(!q)return;
+   const q=V.querySelector('.qtext')||V.querySelector('#s3c')||V.querySelector('h2');if(!q)return;
    const ops=[...V.querySelectorAll('.opt,.ch button,.choices button')].map(txt).filter(Boolean);
    let t=txt(q)+(ops.length?'. האפשרויות: '+ops.join('. '):'');
    const u=new SpeechSynthesisUtterance(say(t));u.lang='he-IL';if(heV)u.voice=heV;u.rate=.9;SS.speak(u);};}

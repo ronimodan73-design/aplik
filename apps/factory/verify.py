@@ -39,7 +39,9 @@ async def main():
             await pg.click('#chk'); await pg.wait_for_timeout(150)
         chk_info = []
         for i in range(n):
-            await pg.wait_for_timeout(5200); await pg.screenshot(path=f'{OUT}/r{i}.png', full_page=True); await pg.click('#nx'); await pg.wait_for_timeout(200)
+            await pg.wait_for_timeout(5200); await pg.screenshot(path=f'{OUT}/r{i}.png', full_page=True); 
+            while await pg.locator('#nx[data-more="1"]').count(): await pg.click('#nx'); await pg.wait_for_timeout(120)
+            await pg.click('#nx'); await pg.wait_for_timeout(200)
             if await pg.evaluate("S.mode!=='chk'"): chk_info.append(f'card{i}:NO-CHECK'); continue
             first = True
             while await pg.evaluate("S.mode==='chk'&&!!S.q&&S.i<S.n&&!!document.querySelector('#chk')"):

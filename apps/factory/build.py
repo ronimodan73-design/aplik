@@ -11,6 +11,8 @@ APPS = os.path.dirname(HERE)
 src = open(sys.argv[1], encoding='utf-8').read()
 meta = json.loads(re.search(r'/\*META(.*?)\*/', src, re.S).group(1))
 id_ = meta['id']
+# optional 3D explainer engine: write /*USE solid3d*/ in the content file
+src = src.replace('/*USE solid3d*/', open(os.path.join(HERE, 'solid3d.js'), encoding='utf-8').read(), 1)
 shell = open(os.path.join(HERE, 'shell.html'), encoding='utf-8').read()
 fonts = open(os.path.join(HERE, 'fonts.css'), encoding='utf-8').read()
 out = (shell.replace('/*FONTS*/', fonts, 1).replace('/*CONTENT*/', src, 1)
