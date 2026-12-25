@@ -47,6 +47,7 @@ h2 small{font-size:15px;font-weight:600;background:linear-gradient(90deg,#c084fc
 .sc .nm i{display:block;font-style:normal;font-size:12px;font-weight:400;opacity:.85}
 .sc.on{border-color:#c084fc;box-shadow:0 0 0 2px #7c3aed,0 0 26px rgba(192,132,252,.65);transform:translateY(-3px)}
 .sc.on::after{content:"✓";position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:#a855f7;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.a-hw{background:radial-gradient(circle at 50% 62%,rgba(255,196,84,.95),transparent 42%),linear-gradient(180deg,#0b0a14,#3a2213 55%,#c07a2c 78%,#1a100a 80%)}
 .a-epic{background:radial-gradient(circle at 50% 30%,rgba(255,180,60,.55),transparent 45%),linear-gradient(160deg,#1a0a05,#7c2d12 55%,#0c0a09)}
 .a-happy{background:radial-gradient(circle at 30% 20%,#fde047,transparent 40%),radial-gradient(circle at 80% 60%,#f472b6,transparent 45%),linear-gradient(160deg,#f59e0b,#db2777)}
 .a-soft{background:radial-gradient(circle at 50% 30%,rgba(255,228,230,.7),transparent 45%),linear-gradient(160deg,#fda4af,#be185d 70%,#4c0519)}
@@ -99,11 +100,14 @@ footer{text-align:center;color:#7c6b9e;font-size:13px;margin-top:22px}
 
   <h2>סגנון <small id="styleName"></small></h2>
   <div class="styles">
+    <button class="sc" data-m="hw" onclick="hwOn()"><div class="art a-hw"></div><div class="em">🏆</div><div class="nm">הוליוודי<i>זהב, צוות וכתוביות סיום</i></div></button>
     <button class="sc" data-m="epic" onclick="selStyle('epic')"><div class="art a-epic"></div><div class="em">🎬</div><div class="nm">קולנועי<i>אפי ודרמטי</i></div></button>
     <button class="sc" data-m="happy" onclick="selStyle('happy')"><div class="art a-happy"></div><div class="em">🎉</div><div class="nm">שמח<i>קצבי ומצחיק</i></div></button>
     <button class="sc" data-m="soft" onclick="selStyle('soft')"><div class="art a-soft"></div><div class="em">💛</div><div class="nm">מרגש<i>להורים ולסיום</i></div></button>
     <div class="sc" data-m="own" role="button"><div class="art a-own"></div><div class="em">🎧</div><div class="nm">השיר שלי<i>מהטלפון</i></div><input type="file" id="songIn" class="ovf" accept="audio/*" onclick="this.value=''"></div>
   </div>
+
+  <div id="hwPanel" style="display:none"></div>
 
   <h2>תצוגה מקדימה</h2>
   <div id="stage"><canvas id="cv" width="720" height="1280" onclick="togglePlay()"></canvas></div>
@@ -150,7 +154,7 @@ footer{text-align:center;color:#7c6b9e;font-size:13px;margin-top:22px}
 <script>
 const W=720,H=1280,cv=document.getElementById('cv'),cx=cv.getContext('2d');
 const STYLES={epic:{bpm:96,prog:[[57,60,64],[57,60,65],[55,60,64],[55,59,62]],bass:[45,41,48,43]},soft:{bpm:76,soft:true,prog:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],bass:[48,45,41,43]},happy:{bpm:116,prog:[[55,60,64],[55,59,62],[57,60,64],[57,60,65]],bass:[48,43,45,41]}};
-let photos=[],caps=null,capsEdited=false,song=null,music='epic',TH={e:'✨',ce:'🔥'};
+var HW=false;let photos=[],caps=null,capsEdited=false,song=null,music='epic',TH={e:'✨',ce:'🔥'};
 const $=id=>document.getElementById(id);
 function toast(s,ms){const e=$('toast');e.textContent=s;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||2800)}
 
@@ -261,8 +265,8 @@ function detectBeat(buf,off){const sr=buf.sampleRate,d=buf.getChannelData(0),d2=
 
 /* ======= מוזיקה מקורית ======= */
 const trackCache={};
-async function renderTrack(style,T){const key=style+T;if(trackCache[key])return trackCache[key];
-  const S=STYLES[style],beat=60/S.bpm,sr=44100,dur=T*beat+2.5,oc=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),C=T-12;
+async function renderTrack(style,T,C0){const key=style+T+'-'+(C0||'');if(trackCache[key])return trackCache[key];
+  const S=STYLES[style],beat=60/S.bpm,sr=44100,dur=T*beat+2.5,oc=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),C=C0||T-12;
   const master=oc.createGain();master.gain.value=.55;const comp=oc.createDynamicsCompressor();comp.threshold.value=-14;master.connect(comp);comp.connect(oc.destination);
   const rev=oc.createConvolver(),ib=oc.createBuffer(2,sr*2.4,sr);for(let c=0;c<2;c++){const a=ib.getChannelData(c);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3)}
   rev.buffer=ib;const rg=oc.createGain();rg.gain.value=.35;rev.connect(rg);rg.connect(master);
@@ -283,6 +287,7 @@ async function renderTrack(style,T){const key=style+T;if(trackCache[key])return 
     const intro=i<8,build=i>=8&&i<C,drop=i>=C&&i<C+8,outro=i>=C+8;
     if(first&&!outro)pad(ch,t,4*beat,drop?.05:.04,drop?2600:intro?800:1300);
     if(i===C+8)pad(ch,t,4*beat+1.5,.05,900);
+    if(outro&&T>C+12&&i>=C+12){if(first&&i<T-3)pad(ch,t,4*beat,.05,1500);if(i<T-5){tone('triangle',mf(ch[i%3]+12),t,.4,.07,3500);if(first)tone('sine',mf(root),t,beat*2,.16,600,false)}}
     for(let h=0;h<2;h++){const tt=t+h*beat/2,arpN=ch[(i*2+h)%3]+12;
       if(i>=4&&!outro)tone('triangle',mf(arpN),tt,.28,intro?.05:drop?.085:.065,4000);
       if(build||drop)tone('sawtooth',mf(root),tt,beat*.45,drop?.2:.16,drop?700:450,false);
@@ -297,7 +302,7 @@ async function renderTrack(style,T){const key=style+T;if(trackCache[key])return 
 
 /* ======= ציר זמן ורינדור ======= */
 function plan(){const n=photos.length,C=8+4*Math.max(0,n-1)+4;return{n,C,T:C+12}}
-const isFreeze=(i,n)=>!TH.heart&&(i===5||i===11)&&i<n-1&&!(photos[i]&&photos[i].vid);
+const isFreeze=(i,n)=>!HW&&!TH.heart&&(i===5||i===11)&&i<n-1&&!(photos[i]&&photos[i].vid);
 function styleOf(i,n){const st0=styleOf0(i,n);return (st0==='sticker'||st0==='behind')&&!(photos[i]&&photos[i].mask)?'kb':st0}
 function styleOf0(i,n){const o=photos[i]&&photos[i].fxs;if(o&&!(photos[i].vid)&&!(NEEDS[o]&&i<NEEDS[o]))return o;if(TH.heart)return i>0&&i%3===1?'tunnel':i>0&&i%3===2?'line':'heart';if(isFreeze(i,n))return'freeze';let st=STY[i%STY.length];if(NEEDS[st]&&i<NEEDS[st])st='kb';return st}
 function drawFreeze(i,lb,pulse){const img=photos[i];if(lb<1){kb(img,lb,i,pulse);return}photo(img,1.16+.1*Math.exp(-(lb-1)*8),0,0,0);
@@ -318,7 +323,7 @@ async function renderSfx(beat){const {n,C,T}=plan(),sr=44100,oc=new OfflineAudio
   function scratch(t){nz(t,'bandpass',700,2600,.18,.8,4);nz(t+.18,'bandpass',2600,500,.2,.8,4);const o=oc.createOscillator(),g=oc.createGain();o.type='sawtooth';o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(90,t+.35);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.38);o.connect(g);g.connect(out);o.start(t);o.stop(t+.4)}
   function boom(t,v){const o=oc.createOscillator(),g=oc.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(35,t+.6);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g);g.connect(out);o.start(t);o.stop(t+.85)}
   boom(4*beat,.6);for(let i=0;i<n-1;i++){const t=(8+4*i)*beat,st=styleOf(i,n);if(st==='polaroid')click(t+.45*beat);else whoosh(t-.18);if(st==='freeze')scratch((9+4*i)*beat)}
-  for(let k=0;k<8;k++)click((C-4+k/2)*beat);whoosh((C+8)*beat-.15);return oc.startRendering()}
+  if(!HW)for(let k=0;k<8;k++)click((C-4+k/2)*beat);whoosh((C+8)*beat-.15);return oc.startRendering()}
 
 const rnd=i=>{const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
 const eob=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -372,7 +377,7 @@ function drawTunnel(i,lb){const g=cx.createRadialGradient(W/2,H*.44,20,W/2,H*.44
   if(i>0){const z=1+3.2*sm(lb/.9);items.push({j:i-1,z,x:W/2+(sm(lb/.9))*W*.18*(i%2?1:-1),y:H*.44-sm(lb/.9)*H*.07,al:clamp(1.25-(z-1)*.3,0,1)})}
   if(lb>.3){const k=1-Math.pow(1-clamp((lb-.3)/.9,0,1),3);items.push({j:i,z:4.4-3.4*k,x:W/2,y:H*.44,al:clamp((lb-.3)*4,0,1),cur:1,k})}
   items.sort((a,b)=>b.z-a.z).forEach(it=>{const sc=1/it.z,r=W*.42*sc;cx.globalAlpha=it.al;framed(photos[it.j],KS[it.j%KS.length],it.x,it.y,r,it.cur?(1-it.k)*.5:(it.j%2?.08:-.08));cx.globalAlpha=1})}
-function drawLine(i,lb,pulse){const n=photos.length,g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1e1b4b');g.addColorStop(1,'#4c1d95');cx.fillStyle=g;cx.fillRect(0,0,W,H);dust(lb*3,40,'#fde68a');
+function drawLine(i,lb,pulse){const n=photos.length,g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,HW?'#120d12':'#1e1b4b');g.addColorStop(1,HW?'#5a3418':'#4c1d95');cx.fillStyle=g;cx.fillRect(0,0,W,H);dust(lb*3,40,'#fde68a');
   const sp=W*.62,cam=(i-1+eob(lb/1))*sp,ry=H*.2,ph=x=>{const u=((W/2-x+cam)/sp)%1;return ry+30*Math.sin(Math.PI*(u<0?u+1:u))};
   cx.strokeStyle='#e7d3a8';cx.lineWidth=4;cx.beginPath();for(let x=-40;x<=W+40;x+=10){x===-40?cx.moveTo(x,ph(x)):cx.lineTo(x,ph(x))}cx.stroke();
   for(let j=Math.max(0,i-2);j<=Math.min(n-1,i+2);j++){const px=W/2-(j*sp-cam);if(px<-W*.4||px>W*1.4)continue;const cur=Math.abs(px-W/2)<sp/2,w=cur?W*.46:W*.36,h=cardH(photos[j],w),sw=Math.sin(lb*2.2+j)*(cur?.05:.035);
@@ -507,6 +512,8 @@ function filmFx(t){const f=0;if(!GRP)GRP=cx.createPattern(GR,'repeat');cx.save()
   cx.translate(-ox,-oy);cx.fillStyle=GRP;cx.fillRect(ox,oy,W,H);cx.restore();
 }
 function frame(t,beat){frameCore(t,beat);if(photos.length)filmFx(t)}
+function drawStyle(st,img,i,lb,pulse){if(st==='kb')kb(img,lb,i,pulse);else if(st==='freeze')drawFreeze(i,lb,pulse);else if(st==='polaroid')drawPolaroid(i,lb);else if(st==='page')drawPage(i,lb);else if(st==='frames')drawFrames(i,lb,pulse);else if(st==='ring')drawRing(i,lb,pulse);else if(st==='strips')drawStrips(i,lb);else if(st==='cube')drawCube(i,lb);else if(st==='fan')drawFan(i,lb);else if(st==='collage')drawCollage(i,lb,pulse);else if(st==='carousel')drawCarousel(i,lb);
+    else if(st==='flip')drawFlip(i,lb,pulse);else if(st==='iris')drawIris(i,lb,pulse);else if(st==='zoomthru')drawZoomThru(i,lb,pulse);else if(st==='film')drawFilm(i,lb);else if(st==='shapeframe')drawShapeFrame(i,lb,pulse);else if(st==='colorpop')drawColorPop(i,lb,pulse);else if(st==='duo')drawDuo(i,lb,pulse);else if(st==='heart')drawHeart(i,lb,pulse);else if(st==='tunnel')drawTunnel(i,lb);else if(st==='line')drawLine(i,lb,pulse);else if(st==='sticker')drawSticker(i,lb,pulse);else if(st==='behind')drawBehind(i,lb,pulse);else if(st==='plane')drawPlane(i,lb,pulse);else if(st==='triple')drawTriple(i,lb,pulse);else drawKaleido(i,lb,pulse);}
 function frameCore(t,beat){const {n,C,T}=plan(),b=t/beat,fb=b-Math.floor(b),pulse=Math.exp(-fb*7);cx.fillStyle='#000';cx.fillRect(0,0,W,H);
   if(!n){text('הוסיפו תמונות 📸',H/2,60,1,1);return}
   const last=photos[n-1];
@@ -519,8 +526,7 @@ function frameCore(t,beat){const {n,C,T}=plan(),b=t/beat,fb=b-Math.floor(b),puls
     letterbox(clamp(1.3-b/6,0,1));return}
   if(b>=C-4&&b<C){drawRapid(b-(C-4),n,t);return}
   if(b<C){const i=Math.floor((b-8)/4),lb=(b-8)-i*4,img=photos[i],dir=i%2?-1:1,st=img.vid?'kb':styleOf(i,n);liveVideo(img,'m'+i,lb);
-    if(st==='kb')kb(img,lb,i,pulse);else if(st==='freeze')drawFreeze(i,lb,pulse);else if(st==='polaroid')drawPolaroid(i,lb);else if(st==='page')drawPage(i,lb);else if(st==='frames')drawFrames(i,lb,pulse);else if(st==='ring')drawRing(i,lb,pulse);else if(st==='strips')drawStrips(i,lb);else if(st==='cube')drawCube(i,lb);else if(st==='fan')drawFan(i,lb);else if(st==='collage')drawCollage(i,lb,pulse);else if(st==='carousel')drawCarousel(i,lb);
-    else if(st==='flip')drawFlip(i,lb,pulse);else if(st==='iris')drawIris(i,lb,pulse);else if(st==='zoomthru')drawZoomThru(i,lb,pulse);else if(st==='film')drawFilm(i,lb);else if(st==='shapeframe')drawShapeFrame(i,lb,pulse);else if(st==='colorpop')drawColorPop(i,lb,pulse);else if(st==='duo')drawDuo(i,lb,pulse);else if(st==='heart')drawHeart(i,lb,pulse);else if(st==='tunnel')drawTunnel(i,lb);else if(st==='line')drawLine(i,lb,pulse);else if(st==='sticker')drawSticker(i,lb,pulse);else if(st==='behind')drawBehind(i,lb,pulse);else if(st==='plane')drawPlane(i,lb,pulse);else if(st==='triple')drawTriple(i,lb,pulse);else drawKaleido(i,lb,pulse);
+    drawStyle(st,img,i,lb,pulse);
     grade(.12);dust(t,30,'#fff7cc');if(st==='kb')whip(dir,lb);leak(1-lb/.6);
     const ct=st==='behind'?99:st==='page'?1.2:st==='frames'?1:st==='ring'?.8:st==='plane'?1.2:st==='triple'?1.4:st==='collage'?2.4:st==='kaleido'?1.6:st==='freeze'?1.25:.3,k=eob((lb-ct)/.55);text(words(caps.mont[i],lb,ct),H*.82,60,.5+.5*k,clamp((lb-ct)*4,0,1),st==='freeze'?'rgba(220,38,38,.92)':['rgba(219,39,119,.88)','rgba(124,58,237,.88)','rgba(234,88,12,.88)'][i%3]);
     emoji(TH.e,W-80,110,70,1+.15*pulse,.85,0);storyBar(b,C,n);if(st!=='frames'&&st!=='ring')chapterCard(i,lb,n);
@@ -540,7 +546,7 @@ function status(s){$('status').textContent=s}
 function drawIdle(){if(!caps)regen();const {C}=plan(),beat=60/STYLES.epic.bpm;frame((C+5.5)*beat,beat)}
 async function prepare(){const ac=getAC(),{n,T}=plan();if(!n){toast('📸 קודם מוסיפים תמונות');return null}
   if(music==='own'){if(!song){toast('📁 בחרו שיר מהטלפון');return null}const off=+$('start').value,bt=detectBeat(song.buf,off);return{buf:song.buf,offset:off+bt.phase,beat:bt.beat,T}}
-  status('🎵 מלחינה את השיר…');const buf=await renderTrack(music,T);status('');return{buf,offset:0,beat:60/STYLES[music].bpm,T}}
+  status('🎵 מלחינה את השיר…');const buf=await renderTrack(music,T,plan().C);status('');return{buf,offset:0,beat:60/STYLES[music].bpm,T}}
 async function start(recording){if(playing)stop();const m=await prepare();if(!m)return false;const ac=getAC();
   status('🎚️ מכינה אפקטים קוליים…');let fxBuf=null;try{fxBuf=await renderSfx(m.beat)}catch(e){}status('');
   src=ac.createBufferSource();src.buffer=m.buf;const g=ac.createGain(),t0=ac.currentTime+.2,dur=m.T*m.beat;src.connect(g);g.connect(ac.destination);
@@ -568,6 +574,7 @@ async function record(){getAC();if(!window.MediaRecorder||!cv.captureStream){toa
 
 regen();drawIdle();paintStyles();
 </script>
+<script src="studio-hollywood.js?v=3"></script>
 <script id="roni-install">(function(){
 if(!/^https?:/.test(location.protocol))return;
 var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa)return;
