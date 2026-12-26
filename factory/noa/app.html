@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1318"><meta name="robots" content="noindex">
+<title>נועה צריכה עזרה · משוואות</title>
+<style>
+/*FONTS*/
+:root{--ink:#eef4f5;--dim:#9fb3b9;--bg:#0a1318;--panel:#12212a;--line:#27404c;--bag:#f3b13e;--add:#ff7f66;--ice:#8fd3e8;--ok:#72d69b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Rubik,Arial,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+#app{position:relative;max-width:480px;margin:0 auto;height:100dvh;min-height:540px;overflow:hidden;display:flex;flex-direction:column}
+#film{position:relative;flex:1 1 0;min-height:200px;overflow:hidden}
+#film canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 22%}
+#film:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,19,24,.35),transparent 18%,transparent 62%,var(--bg) 99%);pointer-events:none}
+#top{position:absolute;z-index:3;inset:0 0 auto 0;padding:max(10px,env(safe-area-inset-top)) 14px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cfdee2}
+#top img{height:30px;background:#fff;border-radius:7px;padding:2px 5px}
+#dots{display:flex;gap:6px}#dots i{width:22px;height:4px;border-radius:3px;background:#ffffff38}#dots i.on{background:var(--bag)}
+#cap{position:absolute;z-index:2;inset:auto 14px 6px;min-height:58px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:22px;line-height:1.35;font-weight:500;text-shadow:0 1px 8px #000,0 0 2px #000;text-wrap:balance}
+#board{flex:none;margin:0 14px;padding:10px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+#eq{direction:ltr;text-align:center;font-size:32px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+#eq2{direction:ltr;text-align:center;font-size:24px;font-weight:500;min-height:32px;line-height:32px}
+.b{color:var(--bag)}.a{color:var(--add)}.t{color:var(--ice)}.g{color:var(--ok)}
+.bad{text-decoration:line-through;text-decoration-color:var(--add);text-decoration-thickness:3px;opacity:.65}
+#pic{display:block;width:100%;height:auto;direction:ltr}
+#pic .c{transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .6s}
+#ctl{flex:none;padding:10px 14px max(8px,env(safe-area-inset-bottom));min-height:176px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#mic{width:100%;min-height:72px;border-radius:20px;background:var(--bag);color:#1c1403;font-size:22px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px}
+#mic svg{width:30px;height:30px;flex:none}
+#mic.on{background:#e9f6f9;color:#0d2a33}
+#mic.wait{background:var(--panel);color:var(--dim);border:1px solid var(--line)}
+#wave{display:none;gap:4px;align-items:center;height:26px}#mic.on #wave{display:flex}#mic.on svg{display:none}
+#wave i{width:5px;height:8px;border-radius:3px;background:#1a7a96;animation:w .7s infinite alternate}#wave i:nth-child(2){animation-delay:.15s}#wave i:nth-child(3){animation-delay:.3s}#wave i:nth-child(4){animation-delay:.45s}
+@keyframes w{to{height:26px}}
+#small{display:flex;gap:8px;width:100%}#small button,.ch{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:17px;padding:6px 8px}
+#chips{display:none;gap:8px;width:100%}#chips.on{display:flex}.ch{font-size:20px;font-weight:500;border-color:#3d6272}
+#cred{font-size:12px;color:var(--dim)}
+#start,#end{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:12px;padding:22px 18px max(18px,env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent 34%,var(--bg) 60%)}
+#start h1{margin:0;font-size:32px;line-height:1.2;font-weight:600;text-align:center;text-wrap:balance}
+#start p{margin:0;font-size:18px;color:#d3e0e3;text-align:center}
+.go{width:100%;min-height:64px;border-radius:18px;background:var(--bag);color:#1c1403;font-size:22px;font-weight:600}
+.note{font-size:13px!important;color:var(--dim)!important;line-height:1.45}
+#end{display:none;background:var(--bg);justify-content:flex-start;overflow:auto;padding-top:26px}
+#end h2{margin:0;font-size:27px;font-weight:600;text-align:center}
+#rep{width:100%;display:flex;flex-direction:column;gap:8px}
+#rep div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:18px;line-height:1.4}
+#rep small{display:block;color:var(--dim);font-size:15px}
+.sec{width:100%;min-height:54px;border-radius:16px;border:1px solid #3d6272;font-size:19px}
+@media (max-height:700px){#cap{font-size:19px;min-height:52px}#eq{font-size:27px}#eq2{font-size:21px;min-height:26px;line-height:26px}#ctl{min-height:158px}#mic{min-height:62px}#start h1{font-size:27px}}
+@media (prefers-reduced-motion:reduce){#wave i{animation:none;height:18px}#pic .c{transition:none}}
+</style></head><body>
+<div id="app">
+ <div id="film"><canvas id="cv" width="480" height="560" role="img" aria-label="נועה, נערה בת 15, מדברת אליך"></canvas>
+  <div id="top"><img src="/*LOGO*/" alt="שחקים"><div id="dots" aria-hidden="true"></div></div>
+  <div id="cap" aria-live="polite"></div></div>
+ <div id="board"><div id="eq"></div><div id="eq2"></div><svg id="pic" viewBox="0 0 330 84" aria-hidden="true"></svg></div>
+ <div id="ctl">
+  <button id="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="wave"><i></i><i></i><i></i><i></i></span><span id="mt"></span></button>
+  <div id="chips"></div>
+  <div id="small"><button id="dk">לא יודע</button><button id="tap">בלי לדבר</button></div>
+  <div id="cred">ערכה: רוני מודן · שחקים</div>
+ </div>
+ <div id="start"><h1>נועה נתקעה במשוואה.<br>רק אתם יכולים לעזור לה.</h1><p>מדברים איתה בקול. דקה וחצי.</p>
+  <button class="go" data-g="m">אני תלמיד, בוא נתחיל</button><button class="go" data-g="f">אני תלמידה, בואי נתחיל</button>
+  <p class="note">נועה היא דמות ממוחשבת, לא אדם אמיתי. הדיבור הופך לטקסט בשירות של הטלפון, והתשובות נשארות רק במכשיר.</p></div>
+ <div id="end"><h2 id="eh"></h2><div id="rep"></div><button class="go" id="share">לשלוח למורה</button><button class="sec" id="more">עוד משוואה אחת</button><p class="note">ערכה: רוני מודן · שחקים</p></div>
+</div>
+<script>
+"use strict";
+const FR=/*FRAMES*/;const F0=55,F1=109;
+const $=i=>document.getElementById(i),sleep=t=>new Promise(r=>setTimeout(r,t));
+/* ---------- הדמות: צילום אמיתי, פריים אחר פריים ---------- */
+const img={};for(const k in FR){const i=new Image();i.src=FR[k];img[k]=i}
+const cv=$('cv'),cx=cv.getContext('2d');
+const A={mode:'idle',pos:80,dir:1,seg:0,hold:0,blinkAt:2200,jump:null};
+function face(m){if(A.mode!==m){A.mode=m;A.seg=0}}
+function boundary(pause){if(pause)A.hold=230}
+let last=0;
+function draw(a,b,t){const w=cv.width,h=cv.height;cx.globalAlpha=1;if(img[a]&&img[a].complete)cx.drawImage(img[a],0,0,w,h);if(b!=null&&t>.02&&img[b]&&img[b].complete){cx.globalAlpha=t;cx.drawImage(img[b],0,0,w,h);cx.globalAlpha=1}}
+function tick(now){const dt=Math.min(60,now-last||16);last=now;let lo,hi,sp;
+ if(A.mode==='talk'){lo=F0;hi=F1;sp=24}else if(A.mode==='happy'){lo=84;hi=92;sp=11}else{lo=76;hi=84;sp=3.2}
+ if(A.mode==='talk'&&A.hold>0){A.hold-=dt;sp=4}
+ if(A.pos<lo-.5||A.pos>hi+.5){ // חוזרים לטווח בתנועה רציפה ולא בקפיצה
+  A.xf={i:Math.round(Math.max(F0,Math.min(F1,A.pos))),t:1};A.pos=A.pos<lo?lo:hi;
+ }else{A.seg-=dt;if(A.seg<=0){A.seg=500+Math.random()*1100;if(A.mode==='talk'&&Math.random()<.35)A.dir*=-1}
+  A.pos+=A.dir*sp*dt/1000;if(A.pos>=hi){A.pos=hi;A.dir=-1}if(A.pos<=lo){A.pos=lo;A.dir=1}}
+ A.blinkAt-=dt;
+ if(A.mode==='idle'&&A.blinkAt<=0&&Math.abs(A.pos-80)<.6){const p=-A.blinkAt;draw(p<45||p>150?'b1':'b2');if(p>195)A.blinkAt=2600+Math.random()*2600}
+ else{const i=Math.floor(A.pos);draw(i,Math.min(F1,i+1),A.pos-i);if(A.xf){A.xf.t-=dt/150;if(A.xf.t<=0)A.xf=null;else{cx.globalAlpha=A.xf.t;cx.drawImage(img[A.xf.i],0,0,cv.width,cv.height);cx.globalAlpha=1}}}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* ---------- קול ---------- */
+let sex='m',voice=null,TTS='speechSynthesis'in window,run=0;
+const G=s=>s.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,m,f)=>sex==='m'?m:f);
+const shown=s=>G(s).replace(/\[([^~\]]*)~[^\]]*\]/g,(_,a)=>`<bdi dir="ltr">${a}</bdi>`);
+const spoken=s=>G(s).replace(/\[[^~\]]*~([^\]]*)\]/g,'$1').replace(/ה־/g,'ה');
+function pickVoice(){if(!TTS)return;const v=speechSynthesis.getVoices().filter(v=>/^(he|iw)/i.test(v.lang));voice=v.find(v=>/carmit|hila|female|premium|enhanced/i.test(v.name)&&!/male$/i.test(v.name.replace(/female/i,'')))||v[0]||null}
+if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let cut=null;
+function say(s,mood){const my=run;return new Promise(res=>{
+  if(my!==run)return res();
+  $('cap').innerHTML='<span>'+shown(s)+'</span>';const tx=spoken(s),est=700+tx.length*78;let done=false,tm;
+  const fin=()=>{if(done)return;done=true;clearTimeout(tm);cut=null;face('idle');res()};
+  cut=()=>{try{speechSynthesis.cancel()}catch(e){}fin()};
+  const go=()=>{if(done)return;face('talk');if(TTS&&voice){const u=new SpeechSynthesisUtterance(tx);u.voice=voice;u.lang=voice.lang;u.rate=1.02;u.pitch=1.08;
+    u.onend=fin;u.onerror=fin;u.onboundary=e=>boundary(/[.,?!]\s*$/.test(tx.slice(0,e.charIndex)));window.__u=u;
+    try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}tm=setTimeout(fin,est*1.9+1500)}
+   else tm=setTimeout(fin,est)};
+  if(mood){face('happy');setTimeout(go,420)}else go()})}
+async function lines(a,mood){const my=run;for(const s of a){if(my!==run)return;await say(s,mood);mood=0;await sleep(140)}}
+/* ---------- האזנה ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+let rec=null,waiter=null,micOK=false,noMic=!SR,step=null;
+function mic(state,t){const m=$('mic');m.className=state;$('mt').innerHTML=t||{'':G('{לחץ ודבר|לחצי ודברי}'),on:'נועה מקשיבה',wait:'נועה מדברת'}[state]}
+function listen(){if(!waiter||rec)return;if(noMic){chips(true);return}
+ let heard='',r;try{r=new SR()}catch(e){noMic=true;chips(true);return}
+ r.lang='he-IL';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;rec=r;let alts=[],stop=setTimeout(()=>{try{r.stop()}catch(e){}},12000);
+ r.onstart=()=>{mic('on')};
+ r.onresult=e=>{micOK=true;const x=e.results[e.results.length-1];heard=[...e.results].map(q=>q[0].transcript).join(' ');alts=x.isFinal?[...x].map(q=>q.transcript):alts;
+  $('mt').textContent=rude(heard)?'...':heard.slice(-34)};
+ r.onerror=e=>{if(/not-allowed|service|language/.test(e.error)){noMic=true;chips(true)}};
+ r.onend=()=>{clearTimeout(stop);rec=null;if(!waiter)return;mic('');if(heard.trim())answer(heard,alts);else chips(chipsWanted||noMic)};
+ try{r.start()}catch(e){rec=null;mic('')}}
+function answer(t,alts){if(!waiter)return;const w=waiter;waiter=null;if(rec){const r=rec;rec=null;r.onend=null;try{r.abort()}catch(e){}}chips(false);mic('wait');w({t:t.trim(),alts:alts||[]})}
+let chipsWanted=false;
+function chips(on){const c=$('chips');c.innerHTML='';c.classList.toggle('on',!!(on&&step&&step.chips.length));if(on&&step)step.chips.forEach(([l,v])=>{const b=document.createElement('button');b.className='ch';b.innerHTML=shown(l);b.onclick=()=>answer(v);c.append(b)});if(noMic&&waiter)mic('',G('{בחר תשובה|בחרי תשובה}'))}
+function ask(){return new Promise(r=>{waiter=r;mic('');$('small').style.visibility='visible';chips(chipsWanted||noMic);if(SR&&!noMic&&micOK&&!iOS)setTimeout(listen,280)})}
+$('mic').onclick=()=>{if(cut&&!waiter){cut();return}if(rec){try{rec.stop()}catch(e){}return}if(waiter)listen()};
+$('dk').onclick=()=>answer('לא יודע');
+$('tap').onclick=()=>{chipsWanted=!chipsWanted;$('tap').textContent=chipsWanted?'רוצה לדבר':'בלי לדבר';if(waiter)chips(chipsWanted)};
+/* ---------- הבנת מה שהילד אמר ---------- */
+const U={אפס:0,שתים:2,שנים:2,אחת:1,אחד:1,שתיים:2,שניים:2,שתי:2,שני:2,שלוש:3,שלושה:3,ארבע:4,ארבעה:4,חמש:5,חמישה:5,חמשה:5,שש:6,שישה:6,ששה:6,שבע:7,שבעה:7,שמונה:8,תשע:9,תשעה:9,עשר:10,עשרה:10},T={עשרים:20,שלושים:30,ארבעים:40,חמישים:50,שישים:60,שבעים:70,שמונים:80,תשעים:90};
+function nums(s){const out=[];let ten=null;const flush=()=>{if(ten!=null){out.push(ten);ten=null}};
+ const w=s.replace(/[־\-–,.?!:]/g,' ').replace(/(\d)(?=\D)|(\D)(?=\d)/g,'$1$2 ').split(/\s+/).filter(Boolean);
+ for(let i=0;i<w.length;i++){let k=w[i];if(/^\d+$/.test(k)){flush();out.push(+k);continue}
+  let v=null;for(const c of[k,k.replace(/^ו/,''),k.replace(/^ו?[הבלמש]/,'')]){if(c in T){v=['t',T[c]];break}if(c in U){v=['u',U[c]];break}}
+  if(!v){flush();continue}
+  if(v[0]==='t'){flush();ten=v[1];continue}
+  if(ten!=null&&v[1]>0&&v[1]<10&&/^ו/.test(k)){out.push(ten+v[1]);ten=null;continue}flush();
+  if(v[1]<10&&v[1]>0&&/^(עשר|עשרה)$/.test(w[i+1]||'')){out.push(10+v[1]);i++;continue}out.push(v[1])}
+ flush();return out}
+const dec=b=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));
+const RUDE=new RegExp(dec('/*RUDE*/'),'i');
+const rude=t=>RUDE.test(' '+t.replace(/["'׳״.,!?]/g,'')+' ')||/\*{2,}/.test(t);
+const SOS=/(למות|להתאבד|לפגוע בעצמי|לחתוך את עצמי|לא רוצה לחיות|להרוג את עצמי|בא לי להיעלם)/,LOW=/אני (כזה |כזאת |ממש |פשוט |סתם )?(טיפש|סתום|מפגר|מטומטם|דביל|אידיוט|גרוע|אפס|לא שווה)|אני לא חכמ?ה?/;
+const DUNNO=/לא יוד|לא מבינ|לא הבנ|אין לי מושג|לא בטוח|קשה|מסובך|תעזר|עזרה|לא זוכר|נתקע/,NO=/(^|\s)(לא|טעית|טעות|שגוי|ממש לא|אוי)(\s|$)/,YES=/(^|\s)(כן|נכון|בטח|יאללה|סבבה|ברור|אוקיי|אוקי|טוב|בסדר|קדימה|ודאי|וודאי|אחלה|מוכן|מוכנה|בכיף)(\s|$)/;
+const DOWN=/להוריד|מוריד|תוריד|הורד|נוריד|פחות|מינוס|להחסיר|תחסר|לחסר|מחסר|חיסור|להפחית|להפוך|הפוך|הפוכ|הופכ|להעביר|לבטל|להיפטר|למחוק|מחסיר/;
+const REAL=/(את|אתה).{0,8}(אמיתי|רובוט|בוט|מחשב|בן אדם)|מי את/,BORED=/משעמם|נמאס|די כבר|לא בא לי|עזבי/;
+let rudeN=0;
+/* שאלה אחת: מקשיבים, מטפלים במה שלא קשור למתמטיקה, ומחזירים רק תשובה שאפשר לבדוק */
+async function hear(st){step=st;const my=run;for(;;){const a=await ask();if(my!==run)return null;$('small').style.visibility='hidden';const t=a.t;
+ if(SOS.test(t)){await lines(['רגע. מה שאמרת חשוב יותר ממתמטיקה.','{דבר|דברי} עכשיו עם מבוגר שסומכים עליו. אפשר גם לחייג [1201~אחת שתיים אפס אחת], ער"ן, בכל שעה.']);$('cap').innerHTML='<span>מדברים עכשיו עם מבוגר.<br><a href="tel:1201" style="color:#8fd3e8">ער״ן: 1201</a></span>';await sleep(6000);continue}
+ if(LOW.test(t)){await lines(['היי, לא נכון. כרגע {אתה|את} המורה שלי.','בלי העזרה שלך אני תקועה. ננסה ביחד?']);continue}
+ if(rude(t)){rudeN++;if(rudeN===1)await lines(['על שטויות כאלה אני לא עונה.','חזרנו למשוואה. '+st.again]);else if(rudeN===2)await lines(['שמעתי, ואני עדיין לא עונה על זה.','כשבא לך לעזור לי, אני כאן. '+st.again]);
+  else{await lines(['טוב, הפסקה קצרה. עשר שניות של שקט.']);for(let i=10;i>0;i--){mic('wait',String(i));await sleep(1000)}await lines(['חזרתי. בלי כעס. '+st.again])}continue}
+ if(REAL.test(t)){await lines(['אני דמות ממוחשבת. אבל המשוואה אמיתית לגמרי.',st.again]);continue}
+ if(BORED.test(t)){await lines(['הבנתי אותך. צ׳יק צ׳אק ומסיימים.',st.again]);continue}
+ return t}}
+/* ---------- הלוח ---------- */
+let P;const coins=[];
+const R=5.1;
+function pos(side,i,n){ // נקודות מסודרות בחמישיות
+ if(side==='L'){const c=i%2,r=Math.floor(i/2);return[122+c*13,20+r*13]}
+ const r=i%5,c=Math.floor(i/5);return[196+c*15+(c>=0?0:0),16+r*13]}
+function pic(){const{a,b,c}=P;let s='';const bw=Math.min(31,108/a-7);
+ for(let i=0;i<a;i++)s+=`<g class="c" id="bg${i}"><path d="M${6+i*(bw+7)} 34q${bw/2} -9 ${bw} 0l3 30q0 7-7 7h-${bw-8}q-7 0-7-7z" fill="#f3b13e"/><path d="M${10+i*(bw+7)} 32l${bw-8} 0l3 -9h-${bw-2}z" fill="#c98818"/><text x="${6+i*(bw+7)+bw/2}" y="59" text-anchor="middle" font-size="17" font-weight="600" fill="#2a1c02" font-family="Rubik,Arial">x</text></g>`;
+ for(let i=0;i<b;i++){const[x,y]=pos('L',i);s+=`<circle class="c" id="l${i}" cx="${x}" cy="${y}" r="${R}" fill="#ff7f66"/>`}
+ s+=`<text x="168" y="54" font-size="28" font-weight="600" fill="#eef4f5" text-anchor="middle" font-family="Rubik,Arial">=</text>`;
+ for(let i=0;i<c;i++){const[x,y]=pos('R',i);s+=`<circle class="c" id="r${i}" cx="${x}" cy="${y}" r="${R}" fill="#8fd3e8"/>`}
+ $('pic').innerHTML=s}
+const eq=(x,y)=>{$('eq').innerHTML=x;if(y!==undefined)$('eq2').innerHTML=y};
+const E0=()=>`<span class="b">${P.a}x</span> + <span class="a">${P.b}</span> = <span class="t">${P.c}</span>`;
+async function takeOff(){for(let i=0;i<P.b;i++){const l=$('l'+i),r=$('r'+(P.c-1-i));r.setAttribute('fill','#ff7f66')}await sleep(700);
+ for(let i=0;i<P.b;i++){for(const e of[$('l'+i),$('r'+(P.c-1-i))]){e.style.transform='translateY(-70px)';e.style.opacity=0}await sleep(170)}await sleep(500)}
+async function share3(){const{a,x}=P;for(let g=0;g<a;g++)for(let k=0;k<x;k++){const i=g*x+k,e=$('r'+i),cx0=+e.getAttribute('cx'),cy0=+e.getAttribute('cy');const nx=200+g*(120/a)+(k%2)*13,ny=16+Math.floor(k/2)*13;e.style.transform=`translate(${nx-cx0}px,${ny-cy0}px)`}
+ await sleep(950)}
+/* ---------- השיחה ---------- */
+const W=['אפס','אחת','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע','עשר','אחת עשרה','שתים עשרה','שלוש עשרה','ארבע עשרה','חמש עשרה','שש עשרה','שבע עשרה','שמונה עשרה','תשע עשרה','עשרים'];
+const wd=n=>n<=20?W[n]:({2:'עשרים',3:'שלושים',4:'ארבעים',5:'חמישים',6:'שישים',7:'שבעים'}[Math.floor(n/10)]+(n%10?' ו'+W[n%10]:''));
+const WM=['אפס','אחד','שניים','שלושה','ארבעה','חמישה','שישה','שבעה','שמונה','תשעה','עשרה','אחד עשר','שנים עשר','שלושה עשר','ארבעה עשר','חמישה עשר','שישה עשר','שבעה עשר','שמונה עשר','תשעה עשר','עשרים'];
+const wm=n=>n<=20?WM[n]:wd(n-n%10)+(n%10?' ו'+WM[n%10]:'');
+const C=n=>`[${n}~${wm(n)}]`; /* כמות מטבעות */
+const N=n=>`[${n}~${wd(n)}]`,X='[x~איקס]';
+const CASES=[{a:3,b:4,x:5},{a:2,b:7,x:4},{a:4,b:3,x:6},{a:5,b:2,x:3}].map(p=>({...p,c:p.a*p.x+p.b}));
+let round=0,log;
+const dots=n=>$('dots').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
+function note(k,ok,extra){log.push({k,ok,extra})}
+/* שלב שבו התשובה היא מספר */
+async function numStep(o){let tries=0;for(;;){const t=await hear(o);if(t==null)return;const n=nums(t);const v=n[n.length-1];
+  if(n.includes(o.val)&&(v===o.val||n.length<=1||!o.expr||!o.expr(n))){note(o.name,tries===0,o.lastErr);return}
+  tries++;
+  if(DUNNO.test(t)){o.lastErr=o.lastErr||'ביקש/ה עזרה';await lines(tries>2?[o.tell]:['זה בסדר לא לדעת. גם אני לא ידעתי.',o.help]);await(o.show&&o.show());if(tries>2)chipsOnce();continue}
+  if(o.expr&&o.expr(n)){tries--;await lines([`כן! בדיוק התרגיל הזה. וכמה יוצא?`]);continue}
+  const d=n.length&&o.diag(v);if(d){o.lastErr=d[1];await lines([d[0]]);if(tries>=2){await lines([o.help]);await(o.show&&o.show())}}
+  else if(n.length){o.lastErr=o.lastErr||`אמר/ה ${v}`;await lines(['עוד לא. '+o.help]);await(o.show&&o.show())}
+  else await lines(['לא שמעתי מספר. '+o.again]);
+  if(tries>=2)chipsOnce()}}
+function chipsOnce(){setTimeout(()=>{if(waiter)chips(true)},30)}
+async function play(){const my=++run;log=[];P=CASES[round%CASES.length];const{a,b,c,x}=P,m=c-b;let r;
+ $('small').style.visibility='hidden';mic('wait');dots(0);pic();eq(E0(),'');
+ const first=round===0;
+ if(first){await lines(['היי, אני נועה.','יש חלק אחד במתמטיקה שאני לא מבינה. {תעזור|תעזרי} לי?']);
+  for(;;){const t=await hear({again:'{תעזור|תעזרי} לי?',chips:[['כן','כן'],['אנסה','כן']]});if(t==null)return;
+   if(DUNNO.test(t)||NO.test(t)){await lines(['גם מי שלא בטוח יכול לעזור. נעשה את זה יחד.']);}else await lines(['איזה כיף, תודה!'],1);break}}
+ else await lines(['יש לי עוד אחת. הפעם אולי אצליח.']);
+ dots(1);
+ await lines([`בכל שקית יש אותו מספר מטבעות. ${a===2?'שתי':a===3?'שלוש':a===4?'ארבע':'חמש'} שקיות ועוד ${C(b)} מטבעות הם ${C(c)} מטבעות.`]);
+ eq(E0(),`<span class="b">${a}x</span> = ${c} <span class="a">+ ${b}</span> = ${c+b}`);
+ await lines([`אז הוספתי ${N(b)}, ויצא לי ${N(c+b)}.`,'מה אומרים, זה נכון?']);
+ /* שלב 1: לזהות את הטעות ולהגיד מה עושים */
+ let tries=0,found=false,err='';
+ for(;;){const st=found?{again:`מה עושים עם ה־${N(b)}?`,chips:[[`מורידים ${N(b)}`,'להוריד'],[`מוסיפים ${N(b)}`,'להוסיף']]}:{again:'זה נכון, מה שעשיתי?',chips:[['כן, נכון','כן'],['לא, יש טעות','לא']]};
+  const t=await hear(st);if(t==null)return;
+  if(DOWN.test(t)&&!/לא (להוריד|מורידים|פחות)/.test(t))break;
+  if(DUNNO.test(t)){err=err||'ביקש/ה עזרה';await lines(['זה בסדר לא לדעת. {תסתכל|תסתכלי} על התמונה.',`ה־${N(b)} מפריע לשקיות. להוסיף אותו שוב, או להוריד אותו?`]);found=true;chipsOnce();continue}
+  if(/להוסיף|תוסיפ|פלוס|מוסיפ|חיבור/.test(t)&&found){tries++;err='חיבר/ה במקום לחסר';await lines([`גם אני חשבתי ככה. אבל אז יש עוד יותר מטבעות מחוץ לשקיות.`,'אנחנו רוצים להישאר רק עם השקיות. אז מה עושים?']);chipsOnce();continue}
+  if(!found&&NO.test(t)){found=true;await lines(['רגע, באמת? איך ידעת!',`אז מה עושים עם ה־${N(b)}?`],1);continue}
+  if(!found&&YES.test(t)){err='לא זיהה/תה את הטעות';found=true;await lines(['גם אני הייתי בטוחה. אבל {תראה|תראי} את התמונה.',`יש ${C(c)} מטבעות בסך הכול. אז איך בשקיות יש ${C(c+b)}?`,`אז מה עושים עם ה־${N(b)}, מוסיפים או מורידים?`]);chipsOnce();continue}
+  tries++;await lines([tries>1?`{תבחר|תבחרי}: להוסיף ${N(b)} או להוריד ${N(b)}?`:'לא הבנתי אותך. '+st.again]);if(tries>1){found=true;chipsOnce()}}
+ note('מצאת את הטעות שלי',!err,err);
+ eq(E0(),`<span class="bad">${a}x = ${c} + ${b}</span>`);
+ await lines([`{אלוף|אלופה}! ראית שמורידים ${N(b)}, ואני הוספתי.`],1);
+ eq(E0(),`<span class="b">${a}x</span> = ${c} <span class="a">− ${b}</span>`);await takeOff();dots(2);
+ const q2=`כמה זה ${N(c)} פחות ${N(b)}?`;await lines([q2]);
+ await numStep({name:`${c} − ${b} = ${m}`,val:m,again:q2,chips:shuf([m,c+b,m-1]).map(n=>[String(n),String(n)]),expr:n=>n.length>1&&n.includes(c)&&n[n.length-1]===b,
+  help:`{ספור|ספרי} את המטבעות שנשארו בצד ימין.`,tell:`אני סופרת ${C(m)}. {תגיד|תגידי} איתי, ${C(m)}.`,
+  diag:v=>v===c+b?[`${N(v)} יוצא כשמוסיפים. ואנחנו הורדנו.`,'חיבר/ה במקום לחסר']:Math.abs(v-m)===1?['ממש קרוב! {ספור|ספרי} שוב, לאט.','טעות ספירה']:null});if(my!==run)return;
+ eq(`<span class="b">${a}x</span> = <span class="t">${m}</span>`,'');dots(3);
+ const bags=a===2?'שתי':a===3?'שלוש':a===4?'ארבע':'חמש';
+ await lines([`יופי! ${C(m)} מטבעות ב${bags} שקיות.`],1);const q3='כמה מטבעות בכל שקית?';await lines([q3]);
+ await numStep({name:`${m} : ${a} = ${x}`,val:x,again:q3,chips:shuf([x,m-a,m]).map(n=>[String(n),String(n)]),expr:n=>n.length>1&&n.includes(m)&&n[n.length-1]===a&&a!==x,
+  help:`מחלקים ${C(m)} מטבעות שווה בשווה בין ${bags} שקיות.`,tell:`בכל שקית יש ${C(x)}. {תגיד|תגידי} איתי, ${C(x)}.`,show:share3,
+  diag:v=>v===m-a?[`הורדת ${N(a)}. אבל יש כאן ${bags} שקיות, אז מחלקים.`,'חיסר/ה במקום לחלק']:v===m*a?['זה יוצא כשכופלים. ואנחנו מחלקים לשקיות.','כפל/ה במקום לחלק']:v===m?[`${C(m)} זה בכל השקיות יחד. כמה רק באחת?`,'ענה/תה על כל השקיות יחד']:null});if(my!==run)return;
+ await share3();eq(`<span class="b">x</span> = <span class="g">${x}</span>`,`<span class="b">${a} · ${x}</span> + <span class="a">${b}</span> = <span class="t">${c}</span> <span class="g">✓</span>`);dots(4);
+ await lines([`כל הכבוד! ${X} שווה ${N(x)}.`,`בדקתי: ${N(a)} כפול ${N(x)} ועוד ${N(b)}, זה ${N(c)}. מתאים!`],1);
+ /* שלב ההסבר: זה מה שמראה אם הבינו */
+ const q4=`עכשיו במילים שלך: למה הורדנו ${N(b)} ולא הוספנו?`;await lines([q4]);
+ r=await hear({again:q4,chips:[['כי צריך להישאר רק עם השקיות','כי צריך להישאר רק עם השקיות'],['כי ככה עושים','כי ככה עושים']]});if(r==null)return;
+ const good=/שקי|לבד|הופכ|הופך|להישאר|נשאר|הפוכ|הפוך|לבטל|מבטל|שני הצדדים|שתי הצדדים|מפריע|להיפטר|מיותר|איקס|x/i.test(r);
+ log.why=r.slice(0,160);log.whyOK=good;
+ if(good)await lines(['עכשיו זה ברור לי! ההסבר שלך עזר לי.'],1);else await lines(['תודה ש{ניסית|ניסית} להסביר.',`אני אומרת את זה ככה: מורידים ${N(b)}, כדי להישאר רק עם השקיות.`]);
+ dots(5);await sleep(300);if(my===run)finish()}
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function finish(){face('idle');$('end').style.display='flex';$('eh').textContent=G('{לימדת|לימדת} את נועה משוואה שלמה');
+ $('rep').innerHTML=log.map(l=>`<div>${l.ok?'✅':'🔧'} ${l.k.includes('=')?`<bdi dir="ltr">${l.k}</bdi>`:l.k}${l.ok?'<small>בניסיון הראשון</small>':'<small>הצלחת אחרי תיקון</small>'}</div>`).join('')+`<div>💬 ההסבר שלך<small>${esc(log.why)}</small></div>`}
+function text(){const p=P;return[`לימדתי את נועה: ${'\u2066'}${p.a}x + ${p.b} = ${p.c}${'\u2069'}`,...log.map(l=>`${l.ok?'✅':'🔧'} \u2068${l.k}\u2069${l.ok?'':' ('+(l.extra||'אחרי תיקון')+')'}`),`${log.whyOK?'✅':'🔧'} ההסבר שלי: ${log.why}`].join('\n')}
+$('share').onclick=async()=>{const t=text();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}location.href='https://wa.me/?text='+encodeURIComponent(t)};
+$('more').onclick=()=>{$('end').style.display='none';round++;play()};
+document.querySelectorAll('.go[data-g]').forEach(b=>b.onclick=()=>{sex=b.dataset.g;$('dk').textContent=G('לא {יודע|יודעת}');$('start').style.display='none';if(TTS)try{speechSynthesis.cancel()}catch(e){}round=0;play()});
+P=CASES[0];pic();eq(E0(),'');mic('wait');dots(0);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(cut)cut();if(rec)try{rec.abort()}catch(e){}}});
+</script></body></html>
