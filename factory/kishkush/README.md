@@ -2,7 +2,7 @@
 
 חקר בגאומטריה לטלפון. הילד מצייר באצבע, הקשקוש גוזר, והוא מגלה את הכלל. בסוף נבנית לבד עבודת חקר.
 
-- לתלמידים: https://ronimodan73-design.github.io/aplik/share/cut/ (נושא אחד: #adj #half #vert #types #tri #inside #axes)
+- לתלמידים: https://ronimodan73-design.github.io/aplik/share/cut/ (נושא אחד: #adj #half #vert #types #tri #inside #line #axes)
 - למורים, עם הודעות להעתקה (תלמידים, הורים, צוות): share/cut/morot.html
 
 ## בנייה ופרסום
@@ -23,4 +23,4 @@
 - משפט אחד על המסך, וכפתור ראשי אחד. צבע המספר בתרגיל הוא צבע החלק בציור.
 - תרגיל או נקודה בתוך עברית עוברים דרך `bi()`, אחרת הסדר מתהפך.
 - "זווית חיצונית" לא נקראת בשמה (ז׳): מדברים על זווית צמודה.
-- בדיקה: `tests/walk_1_4.py`, `tests/walk_5_6.py` ו־`tests/walk_7.py` (רוחב, גובה, שם), ואחר כך בודק נפרד.
+- בדיקה: `tests/walk_1_4.py`, `tests/walk_5_6.py` `tests/walk_7.py` ו־`tests/walk_8.py` (רוחב, גובה, שם), ואחר כך בודק נפרד.
