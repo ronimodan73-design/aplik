@@ -71,7 +71,7 @@ async def main(w,h,tag):
         await shot('four');await path([s,pol(O,a+d+(180-d)/2,R*.6)],0);await pg.wait_for_timeout(1300);print(await T());await shot('wrong');await pg.wait_for_timeout(1700)
       await path([s,pol(O,m+180,R*.6)],0);await pg.wait_for_timeout(1200);print(await T());await shot('cover');await pg.wait_for_timeout(2200);print(await T(),await pg.inner_text('#eq'));await shot('res2')
       if i==0:await click('עוד')
-    await click('מה גיליתי');await solve();print(await T());await shot('card2');await click('הבנתי');await shot('ch2');await solve();await click('ומה');await shot('ch2b');await solve();print(await T());await fin();await click('לחקר הבא');await pg.wait_for_timeout(900);await shot('r3')
+    await click('מה גיליתי');await solve();print(await T());await shot('card2');await click('הבנתי');await shot('ch2');await solve();await click('ומה');await shot('ch2b');await solve();print(await T());await fin();await click('לחקר הבא');await pg.locator('#rooms button').nth(4).click();await pg.wait_for_timeout(900);await shot('r3')
     for i,P in enumerate([[(.5,.15),(.85,.7),(.12,.8)],[(.1,.2),(.9,.3),(.3,.85)]]):
       B,O,R=await geo(3);W,H=B['width'],B['height'];q=[(B['x']+x*W,B['y']+y*H) for x,y in P];await path(q+[q[0]],5);await pg.wait_for_timeout(900);print(await T());await shot('tri')
       st=await pg.evaluate("0")
