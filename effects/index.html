@@ -53,5 +53,5 @@ $('save').onclick=()=>{if(rec)return;if(!window.MediaRecorder||!cv.captureStream
  rec.onstop=async()=>{const ext=ty.includes('mp4')?'mp4':'webm',f=new File(ch,`סרטון ${$('ev').value}.${ext}`,{type:ty.split(';')[0]});rec=null;$('save').disabled=false;const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg('הסרטון נשמר בהורדות של הטלפון.')};
  $('save').disabled=true;t0=performance.now();rec.start();msg('שומר… משאירים את הדף פתוח.')};
 function tick(n){let t=(n-t0)/1000;if(rec&&rec.state==='recording'){if(t>=T){draw(T-.01);rec.stop()}else msg(`שומר… ${Math.round(t/T*100)}%. משאירים את הדף פתוח.`)}if(t>T)t=rec?T-.01:t%T;if(scenes.length)draw(Math.max(0,t));requestAnimationFrame(tick)}
-$('ev').value='יום הולדת';pick(0);document.fonts.ready.then(()=>requestAnimationFrame(tick));
+$('ev').value='חדש! אפקטים מיוחדים';pick(0);document.fonts.ready.then(()=>requestAnimationFrame(tick));
 }</script></body></html>

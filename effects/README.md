@@ -33,7 +33,8 @@
   "params":{"bg":"sky","text":"rise","title":"מזל טוב!","subtitle":"היום חוגגים לך"}}]
 ```
 
-- `fx`: שמות האפקטים מתוך `events.js` ו־`plus.js`. ל־`cake`, `count` ו־`hanukkiah` יש `count`. ל־`sign` יש `text`.
+- `fx`: שמות האפקטים מתוך `events.js` ו־`plus.js`. ל־`cake`, `count` ו־`hanukkiah` יש `count`. ל־`sign` ול־`window` יש `text` (מילה אחת קצרה).
+- אפקטים מיוחדים (27.12.2026): `dream` צל שחולם, `tinycity` עולם על מחברת, `popbook` ספר שקם לחיים, `goldline` קו זהב, `origami` דף לציפור, `domino` דחיפה קטנה, `puddle` שלולית כוכבים, `window` מילה שהיא חלון. אחד בסצנה, ולבד. דוגמה: `examples/new-8.json`.
 - `bg`: paper, soft, sky, sunset, mint, gold, night, dusk, stage, quiet.
 - `text`: rise, words, write, soft.
 - מראות מוכנים לכל אירוע: `looks.js`.

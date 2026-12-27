@@ -1,0 +1,130 @@
+[
+ {
+  "style": "event",
+  "duration": 8,
+  "fx": [
+   {
+    "id": "dream",
+    "text": "ביחד"
+   }
+  ],
+  "params": {
+   "bg": "paper",
+   "text": "soft",
+   "title": "הצל שחולם",
+   "subtitle": "קטן היום. ענק מחר"
+  }
+ },
+ {
+  "style": "event",
+  "duration": 8,
+  "fx": [
+   {
+    "id": "tinycity",
+    "text": "ביחד"
+   }
+  ],
+  "params": {
+   "bg": "sky",
+   "text": "rise",
+   "title": "עולם קטן על מחברת",
+   "subtitle": ""
+  }
+ },
+ {
+  "style": "event",
+  "duration": 8,
+  "fx": [
+   {
+    "id": "popbook",
+    "text": "ביחד"
+   }
+  ],
+  "params": {
+   "bg": "gold",
+   "text": "rise",
+   "title": "ספר שקם לחיים",
+   "subtitle": ""
+  }
+ },
+ {
+  "style": "event",
+  "duration": 8,
+  "fx": [
+   {
+    "id": "goldline",
+    "text": "ביחד"
+   }
+  ],
+  "params": {
+   "bg": "night",
+   "text": "write",
+   "title": "קו זהב אחד",
+   "subtitle": ""
+  }
+ },
+ {
+  "style": "event",
+  "duration": 8,
+  "fx": [
+   {
+    "id": "origami",
+    "text": "ביחד"
+   }
+  ],
+  "params": {
+   "bg": "sky",
+   "text": "soft",
+   "title": "דף שהופך לציפור",
+   "subtitle": ""
+  }
+ },
+ {
+  "style": "event",
+  "duration": 9,
+  "fx": [
+   {
+    "id": "domino",
+    "text": "ביחד"
+   }
+  ],
+  "params": {
+   "bg": "mint",
+   "text": "rise",
+   "title": "דחיפה קטנה אחת",
+   "subtitle": ""
+  }
+ },
+ {
+  "style": "event",
+  "duration": 8,
+  "fx": [
+   {
+    "id": "puddle",
+    "text": "ביחד"
+   }
+  ],
+  "params": {
+   "bg": "quiet",
+   "text": "soft",
+   "title": "שלולית של כוכבים",
+   "subtitle": ""
+  }
+ },
+ {
+  "style": "event",
+  "duration": 8,
+  "fx": [
+   {
+    "id": "window",
+    "text": "ביחד"
+   }
+  ],
+  "params": {
+   "bg": "soft",
+   "text": "rise",
+   "title": "מילה שהיא חלון",
+   "subtitle": ""
+  }
+ }
+]
