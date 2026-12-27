@@ -210,7 +210,7 @@ async function podcast(){const b=$('#rb'),h=$('#ph');if(pod){podStop();b.classLi
  m.start();r.start();pod={r,s:sm,m,t:setTimeout(podStop,180000)};b.classList.add('on');h.textContent='3 שניות מוזיקה, ואז מדברים. לוחצים שוב כדי לסיים.'}catch(e){sm.getTracks().forEach(x=>x.stop());h.textContent='ההקלטה לא נפתחה. נסו שוב.'}}
 /* אולפן הסרט: המדרש של הזוג הופך לסרט ולקובץ. הכול נעשה בתוך המחשב, ושום דבר לא נשלח */
 const ld=u=>new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>r(null);m.src=u});
-const spl=t=>((t||'').match(/[^.!?]+[.!?]*["״]?\s*/g)||[]).map(x=>x.trim()).filter(Boolean);
+const spl=t=>((t||'').match(/[^.!?]+[.!?]*["״]?\s*/g)||[]).map(x=>x.trim()).filter(Boolean).reduce((o,q)=>{if(o.length&&/^(אמר|לחש|שאל|ענ|צעק|חשב|השיב)/.test(q)&&o[o.length-1].length+q.length<95)o[o.length-1]+=' '+q;else o.push(q);return o},[]);
 const FB=()=>Promise.all(['64px Stam','800 40px Book','500 40px Book','500 24px Heebo'].map(f=>document.fonts.load(f,'שמואל')));
 function lines(x,t,w){const o=[];let l='';for(const q of t.split(/\s+/)){const n=l?l+' '+q:q;if(l&&x.measureText(n).width>w){o.push(l);l=q}else l=n}if(l)o.push(l);return o}
 /* טקסט מימין לשמאל, מילה אחרי מילה. p הוא כמה מהטקסט כבר נגלה, בין 0 ל־1 */
