@@ -34,6 +34,21 @@ p,.say,.what,.hello,.hint,.card.one .hint,.fb,.card.one .fb,.rule,.asknote,.step
 .hero .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;color:var(--ink)}.hero .ic svg{width:30px;height:30px}#go-recap .ic{color:var(--acc)}
 .hero>#go-recap{order:-1}
 .prog{margin-bottom:10px}.fb{scroll-margin:12px}
+/* שאלה במסך אחד: רק הצעד הנוכחי פתוח. מה שכבר עשינו נפתח בלחיצה */
+.done{background:var(--chip);border-radius:10px;margin:6px 0;font-size:var(--s);color:var(--muted)}
+.done summary{cursor:pointer;padding:8px 12px;min-height:40px;display:flex;align-items:center;gap:8px;list-style:none;line-height:1.35}.done summary::-webkit-details-marker{display:none}
+.done summary b{color:var(--ok)}.done summary::after{content:"";margin-inline-start:auto;flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.done[open] summary::after{transform:rotate(-135deg)}
+.done>div{padding:0 12px 6px;color:var(--ink)}.done .stepdone{padding:3px 0;margin:0;background:none}
+.fadebox .fnow{margin:0}
+/* מתאימים את המסך רק כשצריך: קודם רווחים, אחר כך שרטוט, ובסוף כפתורים צמודים למטה */
+.fit1{gap:8px}.fit1 .top>b{flex:1 1 0;font-size:0}.fit1 .top>b .cr{display:block!important;margin:0!important;line-height:1.3}.fit1 .top>#sc{display:none}.fit1 .top{flex-wrap:nowrap;gap:6px}
+.fit1 .prog{margin-bottom:6px;height:6px}.fit1 .card.one{padding:8px 14px 10px}.fit1 .card.one .dia{margin:0}.fit1 .card.one .dia svg{max-height:max(24vh,175px)}
+.fit1 .inputs{margin-top:6px}.fit1 .card.one .btns{margin-top:8px}.fit1 .card.one .hint,.fit1 .fadebox,.fit1 .asknote,.fit1 .done{margin:4px 0;padding-block:6px}.fit1 .done{padding-block:0}
+.fit2 .card.one .dia svg{max-height:max(21vh,165px)}.fit2 .card.one .qtext{font-size:18px;line-height:1.35}.fit2 .card.one .choices{gap:6px;margin-top:6px}.fit2 .card.one .choices button{padding:6px 10px;font-size:16px}.fit2 .inp{flex-direction:row;align-items:center;gap:8px}.fit2 .btn.mini{margin-top:4px}
+.fit2 .vz-r{display:flex;flex-direction:column;gap:4px}.fit2 .vz-g{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;width:100%;margin:0}.fit2 .vz-n{min-width:52px}.fit2 .vz-b{gap:4px;justify-content:flex-start}.fit2 .bxo{width:auto;min-width:22px;height:24px;border-width:2px;border-radius:6px;font-size:13px;padding:0 2px}
+.fit3 .asknote{display:none}
+.tray{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:2px solid var(--line);padding:8px 0;margin-top:8px}.tray .inputs{margin-top:0;gap:6px 14px}.tray .inp input{width:84px;padding:5px}.tray .btns{margin-top:8px!important}
+.btns #hb{margin-top:0;min-height:44px}
 @media (max-width:560px){:root{--t:24px;--q:20px;--b:17px;--s:15px}
  .top{flex-wrap:wrap}.top>b{flex:1 1 100%}.top>b .cr{display:inline!important;margin-inline-start:8px}
  .top>#sc{margin-inline-end:auto}}
@@ -45,15 +60,33 @@ JS = '''<script id="roni-ui-js">
  const v=document.getElementById('view');if(!v)return;
  const go=()=>{for(const k in I){const e=v.querySelector('#'+k+' .ic');if(e&&!e.firstElementChild)e.innerHTML=I[k];}
   v.querySelectorAll('.badge,.chaps .t').forEach(e=>{const n=e.firstChild;if(n&&n.nodeType===3&&/^(👈|✅)\\s*/u.test(n.data))n.data=n.data.replace(/^(👈|✅)\\s*/u,'');});};
+ /* כיוון כתיבה: "∢1" ו"x =" משמאל לימין; מספר עם יחידה בעברית: 64 סמ״ר ולא סמ״ר 64 */
+ const dir=()=>{v.querySelectorAll('.inp>span,.vz-n,.lab b').forEach(e=>{const s=e.textContent;if(!e.dataset.dr&&!/[א-ת]/.test(s)&&/[∢=]/.test(s)){e.dataset.dr=1;e.style.direction='ltr';e.style.unicodeBidi='isolate';}});
+  v.querySelectorAll('.m').forEach(e=>{if(!e.dataset.dr&&/^\\s*[\\d.,]+π?\\s+[א-ת][א-ת״׳"]*\\s*$/.test(e.textContent)){e.dataset.dr=1;e.style.direction='rtl';}});};
  let last=null;
  const see=()=>{const f=v.querySelector('.fb.ok,.fb.no,.fb.saved');if(!f){last=null;return;}const k=f.textContent;if(k===last)return;last=k;
-  const r=f.getBoundingClientRect();if(r.bottom>innerHeight-8)f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
- new MutationObserver(()=>{go();see();}).observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});go();})();
+  const r=f.getBoundingClientRect();if(r.bottom>innerHeight-8)f.scrollIntoView({block:'nearest'});};
+ /* התאמה למסך אחד: בודקים פעם אחת לכל שאלה, ומהדקים רק אם הכפתור מחוץ למסך */
+ const app=document.querySelector('.app'),F=['fit1','fit2','fit3','fit4'];let H=innerHeight,W0=innerWidth,card=null;
+ const fit=()=>{const c=v.querySelector('.card.one:not(.demo)'),b=c&&c.querySelector('.btns');if(c===card)return;card=c;app.classList.remove(...F);if(!b)return;
+  if(innerWidth!==W0){W0=innerWidth;H=innerHeight;}H=Math.max(H,innerHeight);
+  const over=()=>b.getBoundingClientRect().height+b.offsetTop+(b.offsetParent?b.offsetParent.getBoundingClientRect().top+scrollY:0)>H-6;
+  const hb=c.querySelector('#hb');if(hb)b.append(hb);
+  for(const f of F){if(!over())break;app.classList.add(f);}
+  /* עדיין ארוך: מקום התשובה והכפתורים נצמדים יחד לתחתית, והשאלה נגללת מעליהם */
+  if(app.classList.contains('fit4')){const y=document.createElement('div');y.className='tray';b.before(y);const parts=[...c.children].filter(e=>e.matches('.inputs,.choices'));y.append(...parts,b);if(y.offsetHeight>H*.45){parts.filter(e=>e.matches('.choices')).forEach(e=>y.before(e));}}};
+ addEventListener('resize',()=>{if(innerWidth!==W0){card=null;fit();}});
+ new MutationObserver(()=>{go();dir();fit();see();}).observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});go();dir();fit();})();
 </script>
 '''
 RE_CSS = re.compile(r'<style id="roni-ui">.*?</style>\n?', re.S)
 RE_JS = re.compile(r'<script id="roni-ui-js">.*?</script>\n?', re.S)
-WORDS = [('type="button">מתחילים</button>', 'type="button">להתחלת המבחן</button>'),
+# רק הצעד הנוכחי פתוח
+STEPS = [('<div class="fadebox"><div class="fh">🧩 התחלנו בשבילכם · ${left===1?\'השלימו את הצעד האחרון\':\'השלימו את \'+left+\' הצעדים האחרונים\'}</div>${W.slice(0,k).map(wLine).join(\'\')}<div class="fnow">',
+          '<details class="done"><summary><span><b>✓</b> ${k===1?\'צעד אחד כבר פתור\':k+\' צעדים כבר פתורים\'} · יצא ${wRes({...W[k-1],...(W[k-1].ans?{ans:W[k-1].ans.map(a=>({...a,label:/[א-ת]/.test(a.label||\'\')?\'\':a.label}))}:{})})+(W[k-1].ans&&/לפני π/.test(W[k-1].ans[0].label||\'\')?\'π\':\'\')}</span></summary><div>${W.slice(0,k).map(wLine).join(\'\')}</div></details><div class="fadebox"><div class="fnow">'),
+         ('${ST?ST.slice(0,S.si).map((st,k)=>`<div class="stepdone"><b>✓ צעד ${k+1}:</b> ${st.short||st.text} ← ${ansText(st)}</div>`).join(\'\')+`',
+          '${ST?(S.si?`<details class="done"><summary><span><b>✓</b> ${S.si===1?\'צעד אחד פתרתם\':S.si+\' צעדים פתרתם\'} · יצא ${ansText(ST[S.si-1])}</span></summary><div>${ST.slice(0,S.si).map((st,k)=>`<div class="stepdone"><b>✓ צעד ${k+1}:</b> ${st.short||st.text} ← ${ansText(st)}</div>`).join(\'\')}</div></details>`:\'\')+`')]
+WORDS = STEPS + [('type="button">מתחילים</button>', 'type="button">להתחלת המבחן</button>'),
          ("'הבנתי, הלאה ←'", "'לשלב הבא ←'"), ("textContent='הבנתי, הלאה'", "textContent='לשלב הבא'"),
          # משוואה נכתבת כולה משמאל לימין: y = 0 ולא 0 = y
          ('(a.label?a.label+\' \':\'\')+`<span class="m">${N0(a.val)}</span>`',
