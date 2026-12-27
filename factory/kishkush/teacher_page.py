@@ -1,0 +1,33 @@
+import json
+B='https://ronimodan73-design.github.io/aplik/share/cut/'
+T=[('adj','זוויות צמודות','מקשקשים קו, גוזרים כמה חלקים שרוצים ומחברים בחזרה לקו ישר.'),('half','חוצה זווית','מקפלים זווית לאורך הקו ורואים אם שני החלקים מתכסים.'),('vert','זוויות קודקודיות','מניחים זווית על זווית ומגלים מי שווה למי.'),('tri','סכום הזוויות במשולש','מציירים משולש, גוזרים את הפינות ומצמידים אותן.'),('inside','משולשים בתוך משולש','מציירים, מחלקים ומוציאים קו החוצה, ומוצאים זוויות חסרות.'),('axes','שטח במערכת צירים','מציירים משולש, משלימים למלבן וגוזרים את המיותר.')]
+msg={k:f'היום אתם החוקרים 🔎\n{n}: {d}\nפותחים בטלפון ומציירים עם האצבע:\n{B}#{k}\nטעיתם? מצוין, מנסים שוב. בסוף לוחצים "לשלוח למורה בוואטסאפ".' for k,n,d in T}
+par='הנדון: עבודת חקר בגאומטריה בטלפון\n\nהורים יקרים,\n\nבימים הקרובים ילמדו התלמידים גאומטריה בדרך של חקר, באמצעות אפליקציה בשם "קשקוש שגוזר". התלמיד מצייר באצבע, גוזר, מקפל ומחבר צורות, ומגלה בעצמו את הכללים.\n\nמה התרומה לתלמיד?\n• הבנה: הוא רואה מדוע הכלל נכון, ולא רק משנן אותו.\n• ביטחון: טעות היא חלק מהניסוי. מקבלים רמז ומנסים שוב.\n• חשיבה: הוא משער, בודק, מסיק ומסביר.\n• תוצר אישי: בסיום מתקבלת עבודת חקר עם הניסויים שלו.\n\nהקישורים, לפי נושא:\n'+'\n'.join(f'{n}:\n{B}#{k}' for k,n,_ in T)+'\n\nכיצד אפשר לעזור? נשמח שתבקשו מהילדים: "הראו לנו מה גיליתם". כשהם מסבירים לכם, הם מעמיקים את ההבנה שלהם.\n\nהכניסה ישירה, ללא הרשמה וללא עלות. הקישורים יהיו פתוחים עד 27.3.2027.\n\nבברכה,\nצוות מתמטיקה ז׳'
+team='שלום לכולם,\nמצורפת אפליקציית חקר חדשה בגאומטריה: "קשקוש שגוזר". התלמידים מציירים באצבע, גוזרים ומגלים את הכלל לבד.\nבדף הזה בוחרים נושא, לוחצים "להעתיק הודעה לתלמידים" ומדביקים בקבוצת הכיתה:\n'+B+'morot.html\nבסוף כל חקר התלמיד שולח לכם את עבודת החקר שלו.\nהקישורים פתוחים עד 27.3.2027.\nרוני'
+M={**msg,'par':par,'team':team}
+cards=''.join(f'<section><h2>{n}</h2><p>{d}</p><button data-m="{k}">להעתיק הודעה לתלמידים</button><a href="./#{k}">לנסות בעצמי</a></section>' for k,n,d in T)
+h=f'''<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+META<title>קשקוש שגוזר – למורים</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+FONTS
+*{{box-sizing:border-box}}body{{margin:0;background:#fff;color:#16205a;font:400 17px/1.5 Assistant,Arial}}
+header{{background:#2340b8;color:#fff;padding:26px 18px 28px}}.in{{max-width:760px;margin:auto}}
+h1{{font:600 40px/1.05 Fredoka,Arial;margin:0 0 8px}}header p{{margin:0;font-size:18px}}
+h2{{font:600 25px/1.15 Fredoka,Arial;margin:0 0 4px}}section{{padding:20px 18px;border-bottom:2px solid #dfe4fb}}section p{{margin:0 0 12px}}
+button{{font:800 18px/1.2 Assistant,Arial;border:0;border-radius:16px;background:#ffd23f;color:#16205a;min-height:54px;padding:12px 20px;width:100%;cursor:pointer}}
+a{{display:block;text-align:center;color:#2340b8;font-weight:800;padding:12px;min-height:44px}}
+.big{{background:#ffd23f}}.big button{{background:#16205a;color:#fff}}.big a{{color:#16205a}}
+pre{{font:400 16px/1.55 Assistant,Arial;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1fd;border-radius:14px;padding:14px;margin:12px 0 0}}summary{{font-weight:800;min-height:44px;padding:10px 0;cursor:pointer}}
+.sig{{display:flex;gap:10px;align-items:center;justify-content:center;padding:18px;font-size:14px}}.sig img{{height:30px}}
+ul{{margin:6px 0 0;padding-inline-start:20px}}button:focus-visible,a:focus-visible{{outline:3px solid #e0357a;outline-offset:2px}}
+</style></head><body><header><div class="in"><h1>קשקוש שגוזר</h1><p>בוחרים נושא, מעתיקים הודעה ומדביקים בוואטסאפ.</p></div></header><div class="in">{cards}
+<section class="big"><h2>הודעה להורים</h2><p>עם כל הקישורים והתרומה לתלמיד.</p><button data-m="par">להעתיק הודעה להורים</button><details><summary>לקרוא לפני ששולחים</summary><pre id="par"></pre></details></section>
+<section><h2>הודעה לצוות</h2><p>למורות ולמורים של השכבה.</p><button data-m="team">להעתיק הודעה לצוות</button><details><summary>לקרוא לפני ששולחים</summary><pre id="team"></pre></details></section>
+<section><h2>רמות החשיבה בכל חקר</h2><ul><li><b>יצירה:</b> התלמיד מצייר וגוזר בעצמו.</li><li><b>השערה:</b> מה יקרה? מנחשים לפני שבודקים.</li><li><b>הבנה:</b> מה נשאר אותו דבר בכל הניסויים?</li><li><b>יישום:</b> מוצאים מידה חסרה.</li><li><b>ניתוח טעות:</b> נבו או נועה טעו. איפה?</li><li><b>הנמקה:</b> למה זה תמיד קורה?</li></ul></section></div>
+<div class="sig"><img alt="שחקים" src="LOGO">ערכה: רוני מודן · פתוח עד 27.3.2027</div>
+<script>const M={json.dumps(M,ensure_ascii=False)};for(const k of['par','team'])document.getElementById(k).textContent=M[k];
+document.querySelectorAll('button').forEach(b=>{{const t=b.textContent;b.onclick=async()=>{{let ok=false;try{{await navigator.clipboard.writeText(M[b.dataset.m]);ok=true}}catch{{const a=document.createElement('textarea');a.value=M[b.dataset.m];document.body.append(a);a.select();try{{ok=document.execCommand('copy')}}catch{{}}a.remove()}}b.textContent=ok?'הועתק! עכשיו מדביקים בוואטסאפ':'לא הועתק. נסו שוב';setTimeout(()=>b.textContent=t,3500)}}}})</script></body></html>'''
+import re
+i=open('index.html').read();F=i[i.index('@font-face'):i.index(':root{')];logo=re.search(r'data:image/png;base64,[^"]+',i).group(0)
+open('morot.html','w').write(h.replace('FONTS',F).replace('LOGO',logo))
