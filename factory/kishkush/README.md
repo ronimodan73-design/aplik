@@ -2,7 +2,7 @@
 
 חקר בגאומטריה לטלפון. הילד מצייר באצבע, הקשקוש גוזר, והוא מגלה את הכלל. בסוף נבנית לבד עבודת חקר.
 
-- לתלמידים: https://ronimodan73-design.github.io/aplik/share/cut/ (נושא אחד: #adj #half #vert #types #tri #inside #line #axes #free)
+- לתלמידים: https://ronimodan73-design.github.io/aplik/share/cut/ (נושא אחד: #adj #half #vert #types #tri #inside #line #axes #free #points)
 - למורים, עם הודעות להעתקה (תלמידים, הורים, צוות): share/cut/morot.html
 
 ## בנייה ופרסום

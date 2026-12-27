@@ -27,7 +27,7 @@ async def m(w,h,tag):
     await dr([(.1,.2),(.9,.7)]);await shot();await dr([(.2,.8),(.8,.1)]);await shot()
     await U.nth(2).click();await dr([(.2,.2),(.8,.21),(.81,.7),(.2,.7),(.2,.22)]);await shot();await dr([(.2,.2),(.8,.7)]);await shot()
     await U.nth(2).click();await dr([(.5+.3*math.cos(i/12*6.283),.5+.25*math.sin(i/12*6.283)) for i in range(13)],1);await shot()
-    async with pg.expect_download() as d: await U.nth(3).click()
+    async with pg.expect_download() as d: await U.nth(4).click()
     await (await d.value).save_as(tag+'share.png')
     # fuzz: sums of every closed piece must be exact
     for k in range(int(sys.argv[4])):
