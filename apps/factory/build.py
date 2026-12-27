@@ -26,11 +26,13 @@ out = (shell.replace('/*FONTS*/', fonts, 1).replace('/*CONTENT*/', src, 1)
 # שומרים את תאריך התוקף של דף שכבר פורסם; דף חדש מקבל 3 חודשים
 sys.path.insert(0, os.path.join(os.path.dirname(APPS), 'tools'))
 from add_expiry import tag_for
+import roni_ui   # הצבעים והמראה של רוני נכנסים לכל אפליקציה חדשה
+out = roni_ui.apply(out, id_ + '.html')
 out = out.replace('<head>', '<head>\n' + tag_for(os.path.join(APPS, id_ + '.html')) + '\n', 1)
 open(os.path.join(APPS, id_ + '.html'), 'w', encoding='utf-8').write(out)
 json.dump({"name": meta['topic'], "short_name": meta['short'], "lang": "he", "dir": "rtl",
            "start_url": id_ + ".html", "scope": "./", "display": "standalone",
-           "background_color": "#0f1b2d", "theme_color": "#0f1b2d",
+           "background_color": "#fffaf0", "theme_color": "#fffaf0",
            "icons": [{"src": f"icon-{id_}-192.png", "sizes": "192x192", "type": "image/png"},
                      {"src": f"icon-{id_}-512.png", "sizes": "512x512", "type": "image/png"}]},
           open(os.path.join(APPS, id_ + '.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False)
