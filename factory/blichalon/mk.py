@@ -12,8 +12,9 @@ r("Math.sin(i*.035+T*(1+k*.4)+k*2)*2.4","Math.sin(i*.035+T*(1+k*.4)+k*2)*(2.4+6*
 r("x.lineTo(W,y0+4+k*5);x.lineTo(0,y0+4+k*5)","x.lineTo(W,y0+9+k*5);x.lineTo(0,y0+9+k*5)")
 r("if($('start').style.display==='none'){const q=R[r];if(q){","if($('start').style.display==='none'){const q=R[r];if(q){\n  if(q.path&&mode==='move'&&!won){const a=Y(show),b=Y(q.goal),px=W*.5;x.strokeStyle='#ffe08a';x.lineWidth=3;x.setLineDash([3,7]);x.beginPath();x.moveTo(px,a);x.lineTo(px,b);x.stroke();x.setLineDash([]);const s=b>a?1:-1;x.fillStyle='#ffe08a';x.beginPath();x.moveTo(px,b);x.lineTo(px-9,b-12*s);x.lineTo(px+9,b-12*s);x.fill()}\n  if(mark!==null){x.fillStyle='#ffe08a55';x.fillRect(72,Y(mark)-13,W-72,26)}\n")
 i=d.index("  if(q&&!q.trick&&!q.hide){const ay"); j=d.index("  if(fog){",i); d=d[:i]+d[j:]
-d=d.replace("target(r,","target(q.icon,")
-r(" if(q===4){"," if(q===5){x.fillStyle='#8d5730';x.beginPath();x.moveTo(-26,0);x.lineTo(26,0);x.lineTo(17,13);x.lineTo(-17,13);x.fill();x.fillStyle='#ffd9a8';x.beginPath();x.arc(0,-13,6,0,7);x.fill();x.fillStyle='#ff5b3a';x.fillRect(-7,-7,14,8);x.strokeStyle='#ff5b3a';x.lineWidth=3;x.beginPath();x.moveTo(5,-5);x.lineTo(14,-17+Math.sin(t*5)*3);x.stroke()}\n if(q===4){")
+d=d.replace("target(r,","target(q.icon,");assert d.count("dawnTo===1")==2;d=d.replace("dawnTo===1","lit")
+r("!q.trick&&q.goal!==null)target","!q.dark&&q.goal!==null)target")
+r(" if(q===4){"," if(q===6){x.fillStyle='#bfe3f5';x.beginPath();x.ellipse(0,0,25,12,0,0,7);x.moveTo(20,0);x.quadraticCurveTo(34,-2,40,-13);x.quadraticCurveTo(39,0,42,8);x.quadraticCurveTo(31,7,20,5);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(-5,6,17,5,0,0,7);x.fill();x.fillStyle='#0b1f4b';x.beginPath();x.arc(-15,-1,2.4,0,7);x.fill()}\n if(q===5){x.fillStyle='#8d5730';x.beginPath();x.moveTo(-26,0);x.lineTo(26,0);x.lineTo(17,13);x.lineTo(-17,13);x.fill();x.fillStyle='#ffd9a8';x.beginPath();x.arc(0,-13,6,0,7);x.fill();x.fillStyle='#ff5b3a';x.fillRect(-7,-7,14,8);x.strokeStyle='#ff5b3a';x.lineWidth=3;x.beginPath();x.moveTo(5,-5);x.lineTo(14,-17+Math.sin(t*5)*3);x.stroke()}\n if(q===4){")
 r("requestAnimationFrame(draw);if(!W)return;","requestAnimationFrame(draw);if(!W)return;if($('start').style.display==='none'&&!won)danger=Math.min(1,danger+.0004);")
 svg=t[t.index(' <svg class="phone"',t.index('id="start"')):t.index('</svg>',t.index('id="start"'))+6]
 cred='<div class="cred"><img alt="שחקים" src="@@LOGO@@">ערכה: רוני מודן</div>'
@@ -50,8 +51,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .dial{display:grid;grid-template-columns:68px 1fr 68px;gap:10px;width:100%;max-width:330px}
 .dial button{padding:0;height:62px}.dial svg{width:30px;height:30px;display:block;margin:auto}
 #read{border-radius:18px;background:#000a;display:grid;place-content:center;text-align:center;font-size:15px;line-height:1.1}#read b{font-size:32px;font-weight:900}
-#eq{position:absolute;left:14px;right:14px;top:31%;background:#fff;color:#0b1f4b;border-radius:26px;padding:16px 8px;display:none;direction:ltr;grid-template-columns:auto auto auto;justify-content:center;gap:0 14px;text-align:center;font-weight:900;font-size:clamp(34px,11vw,48px);line-height:1.1}
-#eq span{opacity:0;transform:scale(.6);transition:.45s}#eq span.in{opacity:1;transform:none}
+#eq{position:absolute;left:14px;right:14px;top:31%;background:#fff;color:#0b1f4b;border-radius:26px;padding:16px 8px;display:none;direction:ltr;grid-auto-flow:column;justify-content:center;gap:0 14px;text-align:center;font-weight:900;font-size:clamp(34px,11vw,48px);line-height:1.1}
+#eq.three{font-size:clamp(23px,7.6vw,34px);gap:0 9px}#eq span{white-space:nowrap;opacity:0;transform:scale(.6);transition:.45s}#eq span.in{opacity:1;transform:none}
 #eq small{display:block;font-size:16px;margin-top:4px;color:#33506e;direction:rtl}
 .a{color:#006a9e}.b{color:#b45309}.c{color:#0b7a34}
 .cover{position:fixed;inset:0;z-index:9;background:linear-gradient(#0b1f4b 0 22%,#ff8b4a 38%,#0a4d74 38.2%,#04182c);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:26px 22px 16px;overflow:auto}
@@ -59,7 +60,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .phone{width:min(72vw,280px)}
 .cred{display:flex;gap:10px;align-items:center;background:#fff;color:#1b2f3a;border-radius:99px;padding:5px 16px;font-size:14px}.cred img{height:30px}
 a{color:#cfe9f7;font-size:16px;display:inline-block;padding:10px}
-#end{display:none;justify-content:center;gap:16px;background:linear-gradient(#2a5fae,#ffb765 47%,#fff0c9 51.8%,#1c86b8 52%,#0a4d74)}
+#end{display:none;justify-content:flex-start;gap:14px;background:#0a1433;padding-top:30px}#et{font-size:18px;color:#ffd24a;font-weight:900}#clue{font-size:clamp(23px,6.6vw,29px);line-height:1.3;font-weight:900;display:grid;gap:8px;text-wrap:balance}#clue b{color:#ffd24a}#cnt{font-size:18px}#bye{background:none;box-shadow:none;color:#cfe9f7;font-size:19px;min-height:46px}details{width:100%;max-width:380px}summary{padding:10px;font-size:16px;color:#a9cfe6;cursor:pointer}.lamps{display:flex;gap:9px}.lamps i{width:13px;height:13px;border-radius:50%;background:#ffffff2b}.lamps i.on{background:#ffd24a;box-shadow:0 0 12px #ffd24a}
 #end h2{font-size:clamp(34px,10vw,46px);line-height:1.08;font-weight:900;text-shadow:0 2px 10px #0b1f4baa}
 #sum{background:#fff;border-radius:22px;padding:14px 18px;color:#0b1f4b;font-size:18px;width:100%;max-width:380px;display:grid;gap:5px}#sum div{direction:ltr;font-size:25px;font-weight:900}
 @media(max-height:700px){#card{height:172px;gap:5px}#mic{width:86px;height:86px}#bub{height:80px}.cover{padding-top:16px}.big{font-size:20px}}
@@ -72,13 +73,13 @@ a{color:#cfe9f7;font-size:16px;display:inline-block;padding:10px}
 <div id="start" class="cover">
  <h1>בלי חלון</h1>
 '''+svg+'''
- <div class="big">נבו טס בסערה, והחלון שלו נשבר.<br>רק אתם רואים. דברו אליו!</div>
+ <div class="big" id="intro">נבו טס בסערה, והחלון שלו נשבר.<br>רק אתם רואים. דברו אליו!</div>
  <button id="go" style="width:100%;max-width:330px;font-size:26px;min-height:68px">מתחילים</button>
  <div style="font-size:14px;line-height:1.4;color:#cfe9f7">הגבירו את הקול. נבו מקשיב רק כשהעיגול כחול.<br>הדיבור הופך לטקסט בשירות של הדפדפן. אפשר לשחק גם בלי לדבר.</div>
- <a href="two.html">משחקים בשניים</a>
+ <div><a href="two.html">משחקים בשניים</a><a id="zero" role="button" tabindex="0" style="display:none;text-decoration:underline">להתחיל מההתחלה</a></div>
  '''+cred+'''
 </div>
-<div id="end" class="cover"><h2>הצלתם את כולם</h2><div class="big">״תודה שלא עזבתם אותי״<br><span style="font-size:18px">נבו</span></div><div id="sum"></div><button id="again">משחקים שוב</button>'''+cred+'''</div>
+<div id="end" class="cover"><div id="et"></div><div id="clue"></div><div id="town" style="width:100%"></div><div id="cnt"></div><button id="again" style="width:100%;max-width:330px"></button><button id="bye">די להיום</button><details><summary>החשבון שעשיתם הלילה</summary><div id="sum"></div></details>'''+cred+'''</div>
 <script>
 {
 const $=i=>document.getElementById(i),M=5,wait=ms=>new Promise(f=>setTimeout(f,ms));
@@ -86,13 +87,38 @@ const n=v=>v<0?'−'+-v:''+v,B=v=>`<bdi dir="ltr" class="n">${n(v)}</bdi>`;
 const NUM=['אֶפֶס','אַחַת','שְׁתַּיִם','שָׁלוֹשׁ','אַרְבַּע','חָמֵשׁ','שֵׁשׁ','שֶׁבַע','שְׁמוֹנֶה','תֵּשַׁע'];
 const spoken=v=>(v<0?'מִינוּס ':'')+NUM[Math.abs(v)];
 // path: רואים חץ מנבו אל היעד. רק בשתי המשימות הראשונות
-const R=[
+const FIRST=[
  {pos:2,goal:0,icon:5,path:1,ask:'אני לא רואה כלום! הסירה מתחתיי.<br>תגידו לי: תרד [2]',hint:'לחצו ואמרו: ״תרד 2״',yes:'שמעתי אתכם! הוא איתי.'},
  {pos:3,goal:-1,icon:0,path:1,ask:'יש צוללן מתחת למים!<br>כמה לרדת?',hint:'ספרו קווים, ואמרו לנבו',yes:'תפסתי אותו! רק בזכותכם.'},
  {pos:-4,goal:2,icon:1,ask:'מישהו תלוי על מצנח, מעליי!<br>כמה לעלות?',hint:'ספרו קווים, ואמרו לנבו',yes:'המצנח אצלי! ממשיכים.'},
- {pos:-2,goal:-5,icon:2,trick:true,ask:'אני בגובה [-2]. ארד [3],<br>ואגיע לגובה [1]. נכון?',hint:'נבו צודק?',yes:'עכשיו הבנתי. תודה שתיקנתם אותי!'},
+ {pos:-2,goal:-5,icon:2,trick:true,dark:1,k:-3,claim:1,ans:-5,ask:'אני בגובה [-2]. ארד [3],<br>ואגיע לגובה [1]. נכון?',hint:'נבו צודק?',yes:'עכשיו הבנתי. תודה שתיקנתם אותי!'},
  {pos:-3,goal:4,icon:3,fog:1,ask:'ערפל! אני בגובה [-3].<br>הכדור הפורח בגובה [4]. כמה לעלות?',hint:'חשבו, ואמרו לנבו',yes:'בתוך הערפל, סמכתי רק עליכם.'},
- {pos:4,goal:null,icon:4,hide:true,ask:'עכשיו אתם תאתגרו אותי!<br>איפה להחביא את המפתח?',hint:'געו בגובה מתחת למים',yes:'המפתח! המגדלור נדלק!'}];
+ {pos:4,goal:null,icon:4,hide:true,ask:'עכשיו אתם תאתגרו אותי!<br>איפה להחביא את המפתח?',hint:'געו בגובה מתחת למים',yes:'המפתח! רצים למגדלור!'}];
+// ---------- משמרות, תעלומה והתאמה לרמה ----------
+const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rn(0,a.length-1)];
+const YES=['יש! הוא איתי.','מצאתי! בזכותכם.','הגעתי בזמן. תודה!','איך עשיתם את זה?!','יופי, ממשיכים!'];
+let save={shift:0,saved:0,skill:0};try{save={...save,...JSON.parse(localStorage.blichalon||'{}')}}catch(e){}
+const keep=()=>{try{localStorage.blichalon=JSON.stringify(save)}catch(e){}};
+const icon4=g=>g<0?pick([0,2]):g===0?5:pick([1,3]),NAME=['צוללן','תיבה במצנח','תיבה','כדור פורח','מפתח','סירה','גור לווייתנים'];NAME[1]='מישהו על מצנח';NAME[2]='קופסה שחורה';
+function gap(){const mx=4+save.skill*1.7,mn=2+save.skill;let a,b;do{a=rn(-5,5);b=rn(-5,5)}while(Math.abs(a-b)<mn||Math.abs(a-b)>mx||(save.skill&&a*b>0));return[a,b]}
+const G={
+ move(dir){const[a,b]=gap(),i=icon4(b);return{pos:a,goal:b,icon:i,path:save.skill<1,ask:`${pick(['אני שומע מישהו!','קריאת מצוקה!','מהר, יש כאן מישהו!'])} ${NAME[i]}.<br>${dir?(b>a?'כמה לעלות?':'כמה לרדת?'):'לאן לטוס, וכמה?'}`,hint:'ספרו קווים, ואמרו לנבו',yes:pick(YES)}},
+ fog(dir){const[a,b]=gap(),i=icon4(b);return{pos:a,goal:b,icon:i,fog:1,ask:`ערפל! אני בגובה [${a}].<br>${NAME[i]} בגובה [${b}]. ${dir?(b>a?'כמה לעלות?':'כמה לרדת?'):'לאן, וכמה?'}`,hint:'חשבו, ואמרו לנבו',yes:'בלי לראות כלום! '+pick(['אתם אלופים.','איזה ראש.'])}},
+ bluff(){let a,k,s,c;const ok=Math.random()<.4;do{a=rn(-4,4);k=(a>0||Math.random()<.5?-1:1)*rn(2,6);s=a+k;c=ok?s:a<0&&k<0?a-k:-s}while(!a||Math.abs(s)>5||!s||Math.abs(c)>5||(!ok&&c===s)||(a>0&&s>0));return{pos:a,goal:s,icon:2,trick:true,dark:1,k,claim:c,ans:s,ask:`אני בגובה [${a}]. ${k<0?'ארד':'אעלה'} [${Math.abs(k)}],<br>ואגיע לגובה [${c}]. נכון?`,hint:'נבו צודק?',yes:ok?'ידעתי! אני לומד מכם.':'טוב שעצרתם אותי!'}},
+ two(){let a,b,c,m;do{a=rn(-4,3);b=pick([-1,1])*rn(2,5);c=-Math.sign(b)*rn(2,6);m=a+b}while(Math.abs(m)>5||Math.abs(m+c)>5||m+c===a||!m||m*(m+c)>0);return{pos:a,goal:m+c,icon:2,two:1,dark:1,b,c,ans:m+c,ask:`אני בגובה [${a}]. ${b>0?'אעלה':'ארד'} [${Math.abs(b)}],<br>ואז ${c>0?'אעלה':'ארד'} [${Math.abs(c)}]. איפה אהיה?`,hint:'געו בגובה, או אמרו אותו',yes:'בדיוק לשם הגעתי!'}},
+ start(){let e,b,a;do{e=rn(-4,4);b=pick([-1,1])*rn(2,6);a=e-b}while(Math.abs(a)>5||!a||!e||a*e>0);return{pos:e,goal:a,icon:2,back:1,dark:1,b,ans:a,ask:`הפנס נפל לי איפה שהתחלתי!<br>${b>0?'עליתי':'ירדתי'} [${Math.abs(b)}] והגעתי לגובה [${e}]. איפה התחלתי?`,hint:'געו בגובה, או אמרו אותו',yes:'הפנס! איך ידעתם?!'}}};
+const PLAN=[null,['move1','move1','bluff','move','move'],['two','bluff','fog1','two','two'],['start','fog','start','bluff','two'],['fog','start','bluff','two','calf']];
+const CLUE=[
+ ['המפתח מסתובב, אבל המגדלור נשאר חשוך.','מישהו כיבה אותו <b>מבפנים</b>.','מי היה שם בלילה?'],
+ ['בקופסה השחורה יש הקלטה:','<b>״אל תדליקו את האור. בבקשה.״</b>','הקול הזה מוכר לנבו. של מי הוא?'],
+ ['זאת נועה! היא כיבתה את המגדלור.','ומתחת למים נשמעת <b>שירה מוזרה</b>.','על מי נועה מנסה לשמור?'],
+ ['גור לווייתנים לכוד במפרץ.','האור סנוור אותו, ולכן נועה <b>כיבתה</b>.','איך מצילים גם אותו וגם את הספינות?'],
+ ['הגור חזר לאמא שלו, לים הפתוח.','נועה ונבו הדליקו את האור <b>ביחד</b>.','עכשיו כל לילה מישהו צריך אתכם.']];
+const SHIFT=['הלילה הראשון','קריאות מצוקה','ההקלטה','השירה מהמעמקים','הלילה האחרון'];
+const calf=()=>({pos:4,goal:-5,icon:6,ask:'הגור! הוא ממש למטה.<br>לאן לטוס, וכמה?',hint:'קודם עד 0, ואז ממשיכים',yes:'הוא שוחה אחריי. הוא חופשי!'});
+function build(){if(!save.shift){R=FIRST;return}const p=PLAN[save.shift]||[pick(['move','fog']),'bluff',pick(['two','start']),'fog',pick(['two','start'])];R=p.map(k=>k)}
+const mission=k=>typeof k!=='string'?k:k==='calf'?calf():G[k.replace('1','')](k.endsWith('1'));
+let R=FIRST,lit=false,miss=0,streak=0;
 let r=0,pos=2,show=2,fog=0,won=false,dawn=0,dawnTo=0,fx=[],log=[],T=0,danger=0,mark=null,mode='',d=0,part={},voice=true,talk=false,turn=0,idle=0,def=0;
 // ---------- צלילים: רוח, דופק, סונאר ----------
 let ac,out,wind,mute=false;
@@ -158,38 +184,69 @@ async function fly(dd){const q=R[r],a=pos,to=pos+dd;clearTimeout(idle);
  if(Math.abs(to)>M){return ask('עצרתי! זה מחוץ למפה.<br>אני בגובה ['+pos+'].','move','ספרו שוב, לאט')}
  mode='fly';fog=0;quiet(dd<0?`יורדים ${-dd}…`:`עולים ${dd}…`);await slide(to);
  if(to===q.goal)return win(a,dd);
+ if(++miss>1&&!q.hide)q.path=1;
  const near=Math.abs(to-q.goal)===1;
  ask(near?`קרוב! אני בגובה [${to}].<br>לעלות או לרדת?`:`אין פה אף אחד! אני בגובה [${to}].<br>לעלות או לרדת, וכמה?`,'move','ספרו מנבו עד היעד')}
-async function count(a,k){mode='count';quiet('סופרים ביחד');await say('בואו נספור ביחד. למטה.');for(let i=1;i<=k;i++){mark=a-i;tone(520-i*60,.5,.2);$('bub').innerHTML='<div>'+i+'</div>';if(vo&&!mute)try{const u=new SpeechSynthesisUtterance(NUM[i]);u.lang='he-IL';u.voice=vo;u.pitch=.85;speechSynthesis.speak(u)}catch(e){}await wait(950)}}
+async function count(a,k){mode='count';quiet('סופרים ביחד');const u=Math.sign(k);await say(`בואו נספור ביחד. ${u<0?'למטה':'למעלה'}.`);for(let i=1;i<=Math.abs(k);i++){mark=a+i*u;tone(520+i*u*45,.5,.2);$('bub').innerHTML='<div>'+i+'</div>';if(vo&&!mute)try{const u=new SpeechSynthesisUtterance(NUM[i]);u.lang='he-IL';u.voice=vo;u.pitch=.85;speechSynthesis.speak(u)}catch(e){}await wait(950)}}
 async function act(o){if(!o)return;clearTimeout(idle);const q=R[r];
- if(mode==='yn'){ if(q.trick){if(o.yn){await count(-2,3);const p='איפה עצרנו?';mark=null;return ask(p,'level','געו בגובה, או אמרו אותו')}return ask('רגע… אז לאן אגיע?','level','געו בגובה, או אמרו אותו')}
+ const again='געו בגובה, או אמרו אותו';
+ if(mode==='yn'){ if(q.trick){const right=q.claim===q.ans;
+   if(o.yn&&right){mode='fly';quiet('בודקים…');await say('בודק…');await slide(q.ans);return win(q.pos,q.k)}
+   if(!o.yn&&!right)return ask('רגע… אז לאן אגיע?','level',again);
+   miss++;await count(q.pos,q.k);mark=null;return ask('איפה עצרנו?','level',again)}
   if(q.hide){if(o.yn){mode='fly';quiet('יורדים '+-q.goal+'…');await slide(4+q.goal);return ask(`אין פה מפתח! אני בגובה [${pos}].<br>כמה עוד לרדת?`,'move','ספרו מנבו עד המפתח')}return ask('צודקים. אז כמה לרדת<br>בסך הכול?','move','קודם עד 0, ואז ממשיכים')}}
- if(mode==='level'){if(o.level===-5||(o.level===5&&o.neg)){mode='fly';quiet('יורדים 3…');await say('גובה [-5]! בודק…');await slide(-5);return win(-2,-3)}
-  await say(o.level===5?'[5] זה למעלה, מעל הים.':`לא שם. אני יורד.`);await count(-2,3);mark=null;return ask('איפה עצרנו?','level','געו בגובה, או אמרו אותו')}
+ if(mode==='level'){const v=o.level,hit=v===q.ans;
+  if(hit){mode='fly';quiet('בודקים…');await say(`גובה [${q.ans}]? בודק…`);
+   if(q.two){await slide(q.pos+q.b);await wait(250);await slide(q.ans);return win(q.pos,q.b,q.c)}
+   await slide(q.ans);return q.back?win(q.ans,q.b,null,q.pos):win(q.pos,q.k)}
+  miss++;
+  if(q.two){await count(q.pos,q.b);const m=q.pos+q.b;return ask(`אחרי הצעד הראשון אני בגובה [${m}].<br>עכשיו ${q.c>0?'אעלה':'ארד'} [${Math.abs(q.c)}]. איפה אהיה?`,'level',again)}
+  if(q.back){await say(q.b>0?'עליתי, אז חוזרים אחורה: למטה.':'ירדתי, אז חוזרים אחורה: למעלה.');await count(q.pos,-q.b);mark=null;return ask('אז איפה התחלתי?','level',again)}
+  await say(v*q.ans<0?'זה בצד השני של פני הים.':'לא שם.');await count(q.pos,q.k);mark=null;return ask('איפה עצרנו?','level',again)}
  if(mode==='hide'){const g=-Math.abs(o.level);if(!g)return ask('מתחת למים! באיזה גובה?','hide');q.goal=g;tone(700,.6,.15);return ask(`המפתח בגובה [${g}]. אני בגובה [4].<br>אז מספיק לרדת [${-g}]. נכון?`,'yn','נבו צודק?')}
  if(mode==='move'){if(o.v!==null&&o.v!==undefined)part.v=o.v;if(o.dir)part.dir=o.dir;
   if(o.neg&&!o.dir){if(-o.v===q.goal){part={};return ask(`[${q.goal}] זה הגובה. ואני בגובה [${pos}].<br>כמה לרדת?`,'move','ספרו קווים')}part.dir=-1}
   if(part.v!==undefined&&!part.dir&&def)part.dir=def;
   if(part.v!==undefined&&part.dir){const dd=part.v*part.dir;part={};return fly(dd)}
   const keep={...part};await ask(part.v!==undefined?`[${part.v}] למעלה או למטה?`:part.dir<0?'לרדת, הבנתי. כמה?':'לעלות, הבנתי. כמה?','move',part.v!==undefined?'למעלה או למטה?':'כמה קווים?').catch(()=>{});if(mode==='move'&&!Object.keys(part).length)part=keep}}
-async function win(a,dd){won=true;mode='won';danger=0;log.push([a,dd,pos]);ring('#8df0a6');chord(r===5?[262,330,392,523,659]:[392,494,587]);dawnTo=r===5?1:(r+1)/6*.7;quiet();
- const E=$('eq');E.innerHTML=`<span class="a">${n(a)}<small>היינו</small></span><span class="b">+ ${dd<0?`(${n(dd)})`:dd}<small>${dd<0?'ירדנו':'עלינו'} ${Math.abs(dd)}</small></span><span class="c">= ${n(pos)}<small>הגענו</small></span>`;
- const p=say(R[r].yes);await Promise.all([p,wait(700)]);E.style.top=pos<0?'29%':'50%';E.style.display='grid';for(const s of E.children){await wait(60);s.classList.add('in');tone(620,.3,.1);await wait(560)}
- $('card').innerHTML=`<button data-k="next" style="width:100%;max-width:330px;min-height:68px;font-size:25px">${r<5?'למשימה הבאה':'סיימנו'}</button>`}
-async function load(first){const q=R[r];$('eq').style.display='none';won=false;mark=null;fails=0;if(q.hide)q.goal=null;if(first)pos=show=q.pos;else if(pos!==q.pos){mode='fly';quiet('נבו ממריא…');await slide(q.pos)}
- fog=q.fog?1:0;ask(q.ask,q.trick?'yn':q.hide?'hide':'move')}
+async function win(a,dd,c2=null,end=pos){won=true;mode='won';danger=0;mark=null;const L=R.length,fin=r===L-1,first=!miss;
+ streak=first?streak+1:0;save.saved++;save.skill=Math.max(0,Math.min(3,save.skill+(first?.34:-.34)));if(!save.shift)save.skill=Math.min(save.skill,1);keep();
+ const P=v=>v<0?`(${n(v)})`:v;log.push(`<span class="a">${n(a)}</span> + <span class="b">${P(dd)}</span>${c2!==null?` + <span class="b">${P(c2)}</span>`:''} = <span class="c">${n(end)}</span>`);
+ ring(first?'#ffd24a':'#8df0a6');const up=2**(Math.min(streak,7)/12);chord((fin?[262,330,392,523,659]:[392,494,587]).map(f=>f*up));lit=save.shift>4||(save.shift===4&&fin);dawnTo=lit&&fin?1:(r+1)/L*.7;quiet();
+ const E=$('eq');E.innerHTML=`<span class="a">${n(a)}<small>היינו</small></span>${[dd,c2].filter(v=>v!==null).map(v=>`<span class="b">+ ${P(v)}<small>${v<0?'ירדנו':'עלינו'} ${Math.abs(v)}</small></span>`).join('')}<span class="c">= ${n(end)}<small>הגענו</small></span>`;
+ const p=say(R[r].yes);await Promise.all([p,wait(700)]);E.className=c2!==null?'three':'';E.style.top=pos<0?'29%':'50%';E.style.display='grid';for(const s of E.children){await wait(60);s.classList.add('in');tone(620,.3,.1);await wait(560)}
+ $('card').innerHTML=`<div id="hint">${first?(streak>1?`בול! ${streak} ברצף`:'בול!'):'לא ויתרתם. עוד מישהו ניצל!'}</div><div class="lamps">${R.map((_,i)=>`<i class="${i<=r?'on':''}"></i>`).join('')}</div><button data-k="next" style="width:100%;max-width:330px;min-height:68px;font-size:25px">${fin?(save.shift>4?'חוזרים לנמל':'מה קרה במגדלור?'):'למשימה הבאה'}</button>`}
+async function load(first){const q=R[r]=mission(R[r]);miss=0;$('eq').style.display='none';won=false;mark=null;fails=0;if(q.hide)q.goal=null;if(first)pos=show=q.pos;else if(pos!==q.pos){mode='fly';quiet('נבו ממריא…');await slide(q.pos)}
+ fog=q.fog?1:0;ask(q.ask,q.trick?'yn':q.hide?'hide':q.two||q.back?'level':'move')}
 $('card').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
  if(k==='mic')return rec?stopMic():listen();if(k==='y'||k==='n'){stopMic();return act({yn:+(k==='y')})}
  if(k==='up'||k==='dn'){d=Math.max(-9,Math.min(9,d+(k==='up'?1:-1)));tone(k==='up'?560:420,.12,.1);clearTimeout(idle);return read()}
  if(k==='fly'){if(d)fly(d);else hint('בחרו כמה, בחצים');return}
  if(k==='sw'){stopMic();voice=!voice;return panel()}
- if(k==='next'){r++;if(r<6)load();else{$('sum').innerHTML='זה מה שאמרתם לנבו:'+log.map(([a,b,c])=>`<div><span class="a">${n(a)}</span> + <span class="b">${b<0?`(${n(b)})`:b}</span> = <span class="c">${n(c)}</span></div>`).join('');$('end').style.display='flex'}}};
+ if(k==='next'){r++;if(r<R.length)load();else finish()}};
+// ---------- הנמל: מה השתנה בזכותי, ורמז אחד בתעלומה ----------
+function town(){const N=Math.min(36,save.saved);let h='',k=0;const c=['#e4573d','#f0a53a','#2f8f8b','#5b7fc4','#a765b3','#79a85a'];
+ for(let i=0;i<9;i++){const x=8+i*36,H=46+((i*37)%5)*11;h+=`<rect x="${x}" y="${130-H}" width="31" height="${H}" fill="${c[i%6]}"/><path d="M${x-2} ${130-H}h35l-17-14z" fill="#1c2338"/>`;for(let w=0;w<4;w++){const on=[0,5,2,7,4,1,8,3,6].indexOf(i)+w*9<N;h+=`<rect x="${x+5+(w%2)*13}" y="${138-H+(w>1?17:0)}" width="8" height="10" rx="1" fill="${on?'#ffe48a':'#17203a'}"/>`}}
+ return `<svg viewBox="0 0 336 150" style="width:100%;max-width:400px" role="img" aria-label="חלונות מוארים בנמל: ${N}">${h}<rect y="130" width="336" height="20" fill="#0c4a6b"/></svg>`}
+function finish(){const s=save.shift,c=CLUE[Math.min(s,4)],free=s>4;stopMic();clearTimeout(idle);mode='';
+ $('et').textContent=free?'עוד לילה שקט':'רמז '+(s+1)+' מתוך 5';
+ $('clue').innerHTML=free?`<p>הלילה הצלתם עוד ${R.length}.</p><p><b>הנמל מאיר בזכותכם.</b></p>`:c.map(x=>`<p>${x}</p>`).join('');
+ $('town').innerHTML=town();$('cnt').textContent=`${save.saved} ניצלו. ${save.saved} חלונות נדלקו בנמל.`;if(save.saved>36)$('cnt').textContent=`${save.saved} ניצלו. כל הנמל מאיר!`;
+ $('sum').innerHTML=log.map(l=>`<div>${l}</div>`).join('');save.shift=Math.min(5,s+1);keep();
+ $('again').textContent=s>=4?'עוד לילה אחד':'ללילה הבא: '+SHIFT[s+1];$('again').style.display=$('bye').style.display='';$('end').style.display='flex';$('end').scrollTop=0;
+ say(free?'עוד לילה שקט. תודה.':c.join(' ').replace(/<[^>]+>/g,''))}
+function begin(){build();log=[];r=0;streak=0;dawn=dawnTo=danger=0;lit=save.shift>4;$('end').style.display='none';load(true)}
+
 $('sea').onclick=e=>{if(mode!=='level'&&mode!=='hide')return;const y=e.clientY-$('sea').getBoundingClientRect().top;let b=0;for(let v=-M;v<=M;v++)if(Math.abs(Y(v)-y)<Math.abs(Y(b)-y))b=v;if(mode==='hide'&&b>=0)return hint('מתחת למים!');stopMic();act({level:b})};
 const icon=()=>{$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${mute?'<path d="m17 9 5 6m0-6-5 6"/>':'<path d="M17 8.500a5 5 0 0 1 0 7"/>'}</svg>`};icon();
 $('mute').onclick=()=>{mute=!mute;icon();vol(.8);if(mute)try{speechSynthesis.cancel()}catch(e){}};
-$('go').onclick=()=>{audio();$('start').style.display='none';load(true)};
-$('again').onclick=()=>{log=[];r=0;dawn=dawnTo=danger=0;$('end').style.display='none';load(true)};
+$('go').onclick=()=>{audio();$('start').style.display='none';begin()};
+if(save.shift){$('go').textContent=save.shift>4?'יוצאים ללילה חדש':'ממשיכים: '+SHIFT[save.shift];$('intro').innerHTML=`נבו חיכה לכם.<br>${save.saved} כבר ניצלו בזכותכם.`;$('zero').style.display=''}
+$('zero').onclick=()=>{save={shift:0,saved:0,skill:0};keep();location.reload()};
+$('again').onclick=begin;
+$('bye').onclick=()=>{$('et').textContent='לילה טוב';$('clue').innerHTML='<p><b>נבו שומר לכם את המקום.</b></p><p>אפשר לסגור. הכול נשמר.</p>';$('again').style.display=$('bye').style.display='none';say('לילה טוב. אשמור לכם את המקום.')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();try{speechSynthesis.cancel()}catch(e){}if(ac)ac.suspend()}else if(ac)ac.resume()});
+if(location.hash==='#bdika')window.BL={say,spoken,get s(){return{mode,q:R[r],r,pos,save,miss,streak,lit}},G,skill:v=>save.skill=v,FIRST,CLUE,calf};
 // ---------- ציור ----------
 '''+d+'''requestAnimationFrame(draw);
 }
