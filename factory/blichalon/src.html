@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלי חלון</title>
+<meta name="claude:search" content="משחק חילוץ במספרים מכוונים. הילד רואה את הים והשמיים ומלמד טייס שלא רואה כלום לאן לטוס. אפשר לשחק לבד, או בשניים על טלפון אחד. מסך מפוצל, מגדלור וסערה בלילה.">
+<style>
+@@FONTS@@
+:root{color-scheme:dark;--ink:#fff;--sun:#ffb52e;--cab:#1b120c;--red:#ff5b3a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{height:100%}
+body{background:#1b120c;color:var(--ink);font:700 17px/1.35 Rubik,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#app{height:100vh;height:100dvh;max-width:560px;margin:auto;display:grid;grid-template-rows:1fr 1fr}
+.half{position:relative;overflow:hidden;min-height:0}
+#top{background:repeating-linear-gradient(#0000 0 21px,#0000003d 21px 24px),radial-gradient(120% 90% at 50% 0,#6b3f1f,#24170e 75%);border-bottom:3px solid var(--sun);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 16px;text-align:center}
+#top.flip{transform:rotate(180deg);border-bottom:0;border-top:3px solid var(--sun)}
+#top.mid{justify-content:center;gap:18px}#top.mid .say{font-size:clamp(21px,6vw,27px)}.who{font-size:14px;color:#e9c99a}
+.say{font-size:clamp(17px,4.9vw,22px);font-weight:900;line-height:1.25;text-wrap:balance}
+.dial{display:grid;grid-template-columns:72px 150px 72px;gap:10px;align-items:center}
+button{font:900 20px/1 Rubik,Arial,sans-serif;color:#1b120c;background:var(--sun);border:0;border-radius:18px;min-height:52px;padding:0 20px;cursor:pointer;box-shadow:0 5px 0 #a86a00}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #a86a00}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.4}
+.dial button{height:62px;font-size:32px;padding:0}
+.dial svg{width:30px;height:30px;display:block;margin:auto}
+#read{height:78px;border-radius:18px;background:#0b0704;border:2px solid #6b4524;display:grid;place-content:center;text-align:center;font-size:15px;color:#e9c99a}
+#read b{display:block;font-size:34px;line-height:1;color:#fff;font-weight:900}
+#go{width:232px;background:var(--red);color:#fff;box-shadow:0 5px 0 #96290f;font-size:22px}
+#go:active{box-shadow:0 1px 0 #96290f}
+#sea{position:absolute;inset:0;width:100%;height:100%;display:block}
+#card{position:absolute;inset:auto 0 0;padding:10px 14px 12px;background:#07182ef0;text-align:center;height:138px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#card .say{font-size:clamp(17px,4.7vw,21px)}
+.row{display:flex;gap:10px;justify-content:center}
+.row button{flex:1;max-width:170px;min-height:48px;padding:0 8px}.row button:nth-last-child(n+5),.row button:nth-last-child(n+5)~button{padding:0}.row button:only-child{max-width:270px}
+.eq{direction:ltr;unicode-bidi:isolate;font-size:27px;font-weight:900;line-height:1.1;white-space:nowrap}
+.a{color:#7fd4ff}.b{color:#ffb52e}.c{color:#8df0a6}
+bdi{white-space:nowrap}.n{font-weight:900;font-size:1.12em;color:#ffd24a}
+#spin{position:absolute;left:50%;margin-left:-22px;top:6px;min-height:44px;width:44px;padding:0;background:#ffffff1f;color:#fff;box-shadow:none;border-radius:50%;z-index:3}
+#spin svg{width:22px;height:22px;display:block;margin:auto}
+.cover,#end{position:fixed;inset:0;z-index:9;background:linear-gradient(#0b1f4b 0 34%,#ff8b4a 52%,#0a4d74 52.2%,#04182c);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:26px 22px 18px;overflow:auto}
+.cover h1{font-size:clamp(52px,17vw,76px);line-height:.95;font-weight:900}
+.cover .big{font-size:21px;line-height:1.4;max-width:21em;text-wrap:balance}
+.phone{width:min(66vw,250px)}.pick{display:grid;gap:14px;width:100%;max-width:330px}.pick button{font-size:23px;min-height:60px}.pick .w{min-height:52px;font-size:20px;background:#fff;box-shadow:0 5px 0 #8fb4c6}#wave{display:none;gap:5px;height:26px;align-items:center}.solo #wave{display:flex}#wave i{width:5px;height:100%;border-radius:3px;background:#7fd4ff;transform:scaleY(.2);animation:w 1.5s ease-in-out infinite}@keyframes w{50%{transform:scaleY(var(--h))}}@media(prefers-reduced-motion:reduce){#wave i{animation:none;transform:scaleY(.6)}}
+.cred{display:flex;gap:10px;align-items:center;background:#fff;color:#1b2f3a;border-radius:99px;padding:5px 16px;font-size:14px}
+.cred img{height:30px}
+#end{display:none;justify-content:center;gap:14px;background:linear-gradient(#2a5fae,#ffb765 47%,#fff0c9 51.8%,#1c86b8 52%,#0a4d74)}#end h2,#end>div:not(.p):not(.cred){text-shadow:0 2px 10px #0b1f4baa}
+#end h2{font-size:clamp(32px,9.5vw,44px);line-height:1.08;font-weight:900;text-wrap:balance}
+#end .p{background:#fff;color:#0b1f4b;border-radius:22px;padding:16px 18px;max-width:400px;width:100%;display:grid;gap:8px;font-size:18px}
+#end .p .eq{font-size:25px}#end .p .a{color:#006a9e}#end .p .b{color:#a85a00}#end .p .c{color:#0b7a34}
+@media(max-height:700px){#top{padding:7px 12px}.dial button{height:52px}#read{height:62px}#read b{font-size:28px}#go{min-height:46px}#card{height:124px;padding:7px 12px 9px;gap:6px}.cover .big{font-size:18px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <section class="half flip" id="top" aria-label="הצד של מי שמטיס">
+  <div class="who" id="who"></div><div id="wave" aria-hidden="true"></div>
+  <div class="say" id="ps"></div>
+  <div class="dial" id="dial">
+   <button id="up" aria-label="מטר אחד למעלה"><svg viewBox="0 0 24 24"><path d="M12 3 22 17H2z" fill="currentColor"/></svg></button>
+   <div id="read" aria-live="polite"></div>
+   <button id="dn" aria-label="מטר אחד למטה"><svg viewBox="0 0 24 24"><path d="M12 21 2 7h20z" fill="currentColor"/></svg></button>
+  </div>
+  <button id="go">זזים!</button>
+ </section>
+ <section class="half" id="bot" aria-label="הצד של מי שרואה">
+  <canvas id="sea"></canvas>
+  <button id="spin" aria-label="סיבוב החצי העליון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
+  <div id="card"></div>
+ </section>
+</div>
+<div id="start" class="cover">
+ <div><h1>בלי חלון</h1><p class="big" style="margin-top:12px">המגדלור כבה. סערה מתקרבת.<br>יש אנשים בחוץ.</p></div>
+ <svg class="phone" viewBox="0 0 250 170" aria-hidden="true">
+   <path d="M30 150 34 62h18l4 88z" fill="#f3f0e8"/><path d="M31.300 122h23.400l1.300 28H30zM33 84h20l.9 19H32z" fill="#ff5b3a"/><path d="M35 48h16v14H35z" fill="#20283c"/><path d="M30 49 43 33l13 16z" fill="#12202c"/>
+  <path d="M170 74 250 52v52l-80-16z" fill="#fff3c0" opacity=".45"/>
+  <path d="m128 62-10-18m44 18 10-18" stroke="#dfe9ee" stroke-width="5"/><ellipse cx="118" cy="42" rx="27" ry="4" fill="#fff" opacity=".75"/><ellipse cx="172" cy="42" rx="27" ry="4" fill="#fff" opacity=".75"/>
+  <ellipse cx="146" cy="82" rx="46" ry="21" fill="#ffb52e"/><path d="M104 90a46 14 0 0 0 84 0z" fill="#a86a00"/>
+  <circle cx="168" cy="79" r="11" fill="#0b1f4b"/><path d="m161 72 14 14m0-14-14 14" stroke="#ff5b3a" stroke-width="4" stroke-linecap="round"/>
+ </svg>
+ <div class="big">נבו טס להציל אותם, אבל החלון שלו נשבר.<br>רק אתם רואים. תלמדו אותו לאן לטוס.</div>
+ <div class="pick"><button id="alone">משחקים לבד</button><button id="two" class="w">משחקים בשניים</button></div>
+ <div class="cred"><img alt="שחקים" src="@@LOGO@@">ערכה: רוני מודן</div>
+</div>
+<div id="pair" class="cover" style="display:none">
+ <h2 style="font-size:34px;font-weight:900">טלפון אחד, שני צדדים</h2>
+ <svg class="phone" viewBox="0 0 250 170" aria-hidden="true">
+  <ellipse cx="125" cy="92" rx="120" ry="66" fill="#6b3f1f"/><ellipse cx="125" cy="86" rx="120" ry="66" fill="#8d5730"/>
+  <g transform="translate(125 86)"><rect x="-26" y="-46" width="52" height="92" rx="8" fill="#0b0704"/><rect x="-22" y="-42" width="44" height="41" fill="#ffb52e"/><rect x="-22" y="1" width="44" height="41" fill="#2aa5dd"/></g>
+  <circle cx="125" cy="17" r="16" fill="#ffd9a8"/><circle cx="125" cy="155" r="14" fill="#ffd9a8"/>
+ </svg>
+ <div class="big">בצד הכתום מטיסים, ולא רואים כלום.<br>בצד הכחול יושב הילד. רק הוא רואה.</div>
+ <div class="pick"><button id="begin">יושבים זה מול זה</button><button id="side" class="w">יושבים זה ליד זה</button></div>
+ <div class="cred"><img alt="שחקים" src="@@LOGO@@">ערכה: רוני מודן</div>
+</div>
+<div id="end">
+ <h2>הים שקט. כולם בבית.</h2>
+ <div style="font-size:21px;line-height:1.35;max-width:17em"><span id="et"></span><b id="eb" style="display:block;font-size:29px;line-height:1.2;color:#ffe08a;margin-top:6px"></b></div>
+ <div class="p" id="sum"></div>
+ <button id="again">משחקים שוב</button>
+ <div class="cred"><img alt="שחקים" src="@@LOGO@@">ערכה: רוני מודן</div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i), M=5;
+const n=v=>v<0?'−'+-v:''+v, B=v=>`<bdi dir="ltr" class="n">${n(v)}</bdi>`;
+const move=d=>d>0?`עולים ${d}`:d<0?`יורדים ${-d}`:'0';
+const eq=(a,d,c)=>`<div class="eq"><span class="a">${n(a)}</span> + <span class="b">${d<0?`(${n(d)})`:d}</span> = <span class="c">${n(c)}</span></div>`;
+// pos: איפה הכלי, goal: את מי מחלצים, fog: המפה מכוסה
+const R=[
+ {pos:3,goal:-1,who:'הצוללן'},
+ {pos:-4,goal:2,who:'המצנח'},
+ {pos:-2,goal:-5,who:'הקופסה השחורה',trick:true},
+ {pos:-3,goal:4,who:'הכדור הפורח',fog:true},
+ {pos:4,goal:null,who:'המפתח של המגדלור',hide:true}];
+// מה המבוגר אומר לילד אחרי כל חילוץ
+const SAY=['תגידו לילד:<br>״בלעדיך לא הייתי רואה כלום״','שאלו: ״איך ידעת?״<br>ותקשיבו עד הסוף','תגידו: ״תפסת אותי.<br>טוב שלא ויתרת״','תגידו: ״בתוך הערפל<br>סמכתי רק עליך״','תסתכלו ביחד על הים.<br>הצלתם את כולם'];
+const NEVO=['״מצאתי אותו! בלעדיך<br>לא הייתי רואה כלום״','״המצנח אצלי!<br>אני מתחיל להבין איך זה עובד״','״תפסת אותי.<br>טוב שלא ויתרת לי״','״בתוך הערפל<br>סמכתי רק עליך״','״תראו את הים.<br>הצלתם את כולם״'];
+$('wave').innerHTML=[.5,.9,.6,1,.7,1,.6,.9,.5].map((h,i)=>`<i style="--h:${h};animation-delay:${i*.13}s"></i>`).join('');
+let solo=false,r=0,pos=3,show=3,d=0,busy=false,fog=0,won=false,air=3,dawn=0,dawnTo=0,fx=[],log=[],T=0,timer=[];
+const later=(f,ms)=>timer.push(setTimeout(f,ms));
+const card=h=>$('card').innerHTML=h, ps=h=>$('ps').innerHTML=h;
+function dial(on){$('up').disabled=$('dn').disabled=!on;$('go').disabled=!on||!d;$('read').innerHTML=`<b>${Math.abs(d)}</b>${d>0?'למעלה':d<0?'למטה':'עוד לא בחרתם'}`}
+function set(v){if(busy)return;d=Math.max(-9,Math.min(9,v));dial(true)}
+function load(){const q=R[r];air=3;dawnTo=r/R.length*.7;if(q.hide)q.goal=null;pos=show=q.pos;d=0;won=false;busy=false;fog=q.fog?1:0;
+ $('dial').style.display=q.trick?'none':'';$('go').style.display=q.trick?'none':'';$('top').classList.toggle('mid',!!q.trick);dial(true);
+ if(q.trick){busy=true;
+  if(solo){ps(`״אני בגובה ${B(-2)}. ארד 3, אז אגיע לגובה 1. נכון?״`);card(`<div class="say">נבו בטוח בעצמו. הוא צודק?</div><div class="row"><button data-k="yes">צודק</button><button data-k="no">טועה</button></div>`);return}
+  ps(`סוד! הפעם אתם <u>טועים בכוונה</u>. אמרו בביטחון:<br><span style="color:#ffb52e">״אנחנו בגובה ${B(-2)}. יורדים 3, אז נגיע לגובה 1!״</span>`);
+  card(`<div class="say">המבוגר מסביר משהו. תקשיבו טוב. הוא צודק?</div><div class="row"><button data-k="yes">צודק</button><button data-k="no">טועה</button></div>`)}
+ else if(q.hide){busy=true;dial(false);
+  ps(solo?'״עכשיו אני רוצה לנסות לחשב לבד. תאתגרו אותי!״':'מתהפכים! הפעם אתם מחשבים לבד. חכו לילד…');
+  card(`<div class="say">${solo?'נבו מוכן למבחן.':'עכשיו תורכם לאתגר את המבוגר!'}<br>איפה להחביא את המפתח?</div><div class="row" dir="ltr">${[-5,-4,-3,-2,-1].map(v=>`<button data-k="hide" data-v="${v}">${n(v)}</button>`).join('')}</div>`)}
+ else if(solo){ps(q.fog?'״יש פה ערפל. לאן לטוס, וכמה?״':r?'״אני מוכן. לאן עכשיו, וכמה?״':'״אני לא רואה כלום! לאן לטוס, וכמה?״');
+  card(`<div class="say">${q.fog?'ערפל! גם אתם לא רואים.<br>':''}${q.who} בגובה ${B(q.goal)}. נבו בגובה ${B(q.pos)}.${q.fog?'':'<br>כוונו אותו בחצים, ולחצו ״זזים!״'}</div>`)}
+ else{ps('שאלו את הילד: לעלות או לרדת? כמה?');
+  card(q.fog?`<div class="say">ערפל! אתם בגובה ${B(q.pos)}. ${q.who} בגובה ${B(q.goal)}.<br>מה תגידו למבוגר?</div>`
+   :`<div class="say">${q.who} בגובה ${B(q.goal)}. אתם בגובה ${B(q.pos)}.<br>תגידו למבוגר לאן לזוז, וכמה.</div>`)}}
+const ring=c=>{for(let i=0;i<3;i++)fx.push({t:performance.now()+i*220,v:show,c})};
+function slide(to,done){let was=show;const a=show,t0=performance.now(),D=Math.max(900,Math.abs(to-a)*420);const f=t=>{const k=Math.min(1,(t-t0)/D);show=a+(to-a)*(k<.5?2*k*k:1-2*(1-k)*(1-k));if(was*show<0){const s=show;show=0;ring('#d9f6ff');show=s}if(show)was=show;k<1?requestAnimationFrame(f):(show=to,done())};requestAnimationFrame(f)}
+function win(a,dd){won=true;log.push([a,dd,pos]);ring('#8df0a6');dawnTo=r===R.length-1?1:(r+1)/R.length*.7;ps((solo?NEVO:SAY)[r]);if(solo){dial(false);if(!R[r].trick)return askLog(a,dd)}
+ done(a,dd)}
+function ex(a,d){return `<span dir="ltr">${n(a)} + ${d<0?`(${n(d)})`:d}</span>`}
+function askLog(a,dd){const o=[dd,-dd];if(r%2)o.reverse();card(`<div class="say">נבו רושם ביומן: היינו בגובה ${B(a)} ו${dd<0?'ירדנו':'עלינו'} ${Math.abs(dd)}.<br>איזה תרגיל הוא צריך לכתוב?</div><div class="row">${o.map(v=>`<button data-k="log" data-v="${v}">${ex(a,v)}</button>`).join('')}</div>`)}
+function done(a,dd){
+ card(`${eq(a,dd,pos)}<div class="say">היינו בגובה ${B(a)}, ${dd<0?'ירדנו':'עלינו'} ${Math.abs(dd)}, הגענו לגובה ${B(pos)}.</div><div class="row"><button data-k="next">${r<R.length-1?(solo?'ממשיכים':'הסברתי. ממשיכים'):(solo?'סיימנו':'הסברתי. סיימנו')}</button></div>`)}
+$('go').onclick=()=>{if(busy||!d)return;const q=R[r],a=pos,to=pos+d,dd=d;
+ if(Math.abs(to)>M){ps(solo?'״עצרתי! זה מחוץ למפה״':'הכלי נעצר: זה מחוץ למפה. שאלו שוב את הילד.');card(`<div class="say">${move(dd)} מגובה ${B(a)} מוציא אותנו מהמפה.<br>${q.who} בגובה ${B(q.goal)}. כמה באמת צריך?</div>`);return}
+ busy=true;dial(false);ps('זזים…');fog=0;
+ slide(to,()=>{pos=to;d=0;
+  if(pos===q.goal)return win(a,dd);
+  busy=false;dial(true);
+  if(q.hide&&solo){ps(`״אני בגובה ${B(pos)}. אין פה מפתח. כמה עוד?״`);return card(`<div class="say">נבו בגובה ${B(pos)}. המפתח בגובה ${B(q.goal)}.<br>תקנו אותו.</div>`)}
+  if(q.hide){ps(`אתם בגובה ${B(pos)}, והמפתח לא כאן. בקשו מהילד רמז אחד.`);return card(`<div class="say">המבוגר הגיע לגובה ${B(pos)}. החבאתם בגובה ${B(q.goal)}.<br>תנו רמז אחד: גבוה מדי או נמוך מדי?</div>`)}
+  air--;if(!air){air=3;ps(solo?'״עולה לקחת אוויר. ננסה שוב!״':'חזרנו לקחת אוויר. עוד ניסיון!');dial(false);busy=true;return slide(q.pos,()=>{pos=q.pos;busy=false;dial(true);card(`<div class="say">חזרתם לגובה ${B(pos)}. ${q.who} בגובה ${B(q.goal)}.<br>ספרו ביחד את הקווים ביניכם.</div>`)})}
+  ps(solo?`״הגעתי לגובה ${B(pos)}. אין פה אף אחד. ועכשיו?״`:'עוד לא הגענו. שאלו שוב את הילד.');
+  card(`<div class="say">${solo?'נבו':'עכשיו אתם'} בגובה ${B(pos)}. ${q.who} בגובה ${B(q.goal)}.<br>${q.goal>pos?(solo?'צריך לעלות או לרדת?':'הוא מעליכם או מתחתיכם?'):'צריך לעלות או לרדת?'} כמה?</div>`)})};
+$('up').onclick=()=>set(d+1);$('dn').onclick=()=>set(d-1);
+$('card').onclick=e=>{const kb=e.target.closest('button');const k=kb&&kb.dataset.k;if(!k)return;
+ if(k==='next'){r++;return r<R.length?load():finish()}
+ const b=e.target.closest('button');
+ if(k==='log'){const [a,dd]=log[log.length-1],v=+b.dataset.v;if(v===dd)return done(a,dd);return card(`<div class="say">${ex(a,v)} זה ${v>0?'לעלות':'לרדת'} ${Math.abs(v)}. אנחנו ${dd<0?'ירדנו':'עלינו'}.<br>${dd<0?'למטה: מוסיפים מספר שלילי.':'למעלה: מוסיפים מספר חיובי.'}</div><div class="row"><button data-k="log" data-v="${dd}">${ex(a,dd)}</button></div>`)}
+ if(k==='ok'){const g=R[r].goal;card('<div class="say">נבו יוצא לדרך…</div>');ps('״יורד!״');return slide(4+g,()=>{pos=4+g;d=0;busy=false;dial(true);ps(`״אני בגובה ${B(pos)}. אין פה מפתח! כמה עוד?״`);card(`<div class="say">זה לא הספיק. נבו בגובה ${B(pos)}.<br>המפתח בגובה ${B(g)}. תקנו אותו.</div>`)})}
+ if(k==='more'){busy=false;dial(true);ps('״אז כמה צריך לרדת בסך הכול?״');return card(`<div class="say">נכון! קודם יורדים 4 עד פני הים,<br>ואז ממשיכים עד ${B(R[r].goal)}. כמה ביחד?</div>`)}
+ if(k==='hide'){const g=R[r].goal=+e.target.dataset.v;
+  if(solo){ps(`״המפתח בגובה ${B(g)}? אז אני צריך לרדת ${-g}. נכון?״`);return card(`<div class="say">נבו בגובה ${B(4)}. המפתח בגובה ${B(g)}.<br>מספיק לרדת ${-g}?</div><div class="row"><button data-k="ok">מספיק</button><button data-k="more">לא מספיק</button></div>`)}
+  busy=false;dial(true);
+  ps(`אתם בגובה ${B(pos)}. שאלו רק: <u>באיזה גובה המפתח?</u> וחשבו לבד כמה לזוז.`);
+  return card(`<div class="say">המפתח בגובה ${B(R[r].goal)}. תגידו למבוגר <span class="b">רק את הגובה</span>.<br>כמה לזוז? שיחשוב לבד!</div>`)}
+ if(k==='yes')card(`<div class="say">תניחו אצבע על ${B(-2)} במפה, ותרדו 3.<br>הגעתם לגובה 1?</div><div class="row"><button data-k="no">לא! הוא טועה</button></div>`);
+ if(k==='no'){ps(solo?'״אופס. אז לאן באמת אגיע?״':'נתפסתם! שאלו: אז לאן באמת מגיעים?');card(`<div class="say">${solo?'צדקתם! נבו':'תפסתם אותו! המבוגר'} טעה. מגובה ${B(-2)} יורדים 3. לאן מגיעים?</div><div class="row" dir="ltr">${[-5,-1,5].map(v=>`<button data-k="g" data-v="${v}">${n(v)}</button>`).join('')}</div>`)}
+ if(k==='g'){const v=+e.target.dataset.v;
+  if(v===-5){card('<div class="say">בודקים…</div>');slide(-5,()=>{pos=-5;win(-2,-3)})}
+  else card(`<div class="say">${v===-1?`${B(-1)} נמצא <span class="b">מעל</span> ${B(-2)}. אנחנו יורדים.`:`5 נמצא מעל הים. אנחנו יורדים.`}<br>ספרו 3 קווים למטה.</div><div class="row" dir="ltr">${[-5,-1,5].filter(x=>x!==v).map(x=>`<button data-k="g" data-v="${x}">${n(x)}</button>`).join('')}</div>`)}};
+function finish(){$('et').textContent=solo?'נבו כתב ביומן שלו:':'עכשיו המבוגר מסתכל על הילד ומשלים בקול:';$('eb').textContent=solo?'״היום מישהו לימד אותי לראות בלי חלון״':'״היום גיליתי עליך ש…״';$('sum').innerHTML=`<b>${solo?'זה מה שלימדתם את נבו:':'הילד היה המורה. כך חילצנו:'}</b>`+log.map(l=>eq(...l)).join('')+'<div>למטה זה להוסיף מספר שלילי.<br>למעלה זה להוסיף מספר חיובי.</div>';$('end').style.display='flex'}
+$('again').onclick=()=>{log=[];r=0;dawn=dawnTo=0;$('end').style.display='none';$('start').style.display='flex'};
+const go=(f,s)=>{solo=s;$('top').classList.toggle('flip',f);$('top').classList.toggle('solo',s);$('spin').style.display=f?'':'none';$('who').textContent=s?'נבו בקשר מתא הטייס':'הצד של מי שמטיס. אין לכם חלון';$('start').style.display=$('pair').style.display='none';load()};
+$('alone').onclick=()=>go(false,true);$('two').onclick=()=>{$('start').style.display='none';$('pair').style.display='flex'};
+$('begin').onclick=()=>go(true,false);$('side').onclick=()=>go(false,false);
+$('spin').onclick=()=>$('top').classList.toggle('flip');
+// ציור
+const cv=$('sea'),x=cv.getContext('2d');let W,H,S,ch=104;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=i=>{const s=Math.sin(i*127.1+3)*43758.5;return s-Math.floor(s)};
+function size(){const p=cv.parentNode;S=Math.min(3,devicePixelRatio||1);W=p.clientWidth;H=p.clientHeight;cv.width=W*S;cv.height=H*S}
+new ResizeObserver(size).observe($('bot'));
+const Y=v=>{const h=H-ch;return 16+(M-v)*(h-32)/(2*M)};
+function target(q,px,py,t){const u=Math.min(26,(H-ch)/11*1.05);x.save();x.translate(px,py+Math.sin(t*1.6)*1.5);
+ const g=x.createRadialGradient(0,0,2,0,0,u*2);g.addColorStop(0,'#8df0a688');g.addColorStop(1,'#8df0a600');x.fillStyle=g;x.beginPath();x.arc(0,0,u*2,0,7);x.fill();x.scale(u/22,u/22);
+ if(q===0){x.fillStyle='#ff5b3a';x.beginPath();x.ellipse(0,2,17,6,0,0,7);x.fill();x.fillStyle='#ffd9a8';x.beginPath();x.arc(-18,-2,7,0,7);x.fill();x.fillStyle='#0b1f4b';x.fillRect(-25,-5,9,6);x.fillStyle='#ffb52e';x.fillRect(-7,-9,17,7);x.fillStyle='#1b2f3a';x.beginPath();x.moveTo(15,0);x.lineTo(29,-7);x.lineTo(27,3);x.lineTo(30,11);x.closePath();x.fill()}
+ if(q===1){x.fillStyle='#ff5b3a';x.beginPath();x.arc(0,-6,20,Math.PI,0);x.fill();x.fillStyle='#fff';x.beginPath();x.moveTo(-7,-6);x.quadraticCurveTo(0,-32,7,-6);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(-20,-6);x.lineTo(0,14);x.lineTo(20,-6);x.moveTo(0,-6);x.lineTo(0,14);x.stroke();x.fillStyle='#ffd9a8';x.beginPath();x.arc(0,14,5,0,7);x.fill()}
+ if(q===2){x.fillStyle='#ff7a1a';x.beginPath();x.roundRect(-20,-12,40,24,5);x.fill();x.fillStyle='#fff';x.fillRect(-20,-3,40,5);x.fillStyle='#1b120c';x.fillRect(8,-9,8,18)}
+ if(q===3){x.fillStyle='#ffb52e';x.beginPath();x.arc(0,-6,18,0,7);x.fill();x.fillStyle='#ff5b3a';x.beginPath();x.ellipse(0,-6,7,18,0,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.4;x.beginPath();x.moveTo(-10,9);x.lineTo(-5,18);x.moveTo(10,9);x.lineTo(5,18);x.stroke();x.fillStyle='#8d5730';x.fillRect(-6,17,12,8)}
+ if(q===4){x.strokeStyle='#ffd24a';x.fillStyle='#ffd24a';x.lineWidth=5;x.beginPath();x.arc(-12,0,8,0,7);x.stroke();x.fillRect(-4,-2.5,28,5);x.fillRect(12,0,5,10);x.fillRect(19,0,5,8)}
+ x.restore()}
+function craft(px,py,t){x.save();x.translate(px,py);const u=Math.min(26,(H-ch)/11*1.05)/22;x.scale(u,u);
+ const g=x.createLinearGradient(20,0,W,0);g.addColorStop(0,'#fff3c066');g.addColorStop(1,'#fff3c000');x.fillStyle=g;x.beginPath();x.moveTo(24,-3);x.lineTo(150,-26);x.lineTo(150,26);x.lineTo(24,5);x.fill();
+ x.strokeStyle='#dfe9ee';x.lineWidth=3;x.beginPath();x.moveTo(-14,-9);x.lineTo(-20,-17);x.moveTo(8,-9);x.lineTo(14,-17);x.stroke();
+ const s=calm?13:13*Math.abs(Math.cos(t*9))+3;x.fillStyle='#ffffffb0';x.beginPath();x.ellipse(-20,-18,s,2.4,0,0,7);x.ellipse(14,-18,s,2.4,0,0,7);x.fill();
+ x.fillStyle='#ffb52e';x.beginPath();x.ellipse(0,0,27,12,0,0,7);x.fill();x.fillStyle='#a86a00';x.beginPath();x.ellipse(0,5,22,6,0,0,Math.PI);x.fill();x.fillStyle='#0b1f4b';x.beginPath();x.arc(14,-2,6,0,7);x.fill();x.fillStyle='#7fd4ff';x.beginPath();x.arc(15,-3,3,0,7);x.fill();x.restore()}
+function draw(ms){requestAnimationFrame(draw);if(!W)return;T=calm?2:ms/1000;ch=$('card').offsetHeight||104;x.setTransform(S,0,0,S,0,0);const h=H,y0=Y(0);
+ let g=x.createLinearGradient(0,0,0,y0);dawn+=(dawnTo-dawn)*.02;const mix=(a,b)=>`rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*dawn))})`;g.addColorStop(0,mix([6,12,34],[52,112,190]));g.addColorStop(.6,mix([30,30,66],[255,170,120]));g.addColorStop(1,mix([74,62,92],[255,226,150]));x.fillStyle=g;x.fillRect(0,0,W,y0);
+ for(let i=0;i<34;i++){x.globalAlpha=(.35+.5*rnd(i+50))*(1-dawn);x.fillStyle='#fff';x.beginPath();x.arc(rnd(i)*W,rnd(i+99)*y0*.6,.7+rnd(i+7),0,7);x.fill()}x.globalAlpha=1;
+ if(dawn>.72){const k=Math.min(1,(dawn-.72)/.25),sy=y0+14-k*34;const s=x.createRadialGradient(W*.66,sy,8,W*.66,sy,150);s.addColorStop(0,'#fff6d0');s.addColorStop(.2,'#ffe08acc');s.addColorStop(1,'#ffe08a00');x.fillStyle=s;x.fillRect(0,0,W,y0);x.fillStyle='#fffbe6';x.beginPath();x.arc(W*.66,sy,22,0,7);x.fill()}
+ // ענני סערה שמתפזרים
+ for(let i=0;i<7;i++){const cx=((i*.19+T*.006)%1.3-.15)*W,cy=8+rnd(i+11)*y0*.3-dawn*90;x.fillStyle=`rgba(${dawn>.6?'255,255,255':'38,44,70'},.75)`;x.beginPath();x.ellipse(cx,cy,62,17,0,0,7);x.ellipse(cx-26,cy-9,30,15,0,0,7);x.ellipse(cx+20,cy-11,36,17,0,0,7);x.fill()}
+ if(dawn<.5){x.strokeStyle=`rgba(190,215,240,${.3*(1-dawn*2)})`;x.lineWidth=1.2;for(let i=0;i<38;i++){const a=rnd(i+5)*W,b=((rnd(i+70)+T*.55)%1)*y0;x.beginPath();x.moveTo(a,b);x.lineTo(a-4,b+13);x.stroke()}}
+ // מגדלור
+ {const lx=32,lh=y0*.62,ly=y0+2;x.fillStyle='#3b4456';x.beginPath();x.ellipse(lx,ly,34,9,0,0,7);x.fill();
+  if(dawnTo===1){const a=calm?-.25:-.25+Math.sin(T*.7)*.3,ox=lx,oy=ly-lh;x.save();x.translate(ox,oy);x.rotate(a);const b=x.createLinearGradient(0,0,W,0);b.addColorStop(0,'#fff3c0dd');b.addColorStop(1,'#fff3c000');x.fillStyle=b;x.beginPath();x.moveTo(0,-3);x.lineTo(W,-46);x.lineTo(W,46);x.lineTo(0,3);x.fill();x.restore()}
+  for(let i=0;i<4;i++){const p=i/4,q=(i+1)/4,wA=13-5*p,wB=13-5*q;x.fillStyle=i%2?'#ff5b3a':'#f3f0e8';x.beginPath();x.moveTo(lx-wA,ly-lh*.9*p);x.lineTo(lx+wA,ly-lh*.9*p);x.lineTo(lx+wB,ly-lh*.9*q);x.lineTo(lx-wB,ly-lh*.9*q);x.fill()}
+  x.fillStyle=dawnTo===1?'#fff3c0':'#20283c';x.fillRect(lx-6,ly-lh-6,12,lh*.1+6);x.fillStyle='#1b2f3a';x.beginPath();x.moveTo(lx-10,ly-lh-5);x.lineTo(lx,ly-lh-16);x.lineTo(lx+10,ly-lh-5);x.fill()}
+ g=x.createLinearGradient(0,y0,0,h);g.addColorStop(0,'#1489b5');g.addColorStop(.35,'#0b4f80');g.addColorStop(1,'#03122a');x.fillStyle=g;x.fillRect(0,y0,W,h);
+ x.fillStyle='#ffffff0d';for(let i=0;i<4;i++){const a=W*(.12+i*.26)+Math.sin(T*.3+i)*10;x.beginPath();x.moveTo(a,y0);x.lineTo(a+26,y0);x.lineTo(a+66,h);x.lineTo(a-30,h);x.fill()}
+ const wx=W*1.15-((T*9)%(W*1.5)),wy=Y(-3.4);x.fillStyle='#02142c88';x.beginPath();x.ellipse(wx,wy,58,17,0,0,7);x.moveTo(wx+50,wy);x.quadraticCurveTo(wx+76,wy-6,wx+90,wy-22);x.quadraticCurveTo(wx+88,wy,wx+92,wy+14);x.quadraticCurveTo(wx+72,wy+8,wx+50,wy+6);x.fill();
+ for(let i=0;i<14;i++){const b=(rnd(i+20)+T*.03*(1+rnd(i)))%1;x.strokeStyle='#ffffff40';x.lineWidth=1;x.beginPath();x.arc(rnd(i+3)*W,h-b*(h-y0),1.5+rnd(i)*3,0,7);x.stroke()}
+ x.fillStyle='#bfeaff';for(let k=0;k<2;k++){x.globalAlpha=k?.35:.9;x.beginPath();x.moveTo(0,y0+k*4);for(let i=0;i<=W;i+=8)x.lineTo(i,y0+k*4+Math.sin(i*.035+T*(1+k*.4)+k*2)*2.4);x.lineTo(W,y0+4+k*5);x.lineTo(0,y0+4+k*5);x.fill()}x.globalAlpha=1;
+ x.direction='ltr';x.textBaseline='middle';x.textAlign='center';
+ for(let v=-M;v<=M;v++){const y=Y(v);x.fillStyle=v?'#ffffff2e':'#ffffff';x.fillRect(72,y-.5,W-72,v?1:0);x.font=`900 ${v?16:19}px Rubik,Arial`;x.fillStyle='#04142ab0';x.beginPath();x.roundRect(W-46,y-10,38,20,7);x.fill();x.fillStyle=v===0?'#fff':v>0?'#ffd98a':'#8fdcff';x.fillText(n(v),W-27,y+1)}
+ x.font='700 13px Rubik,Arial';x.direction='rtl';x.fillStyle='#fff';x.textAlign='right';x.fillText('פני הים',W-54,y0+15);
+ if($('start').style.display==='none'){const q=R[r];if(q){if(!won&&!q.trick&&q.goal!==null)target(r,W*.64,Y(q.goal),T);craft(W*.36,Y(show)+Math.sin(T*2)*1.2,T);if(won)target(r,W*.36,Y(show)-2,T),craft(W*.36,Y(show),T)}
+  fx=fx.filter(f=>ms-f.t<1500);for(const f of fx){const k=(ms-f.t)/1500;if(k<0)continue;x.globalAlpha=1-k;x.strokeStyle=f.c;x.lineWidth=3;x.beginPath();x.ellipse(W*.36,Y(f.v),20+k*90,(f.c==='#8df0a6'?20+k*90:5+k*16),0,0,7);x.stroke()}x.globalAlpha=1;
+  if(q&&!q.trick&&!q.hide){const ay=H-ch-16;x.font='700 13px Rubik,Arial';x.direction='rtl';x.textAlign='left';x.fillStyle='#fff';x.fillText('אוויר',14,ay+1);for(let i=0;i<3;i++){x.beginPath();x.arc(60+i*20,ay,7,0,7);x.fillStyle=i<air?'#9be7ff':'#ffffff22';x.fill()}}
+  if(fog){x.fillStyle='#8fa3b4';x.fillRect(0,0,W,h);for(let i=0;i<16;i++){const a=rnd(i)*W+Math.sin(T*.25+i)*26,b=rnd(i+40)*(h-ch);const f=x.createRadialGradient(a,b,4,a,b,95);f.addColorStop(0,'#e3ebf1c0');f.addColorStop(1,'#e3ebf100');x.fillStyle=f;x.fillRect(0,0,W,h)}}}}
+requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
