@@ -20,12 +20,13 @@ async def m(w,h,tag):
       print('  ok',await T(),await pg.inner_text('#eq'))
     await pg.goto('file:///home/claude/gz/test.html#points');await pg.wait_for_timeout(1300);await shot()
     for k in range(5):
-      t=await pg.evaluate("(()=>{const P=__g().P0;return P.L[P.i]})()");m=t.get('m') or [t['K'][0][0],t['K'][0][1]+4];print(t['k'],t['K'],m,await T())
+      t=await pg.evaluate("(()=>{const P=__g().P0;return P.L[P.i]})()");m=t['m'];print(t['k'],t['K'],m,await T())
       A,Z=await px(t['K'][0]),await px(t['K'][-1])
       if k in(0,2,3):
         bad=[m[0]-2 if m[0]>0 else m[0]+2,m[1]-1 if m[1]>0 else m[1]+1];await dr([A,await px(bad),Z]);print('  bad:',await T());await shot();await pg.locator('#ui button').first.click()
       M=await px(m)
-      await dr([A,M,Z] if k%2==0 else [Z,M]);print('  good:',await T());await shot();await solve();await shot();await pg.locator('#ui button').first.click();await pg.wait_for_timeout(150)
+      await dr([A,M,Z] if k%2==0 else [Z,M]);print('  good:',await T());await shot();await solve();await pg.locator('#ui button').first.click();await pg.wait_for_timeout(150);await shot();await solve();await shot();await pg.locator('#ui button').first.click();await pg.wait_for_timeout(150)
+      if t['k'] in('rect','sq'):await solve();await shot();await pg.locator('#ui button').first.click();await pg.wait_for_timeout(150)
     print(await T(),await pg.locator('#ui button').count());await shot()
     pg2=await b.new_page(viewport={'width':w,'height':h},device_scale_factor=1.5);pg2.on('pageerror',lambda e:print('ERR',str(e)[:300]));pg=pg2;pg.set_default_timeout(4000)
     await pg.goto('file:///home/claude/gz/test.html#free');await pg.wait_for_timeout(700);R=pg.locator('#ui button.go');await R.click();print(await T());await shot()
