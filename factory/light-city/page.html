@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<script id="roni-expire">(function(){var E="2027-03-27";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>האור האחרון</title>
+<style>
+@font-face{font-family:H;src:url(../../apps/hollywood-hand.woff2)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050914;overflow:hidden;font-family:system-ui,Arial,sans-serif}
+#s{position:fixed;inset:0;margin:auto;height:100%;max-width:56.25vh;max-width:56.25dvh;max-height:177.78vw;background:#050914;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}video.on{opacity:1}
+#b{position:absolute;left:4%;right:4%;bottom:1.2%;display:none;gap:3.5%;direction:ltr}#b.on{display:flex}
+button{font:900 clamp(26px,8vw,42px)/1 system-ui,Arial;color:#1b1203;background:linear-gradient(#ffe9a8,#ffc043);border:0;border-radius:18px;height:54px;flex:1;box-shadow:0 5px 0 #a86c10,0 10px 26px #0009;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #a86c10}button:focus-visible{outline:4px solid #fff}
+#b button:disabled{opacity:.32}
+.big{position:absolute;left:12%;right:12%;bottom:1.2%;display:none;font-family:H,system-ui;font-weight:400;font-size:clamp(30px,9.5vw,50px)}.big.on{display:block;width:76%}
+#go{bottom:12%;height:76px}#t{position:absolute;top:9%;left:0;right:0;text-align:center;color:#ffd568;font:400 clamp(48px,16vw,86px)/1.1 H,system-ui;text-shadow:0 3px 10px #000}
+#k{position:absolute;bottom:4%;left:0;right:0;text-align:center;color:#d9e3ff;font-size:14px;text-shadow:0 1px 4px #000}
+#b,.big{z-index:5}#p{z-index:6;position:absolute;inset:0;background:url(start.jpg) center/cover}#p.off{display:none}
+</style></head><body><main id="s">
+<video id="v1" playsinline preload="auto"></video><video id="v2" playsinline preload="auto"></video>
+<div id="b" role="group" aria-label="כמה קומות צריך בבניין הבא?"><button data-h="10">10</button><button data-h="11">11</button><button data-h="16">16</button></div>
+<button class="big" id="again">ננסה שוב</button><button class="big" id="re">מההתחלה</button>
+<div id="p"><h1 id="t">האור האחרון</h1><button class="big on" id="go">מתחילים</button><div id="k">ערכה: רוני מודן · שחקים</div></div>
+</main><script>
+var $=function(i){return document.getElementById(i)},a=$('v1'),z=$('v2'),b=$('b'),cur;
+function hide(){b.classList.remove('on');$('again').classList.remove('on');$('re').classList.remove('on')}
+function play(src,end){hide();var n=a,o=z,ready=false;n.onended=null;n.src=src;n.currentTime=0;
+ n.onplaying=function(){if(ready)return;ready=true;n.classList.add('on');n.style.zIndex=1;o.style.zIndex=0;setTimeout(function(){o.classList.remove('on');o.pause()},120)};
+ n.onended=end;n.onerror=end;var p=n.play();if(p)p.catch(function(){});a=o;z=n}
+function ask(){b.classList.add('on')}
+function back(){hide();z.pause();z.classList.remove('on');$('s').style.background='#050914 url(q.jpg) center/contain no-repeat';ask()}
+$('go').onclick=function(){$('p').classList.add('off');play('intro.mp4',ask)};
+b.onclick=function(e){var h=e.target.dataset.h;if(!h||e.target.disabled)return;if(h!='11')e.target.disabled=true;play('r'+h+'.mp4',function(){$(h=='11'?'re':'again').classList.add('on')})};
+$('again').onclick=back;
+$('re').onclick=function(){b.querySelectorAll('button').forEach(function(x){x.disabled=false});play('intro.mp4',ask)};
+</script></body></html>
