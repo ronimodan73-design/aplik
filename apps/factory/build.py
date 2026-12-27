@@ -11,6 +11,10 @@ APPS = os.path.dirname(HERE)
 src = open(sys.argv[1], encoding='utf-8').read()
 meta = json.loads(re.search(r'/\*META(.*?)\*/', src, re.S).group(1))
 id_ = meta['id']
+# בדפים האלה יש תיקונים שנעשו ישירות בדף (צבעים בהירים, שאלות). בנייה מחדש תמחק אותם.
+HAND = {'z7_mid28', 'h8_mid29', 'z7_q1', 'z7_rev1'}
+if id_ in HAND and '--force' not in sys.argv:
+    sys.exit(id_ + ': יש בדף תיקונים ידניים, לא בונים מחדש. לעיצוב: python3 tools/roni_ui.py')
 # optional 3D explainer engine: write /*USE solid3d*/ in the content file
 src = src.replace('/*USE solid3d*/', open(os.path.join(HERE, 'solid3d.js'), encoding='utf-8').read(), 1)
 shell = open(os.path.join(HERE, 'shell.html'), encoding='utf-8').read()
@@ -19,6 +23,10 @@ out = (shell.replace('/*FONTS*/', fonts, 1).replace('/*CONTENT*/', src, 1)
        .replace('/*TITLE*/', meta['title']).replace('/*SHORT*/', meta['short'])
        .replace('/*TOPIC*/', meta['topic']).replace('/*ID*/', id_)
        .replace('/*AIURL*/', json.load(open(os.path.join(HERE, 'config.json'), encoding='utf-8')).get('ai_url', '')))
+# שומרים את תאריך התוקף של דף שכבר פורסם; דף חדש מקבל 3 חודשים
+sys.path.insert(0, os.path.join(os.path.dirname(APPS), 'tools'))
+from add_expiry import tag_for
+out = out.replace('<head>', '<head>\n' + tag_for(os.path.join(APPS, id_ + '.html')) + '\n', 1)
 open(os.path.join(APPS, id_ + '.html'), 'w', encoding='utf-8').write(out)
 json.dump({"name": meta['topic'], "short_name": meta['short'], "lang": "he", "dir": "rtl",
            "start_url": id_ + ".html", "scope": "./", "display": "standalone",

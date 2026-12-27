@@ -35,7 +35,7 @@ function G(o){const [x0,x1]=o.xr||[-6,6],[y0,y1]=o.yr||[-6,6],W=300,P=16,A=o.ani
  if(o.above){const F=o.lines[o.above[0]],H=o.lines[o.above[1]],xm=(H.b-F.b)/(F.m-H.m),rg=F.m>H.m?[xm,x1]:[x0,xm];
   s+=`<line x1="${sx(xm)}" y1="${P}" x2="${sx(xm)}" y2="${W-P}" stroke="#9fb3cc" stroke-dasharray="5 5"/>`+bar(rg[0],rg[1],F.col)+ln(seg(F,rg[0],rg[1]),F.col,9,`stroke-opacity=".4" class="rv" style="--d:${A?1.6:0}s"`);}
  o.lines.forEach((L,i)=>{const g=seg(L,x0,x1);if(!g)return;s+=ln(g,L.col||'#dfe8f5',3.2,A?`class="drawl" style="--d:${.2+i*.5}s"`:'');
-  if(L.lab){const top=g[1]>g[3],xt=top?g[0]:g[2],xb=top?g[2]:g[0],xe=xb+(xt-xb)*.8,lx=sx(xe),ly=sy(L.m*xe+L.b),rt=L.m<0;
+  if(L.lab){const top=g[1]>g[3],xt=top?g[0]:g[2],xb=top?g[2]:g[0],xe=xb+(xt-xb)*(L.out?.95:.8),lx=sx(xe),ly=sy(L.m*xe+L.b),rt=L.out?L.m>0:L.m<0;
    s+=`<text x="${rt?lx+9:lx-9}" y="${ly+5}" text-anchor="${rt?'start':'end'}" fill="${L.col||'#dfe8f5'}" font-size="16" font-weight="800">${L.lab}</text>`;}});
  (o.pts||[]).forEach((p,i)=>{const cx=sx(p.x),cy=sy(p.y),R2=cx>W-80;
   s+=`<g ${A||p.anim?`class="rv" style="--d:${p.d!=null?p.d:1.4+i*.5}s"`:''}><circle cx="${cx}" cy="${cy}" r="5.5" fill="${p.col}" stroke="#0f1b2d" stroke-width="2"/>${p.lab?`<text x="${cx+(p.dx!=null?p.dx:R2?-8:8)}" y="${cy+(p.dy!=null?p.dy:-9)}" text-anchor="${p.ta||(R2?'end':'start')}" fill="${p.col}" font-size="14" font-weight="800" direction="ltr" unicode-bidi="bidi-override">${p.lab}</text>`:''}</g>`;});
@@ -150,7 +150,7 @@ function gAbove(){const o=meetPair(),{a1,a2,x0,y0,b1,b2}=o,d=a1-a2,gt=Math.rando
 /* ===== ★★★★ חשיבה ואוריינות ===== */
 function triSet(even){let a,k,b;do{a=pick([1,2,3]);k=pick([2,3,4]);b=a*k;}while(b>12||(even&&(k*b)%2));const L=shuf(['א','ב']);
  return {a,k,b,up:L[0],dn:L[1],I:{m:-a,b},II:{m:a,b}};}
-const triDia=(t,h,ex={})=>G({lines:[{m:t.a,b:t.b,lab:t.up,col:h?BL:'#dfe8f5'},{m:-t.a,b:t.b,lab:t.dn,col:h?PU:'#dfe8f5'}],pts:[{x:-t.k,y:0,col:'#dfe8f5',lab:'A',dy:16,dx:-12},{x:t.k,y:0,col:'#dfe8f5',lab:'B',dy:16,dx:6},{x:0,y:t.b,col:'#dfe8f5',lab:'C',dx:8,dy:4}],xr:[-6,6],yr:[-2,t.b+3],O:1,anim:h,...ex});
+const triDia=(t,h,ex={})=>G({lines:[{m:t.a,b:t.b,lab:t.up,out:1,col:h?BL:'#dfe8f5'},{m:-t.a,b:t.b,lab:t.dn,out:1,col:h?PU:'#dfe8f5'}],pts:[{x:-t.k,y:0,col:'#dfe8f5',lab:'A',dy:16,dx:-12},{x:t.k,y:0,col:'#dfe8f5',lab:'B',dy:16,dx:6},{x:0,y:t.b,col:'#dfe8f5',lab:'C',dx:8,dy:4}],xr:[-6,6],yr:[-2,t.b+3],O:1,anim:h,...ex});
 const triTxt=t=>`בשרטוט הישרים:<br>${M('I')}: ${EQ(t.I.m,t.I.b)}<br>${M('II')}: ${EQ(t.II.m,t.II.b)}<br>`;
 function gTri(ask){ask=ask||pick(['A','C','ABC','AOC']);const t=triSet(ask==='AOC'),{a,k,b}=t;
  const base={kind:ask.length>1?'שטח משולש':'שיעורי נקודה בשרטוט',rc:8,dia:h=>triDia(t,h,h?{tri:[[-k,0],[k,0],[0,b]]}:{})};

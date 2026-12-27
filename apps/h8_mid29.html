@@ -146,7 +146,30 @@ body.spopen .app{padding-bottom:62vh}
 .trick b{color:var(--red)}.demo .sline{text-align:right;margin:5px 0;font-size:19px}
 .demo .btn.main{font-size:20px;padding:13px 26px}
 .tscore{margin:6px 0;font-size:15px;opacity:.9}
-.wstep{border-right:4px solid var(--acc);background:#ffffff08;border-radius:10px;padding:8px 10px;margin:8px 0;text-align:right}.wstep .wq{font-size:17px}.wstep .wa{font-size:19px;font-weight:700;color:#1f7a3f;margin:4px 0}.wstep .ww{font-size:15px;background:#6b3fa014;border-right:3px solid #6b3fa0;border-radius:6px;padding:4px 8px}.wfin{font-size:19px;text-align:center;margin-top:8px}.fadebox,.lad{border-radius:10px;padding:8px 12px;margin:8px 0;font-size:17px;line-height:1.6}.fadebox{background:#2f6fa814;border-right:5px solid var(--blue)}.lad{background:#2f6fa812;border-right:5px solid var(--acc)}.fadebox .fh,.lad .fh{font-weight:700;font-family:Rubik}.fadebox .fh{color:var(--blue)}.lad .fh{color:var(--acc)}.fs{margin:4px 0}.fs b{color:var(--ok)}.fnow{color:var(--acc);font-weight:700;margin-top:4px}.qex{margin-top:12px;border:2px dashed #2f6fa855;border-radius:14px;padding:10px}.qexh{font-weight:700;color:var(--acc);margin-bottom:6px}</style><style id="calm">.no,.bad{animation:none!important}</style></head>
+.wstep{border-right:4px solid var(--acc);background:#ffffff08;border-radius:10px;padding:8px 10px;margin:8px 0;text-align:right}.wstep .wq{font-size:17px}.wstep .wa{font-size:19px;font-weight:700;color:#1f7a3f;margin:4px 0}.wstep .ww{font-size:15px;background:#6b3fa014;border-right:3px solid #6b3fa0;border-radius:6px;padding:4px 8px}.wfin{font-size:19px;text-align:center;margin-top:8px}.fadebox,.lad{border-radius:10px;padding:8px 12px;margin:8px 0;font-size:17px;line-height:1.6}.fadebox{background:#2f6fa814;border-right:5px solid var(--blue)}.lad{background:#2f6fa812;border-right:5px solid var(--acc)}.fadebox .fh,.lad .fh{font-weight:700;font-family:Rubik}.fadebox .fh{color:var(--blue)}.lad .fh{color:var(--acc)}.fs{margin:4px 0}.fs b{color:var(--ok)}.fnow{color:var(--acc);font-weight:700;margin-top:4px}.qex{margin-top:12px;border:2px dashed #2f6fa855;border-radius:14px;padding:10px}.qexh{font-weight:700;color:var(--acc);margin-bottom:6px}</style><style id="calm">.no,.bad{animation:none!important}</style><style id="roni-ui">
+:root{--t:30px;--q:22px;--b:19px;--s:16px}
+html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+/* 4 גדלים בלבד: כותרת, שאלה, טקסט, הערה */
+h1,h2,.qtext,.card.one .qtext{line-height:1.35}
+h1,h2{font-size:var(--t)}.qtext,.card.one .qtext{font-size:var(--q)}
+p,.say,.what,.hello,.hint,.card.one .hint,.fb,.card.one .fb,.rule,.asknote,.stepdone,.trick,.demo .sline,.fadebox,.lad,.wks,.wkh,.wkc button,.miss,.choices button,.card.one .choices button,.btns .btn,.demo .btn.main,.hero b,.levels .t,.chaps .t,.top b,.tinfo,.lvrow,.scap,.inp,.askbox .ah,.chm,.chr .chn,.chr .chw,.wstep .wq,.wstep .wa,.wfin,.aibox,.verdict{font-size:var(--b)}
+.top,.meta,.kind,.badge,.badge.ok,.hero small,.levels .d,.levels .best,.chaps .d,.tinfo small,.last,.inst,.stephead,.btn.mini,.foot,.stap,.tscore,.choices .lab,.chips span,.legend,.wstep .ww,.top button{font-size:var(--s)}
+/* בלי תווית מעל השאלה: מספר השאלה כבר כתוב למעלה, והנקודות מראות את ההתקדמות */
+.card.one:not(.demo)>.kind,.card:has(>.dots)>.kind{display:none}
+.kind{background:none;padding:0;border-radius:0;color:var(--muted)}
+/* בלי פס בצד ובלי זוהר. הצבע של הרקע נשאר, כי הוא מסביר */
+.hint,.hint.red,.asknote,.what,.fadebox,.lad,.why,.wks.ok,.chr .chw,.wstep,.wstep .ww,.rule{border-right:0!important}
+.levels button.rec{box-shadow:none}.sp{box-shadow:none}
+/* כפתור אחד בולט בתפריט: מתחילים כאן */
+.hero button,#go-test{border-color:var(--line)!important}#go-recap{border-color:var(--acc)!important}
+.hero .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;color:var(--ink)}.hero .ic svg{width:30px;height:30px}#go-recap .ic{color:var(--acc)}
+.hero>#go-recap{order:-1}
+.prog{margin-bottom:10px}.fb{scroll-margin:12px}
+@media (max-width:560px){:root{--t:24px;--q:20px;--b:17px;--s:15px}
+ .top{flex-wrap:wrap}.top>b{flex:1 1 100%}.top>b .cr{display:inline!important;margin-inline-start:8px}
+ .top>#sc{margin-inline-end:auto}}
+</style>
+</head>
 <body>
 <div class="app">
  <div class="top"><b>הכנה למבחן · ח׳ א2<small class="cr" style="display:block;font-weight:400;font-size:12px;opacity:.85">ערכה: רוני מודן · שחקים</small></b><span id="sc"></span><button id="ttsb" class="spbtn" type="button" aria-label="הקראת השאלה בקול" hidden>🔊</button><button id="micb" class="spbtn" type="button" aria-label="תשובה בדיבור" hidden>🎤</button><button id="spb" class="spbtn" type="button" aria-label="פתיחת דף טיוטה">✏️ טיוטה</button><button id="home" type="button">תפריט</button></div>
@@ -660,7 +683,7 @@ function endTQ(){const k=S.tq,T=TOPICS[k],N0=S.n,sc=S.res.filter(r=>r.ok).length
  <div class="big">ציון: ${grade}</div><div style="text-align:center;color:var(--muted)">${sc} תשובות נכונות מתוך ${N0}</div>
  <div class="verdict" style="border:2px solid ${v.c};background:color-mix(in srgb,${v.c} 14%,transparent)">${v.t}</div>
  ${miss.length?`<h2 style="margin-top:14px">🔧 מה עוד חסר לי</h2>${miss.map(r=>`<div class="miss"><span class="k">${r.q.kind}</span><br>${r.q.rule}<br><span style="color:var(--muted)">התשובה הנכונה הייתה: ${ansText(r.q)}</span></div>`).join('')}`:'<p>אין טעויות בכלל. כל הכבוד!</p>'}
- <div class="btns">${k+1<TOPICS.length?`<button class="btn main" id="tqn" type="button">לנושא הבא: ${TOPICS[k+1].t} ⬅</button>`:'<button class="btn main" id="tqn" type="button">📝 עכשיו: בחן את עצמך</button>'}<button class="btn sec" id="tqa" type="button">🔁 מבדק חוזר</button>${T.rc!=null?'<button class="btn sec" id="tqr" type="button">▶ להסבר המונפש</button>':''}<button class="btn sec" id="tqm" type="button">לכל הנושאים</button></div>
+ <div class="btns">${k+1<TOPICS.length?`<button class="btn main" id="tqn" type="button">לנושא הבא: ${TOPICS[k+1].t} ←</button>`:'<button class="btn main" id="tqn" type="button">📝 עכשיו: בחן את עצמך</button>'}<button class="btn sec" id="tqa" type="button">🔁 מבדק חוזר</button>${T.rc!=null?'<button class="btn sec" id="tqr" type="button">▶ להסבר המונפש</button>':''}<button class="btn sec" id="tqm" type="button">לכל הנושאים</button></div>
  <div class="foot" style="margin-top:10px"><b>ערכה: רוני מודן · שחקים</b></div></div>`;
  $('#tqn').onclick=()=>k+1<TOPICS.length?tqStart(k+1):testIntro();$('#tqa').onclick=()=>tqStart(k);$('#tqm').onclick=APP.topicsMenu?menu:tqMenu;if($('#tqr'))$('#tqr').onclick=()=>recap(T.rc);window.scrollTo(0,0);}
 /* בחן את עצמך: 30 שאלות לפי רמות */
@@ -670,13 +693,13 @@ function quick(list){const L=list||shuf(QUICK.map((_,i)=>i));let i=0;const res=[
  const card=()=>{if(i>=L.length)return endQ();const [q,a]=QUICK[L[i]];
   V.innerHTML=`<div class="meta"><span>⚡ שאלות בזק · ${i+1} מתוך ${L.length}</span><span>ידעתי: ${KN()}</span></div><div class="prog"><i style="width:${i/L.length*100}%"></i></div>
   <div class="card pop"><span class="kind">⚡ חושבים רגע… ואז מגלים</span><div class="qtext" style="font-size:22px">${q}</div>
-  <div class="btns" id="qb"><button class="btn main" id="qshow" type="button">👀 הראו לי את התשובה</button><button class="btn sec" id="qskip" type="button">לשאלה הבאה ⬅</button>${PB()}</div><div id="qa"></div></div>`;BP();
+  <div class="btns" id="qb"><button class="btn main" id="qshow" type="button">👀 הראו לי את התשובה</button><button class="btn sec" id="qskip" type="button">לשאלה הבאה ←</button>${PB()}</div><div id="qa"></div></div>`;BP();
   $('#qskip').onclick=()=>{res[i]='n';i++;card();};$('#qshow').onclick=()=>{const ex=QUICK[L[i]][2],cd=typeof ex==='number'?RECAP[ex]:null;
    $('#qa').innerHTML=`<div class="fb ok pop" style="font-size:19px">✅ ${String(a).replace(/(<\/[a-z]+>)\s*\.\s*$/,'$1')}</div>`+(cd?`<div class="qex"><div class="qexh">🎬 ככה זה נראה: ${cd.h}</div>${cd.svg?`<div class="dia">${cd.svg()}</div>`:''}${(cd.says||[]).map(t=>`<div class="sline">${t}</div>`).join('')}${cd.what?`<div class="sline what">💡 ${cd.what}</div>`:''}</div>`:typeof ex==='string'?`<div class="qex"><div class="sline what">💡 ${ex}</div></div>`:'');
    [...V.querySelectorAll('#qa .sline')].forEach((el,k)=>setTimeout(()=>el.classList.add('show'),(cd&&cd.svg?(cd.d||1.5)*700:300)+k*900));
    $('#qb').innerHTML='<button class="btn main" id="qy" type="button">ידעתי ✓ · לשאלה הבאה</button><button class="btn sec" id="qn" type="button">עוד לא ✗ · לשאלה הבאה</button>'+PB();BP();
    $('#qy').onclick=()=>{res[i]='y';i++;card();};$('#qn').onclick=()=>{res[i]='n';i++;card();};};window.scrollTo(0,0);};
- const PB=()=>i>0?'<button class="btn sec" id="qprev" type="button">➡ לשאלה הקודמת</button>':'',BP=()=>{if($('#qprev'))$('#qprev').onclick=()=>{i--;res.length=i;card();};};
+ const PB=()=>i>0?'<button class="btn sec" id="qprev" type="button">→ לשאלה הקודמת</button>':'',BP=()=>{if($('#qprev'))$('#qprev').onclick=()=>{i--;res.length=i;card();};};
  const endQ=()=>{const know=KN(),miss=L.filter((_,k)=>res[k]!=='y');V.innerHTML=`<div class="card pop" style="text-align:center"><h2>סיימתם את שאלות הבזק! ⚡</h2><div class="big">${know} / ${L.length}</div><p>${miss.length?'יש עוד כמה שכדאי לחזור עליהן.':'ידעתם הכול! 🎉'}</p>
   <div class="btns" style="justify-content:center">${miss.length?'<button class="btn main" id="qm" type="button">חוזרים רק על מה שלא ידעתי</button>':''}<button class="btn sec" id="qa2" type="button">שוב מההתחלה</button><button class="btn sec" id="qh" type="button">לתפריט</button></div></div>`;
   if($('#qm'))$('#qm').onclick=()=>quick(miss.slice());$('#qa2').onclick=()=>quick();$('#qh').onclick=menu;};
@@ -697,7 +720,7 @@ function next(){if(S.q)S.i++;if(S.i>=S.n)return S.mode==='test'?(S.tq!=null?endT
  S.fadeN=gk&&!S.q.steps&&S.fk<3?Math.max(0,wSteps(S.q).length-1-S.fk):0;draw();}
 /* ===== 🧩 דוגמה שנעלמת בהדרגה + 🪜 סולם רמזים (נבנים אוטומטית מ־work) ===== */
 const wSteps=q=>(q.work||[]).filter(w=>w.t&&(w.ans||w.choice));
-const wRes=w=>w.ans?w.ans.map(a=>(a.label?a.label+' ':'')+`<span class="m">${N0(a.val)}</span>`).join(' , '):w.choice[w.correct];
+const wRes=w=>w.ans?w.ans.map(a=>(a.label&&!/[א-ת]/.test(a.label)?`<span class="m">${a.label} ${N0(a.val)}</span>`:(a.label?a.label+' ':'')+`<span class="m">${N0(a.val)}</span>`)).join(' , '):w.choice[w.correct];
 const wLine=(w,i)=>`<div class="fs">✓ שלב ${i+1}: ${w.t} ← <b>${wRes(w)}</b></div>`;
 function fadeHtml(q){const W=wSteps(q),k=S.fadeN;if(!k||S.mode==='test'||q.steps||k>=W.length)return '';const left=W.length-k;
  return `<div class="fadebox"><div class="fh">🧩 התחלנו בשבילכם · ${left===1?'השלימו את הצעד האחרון':'השלימו את '+left+' הצעדים האחרונים'}</div>${W.slice(0,k).map(wLine).join('')}<div class="fnow">✍️ עכשיו אתם: ${W[k].t}</div></div>`;}
@@ -723,7 +746,7 @@ function drawAsk(){const q=S.q;$('#sc').textContent=`נקודות: ${S.score}`;
   const L=q.crack||[q.ask],A=L[S.ai];
   if(S.sel===A.correct){S.crk[S.ai]=S.askTries===0;S.ai++;S.askTries=0;if(S.ai>=L.length){S.askDone=true;S.askOk=S.crk.every(Boolean);}draw();return;}
   S.askTries++;{const wb=V.querySelector(`[data-c="${S.sel}"]`);if(wb){wb.classList.remove('bad');void wb.offsetWidth;wb.classList.add('bad');}}const m=A.diag?A.diag({sel:S.sel}):null;fb.className='fb no pop';fb.innerHTML=`<b>לא בדיוק.</b> ${m||A.why||''} ${S.askTries>=2?'<br>לחצו על <b>"הראו לי"</b>.':'נסו שוב.'}`;};
- $('#show').onclick=()=>{const L=q.crack||[q.ask],A=L[S.ai];if(A.point&&!V.querySelector('.pt.ok')){A.point.forEach((r,ri)=>r.forEach((x,j)=>{if(x[1])V.querySelector(`[data-pt="${ri}-${j}"]`).classList.add('ok');}));const fb=$('#fb');fb.className='fb no pop';fb.innerHTML=`👀 ${A.okMsg||A.why||''}`;S.askTries=9;$('#show').textContent='הבנתי, הלאה';return;}S.crk[S.ai]=false;S.ai++;S.askTries=0;if(S.ai>=L.length){S.askDone=true;S.askOk=false;}draw();};}
+ $('#show').onclick=()=>{const L=q.crack||[q.ask],A=L[S.ai];if(A.point&&!V.querySelector('.pt.ok')){A.point.forEach((r,ri)=>r.forEach((x,j)=>{if(x[1])V.querySelector(`[data-pt="${ri}-${j}"]`).classList.add('ok');}));const fb=$('#fb');fb.className='fb no pop';fb.innerHTML=`👀 ${A.okMsg||A.why||''}`;S.askTries=9;$('#show').textContent='לשלב הבא';return;}S.crk[S.ai]=false;S.ai++;S.askTries=0;if(S.ai>=L.length){S.askDone=true;S.askOk=false;}draw();};}
 function lab(){return S.mode==='guide'?'✍️ עכשיו אתה · פרק '+(S.ci+1):S.mode==='chp'?'🎯 פרק '+(S.ci+1)+': '+CHAPTERS[S.ci].t:S.mode==='chk'?(S.kt==='a'?'🏁 מבחן מסכם · ':S.kt==='t'?'✅ בחן את עצמך · ':S.kt==='p'?'📱 תרגול · ':'🧠 בדיקת הבנה · ')+RECAP[S.card].h.replace(/<[^>]+>/g,''):S.mode==='warm'?'חימום':S.mode==='test'?(S.tq!=null?'🎯 מבדק · '+TOPICS[S.tq].t:'מבחן מדורג · '+TL[S.lv[S.i]]):'★'.repeat(LEVELS[S.l].n)+' '+LEVELS[S.l].t;}
 function qDia(q,hl){return typeof QDIA==='function'?QDIA(q,hl):(q.dia?q.dia(hl):(hl&&S.q&&q!==S.q&&S.q.dia?S.q.dia(true):''));}
 /* ===== 👀 הראה לי: דוגמה פתורה, המוקש באדום, כפתור אחד ===== */
@@ -788,7 +811,7 @@ function workDraw(){const W=S.wk,q=W.q,box=$('#wk');if(!box)return;const val=st=
    ${st.ans?`<div class="inputs">${st.ans.map((a,i)=>`<label class="inp"><span>${a.label?M(a.label):''}</span><input class="wkin" inputmode="text" data-w="${i}" aria-label="${a.label||'תשובה'}"></label>`).join('')}</div>`:''}
    ${st.choice?`<div class="wkc">${st.choice.map((c,i)=>`<button type="button" data-wc="${i}">${c}</button>`).join('')}</div>`:''}
    ${W.bad?`<div class="wkwhy">💡 ${st.why||q.rule}</div>`:''}${W.show?`<div class="wkwhy">התשובה בשלב הזה: <b>${val(st)}</b></div>`:''}
-   <div class="btns"><button class="btn main mini" id="wkc" type="button">${W.show?'הבנתי, הלאה ←':'בדיקת השלב'}</button></div></div>`;}).join('')+
+   <div class="btns"><button class="btn main mini" id="wkc" type="button">${W.show?'לשלב הבא ←':'בדיקת השלב'}</button></div></div>`;}).join('')+
   (W.i>=q.work.length?(S.mode==='chex'?`<div class="wkdone">🎉 פתרת לבד את כל הצעדים!</div><div class="btns"><button class="btn main" type="button" id="cgo">🎯 ל־10 תרגילים</button><button class="btn sec" type="button" id="cyo">✍️ עוד תרגיל כזה</button></div>`:`<div class="wkdone">✓ עברנו על כל השלבים! עכשיו תקנו את התשובה למעלה ולחצו "בדיקה".</div>`):'');
  box.querySelectorAll('[data-wc]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-wc]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');W.sel=+b.dataset.wc;});
  box.querySelectorAll('.wkin').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')$('#wkc').click();});
@@ -899,7 +922,7 @@ function testIntro(){$('#sc').textContent='';const nm=store.get('name')||'';
  V.innerHTML=`<div class="card pop"><h1>בחן את עצמך</h1><p>${TT} שאלות. מתחילים קל ועולים לאט. ⏱ זמן מומלץ: 30 דקות. השעון רק סופר, בלי לחץ.<br>במבחן אין "הראו לי". בסוף מקבלים <b>דוח אישי</b>: ציון, מה אני יודע/ת, מה חסר, ומה לעשות.</p>
  <div class="levels" style="grid-template-columns:1fr;gap:8px">${TL.map((t,i)=>`<div style="border-right:5px solid ${TCOL[i]};padding:6px 10px;background:var(--chip);border-radius:10px">${t} · ${TN[i]} שאלות</div>`).join('')}</div>
  <p style="margin-top:16px">השם שלי:</p><input class="nameIn" id="nm" value="${nm.replace(/"/g,'')}" aria-label="השם שלי">
- <div class="btns"><button class="btn main" id="go" type="button">מתחילים</button><button class="btn sec" id="bk" type="button">חזרה</button></div></div>`;
+ <div class="btns"><button class="btn main" id="go" type="button">להתחלת המבחן</button><button class="btn sec" id="bk" type="button">חזרה</button></div></div>`;
  $('#bk').onclick=menu;$('#go').onclick=()=>{const n=$('#nm').value.trim();if(!n){$('#nm').focus();$('#nm').style.borderColor='var(--red)';return;}store.set('name',n);
   const list=[],lv=[];TEST.forEach((g,i)=>{const L=LEVELS.find(l=>l.n===i+1),pool=[...new Set([...g,...(L&&L.ladder?L.ladder.map(e=>e.g):[])])],rest=shuf(pool.filter(f=>!g.includes(f)));let pick=[...shuf(g),...rest];while(pick.length<TN[i])pick=pick.concat(shuf(pool));pick.slice(0,TN[i]).forEach(fn=>{list.push(fn);lv.push(i);});});S={mode:'test',i:0,score:0,n:TT,list,lv,res:[],name:n,t0:Date.now()};next();};}
 function ansText(q){const a=[];if(q.ans)a.push(q.ans.map(x=>x.label==='x ='||x.lt?M(x.label+' '+String(x.val).replace('-','−')+(x.unit?' '+x.unit:'')):x.label+' '+M(String(x.val).replace('-','−')+(x.unit!=null?(x.unit&&x.unit!=='°'?' '+x.unit:x.unit):deg))).join(' · '));if(q.choice)a.push(q.choice[q.correct]);return a.join(' · ');}
@@ -1017,5 +1040,16 @@ function topicRun(n,k,kt){let L;if(kt==='t'){L=testList(n,k);}else{const P=chkPo
 ;function bigRun(){const N=RECAP.length,per=[4,4,4,4,4,4,4,4,3];let L=[],cards=[];for(let n=0;n<N;n++){const t=testList(n,per[n]||4);if(t){L=L.concat(t);t.forEach(()=>cards.push(n));}}L=L.slice(0,35);S={mode:'chk',card:0,cards:cards,i:0,score:0,n:L.length,list:L,extra:0,streak:0,gen:L[0],kt:'a'};next();}
 ;(function(){if(/[#&]all/.test(location.hash))setTimeout(bigRun,50);})();
 ;(function(){var m=/[#&]([tp])=(\d)/.exec(location.hash);if(m&&typeof chkGen==='function'){setTimeout(function(){topicRun(+m[2],m[1]==='t'?5:8,m[1]);},50);}})();
+</script>
+<script id="roni-ui-js">
+(()=>{const s=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+ const I={'go-recap':s('<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>'),'go-test':s('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'),'go-quick':s('<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>'),'go-tq':s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>')};
+ const v=document.getElementById('view');if(!v)return;
+ const go=()=>{for(const k in I){const e=v.querySelector('#'+k+' .ic');if(e&&!e.firstElementChild)e.innerHTML=I[k];}
+  v.querySelectorAll('.badge,.chaps .t').forEach(e=>{const n=e.firstChild;if(n&&n.nodeType===3&&/^(👈|✅)\s*/u.test(n.data))n.data=n.data.replace(/^(👈|✅)\s*/u,'');});};
+ let last=null;
+ const see=()=>{const f=v.querySelector('.fb.ok,.fb.no,.fb.saved');if(!f){last=null;return;}const k=f.textContent;if(k===last)return;last=k;
+  const r=f.getBoundingClientRect();if(r.bottom>innerHeight-8)f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
+ new MutationObserver(()=>{go();see();}).observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});go();})();
 </script>
 </body></html>
