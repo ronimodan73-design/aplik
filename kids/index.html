@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>מתמטיקה · כניסה לתלמידים · ערכה: רוני מודן</title>
+<script id="roni-expire">(function(){var E="2027-03-27";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f6f1e7;color:#1f2937;font-family:Assistant,Heebo,Arial,sans-serif;min-height:100vh}
+.w{max-width:560px;margin:0 auto;padding:16px 16px 36px;text-align:center}
+.logo{height:56px;background:#fff;border:1px solid #d9d0bd;border-radius:14px;padding:6px 10px}
+h1{font-size:30px;margin:14px 0 2px}.s{font-size:19px;color:#4b5563;margin:0 0 18px}
+.g{display:flex;flex-direction:column;gap:16px}
+.k{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:128px;padding:16px 26px;border-radius:24px;color:#fff;text-decoration:none;border:0;font:800 34px Assistant,Heebo,Arial,sans-serif;cursor:pointer}
+.k b{font-size:72px;line-height:1}.k7{background:#1f6f5c}.k8{background:#2f6fa8}
+.t{display:flex;align-items:center;gap:14px;min-height:64px;margin:10px 0;padding:10px 14px;border-radius:18px;background:#fffdf8;border:2px solid #cfc6b3;color:#1f2937;text-decoration:none;font-size:21px;font-weight:700;text-align:right}
+.t i{flex:0 0 42px;height:42px;border-radius:50%;background:#2f6fa8;color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px}
+.t.x{background:#2f6fa8;color:#fff;border-color:#2f6fa8;justify-content:center}
+.k:focus-visible,.t:focus-visible,.back:focus-visible{outline:4px solid #c2410c;outline-offset:3px}
+.back{background:none;border:0;color:#2f6fa8;font:700 19px Assistant,Heebo,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:14px;margin-top:8px}
+.c{font-size:15px;color:#4b5563;margin-top:24px}
+</style></head><body><div class="w"><img class="logo" src="logo.png" alt="שחקים">
+<div id="home"><h1>מתמטיקה</h1><p class="s">באיזו כיתה לומדים?</p><div class="g">
+<a class="k k7" href="../share/z7kids/index.html"><span>כיתה</span><b>ז׳</b></a>
+<a class="k k8" href="#8"><span>כיתה</span><b>ח׳</b></a></div></div>
+<div id="h8" hidden><h1>מתמטיקה ח׳</h1><p class="s">בוחרים נושא ומתחילים</p>
+<a class="t x" id="ex" href="../apps/h8_mid29.html" hidden>📝 הכנה למבחן 29.12</a><div id="l"></div>
+<a class="back" href="#" style="display:inline-block">→ חזרה לבחירת כיתה</a></div>
+<div class="c">ערכה: רוני מודן · מתמטיקה · שחקים</div></div>
+<script>
+/* כניסה אחת לתלמידים. קישור ישיר לכיתה: #7 או #8.
+   נושאי ח׳ נקראים מ־studio/kits/h8a2.json: נושא חדש שם מופיע כאן לבד.
+   לא מוסיפים לכאן קישורים לחומרי מורה, מחוונים או מבחנים. */
+var $=function(i){return document.getElementById(i)};
+$('ex').hidden=Date.now()>Date.UTC(2026,11,29,21,59,59);
+function show(){var h=location.hash;if(h==='#7'){location.replace('../share/z7kids/index.html');return}
+ $('home').hidden=h==='#8';$('h8').hidden=h!=='#8';scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+fetch('../studio/kits/h8a2.json').then(function(r){return r.json()}).then(function(k){k.topics.forEach(function(t,n){
+ var a=document.createElement('a'),i=document.createElement('i'),s=document.createElement('span');a.className='t';
+ a.href='../studio/kid.html?k=h8a2&c=all&t='+encodeURIComponent(t.id);i.textContent=n+1;s.textContent=t.name;a.append(i,s);$('l').append(a)})
+}).catch(function(){$('l').innerHTML='<p class="s">אין חיבור לאינטרנט. מתחברים ומנסים שוב.</p>'});
+</script></body></html>
