@@ -25,6 +25,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #ui{padding:6px 16px 8px;display:grid;gap:8px;justify-items:center;min-height:74px;align-content:end}
 #ui button,.big{font:700 20px/1.2 Assistant,Arial;border:0;border-radius:16px;background:#fff;color:var(--dark);min-height:54px;padding:12px 20px;width:min(100%,430px);cursor:pointer}
 #ui.row{grid-template-columns:repeat(3,minmax(0,1fr))}#ui.row button{font:600 26px/1.2 Fredoka,Arial;padding:10px 4px}
+#ui.two{grid-template-columns:repeat(2,minmax(0,1fr))}#ui.two button{font-size:17px;padding:10px 6px;min-height:50px}
 #ui button.go,.big{background:var(--go)}
 #ui button.no{background:#ffc3bb}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -65,7 +66,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x),hyp=(a,b)=>Ma
 const lerp=(a,b,k)=>a+(b-a)*k,dirOf=(o,p)=>Math.atan2(o.y-p.y,p.x-o.x)/D,at=(o,a,r)=>({x:o.x+Math.cos(a*D)*r,y:o.y-Math.sin(a*D)*r});
 function pick(lo,hi){for(;;){const v=lo+Math.floor(Math.random()*(hi-lo+1));if(!AVOID.includes(v)&&!AVOID.includes(180-v)&&Math.abs(v-90)>7)return v}}
 let W=0,H=0,O={x:0,y:0},R=0,room=1,phase='',round=0,wedges=[],doodles=[],mat=[],stroke=null,morph=null,ink=0,tri=null,base=null,cuts=[],drag=null,anims=[],ghost=null,g0=0,touched=false,glow=0,t1=0,quiz=null;
-const ONLY={adj:1,half:4,vert:2,tri:3,inside:5,axes:6,types:7,line:8}[location.hash.slice(1)],ORDER=ONLY?[ONLY]:[1,4,2,7,3,5,8,6],NAMES={8:'קפיצות על ציר המספרים',7:'סוגי משולשים',6:'שטח במערכת צירים',5:'משולשים בתוך משולש',1:'זוויות צמודות',4:'חוצה זווית',2:'זוויות קודקודיות',3:'זוויות במשולש'};let fresh=0,first2=null,fold=null,live=null,fails=0,old=[],T=0,logs={1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[]},guess={},done={};
+const ONLY={adj:1,half:4,vert:2,tri:3,inside:5,axes:6,types:7,line:8,free:9}[location.hash.slice(1)],ORDER=ONLY?[ONLY]:[1,4,2,7,3,5,8,6],NAMES={9:'לוח חופשי',8:'קפיצות על ציר המספרים',7:'סוגי משולשים',6:'שטח במערכת צירים',5:'משולשים בתוך משולש',1:'זוויות צמודות',4:'חוצה זווית',2:'זוויות קודקודיות',3:'זוויות במשולש'};let fresh=0,first2=null,fold=null,live=null,fails=0,old=[],T=0,logs={1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[]},guess={},done={};
 // ---------- מסך ----------
 // תרגילים ונקודות נכתבים תמיד משמאל לימין, גם בתוך משפט בעברית
 const bi=s=>String(s).replace(/\([−\d? ]+, [−\d? ]+\)|−?\d+°?(?:\s*[+−·:=]\s*−?\d+°?)+|−\d+°?/g,m=>'\u2066'+m+'\u2069');
@@ -112,7 +113,7 @@ function setGhost(){g0=performance.now();ghost=null;if(!W)return;
  if(phase==='fold'){const c=wedges[0],l=[];for(let i=0;i<=40;i++)l.push(at(O,c.a+c.s*.45+i/40*c.s*1.1,R*.6));ghost=l}
  if(phase==='live')ghost=Array.from({length:41},(_,i)=>at(O,live.a+Math.sin(i/40*Math.PI*2)*26,R*.8));
  const tg=()=>{const P=[{x:W*.52,y:H*.14},{x:W*.86,y:H*.7},{x:W*.13,y:H*.76}];return[...wig(P[0],P[1],26,7),...wig(P[1],P[2],26,7),...wig(P[2],P[0],26,7)]},loop4=(a,b)=>[[a.x,a.y],[b.x,a.y],[b.x,b.y],[a.x,b.y],[a.x,a.y]].map(q=>({x:q[0],y:q[1]})).flatMap((q,i,l)=>i<4?wig(q,l[i+1],18,5):[]);
- if(phase==='tri5')ghost=tg();if(phase==='jump'&&N8){const a=N8.pos,b=N8.goal?a+(a>0?-2:2):a>3?a-5:a+(N8.jumps%2?-4:4);ghost=N8.goal?null:Array.from({length:41},(_,i)=>arc8(a,b,i/40))}
+ if(phase==='tri5'||phase==='free9'&&!N9.S.length&&!doodles.length)ghost=tg();if(phase==='jump'&&N8){const a=N8.pos,b=N8.goal?a+(a>0?-2:2):a>3?a-5:a+(N8.jumps%2?-4:4);ghost=N8.goal?null:Array.from({length:41},(_,i)=>arc8(a,b,i/40))}
  if(phase==='free7')ghost=tg().map(q=>({x:q.x,y:q.y*.8}));
  if(room===6&&K){if(phase==='rect')ghost=loop4(K.px(-3,3),K.px(2,-2));if(phase==='diag')ghost=wig(K.px(K.b.x0,K.b.y0),K.px(K.b.x1,K.b.y1),40,7);if(phase==='tri6'){const P=[K.px(-4,-3),K.px(4,-1),K.px(-1,4)];ghost=[0,1,2].flatMap(i=>wig(P[i],P[(i+1)%3],24,7))}if(phase==='box')ghost=loop4(K.px(K.b.x0-.3,K.b.y1+.3),K.px(K.b.x1+.3,K.b.y0-.3));if(phase==='snip6'){const w=K.reg.find(q=>!q.cut),m=w.P.reduce((a,p)=>({x:a.x+p.x/w.P.length,y:a.y+p.y/w.P.length}),{x:0,y:0}),c=K.px(m.x,m.y);ghost=wig({x:c.x-24,y:c.y-12},{x:c.x+24,y:c.y+12},26,9)}}
  if(phase==='cev'&&F){const q=F.pts,T5=180-F.B-F.C,c=F.cuts[0],u=c!=null?(c>T5/2?c/2:(c+T5)/2):F.want>1?T5/3:T5*.45,l=hyp(F.top,q[0]);ghost=wig(F.top,{x:q[0].x+l*Math.sin(u*D)/Math.sin((F.B+u)*D),y:q[0].y},40,7)}
@@ -126,19 +127,19 @@ function setGhost(){g0=performance.now();ghost=null;if(!W)return;
 // ---------- מגע ----------
 const pos=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
 function hit(w,p,x){const d=hyp(w,p);if(d>w.r+14)return false;const a=mod(dirOf(w,p)-w.a-w.rot,360);return a<=w.s||!x&&d<26||!x&&Math.min(Math.abs(a-w.s),360-a)*D*d<18}
-const DRAW=['cut','tri','snip','multi','cev','ext','tri5','rect','diag','tri6','box','snip6','free7','jump'];
+const DRAW=['cut','tri','snip','multi','cev','ext','tri5','rect','diag','tri6','box','snip6','free7','jump','free9'];
 cv.onpointerdown=e=>{if(anims.length&&phase!=='snip6'||stroke||drag)return;e.preventDefault();const p=pos(e);try{cv.setPointerCapture(e.pointerId)}catch{}
  if(DRAW.includes(phase)){touched=true;stroke={p:[p],c:INKS[ink++%INKS.length],id:e.pointerId};return}
  if(phase==='fold'){touched=true;drag={fold:1,a:dirOf(O,p),id:e.pointerId};return}
  if(phase==='live'){touched=true;drag={live:1,id:e.pointerId};move4(p);return}
  if(phase==='join'||phase==='over'){const l=wedges.filter(w=>w.move&&w.slot==null),u=l.slice().sort((a,b)=>a.s-b.s),w=(u[0]?.s<30&&hit(u[0],p)&&u[0])||u.find(w=>hit(w,p,1))||u.find(w=>hit(w,p))||l.slice().sort((a,b)=>hyp(at(a,a.a+a.s/2+a.rot,a.r*.5),p)-hyp(at(b,b.a+b.s/2+b.rot,b.r*.5),p)).find(w=>hyp(at(w,w.a+w.s/2+w.rot,w.r*.5),p)<w.r*.7);if(w){touched=true;drag={w,dx:w.x-p.x,dy:w.y-p.y,p,id:e.pointerId}}}};
 cv.onpointermove=e=>{const p=pos(e);if(stroke&&e.pointerId===stroke.id){if(hyp(p,stroke.p.at(-1))>2.5)stroke.p.push(p)}else if(drag?.live&&e.pointerId===drag.id)move4(p);else if(drag?.fold&&e.pointerId===drag.id){const c=fold.c,a0=Math.min(drag.a,c-6);fold.k=clamp((dirOf(O,p)-a0)/(2*(c-a0)),0,1)}else if(drag?.w&&e.pointerId===drag.id){drag.w.x=p.x+drag.dx;drag.w.y=p.y+drag.dy;drag.p=p;if(phase==='join'&&room===1&&near(drag.w)){const w=drag.w;drag=null;snap1(w)}}};
-cv.onpointerup=cv.onpointercancel=e=>{if(stroke&&e.pointerId===stroke.id){const s=stroke;stroke=null;if(s.p.length>2)finish(s);else{again();title('גררו את האצבע על הנייר')}}else if(drag&&e.pointerId===drag.id){const d=drag;drag=null;if(d.fold)release4();else if(d.w)drop(d)}};
+cv.onpointerup=cv.onpointercancel=e=>{if(stroke&&e.pointerId===stroke.id){const s=stroke;stroke=null;if(s.p.length>2)finish(s);else if(room===9)tap9(s.p[0]);else{again();title('גררו את האצבע על הנייר')}}else if(drag&&e.pointerId===drag.id){const d=drag;drag=null;if(d.fold)release4();else if(d.w)drop(d)}};
 function keep(s,msg){if(room===5&&!F||room===7){mat.push(s);title(msg);return again()}
  if(tri||room!==3)doodles.push({c:s.c,p:room!==3?s.p.map(q=>({x:q.x-O.x,y:q.y-O.y})):s.p});else mat.push(s);title(msg);touched=false;g0=performance.now()}
 function straight(s,target,end){morph={p:s.p,c:s.c};const src=s.p;go(480,k=>{morph.p=src.map((q,i)=>{const t=target(q,i/(src.length-1));return{x:lerp(q.x,t.x,k),y:lerp(q.y,t.y,k)}})},()=>{morph=null;end()})}
 function finish(s){
- if(room===5)return stroke5(s);if(room===6)return stroke6(s);if(room===7)return stroke7(s);if(room===8)return stroke8(s);
+ if(room===5)return stroke5(s);if(room===6)return stroke6(s);if(room===7)return stroke7(s);if(room===8)return stroke8(s);if(room===9)return stroke9(s);
  if(room===4){let p=s.p.slice();if(hyp(p[0],O)>hyp(p.at(-1),O))p.reverse();const far=p.at(-1);if(hyp(p[0],O)>R*.3||hyp(far,O)<R*.5)return keep(s,hyp(p[0],O)>R*.3?'יפה! עכשיו קו שמתחיל בנקודה':'עוד קצת! עד קצה הנייר');
   const a0=90-T/2,x=dirOf(O,far);if(x<a0+6||x>a0+T-6)return keep(s,'הקו צריך לעבור בתוך הנייר');let c=Math.round(x);if(Math.abs(c-90)<=3+fails*2)c=90;s.p=p;return straight(s,(q,k)=>at(O,c,k*(R+8)),()=>cut4(c))}
  if(room===1&&(phase==='cut'||phase==='multi')){let p=s.p.slice();if(hyp(p[0],O)>hyp(p.at(-1),O))p.reverse();const far=p.at(-1),d0=hyp(p[0],O),d1=hyp(far,O);
@@ -385,6 +386,61 @@ function draw8(){const y=Y8(),u=u8();g.fillStyle='#fff';g.beginPath();g.roundRec
  g.strokeStyle=DK;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(14,y);g.lineTo(W-14,y);g.stroke();g.fillStyle=DK;[[W-10,-1],[10,1]].forEach(([x,d])=>{g.beginPath();g.moveTo(x,y);g.lineTo(x+d*10,y-7);g.lineTo(x+d*10,y+7);g.fill()});
  for(let n=-8;n<=8;n++){const x=X8(n);g.lineWidth=n?2.5:4;g.strokeStyle=DK;g.beginPath();g.moveTo(x,y-(n?7:12));g.lineTo(x,y+(n?7:12));g.stroke();const on=n===N8.pos||n===N8.mark;g.font=`600 ${u<20?13:14}px Fredoka,Arial`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillStyle=n<0?'#2340b8':n?'#b35300':DK;g.fillText(mn(n),x,y+(n===0?25:23));if(on){g.font='600 21px Fredoka,Arial';const w=g.measureText(mn(n)).width,X=clamp(x,w/2+18,W-w/2-18);g.fillStyle=n===N8.pos?'#ffd23f':'#cfd8ff';g.beginPath();g.moveTo(x,y+33);g.lineTo(X-7,y+42);g.lineTo(X+7,y+42);g.fill();g.beginPath();g.roundRect(X-w/2-8,y+40,w+16,29,9);g.fill();g.fillStyle=DK;g.fillText(mn(n),X,y+55)}}
  if(N8.mark!=null){g.beginPath();g.arc(X8(N8.mark),y,9,0,7);g.fillStyle='#2340b8';g.fill()}dot({x:X8(N8.pos),y},phase==='jump')}
+// ---------- לוח חופשי: כל קשקוש מתיישר, הקווים נחתכים לחתיכות, ונגיעה מגלה זוויות ----------
+// לכל קו כיוון במעלות שלמות (d). כל הזוויות מחושבות מהכיוונים, ולכן הסכומים תמיד מדויקים.
+let N9=null;const G9=[2,3,5,8,12,16];
+function begin9(){doodles=[];mat=[];wedges=[];geo();eq([]);N9={S:[],hist:[],sel:null,goal:0,raw:false,net:{nodes:[],faces:[]}};quiz={lay(){},fig:draw9};phase='free9';title('קשקשו מה שבא לכם. אפשר להתחיל במשולש');ui9();again();setGhost()}
+function ui9(){ui([[N9.raw?'📐 קווים ישרים':'✏️ קשקוש חופשי',()=>{N9.raw=!N9.raw;title(N9.raw?'ציירו חופשי. שום דבר לא יתיישר':'עכשיו כל קו מתיישר');ui9()}],['↩️ צעד אחורה',()=>{const h=N9.hist.pop();if(!h)return title('אין לאן לחזור');N9.S=h.S;doodles=h.D;N9.goal=h.goal;N9.sel=null;N9.net=net9(N9.S);eq([]);title('חזרנו צעד אחורה');setGhost()}],['דף חדש',()=>{save9();N9.S=[];doodles=[];N9.goal=0;N9.sel=null;N9.net=net9([]);eq([]);title('דף חדש! מה תציירו?');again();setGhost()}],['לשתף את הציור',share9,'go']]);$('ui').className='two'}
+const save9=()=>{N9.hist.push({S:N9.S.slice(),D:doodles.slice(),goal:N9.goal});if(N9.hist.length>40)N9.hist.shift()};
+function share9(){snap=true;const t=ghost;ghost=null;paint(performance.now());snap=false;ghost=t;cv.toBlob(async b=>{const f=new File([b],'kishkush.png',{type:'image/png'});try{if(navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kishkush.png';a.click();title('הציור נשמר בטלפון. אפשר לשלוח אותו')},'image/png')}
+const d9=(a,b)=>mod(Math.round(dirOf(a,b)),360),gap9=(a,b)=>{const x=mod(a-b,180);return Math.min(x,180-x)};
+const proj9=(s,q)=>{const l=hyp(s.a,s.b)**2||1,k=((q.x-s.a.x)*(s.b.x-s.a.x)+(q.y-s.a.y)*(s.b.y-s.a.y))/l,c=clamp(k,0,1),o={x:lerp(s.a.x,s.b.x,c),y:lerp(s.a.y,s.b.y,c)};return{o,k,d:hyp(o,q)}};
+function cross9(s,t){const ax=s.b.x-s.a.x,ay=s.b.y-s.a.y,bx=t.b.x-t.a.x,by=t.b.y-t.a.y,z=ax*by-ay*bx;if(Math.abs(z)<1e-6)return null;const u=((t.a.x-s.a.x)*by-(t.a.y-s.a.y)*bx)/z,v=((t.a.x-s.a.x)*ay-(t.a.y-s.a.y)*ax)/z,e=1.5/Math.hypot(ax,ay),f=1.5/Math.hypot(bx,by);return u>-e&&u<1+e&&v>-f&&v<1+f?{x:s.a.x+ax*clamp(u,0,1),y:s.a.y+ay*clamp(u,0,1)}:null}
+// הרשת: צמתים, קשתות וחתיכות סגורות
+function net9(S){const nodes=[],id=p=>{let i=nodes.findIndex(n=>hyp(n,p)<3);if(i<0){i=nodes.length;nodes.push({x:p.x,y:p.y,out:[]})}return i},on=S.map(s=>new Set([id(s.a),id(s.b)]));
+ S.forEach((s,i)=>S.forEach((t,j)=>{if(j<=i)return;const c=cross9(s,t);if(c){const n=id(c);on[i].add(n);on[j].add(n)}}));
+ S.forEach((s,i)=>{const l=[...on[i]].sort((a,b)=>hyp(s.a,nodes[a])-hyp(s.a,nodes[b]));for(let k=0;k+1<l.length;k++){nodes[l[k]].out.push({d:s.d,to:l[k+1]});nodes[l[k+1]].out.push({d:mod(s.d+180,360),to:l[k]})}});
+ const E=nodes.map(n=>n.out.slice());for(let ch=1;ch;){ch=0;E.forEach((o,i)=>{if(o.length===1){const t=o[0].to;E[t]=E[t].filter(e=>e.to!==i);E[i]=[];ch=1}})}
+ const seen=new Set(),faces=[];E.forEach((o,i)=>o.forEach(e0=>{let u=i,e=e0;const C=[];for(let z=0;z<400;z++){const key=u+'>'+e.to;if(seen.has(key))break;seen.add(key);const v=e.to,r=mod(e.d+180,360),nx=E[v].map(q=>({q,g:mod(r-q.d,360)||360})).sort((a,b)=>a.g-b.g)[0];C.push({n:v,s:nx.g,a:nx.q.d});u=v;e=nx.q}
+  if(C.length<3)return;const P=C.map(c=>nodes[c.n]),A=P.reduce((q,p,k)=>{const w=P[(k+1)%P.length];return q+p.x*w.y-w.x*p.y},0)/2;if(A<-60)faces.push({P,A:-A,C:C.filter(c=>c.s!==180),ids:C.map(c=>c.n)})}));
+ faces.sort((a,b)=>b.A-a.A);return{nodes,faces}}
+const tris9=()=>N9.net.faces.filter(f=>f.C.length===3).length;
+function corners9(p){const q=[];for(let i=0;i<p.length;i+=Math.max(1,p.length/34))q.push(p[Math.floor(i)]);const n=q.length,ar=P=>Math.abs(P.reduce((a,u,i)=>{const v=P[(i+1)%P.length];return a+u.x*v.y-v.x*u.y},0))/2,all=ar(q);let t=0,T=null,f=0,Q=null;
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){const a=ar([q[i],q[j],q[k]]);if(a>t){t=a;T=[q[i],q[j],q[k]]}for(let l=k+1;l<n;l++){const b=ar([q[i],q[j],q[k],q[l]]);if(b>f){f=b;Q=[q[i],q[j],q[k],q[l]]}}}
+ return all<700?null:t/all>.76?T:f/all>.8?Q:'round'}
+const box9=p=>({x:clamp(p.x,16,W-16),y:clamp(p.y,18,H-18)});
+function snap9(p){const n=N9.net.nodes.map(q=>({q,d:hyp(q,p)})).sort((a,b)=>a.d-b.d)[0];if(n&&n.d<26)return{x:n.q.x,y:n.q.y,n:1};const s=N9.S.map(s=>proj9(s,p)).sort((a,b)=>a.d-b.d)[0];return s&&s.d<22?{...s.o,n:1}:box9(p)}
+function clash9(s){return N9.S.some(t=>{if(gap9(s.d,t.d)>=5)return false;const near=[proj9(t,s.a),proj9(t,s.b),proj9(s,t.a),proj9(s,t.b)].some(q=>q.d<4);if(!near&&!cross9(s,t))return false;return !(s.d===t.d&&hyp(s.a,t.b)<3||mod(s.d-t.d,360)===180&&hyp(s.a,t.a)<3)})}
+// קו שממשיך צלע קיימת החוצה מקבל בדיוק את הכיוון שלה
+function ext9(s,o){for(const t of N9.S)for(const[p,d]of[[t.b,t.d],[t.a,mod(t.d+180,360)]])if(hyp(s.a,p)<3){const x=mod(s.d-d+180,360)-180;const y=mod(o-d+180,360)-180;if(Math.min(Math.abs(x),Math.abs(y))<12){const e=hyp(s.a,s.b);if(!s.n){s.b=at(s.a,d,e);s.d=d}return}}}
+function stroke9(s){const p=s.p,len=p.reduce((a,q,i)=>i?a+hyp(q,p[i-1]):0,0);if(len<14)return tap9(p[0]);again();
+ if(N9.raw){save9();doodles.push({c:s.c,p});return title('יפה! רוצים ליישר? לוחצים על קווים ישרים')}
+ const a=p[0],b=p.at(-1),shut=len>110&&hyp(a,b)<Math.max(30,len*.17);
+ if(shut){let P=corners9(p);if(!P||P==='round'){save9();doodles.push({c:s.c,p});return title(P?'זה עגול, אין פינות. נסו גם צורה עם פינות':'יפה! עכשיו גדול יותר')}
+  P=P.map(box9);if(P.length===4){const A=angles4(P);if(A.every(x=>Math.abs(x-90)<13)&&[0,90].some(z=>gap9(dirOf(P[0],P[1]),z)<13||gap9(dirOf(P[0],P[1]),z+180)<13)){const q=bb(P);P=[{x:q.x0,y:q.y0},{x:q.x1,y:q.y0},{x:q.x1,y:q.y1},{x:q.x0,y:q.y1}]}else if(A.some(x=>x>172||x<12))P=corners3(p).map(box9)}
+  const N=P.map((q,i)=>({a:q,b:P[(i+1)%P.length],d:d9(q,P[(i+1)%P.length]),c:s.c}));if(P.length===3&&Math.min(...P.map((q,i)=>{const x=mod(N[i].d-N[(i+2)%3].d-180,360);return Math.min(x,360-x)}))<12)return skip9(s,'צר מדי. ציירו רחב יותר');if(N.some(clash9))return skip9(s,'הקווים כמעט נוגעים. ציירו במקום אחר');
+  phase='rest';const M=P.concat(P[0]),i0=P.reduce((m,q,i)=>hyp(q,a)<hyp(P[m],a)?i:m,0),D=[];for(let i=0;i<P.length;i++)D.push(P[(i0+i)%P.length]);return straight(s,(q,k)=>{let m=1e9,o=q;P.forEach((u,i)=>{const z=proj9({a:u,b:P[(i+1)%P.length]},q);if(z.d<m){m=z.d;o=z.o}});return o},()=>add9(N))}
+ if(hyp(a,b)<34){save9();doodles.push({c:s.c,p});return title('איזה קשקוש! עכשיו נסו קו ארוך או משולש')}
+ let u=snap9(a),v=snap9(b);if(!u.n&&v.n)[u,v]=[v,u];const l={a:{x:u.x,y:u.y},b:{x:v.x,y:v.y},n:v.n,c:s.c};if(hyp(l.a,l.b)<20)return skip9(s,'קו ארוך יותר');l.d=d9(l.a,l.b);if(!l.n){l.b=at(l.a,l.d,hyp(l.a,l.b))}ext9(l,hyp(a,l.a)<=hyp(b,l.a)?dirOf(a,b):dirOf(b,a));if(clash9(l))return skip9(s,'כבר יש קו כמעט באותו מקום. נסו כיוון אחר');
+ const rev=hyp(a,l.a)>hyp(b,l.a);phase='rest';straight(s,(q,k)=>{const z=rev?1-k:k;return{x:lerp(l.a.x,l.b.x,z),y:lerp(l.a.y,l.b.y,z)}},()=>add9([l]))}
+const angles4=P=>P.map((v,i)=>{const x=mod(dirOf(v,P[(i+1)%P.length])-dirOf(v,P[(i+P.length-1)%P.length]),360);return Math.min(x,360-x)});
+function corners3(p){const q=[];for(let i=0;i<p.length;i+=Math.max(1,p.length/40))q.push(p[Math.floor(i)]);let t=0,T=q.slice(0,3);for(const a of q)for(const b of q)for(const c of q){const z=Math.abs((b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y));if(z>t){t=z;T=[a,b,c]}}return T}
+function skip9(s,m){title(m);again()}
+function add9(N){const nw=net9([...N9.S,...N]);if(nw.faces.some(f=>f.C.reduce((a,c)=>a+c.s,0)!==(f.C.length-2)*180)){phase='free9';again();return title('צפוף מדי כאן. נסו במקום אחר')}vib();save9();const n0=tris9();N9.S=[...N9.S,...N];N9.net=nw;phase='free9';again();const on=i=>N.some(s=>proj9(s,N9.net.nodes[i]).d<2.5),F=N9.net.faces.filter(f=>f.ids.filter(on).length>1),t=F.filter(f=>f.C.length===3).at(-1)||F.at(-1),n=tris9();
+ if(t){N9.sel={f:t};info9()}else{const k=N9.net.nodes.findIndex((q,i)=>on(i)&&q.out.length>2);if(k>=0){N9.sel={n:k};info9();return}N9.sel=null;eq([]);title('קו ישר! עוד קו שיחצה אותו, ונגלה זוויות')}
+ if(n>n0){let g=G9.findIndex(x=>x>n);if(g<0)g=G9.length;const up=g>N9.goal;N9.goal=Math.max(g,N9.goal);if(up||n===1)party();const M=n===1?'משולש אחד':`${n} משולשים`;title(n===1?'משולש! העבירו בו קו. כמה משולשים יהיו?':G9[g]?`${M}! תצליחו להגיע ל־${G9[g]}?`:`וואו, ${M}! אלופים!`)}}
+function tap9(p){again();const S=N9;const i=S.net.nodes.map((q,i)=>({i,d:hyp(q,p),o:q.out.length})).filter(q=>q.o>1&&q.d<24).sort((a,b)=>a.d-b.d)[0];if(i)S.sel={n:i.i};else{const f=S.net.faces.filter(f=>inP9(f.P,p)).at(-1);if(!f){S.sel=null;eq([]);return title(S.net.faces.length?'נגעו בתוך צורה, או בנקודת חיתוך':'גררו את האצבע וציירו')}S.sel={f}}vib();info9()}
+const inP9=(P,p)=>{let r=false;P.forEach((a,i)=>{const b=P[(i+1)%P.length];if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)r=!r});return r};
+function gaps9(n){const o=n.out.map(e=>e.d).sort((a,b)=>a-b);return o.map((d,i)=>({a:d,s:mod(o[(i+1)%o.length]-d,360)||360}))}
+function look9(){const s=N9.sel;if(!s)return[];let l;if(s.f)l=s.f.C.map(c=>({p:N9.net.nodes[c.n],a:c.a,s:c.s}));else{const n=N9.net.nodes[s.n];l=gaps9(n).filter(q=>q.s<180).map(q=>({p:n,...q}))}const m=[];return l.map(q=>{let i=s.f?-1:m.indexOf(q.s);if(i<0){i=m.length;m.push(q.s)}return{...q,c:MC[(s.f?m.length-1:i)%MC.length]}})}
+function info9(){const l=look9(),s=N9.sel,z=l.reduce((a,q)=>a+q.s,0);eq(l.length>1&&l.length<9?[...l.flatMap((q,i)=>[...(i?[[' + ']]:[]),[deg(q.s),q.c]]),[` = ${z}°`]]:[]);$('eq').style.cssText=l.length>3?'font-size:clamp(17px,5.3vw,28px)':'';
+ if(s.f){const n=l.length;return title(n===3?'משולש: שלוש הזוויות ביחד 180°':n===4?'מרובע: ארבע הזוויות ביחד 360°':`צורה עם ${n} זוויות`)}
+ const n=l.length;title(z===360?(n===4&&l[0].s===l[2].s&&l[1].s===l[3].s?'זו מול זו: זוויות קודקודיות שוות':'סיבוב שלם סביב נקודה: 360°'):z===180?(n===2?'זוויות צמודות: ביחד 180°':'יחד הן יוצרות קו ישר: 180°'):n===1?`הזווית כאן: ${z}°`:'הזוויות בפינה הזאת')}
+function draw9(){g.fillStyle='#fff';g.beginPath();g.roundRect(7,8,W-14,H-16,16);g.fill();g.save();g.clip();const TN=['#dfe6ff','#ffe9d6','#d8f6f0','#ffe3f0','#fff6cc','#eee6ff'];N9.net.faces.forEach((f,i)=>{shape(f.P);g.fillStyle='#fff';g.fill();g.fillStyle=TN[i%6];g.fill()});
+ const l=look9();l.forEach(q=>{const small=N9.sel.f?clamp(Math.sqrt(N9.sel.f.A)*.3,16,46):44;g.beginPath();g.moveTo(q.p.x,q.p.y);g.arc(q.p.x,q.p.y,small,-q.a*D,-(q.a+q.s)*D,true);g.closePath();g.fillStyle=q.c;g.fill()});
+ doodles.forEach(s=>pathOf(s.p,s.c,6));g.lineCap=g.lineJoin='round';N9.S.forEach(s=>{g.beginPath();g.moveTo(s.a.x,s.a.y);g.lineTo(s.b.x,s.b.y);g.lineWidth=5;g.strokeStyle=DK;g.stroke()});g.restore();
+ N9.net.nodes.forEach(n=>{if(n.out.length>1){g.beginPath();g.arc(n.x,n.y,5.5,0,7);g.fillStyle='#e0357a';g.fill()}});
+ l.forEach(q=>{const A=N9.sel.f?.A||1e9,r=N9.sel.f?clamp(Math.sqrt(A)*.36,20,q.s<35?66:44):q.s<35?66:46;if(A<2600)return;const m=at(q.p,q.a+q.s/2,r);g.font=`600 ${A<6000?14:17}px Fredoka,Arial`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(deg(q.s),clamp(m.x,24,W-24),clamp(m.y,22,H-22));g.fillStyle=DK;g.fillText(deg(q.s),clamp(m.x,24,W-24),clamp(m.y,22,H-22))})}
 // ---------- זרימה ----------
 const mix=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function ask(q,opts,ok){title(q);ui(opts.map(([s,v])=>[s,b=>{if(v===1)return ui([]),ok();b.className='no';title(v)}]))}
@@ -404,7 +460,7 @@ function finish9(n){quiz=null;title('סיימתם את החקר!');party();done[
 function save(){try{localStorage.setItem('kishkush',JSON.stringify({logs,guess,done}))}catch{}}
 function log(n,v,s){if(fresh===n){logs[n]=[];fresh=0}log2(n,v,s);save()}
 function log2(n,v,s){const keepBits=bits;bits=[];snap=true;paint(performance.now());bits=keepBits;snap=false;let img='';try{const c=document.createElement('canvas'),k=Math.min(cv.width,cv.height),z=c.width=c.height=260;if(n>2){const q=260/Math.max(cv.width,cv.height),x=c.getContext('2d');x.fillStyle=MAT;x.fillRect(0,0,z,z);x.drawImage(cv,(z-cv.width*q)/2,(z-cv.height*q)/2,cv.width*q,cv.height*q);img=c.toDataURL('image/jpeg',.8);logs[n].push({v,s,img});return nav()}const sx=(cv.width-k)/2,sy=n===2?(cv.height-k)/2:cv.height-k;c.getContext('2d').drawImage(cv,sx,n===1?Math.max(0,Math.min(cv.height-k,(O.y-R*.5)/H*cv.height-k/2)):sy,k,k,0,0,z,z);img=c.toDataURL('image/jpeg',.8)}catch{}logs[n].push({v,s,img});nav()}
-function enter(n){room=n;fold=live=null;old=[];round=0;anims=[];stroke=drag=morph=quiz=tri=base=null;wedges=[];cuts=[];mat=[];glow=0;fresh=n;first2=null;$('app').hidden=false;$('rep').hidden=true;nav();[0,begin1,begin2,begin3,begin4,begin5,begin6,begin7,begin8][n]()}
+function enter(n){room=n;fold=live=null;old=[];round=0;anims=[];stroke=drag=morph=quiz=tri=base=null;wedges=[];cuts=[];mat=[];glow=0;fresh=n;first2=null;$('app').hidden=false;$('rep').hidden=true;nav();[0,begin1,begin2,begin3,begin4,begin5,begin6,begin7,begin8,begin9][n]()}
 // ---------- עבודת החקר ----------
 const INFO={1:{h:'זוויות צמודות',q:'גזרתי זווית שטוחה לכמה זוויות. מה קורה לסכום?',f:'הסכום של שתי זוויות צמודות הוא תמיד 180°.',w:'הזוויות יחד יוצרות קו ישר, וקו ישר הוא זווית שטוחה של 180°. זה נכון לכל מספר של חלקים.'},
 2:{h:'זוויות קודקודיות',q:'שני ישרים נחתכים. אילו זוויות שוות?',f:'זוויות קודקודיות שוות זו לזו.',w:'לשתיהן אותה זווית צמודה, ולכן כל אחת מהן היא 180° פחות אותה זווית.'},
