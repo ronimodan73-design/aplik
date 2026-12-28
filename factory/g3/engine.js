@@ -8,9 +8,9 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const m=x=>`<bdi class="m" dir="ltr">${typeof x=='number'?fmt(x):x}</bdi>`;
 async function sleep(ms){const t=T;await sleep0(ms);if(t!==T)throw 'stop'}
 const COL={th:'#c2185b',h:'#1e7a45',t:'#0b5fa5',u:'#6a35b0',ink:'#22264a',gold:'#f3c96b',red:'#b3261e',line:'#d9c999',mut:'#4a4f75'};
-const PL=[{n:'אחדות',c:COL.u,v:1},{n:'עשרות',c:COL.t,v:10},{n:'מאות',c:COL.h,v:100},{n:'אלפים',c:COL.th,v:1000}];
+const PL=[{n:'אחדות',c:COL.u,v:1},{n:'עשרות',c:COL.t,v:10},{n:'מאות',c:COL.h,v:100},{n:'אלפים',c:COL.th,v:1000},{n:'רבבות',c:'#b45309',v:10000}];
 
-const cnt=(n,p)=>n==1?['אחת','עשרת אחת','מאה אחת','אלף אחד'][p]:`${n} ${PL[p].n}`;
+const cnt=(n,p)=>n==1?['אחת','עשרת אחת','מאה אחת','אלף אחד','רבבה אחת'][p]:`${n} ${PL[p].n}`;
 /* ---------- ציור ---------- */
 const NS='http://www.w3.org/2000/svg';
 function E(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a)k=='text'?e.textContent=a[k]:e.setAttribute(k,a[k]);p&&p.append(e);return e}
@@ -29,7 +29,7 @@ class Stage{
 }
 /* בית המספרים: לכל ספרה חדר וצבע קבוע */
 class NumHouse{
-  constructor(S,rooms,o={}){this.S=S;this.k=rooms;this.o=o;this.w=344/rooms;this.d=[[],[],[],[]];this.dig={};
+  constructor(S,rooms,o={}){this.S=S;this.k=rooms;this.o=o;this.w=344/rooms;this.d=[[],[],[],[],[]];this.dig={};
     S.root.append(E('path',{d:'M180 2 L352 30 H8 Z',fill:COL.gold,stroke:COL.ink,'stroke-width':2,'stroke-linejoin':'round'}));
     this.y0=o.rows?186:104;
     for(let p=0;p<rooms;p++){const x=this.cx(p)-this.w/2;S.rect(x+2,32,this.w-4,254,{r:6,f:'#fff',c:PL[p].c,w:2});
@@ -37,13 +37,13 @@ class NumHouse{
     if(o.rows){S.line(14,140,346,140,{w:3})}
   }
   cx(p){return 352-this.w*(p+.5)}
-  pos(p,i){const k=this.k==4?4:5,pt=this.k==4?19:20;return[this.cx(p)+((i%k)-(k-1)/2)*pt,this.y0+Math.floor(i/k)*19]}
+  pos(p,i){const k=this.k>3?4:5,pt=this.k==5?15.5:this.k==4?19:20;return[this.cx(p)+((i%k)-(k-1)/2)*pt,this.y0+Math.floor(i/k)*19]}
   digit(p,row,v,o={}){const y={c:78,a:101,b:131,r:168,one:88}[row],id=row+p;this.dig[id]&&this.dig[id].remove();if(v==='')return;
     return this.dig[id]=this.S.text(this.cx(p)+(o.dx||0),y,String(v),{s:row=='c'?19:28,c:o.c||PL[p].c,w:800})}
   num(n,row,o){for(let p=0;p<this.k;p++){const v=Math.floor(n/PL[p].v)%10;if(n>=PL[p].v||p==0)this.digit(p,row,v,o)}}
   strike(p){const x=this.cx(p);this.S.line(x-11,101,x+11,81,{c:COL.red,w:3})}
   sign(s){this.S.text(20,131,s,{s:26})}
-  set(p,n){while(this.d[p].length>n)this.d[p].pop().remove();while(this.d[p].length<n){const[x,y]=this.pos(p,this.d[p].length);this.d[p].push(this.S.disc(x,y,PL[p].c))}}
+  set(p,n){while(this.d[p].length>n)this.d[p].pop().remove();while(this.d[p].length<n){const[x,y]=this.pos(p,this.d[p].length);this.d[p].push(this.S.disc(x,y,PL[p].c,this.k==5?7:8.5))}}
   fill(n){for(let p=0;p<this.k;p++)this.set(p,Math.floor(n/PL[p].v)%10)}
   flow(p){this.d[p].forEach((g,i)=>this.S.mv(g,...this.pos(p,i)))}
   async pack(p){ // 10 בחדר אחד = 1 בחדר הבא
@@ -51,7 +51,7 @@ class NumHouse{
     const g=this.S.disc(cx,cy,PL[p+1].c);this.S.mv(g,cx,cy,1.8);await sleep(500);this.d[p+1].push(g);this.S.mv(g,...this.pos(p+1,this.d[p+1].length-1));this.flow(p);await sleep(700)}
   async split(p){ // פורטים 1 מחדר p ל־10 בחדר p-1
     const g=this.d[p].pop(),cx=this.cx(p-1),cy=this.y0+50;g.parentNode.append(g);this.S.mv(g,cx,cy,1.8);await sleep(800);g.remove();
-    const n=[];for(let i=0;i<10;i++){const q=this.S.disc(cx,cy,PL[p-1].c);n.push(q);this.d[p-1].push(q)}await sleep(60);this.flow(p-1);await sleep(800)}
+    const n=[];for(let i=0;i<10;i++){const q=this.S.disc(cx,cy,PL[p-1].c,this.k==5?7:8.5);n.push(q);this.d[p-1].push(q)}await sleep(60);this.flow(p-1);await sleep(800)}
 }
 /* מלבן השלם והחלקים */
 function bar(S,parts,whole,o={}){const y=o.y||120,X=20,W=320;S.rect(X,y-56,W,44,{f:'#fff6df',c:COL.ink});S.text(180,y-26,whole,{s:24});

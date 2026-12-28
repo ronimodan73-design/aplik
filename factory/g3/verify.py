@@ -3,7 +3,7 @@
 import sys, asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[2]; SH=Path(sys.argv[1]); SH.mkdir(exist_ok=True); only=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(1,15); RUNS=int(sys.argv[3]) if len(sys.argv)>3 else 2
+ROOT=Path(__file__).resolve().parents[2]; SH=Path(sys.argv[1]); SH.mkdir(exist_ok=True); only=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(1,18); RUNS=int(sys.argv[3]) if len(sys.argv)>3 else 2
 OVER='''()=>{const o=[];const de=document.documentElement;if(de.scrollHeight>innerHeight+1||de.scrollWidth>innerWidth+1)o.push('page scroll');
 for(const s of ['#say','#ui','#fb']){const e=document.querySelector(s),r=e.getBoundingClientRect();if(e.scrollWidth>e.clientWidth+1)o.push(s+' wide');if(e.scrollHeight>e.clientHeight+2)o.push(s+' tall '+e.scrollHeight+'/'+e.clientHeight);if(r.bottom>innerHeight+1)o.push(s+' below')}
 const v=document.querySelector('#stage'),b=v.getBoundingClientRect();if(b.height<150)o.push('stage '+Math.round(b.height));const R=v.querySelector('g');
