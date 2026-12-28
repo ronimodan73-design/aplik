@@ -8,9 +8,9 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const m=x=>`<bdi class="m" dir="ltr">${typeof x=='number'?fmt(x):x}</bdi>`;
 async function sleep(ms){const t=T;await sleep0(ms);if(t!==T)throw 'stop'}
 const COL={th:'#c2185b',h:'#1e7a45',t:'#0b5fa5',u:'#6a35b0',ink:'#22264a',gold:'#f3c96b',red:'#b3261e',line:'#d9c999',mut:'#4a4f75'};
-const PL=[{n:'יחידות',c:COL.u,v:1},{n:'עשרות',c:COL.t,v:10},{n:'מאות',c:COL.h,v:100},{n:'אלפים',c:COL.th,v:1000}];
+const PL=[{n:'אחדות',c:COL.u,v:1},{n:'עשרות',c:COL.t,v:10},{n:'מאות',c:COL.h,v:100},{n:'אלפים',c:COL.th,v:1000}];
 
-const cnt=(n,p)=>n==1?['יחידה אחת','עשרת אחת','מאה אחת','אלף אחד'][p]:`${n} ${PL[p].n}`;
+const cnt=(n,p)=>n==1?['אחת','עשרת אחת','מאה אחת','אלף אחד'][p]:`${n} ${PL[p].n}`;
 /* ---------- ציור ---------- */
 const NS='http://www.w3.org/2000/svg';
 function E(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a)k=='text'?e.textContent=a[k]:e.setAttribute(k,a[k]);p&&p.append(e);return e}
@@ -111,19 +111,19 @@ let cur=0,store={};try{store=JSON.parse(localStorage.getItem('g3')||'{}')}catch(
 const save=()=>{try{localStorage.setItem('g3',JSON.stringify(store))}catch(e){}};
 function windows(n,lit){let s='<path d="M4 26 L60 3 L116 26 Z" fill="#8a5a0c"/><rect x="10" y="26" width="100" height="42" rx="3" fill="#39406e"/>';
   const w=Math.min(15,88/n-4);for(let i=0;i<n;i++){const x=106-(i+1)*(94/n)+(94/n-w)/2;s+=`<rect class="win${i<lit?' on':''}" x="${x}" y="36" width="${w}" height="20" rx="2"/>`}$('#house').innerHTML=s;$('#house').setAttribute('aria-label',`דלקו ${lit} חלונות מתוך ${n}`)}
-function start(i){T++;cur=(i+HOUSES.length)%HOUSES.length;const H=HOUSES[cur];slow=1;S=new Stage();$('#ttl').textContent=H.t;windows(H.q.length,0);document.body.className='';
+function start(i){T++;cur=(i+HOUSES.length)%HOUSES.length;const H=HOUSES[cur];slow=1;S=new Stage();$('#ttl').textContent=H.t;windows((SHORT[H.id]||H.q).length,0);document.body.className='';
   say(H.hello);H.cover(S);const k=T;btn('מתחילים').then(()=>demo(),()=>{});}
 async function demo(){const H=HOUSES[cur];T++;const k=T;S.clear();fb('');
   const u=ui(`<div class="two"><button class="sm" id="again">שוב</button><button class="sm" id="slow" aria-pressed="${slow>1}">${slow>1?'רגיל':'לאט'}</button></div><button class="big" id="mine">עכשיו אני</button>`);setT({k:'demo'});
   $('#again').onclick=demo;$('#slow').onclick=()=>{slow=slow>1?1:1.7;demo()};$('#mine').onclick=()=>play();
   document.body.classList.add('demo');try{await H.demo(S,async(h,ms)=>{say(h);await sleep(ms||2600)});$('#mine').classList.add('pulse')}catch(e){if(e!=='stop')throw e}}
-async function play(){const H=HOUSES[cur];T++;slow=1;document.body.classList.remove('demo');const list=H.q.map((f,i)=>({f,r:0}));let lit=0;windows(H.q.length,0);
+async function play(rest){const H=HOUSES[cur],sh=SHORT[H.id],Qs=H.q.filter((f,i)=>!sh||sh.includes(i)!=!!rest);T++;slow=1;document.body.classList.remove('demo');const list=Qs.map((f,i)=>({f,r:0}));let lit=0;windows(Qs.length,0);
   try{while(list.length){const it=list.shift();Q={help:0};S.clear();await it.f(S);S.nofinger();
       if(Q.help>=(H.tol||1)&&!it.r){list.push({f:it.f,r:1});say('עוד תרגיל כזה יחכה לכם בסוף.');ui('');await btn('לשאלה הבאה');continue}
-      lit++;windows(H.q.length,lit);if(list.length)await btn('הלאה')}
-    store[H.id]=1;save();finish()}catch(e){if(e!=='stop')throw e}}
-function finish(){const H=HOUSES[cur];T++;S.clear();S.svg.innerHTML=bigHouse(H.t);say('<b>הבית מואר!</b> '+H.end);
-  fb('עכשיו קמים, וקופצים 5 קפיצות במקום.','');const u=ui(`<button class="big" id="next">לבית הבא</button><button class="sm wide" id="re">עוד פעם, במספרים חדשים</button>`);setT({k:'end'});
-  $('#next').onclick=()=>start(cur+1);$('#re').onclick=()=>play()}
+      lit++;windows(Qs.length,lit);if(list.length)await btn('הלאה')}
+    store[H.id]=1;save();finish(rest)}catch(e){if(e!=='stop')throw e}}
+function finish(rest){const H=HOUSES[cur];T++;S.clear();S.svg.innerHTML=bigHouse(H.t);say('<b>הבית מואר!</b> '+H.end);
+  const u=ui(`<button class="big" id="bye">סיימתי להיום</button><div class="two"><button class="sm" id="re">עוד קצת</button><button class="sm" id="next">בית אחר</button></div>`);setT({k:'end'});
+  $('#bye').onclick=()=>{say('<b>כל הכבוד!</b> נפגשים מחר.');ui('')};$('#re').onclick=()=>play(SHORT[H.id]?!rest:false);$('#next').onclick=()=>start(nextI())}
 function bigHouse(t){let s='<circle cx="312" cy="42" r="20" fill="#f3c96b"/><path d="M60 118 L180 40 L300 118 Z" fill="#8a5a0c"/><rect x="78" y="118" width="204" height="160" rx="6" fill="#39406e"/>';
   for(let r=0;r<2;r++)for(let c=0;c<3;c++)s+=`<rect class="win on up" style="animation-delay:${(r*3+c)*.18}s" x="${98+c*60}" y="${136+r*58}" width="44" height="42" rx="4"/>`;return s+'<path d="M0 280 H360" stroke="#22264a" stroke-width="5"/><rect x="164" y="248" width="32" height="32" fill="#f3c96b"/>'}

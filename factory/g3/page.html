@@ -40,6 +40,6 @@ footer{display:flex;justify-content:center;align-items:center;gap:8px;font-size:
 /*ENGINE*/
 /*HOUSES*/
 $('#spk').onclick=speak;
-const go0=()=>{const h=parseInt(location.hash.slice(1),10);let i=h>=1&&h<=HOUSES.length?h-1:HOUSES.findIndex(H=>!store[H.id]);start(i<0?0:i)};
+const go0=()=>{const h=parseInt(location.hash.slice(1),10);start(h>=1&&h<=HOUSES.length?h-1:nextI())};
 addEventListener('hashchange',go0);go0();
 </script></body></html>

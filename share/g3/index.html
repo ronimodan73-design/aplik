@@ -51,9 +51,9 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const m=x=>`<bdi class="m" dir="ltr">${typeof x=='number'?fmt(x):x}</bdi>`;
 async function sleep(ms){const t=T;await sleep0(ms);if(t!==T)throw 'stop'}
 const COL={th:'#c2185b',h:'#1e7a45',t:'#0b5fa5',u:'#6a35b0',ink:'#22264a',gold:'#f3c96b',red:'#b3261e',line:'#d9c999',mut:'#4a4f75'};
-const PL=[{n:'יחידות',c:COL.u,v:1},{n:'עשרות',c:COL.t,v:10},{n:'מאות',c:COL.h,v:100},{n:'אלפים',c:COL.th,v:1000}];
+const PL=[{n:'אחדות',c:COL.u,v:1},{n:'עשרות',c:COL.t,v:10},{n:'מאות',c:COL.h,v:100},{n:'אלפים',c:COL.th,v:1000}];
 
-const cnt=(n,p)=>n==1?['יחידה אחת','עשרת אחת','מאה אחת','אלף אחד'][p]:`${n} ${PL[p].n}`;
+const cnt=(n,p)=>n==1?['אחת','עשרת אחת','מאה אחת','אלף אחד'][p]:`${n} ${PL[p].n}`;
 /* ---------- ציור ---------- */
 const NS='http://www.w3.org/2000/svg';
 function E(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a)k=='text'?e.textContent=a[k]:e.setAttribute(k,a[k]);p&&p.append(e);return e}
@@ -154,20 +154,20 @@ let cur=0,store={};try{store=JSON.parse(localStorage.getItem('g3')||'{}')}catch(
 const save=()=>{try{localStorage.setItem('g3',JSON.stringify(store))}catch(e){}};
 function windows(n,lit){let s='<path d="M4 26 L60 3 L116 26 Z" fill="#8a5a0c"/><rect x="10" y="26" width="100" height="42" rx="3" fill="#39406e"/>';
   const w=Math.min(15,88/n-4);for(let i=0;i<n;i++){const x=106-(i+1)*(94/n)+(94/n-w)/2;s+=`<rect class="win${i<lit?' on':''}" x="${x}" y="36" width="${w}" height="20" rx="2"/>`}$('#house').innerHTML=s;$('#house').setAttribute('aria-label',`דלקו ${lit} חלונות מתוך ${n}`)}
-function start(i){T++;cur=(i+HOUSES.length)%HOUSES.length;const H=HOUSES[cur];slow=1;S=new Stage();$('#ttl').textContent=H.t;windows(H.q.length,0);document.body.className='';
+function start(i){T++;cur=(i+HOUSES.length)%HOUSES.length;const H=HOUSES[cur];slow=1;S=new Stage();$('#ttl').textContent=H.t;windows((SHORT[H.id]||H.q).length,0);document.body.className='';
   say(H.hello);H.cover(S);const k=T;btn('מתחילים').then(()=>demo(),()=>{});}
 async function demo(){const H=HOUSES[cur];T++;const k=T;S.clear();fb('');
   const u=ui(`<div class="two"><button class="sm" id="again">שוב</button><button class="sm" id="slow" aria-pressed="${slow>1}">${slow>1?'רגיל':'לאט'}</button></div><button class="big" id="mine">עכשיו אני</button>`);setT({k:'demo'});
   $('#again').onclick=demo;$('#slow').onclick=()=>{slow=slow>1?1:1.7;demo()};$('#mine').onclick=()=>play();
   document.body.classList.add('demo');try{await H.demo(S,async(h,ms)=>{say(h);await sleep(ms||2600)});$('#mine').classList.add('pulse')}catch(e){if(e!=='stop')throw e}}
-async function play(){const H=HOUSES[cur];T++;slow=1;document.body.classList.remove('demo');const list=H.q.map((f,i)=>({f,r:0}));let lit=0;windows(H.q.length,0);
+async function play(rest){const H=HOUSES[cur],sh=SHORT[H.id],Qs=H.q.filter((f,i)=>!sh||sh.includes(i)!=!!rest);T++;slow=1;document.body.classList.remove('demo');const list=Qs.map((f,i)=>({f,r:0}));let lit=0;windows(Qs.length,0);
   try{while(list.length){const it=list.shift();Q={help:0};S.clear();await it.f(S);S.nofinger();
       if(Q.help>=(H.tol||1)&&!it.r){list.push({f:it.f,r:1});say('עוד תרגיל כזה יחכה לכם בסוף.');ui('');await btn('לשאלה הבאה');continue}
-      lit++;windows(H.q.length,lit);if(list.length)await btn('הלאה')}
-    store[H.id]=1;save();finish()}catch(e){if(e!=='stop')throw e}}
-function finish(){const H=HOUSES[cur];T++;S.clear();S.svg.innerHTML=bigHouse(H.t);say('<b>הבית מואר!</b> '+H.end);
-  fb('עכשיו קמים, וקופצים 5 קפיצות במקום.','');const u=ui(`<button class="big" id="next">לבית הבא</button><button class="sm wide" id="re">עוד פעם, במספרים חדשים</button>`);setT({k:'end'});
-  $('#next').onclick=()=>start(cur+1);$('#re').onclick=()=>play()}
+      lit++;windows(Qs.length,lit);if(list.length)await btn('הלאה')}
+    store[H.id]=1;save();finish(rest)}catch(e){if(e!=='stop')throw e}}
+function finish(rest){const H=HOUSES[cur];T++;S.clear();S.svg.innerHTML=bigHouse(H.t);say('<b>הבית מואר!</b> '+H.end);
+  const u=ui(`<button class="big" id="bye">סיימתי להיום</button><div class="two"><button class="sm" id="re">עוד קצת</button><button class="sm" id="next">בית אחר</button></div>`);setT({k:'end'});
+  $('#bye').onclick=()=>{say('<b>כל הכבוד!</b> נפגשים מחר.');ui('')};$('#re').onclick=()=>play(SHORT[H.id]?!rest:false);$('#next').onclick=()=>start(nextI())}
 function bigHouse(t){let s='<circle cx="312" cy="42" r="20" fill="#f3c96b"/><path d="M60 118 L180 40 L300 118 Z" fill="#8a5a0c"/><rect x="78" y="118" width="204" height="160" rx="6" fill="#39406e"/>';
   for(let r=0;r<2;r++)for(let c=0;c<3;c++)s+=`<rect class="win on up" style="animation-delay:${(r*3+c)*.18}s" x="${98+c*60}" y="${136+r*58}" width="44" height="42" rx="4"/>`;return s+'<path d="M0 280 H360" stroke="#22264a" stroke-width="5"/><rect x="164" y="248" width="32" height="32" fill="#f3c96b"/>'}
 
@@ -180,7 +180,7 @@ const dg=n=>String(n).split('').map(Number);
 const distinct4=()=>{let a;do a=[R(2,8),...shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3)];while(new Set(a).size<4||a[2]==1);return +a.join('')};
 const colr=(n,p)=>dg(n).map((d,i,a)=>{const q=a.length-1-i;return(q==3?`<b style="color:${q==p?PL[p].c:'inherit'}">${d}</b>,`:`<b style="color:${q==p?PL[p].c:'inherit'}">${d}</b>`)}).join('');
 const uniq=(ok,...w)=>{const s=new Set([ok]);return[{t:m(ok),ok:1},...w.filter(x=>x.v>0&&!s.has(x.v)&&s.add(x.v)).map(x=>({t:m(x.v),why:x.why}))].slice(0,3)};
-const oneTo={1:'עשרת',2:'מאה',3:'אלף'},pl1=['יחידה','עשרת','מאה','אלף'];
+const oneTo={1:'עשרת',2:'מאה',3:'אלף'},pl1=['אחת','עשרת','מאה','אלף'];
 
 /* ---- חיבור וחיסור חדר אחרי חדר ---- */
 async function addQ(S,a,b){const k=String(Math.max(a+b,a,b)).length,H=new NumHouse(S,Math.max(3,k),{rows:1});H.num(a,'a');H.num(b,'b');H.sign('+');
@@ -193,15 +193,15 @@ async function addQ(S,a,b){const k=String(Math.max(a+b,a,b)).length,H=new NumHou
     H.digit(p,'r',s%10);res=s%10+res}
   S.nofinger();say(`${m(fmt(a)+' + '+fmt(b)+' = '+fmt(a+b))}`);fb('✓ פתרתם תרגיל שלם!','ok');return}
 async function btnSay(h,b){say(h);await btn(b)}
-async function subQ(S,a,b){const k=String(a).length,H=new NumHouse(S,Math.max(3,k),{rows:1});H.num(a,'a');H.num(b,'b');H.sign(MINUS);H.fill(a);const t=dg(a).reverse();
+async function subQ(S,a,b,easy){const k=String(a).length,H=new NumHouse(S,Math.max(3,k),{rows:1});H.num(a,'a');H.num(b,'b');H.sign(MINUS);H.fill(a);const t=dg(a).reverse();
   for(let p=0;p<k;p++){const y=Math.floor(b/PL[p].v)%10;S.finger(H.cx(p)+4,246);if(p==k-1&&t[p]==0&&y==0)break;
     const enough=t[p]>=y,nm=`<b style="color:${PL[p].c}">${PL[p].n}</b>`;
-    if(y>0)await pick({s:`${nm}: יש ${m(t[p])}. מורידים ${m(y)}. מספיק?`,keep:1,cols:2,opts:[{t:'כן',ok:enough,why:enough?'מספיק!':`${m(t[p])} קטן מ־${m(y)}. אין מספיק.`},{t:'לא',ok:!enough,why:enough?`${m(t[p])} לא קטן מ־${m(y)}. יש מספיק.`:'נכון, אין מספיק.'}]});
+    if(y>0&&!easy)await pick({s:`${nm}: יש ${m(t[p])}. מורידים ${m(y)}. מספיק?`,keep:1,cols:2,opts:[{t:'כן',ok:enough,why:enough?'מספיק!':`${m(t[p])} קטן מ־${m(y)}. אין מספיק.`},{t:'לא',ok:!enough,why:enough?`${m(t[p])} לא קטן מ־${m(y)}. יש מספיק.`:'נכון, אין מספיק.'}]});
     if(!enough){await btnSay('אין מספיק. פורטים מהחדר השכן.',`פורטים ${oneTo[p+1]} ל־10 ${PL[p].n}`);t[p+1]--;H.strike(p+1);H.digit(p+1,'c',t[p+1],{c:COL.red});await H.split(p+1);t[p]+=10;H.strike(p);H.digit(p,'c',t[p],{c:COL.red})}
     await num({s:`${nm}: ${m(t[p]+' '+MINUS+' '+y + ' = ?')}`,ans:t[p]-y,diag:v=>v==t[p]+y?'זה חיסור. מורידים, לא מוסיפים.':enough?'מורידים עיגולים, וסופרים מה נשאר.':`עכשיו יש כאן ${m(t[p])} עיגולים.`,hint:'מורידים עיגולים, וסופרים מה נשאר.',why:'נכון!'});
     H.set(p,t[p]-y);H.digit(p,'r',t[p]-y)}
   S.nofinger();say(m(fmt(a)+' '+MINUS+' '+fmt(b)+' = '+fmt(a-b)));fb('✓ פתרתם תרגיל שלם!','ok')}
-const mk=(ds)=>+ds.reverse().join('');           // ds: יחידות, עשרות, מאות, אלפים
+const mk=(ds)=>+ds.reverse().join('');           // ds: אחדות, עשרות, מאות, אלפים
 function genAdd(car,k){const a=[],b=[];for(let p=0;p<k;p++){const c=car.includes(p),in1=car.includes(p-1)?1:0;let x,y;do{x=R(1,8);y=R(1,8)}while(c?!(x+y>=10&&x+y+in1<=17):x+y+in1>9);a.push(x);b.push(y)}return[mk(a),mk(b)]}
 function genSub(bor,k){const a=[],b=[];for(let p=0;p<k;p++){const c=bor.includes(p),lent=bor.includes(p-1)?1:0;let x,y;do{x=R(1,9);y=R(1,8)}while(c?!(x-lent<y&&x-lent>0):x-lent<y+(p==k-1?1:0));a.push(x);b.push(y)}return[mk(a),mk(b)]}
 
@@ -238,7 +238,7 @@ const HOUSES=[
   async S=>{const n=distinct4(),d=dg(n),p=pickOf([1,2]),H=new NumHouse(S,4);H.num(n,'one');H.fill(n);const t=d.map((x,i)=>i==3-p?'?':fmt(x*PL[3-i].v)).join(' + ');
    await num({s:`${m(fmt(n)+' = '+t)}<br>איזה מספר חסר?`,ans:d[3-p]*PL[p].v,diag:v=>v==d[3-p]?`${cnt(d[3-p],p)}. כמה זה שווה?`:`מסתכלים בחדר ה${PL[p].n}.`,exp:`${cnt(d[3-p],p)}: ${m(d[3-p]*PL[p].v)}.`,show:()=>S.finger(H.cx(p)+4,164)})},
   async S=>{const n=distinct4(),a=dg(n),sw=(i,j)=>{const b=[...a];[b[i],b[j]]=[b[j],b[i]];return+b.join('')};S.text(180,90,cut(n)[0],{s:28});S.text(180,140,cut(n)[1],{s:28});
-   await pick({s:'איזה מספר כתוב כאן במילים?',opts:uniq(n,{v:sw(2,3),why:'העשרות והיחידות התחלפו.'},{v:sw(1,2),why:'המאות והעשרות התחלפו.'}),exp:words(n)})},
+   await pick({s:'איזה מספר כתוב כאן במילים?',opts:uniq(n,{v:sw(2,3),why:'העשרות והאחדות התחלפו.'},{v:sw(1,2),why:'המאות והעשרות התחלפו.'}),exp:words(n)})},
   async S=>{let n;do n=distinct4();while(dg(n)[1]>6);const k=R(2,3),H=new NumHouse(S,4);H.num(n,'one');H.fill(n);
    await pick({s:`${m(n)}<br>איזה מספר גדול ממנו ב־${m(k*100)}?`,opts:uniq(n+k*100,{v:n+k*10,why:`הוספתם ${k} עשרות. צריך ${k} מאות.`},{v:n-k*100,why:'זה קטן יותר. צריך גדול יותר.'}),show:()=>S.finger(H.cx(2)+4,164),exp:`מוסיפים ${k} בחדר המאות.`});H.set(2,dg(n)[1]+k);H.num(n+k*100,'one')},
   async S=>{let n,a,c;do{n=distinct4();a=dg(n);c=[...new Set(perms(a))].map(x=>+x.join(''))}while(!c.some(x=>x<n&&x%2)||!c.some(x=>x<n&&!(x%2))||!c.some(x=>x>n&&x%2));
@@ -247,14 +247,14 @@ const HOUSES=[
 
 {id:'split',t:'פורטים ונשאר אותו מספר',hello:'פורטים מאה ל־10 עשרות. המספר לא משתנה.',end:'פרטנו, והמספר נשאר אותו מספר.',
  cover:S=>{const H=new NumHouse(S,3);H.fill(253);H.num(253,'one')},
- demo:async(S,go)=>{const H=new NumHouse(S,3);H.fill(253);H.num(253,'one');await go(`${m(253)} הוא 2 מאות, 5 עשרות, 3 יחידות.`,3200);S.finger(H.cx(2)+4,150);await go('פורטים מאה אחת.',1600);S.nofinger();await H.split(2);H.digit(2,'one',1);H.digit(1,'one',15);await go('עכשיו: מאה אחת, 15 עשרות, 3 יחידות.',3400);await go(`זה עדיין ${m(253)}!`)},
+ demo:async(S,go)=>{const H=new NumHouse(S,3);H.fill(253);H.num(253,'one');await go(`${m(253)} הוא 2 מאות, 5 עשרות, 3 אחדות.`,3200);S.finger(H.cx(2)+4,150);await go('פורטים מאה אחת.',1600);S.nofinger();await H.split(2);H.digit(2,'one',1);H.digit(1,'one',15);await go('עכשיו: מאה אחת, 15 עשרות, 3 אחדות.',3400);await go(`זה עדיין ${m(253)}!`)},
  q:[async S=>{const n=R(2,5)*100+R(2,8)*10+R(1,8),[h,t,u]=dg(n),H=new NumHouse(S,3);H.fill(n);H.num(n,'one');await btnSay(`${m(n)}. פורטים מאה אחת.`,'פורטים מאה');await H.split(2);H.digit(2,'one',h-1);H.digit(1,'one','?');
    await num({s:'כמה עשרות יש עכשיו?',ans:t+10,diag:v=>v==t?'נוספו עוד 10 עשרות.':v==t+1?'מאה אחת היא 10 עשרות, לא 1.':'סופרים את העיגולים בחדר העשרות.',exp:`היו ${t}, ונוספו 10.`});H.digit(1,'one',t+10);say(`${m(n)} נשאר ${m(n)}!`)},
   async S=>{const n=R(2,6)*100+R(2,8)*10+R(1,8),[h,t,u]=dg(n),H=new NumHouse(S,3);H.fill(n);H.num(n,'one');await btnSay(`${m(n)}. פורטים עשרת אחת.`,'פורטים עשרת');await H.split(1);H.digit(1,'one',t-1);H.digit(0,'one','?');
-   await num({s:'כמה יחידות יש עכשיו?',ans:u+10,diag:v=>v==u?'נוספו עוד 10 יחידות.':v==u+1?'עשרת אחת היא 10 יחידות, לא 1.':'סופרים את העיגולים בחדר היחידות.',exp:`היו ${u}, ונוספו 10.`});H.digit(0,'one',u+10)},
+   await num({s:'כמה אחדות יש עכשיו?',ans:u+10,diag:v=>v==u?'נוספו עוד 10 אחדות.':v==u+1?'עשרת אחת היא 10 אחדות, לא 1.':'סופרים את העיגולים בחדר האחדות.',exp:`היו ${u}, ונוספו 10.`});H.digit(0,'one',u+10)},
   async S=>{const h=R(2,5),t=R(11,17),u=R(1,8),n=h*100+t*10+u,H=new NumHouse(S,3);H.set(2,h);H.set(1,t);H.set(0,u);H.digit(2,'one',h);H.digit(1,'one',t);H.digit(0,'one',u);
-   await btnSay('יותר מ־10 עשרות? אורזים אותן למאה.','אורזים 10 עשרות');await H.pack(1);H.digit(2,'one',h+1);H.digit(1,'one',t-10);await num({s:'איזה מספר בבית?',ans:n,diag:v=>'קוראים: מאות, עשרות, יחידות.',exp:`${cnt(h+1,2)}, ${cnt(t-10,1)}, ${cnt(u,0)}.`})},
-  async S=>{const n=R(3,6)*100+R(3,8)*10+R(2,8),[h,t,u]=dg(n),H=new NumHouse(S,3);H.fill(n);H.num(n,'one');const f=(a,b,c)=>`${a} מאות, ${b} עשרות, ${c} יחידות`;
+   await btnSay('יותר מ־10 עשרות? אורזים אותן למאה.','אורזים 10 עשרות');await H.pack(1);H.digit(2,'one',h+1);H.digit(1,'one',t-10);await num({s:'איזה מספר בבית?',ans:n,diag:v=>'קוראים: מאות, עשרות, אחדות.',exp:`${cnt(h+1,2)}, ${cnt(t-10,1)}, ${cnt(u,0)}.`})},
+  async S=>{const n=R(3,6)*100+R(3,8)*10+R(2,8),[h,t,u]=dg(n),H=new NumHouse(S,3);H.fill(n);H.num(n,'one');const f=(a,b,c)=>`${a} מאות, ${b} עשרות, ${c} אחדות`;
    await pick({s:`מה <b>עוד</b> שווה ל־${m(n)}?`,opts:[{t:f(h-1,t+10,u),ok:1,why:'מאה אחת נפרטה ל־10 עשרות.'},{t:f(h-1,t+1,u),why:'מאה אחת היא 10 עשרות, לא 1.'},{t:f(h,t+10,u),why:'הוסיפו עשרות, אבל לא פרטו מאה.'}],exp:'מורידים מאה, ומוסיפים 10 עשרות.'})}]},
 
 {id:'jumps',t:'קפיצות שוות',hello:'בסדרה קופצים כל פעם אותו מספר.',end:'קודם מוצאים את הקפיצה. אחר כך ממשיכים.',
@@ -280,14 +280,14 @@ const HOUSES=[
 
 {id:'add',tol:2,t:'חיבור: אורזים 10',hello:'10 בחדר אחד? אורזים ומעבירים לחדר הבא.',end:'10 בחדר אחד הם 1 בחדר הבא.',
  cover:S=>{const H=new NumHouse(S,3,{rows:1});H.num(247,'a');H.num(135,'b');H.sign('+')},
- demo:async(S,go)=>{const H=new NumHouse(S,3,{rows:1});H.num(247,'a');H.num(135,'b');H.sign('+');[12,7,3].forEach((n,p)=>H.set(p,n));await go(`${m('247 + 135')}. מתחילים ביחידות.`,2600);S.finger(H.cx(0)+4,246);await go(`${m('7 + 5 = 12')}. יותר מ־9!`);await go('אורזים 10 יחידות לעשרת אחת.',1800);await H.pack(0);H.digit(1,'c',1);H.digit(0,'r',2);await go('נשארו 2. עשרת אחת עברה.');S.finger(H.cx(1)+4,246);H.digit(1,'r',8);await go(`עשרות: ${m('4 + 3 + 1 = 8')}`);S.finger(H.cx(2)+4,246);H.digit(2,'r',3);await go(`מאות: ${m('2 + 1 = 3')}`);S.nofinger();await go(`${m('247 + 135 = 382')}`)},
+ demo:async(S,go)=>{const H=new NumHouse(S,3,{rows:1});H.num(247,'a');H.num(135,'b');H.sign('+');[12,7,3].forEach((n,p)=>H.set(p,n));await go(`${m('247 + 135')}. מתחילים באחדות.`,2600);S.finger(H.cx(0)+4,246);await go(`${m('7 + 5 = 12')}. יותר מ־9!`);await go('אורזים 10 אחדות לעשרת אחת.',1800);await H.pack(0);H.digit(1,'c',1);H.digit(0,'r',2);await go('נשארו 2. עשרת אחת עברה.');S.finger(H.cx(1)+4,246);H.digit(1,'r',8);await go(`עשרות: ${m('4 + 3 + 1 = 8')}`);S.finger(H.cx(2)+4,246);H.digit(2,'r',3);await go(`מאות: ${m('2 + 1 = 3')}`);S.nofinger();await go(`${m('247 + 135 = 382')}`)},
  q:[S=>addQ(S,...genAdd([],3)),S=>addQ(S,...genAdd([0],3)),S=>addQ(S,...genAdd([1],3)),S=>addQ(S,...genAdd([2],4)),
-  async S=>{S.rect(110,40,140,130,{f:'#fff',c:COL.u});for(let i=0;i<14;i++)S.disc(140+(i%5)*20,70+Math.floor(i/5)*24,COL.u);S.text(180,158,'14',{s:24,c:COL.u});await pick({s:'בחדר היחידות יש 14. מה עושים?',opts:[{t:'אורזים 10, ונשארות 4',ok:1,why:'10 יחידות הן עשרת אחת.'},{t:'כותבים 14 בחדר היחידות',why:'בכל חדר יש מקום לספרה אחת.'},{t:'כותבים 4, וזורקים את השאר',why:'אסור לאבד 10 יחידות!'}],exp:'10 יחידות עוברות, בתור עשרת אחת.'})}]},
+  async S=>{S.rect(110,40,140,130,{f:'#fff',c:COL.u});for(let i=0;i<14;i++)S.disc(140+(i%5)*20,70+Math.floor(i/5)*24,COL.u);S.text(180,158,'14',{s:24,c:COL.u});await pick({s:'בחדר האחדות יש 14. מה עושים?',opts:[{t:'אורזים 10, ונשארות 4',ok:1,why:'10 אחדות הן עשרת אחת.'},{t:'כותבים 14 בחדר האחדות',why:'בכל חדר יש מקום לספרה אחת.'},{t:'כותבים 4, וזורקים את השאר',why:'אסור לאבד 10 אחדות!'}],exp:'10 אחדות עוברות, בתור עשרת אחת.'})}]},
 
 {id:'sub',tol:2,t:'חיסור: פורטים 10',hello:'אין מספיק? פורטים מהחדר השכן.',end:'אין מספיק? פורטים 1 ל־10.',
  cover:S=>{const H=new NumHouse(S,3,{rows:1});H.num(352,'a');H.num(127,'b');H.sign(MINUS);H.fill(352)},
- demo:async(S,go)=>{const H=new NumHouse(S,3,{rows:1});H.num(352,'a');H.num(127,'b');H.sign(MINUS);H.fill(352);await go(`${m('352 − 127')}. מתחילים ביחידות.`);S.finger(H.cx(0)+4,246);await go('יש 2, ומורידים 7. אין מספיק!');await go('פורטים עשרת ל־10 יחידות.',1600);H.strike(1);H.digit(1,'c',4,{c:COL.red});await H.split(1);H.strike(0);H.digit(0,'c',12,{c:COL.red});await go('עכשיו 12 יחידות, ונשארו 4 עשרות.',3000);H.set(0,5);H.digit(0,'r',5);await go(m('12 − 7 = 5'));S.finger(H.cx(1)+4,246);H.set(1,2);H.digit(1,'r',2);await go(`עשרות: ${m('4 − 2 = 2')}`);S.finger(H.cx(2)+4,246);H.set(2,2);H.digit(2,'r',2);await go(`מאות: ${m('3 − 1 = 2')}`);S.nofinger();await go(m('352 − 127 = 225'))},
- q:[S=>subQ(S,...genSub([],3)),S=>subQ(S,...genSub([0],3)),S=>subQ(S,...genSub([1],3)),S=>subQ(S,...genSub([1],4))]},
+ demo:async(S,go)=>{const H=new NumHouse(S,3,{rows:1});H.num(352,'a');H.num(127,'b');H.sign(MINUS);H.fill(352);await go(`${m('352 − 127')}. מתחילים באחדות.`);S.finger(H.cx(0)+4,246);await go('יש 2, ומורידים 7. אין מספיק!');await go('פורטים עשרת ל־10 אחדות.',1600);H.strike(1);H.digit(1,'c',4,{c:COL.red});await H.split(1);H.strike(0);H.digit(0,'c',12,{c:COL.red});await go('עכשיו 12 אחדות, ונשארו 4 עשרות.',3000);H.set(0,5);H.digit(0,'r',5);await go(m('12 − 7 = 5'));S.finger(H.cx(1)+4,246);H.set(1,2);H.digit(1,'r',2);await go(`עשרות: ${m('4 − 2 = 2')}`);S.finger(H.cx(2)+4,246);H.set(2,2);H.digit(2,'r',2);await go(`מאות: ${m('3 − 1 = 2')}`);S.nofinger();await go(m('352 − 127 = 225'))},
+ q:[S=>subQ(S,...genSub([],3),1),S=>subQ(S,...genSub([0],3)),S=>subQ(S,...genSub([1],3)),S=>subQ(S,...genSub([1],4))]},
 
 {id:'miss',tol:2,t:'המספר שהתחבא',hello:'שלם אחד, ושני חלקים. חלק אחד התחבא.',end:'השלם פחות חלק אחד: זה החלק השני.',
  cover:S=>bar(S,[{w:3,t:'30',c:COL.t},{w:2,t:'?',c:COL.th}],'50'),
@@ -331,7 +331,7 @@ const HOUSES=[
  q:[async S=>{const a=R(2,5)*10,b=R(2,5)*10,c=R(2,4)*10,W=a+b+c;bar(S,[{w:a,t:String(a),c:COL.t},{w:b,t:String(b),c:COL.u},{w:c,t:'?',c:COL.th}],W+' ₪',{y:120});['שבוע 1','שבוע 2','שבוע 3'].forEach((t,i)=>{const w=[a,b,c],x=20+320*(w.slice(0,i).reduce((p,q)=>p+q,0)+w[i]/2)/W;S.text(x,192,t,{s:15})});
    await num({s:`נבו חוסך לקסדה: ${W} ₪.<br>כמה חסך בשבועיים הראשונים?`,ans:a+b,hint:m(a+' + '+b),exp:m(`${a} + ${b} = ${a+b}`)});await num({s:'כמה חסך בשבוע השלישי?',ans:c,diag:v=>v==a+b?'זה הסכום של שני השבועות הראשונים. כמה חסר?':`השלם ${m(W)}, וכבר יש ${m(a+b)}.`,exp:m(`${W} ${MINUS} ${a+b} = ${c}`)});fillQ(S,c)},
   async S=>{const a=pickOf([110,120,130]),b=R(5,7)*10+5,c=R(4,6)*10+R(1,4),d=R(6,9)*10+R(1,9),W=a+b+c+d,w=[a,b,c,d];bar(S,[{w:w[0],t:String(a),c:COL.t},{w:w[1],t:String(b),c:COL.t},{w:w[2],t:String(c),c:COL.t},{w:w[3],t:'?',c:COL.th}],W+' ₪',{y:120});w.forEach((x,i)=>S.text(20+320*(w.slice(0,i).reduce((p,q)=>p+q,0)+x/2)/W,192,'שבוע '+(i+1),{s:14}));
-   await pick({s:`נועה חוסכת לגלגיליות: ${W} ₪.<br>כמה חסכה בשבוע 4? מה עושים קודם?`,opts:[{t:'מחברים את 3 השבועות שיודעים',ok:1,why:'ואז רואים כמה חסר לשלם.'},{t:`מחברים הכול עם ${W}`,why:`${W} הוא השלם. הוא כבר הכול ביחד.`}]});await num({s:`${m(a+' + '+b + ' = ?')}`,ans:a+b,hint:'מתחילים בשני השבועות הראשונים.'});S.text(110,225,String(a+b),{c:COL.t});await num({s:`ועוד השבוע השלישי: ${m((a+b)+' + '+c + ' = ?')}`,ans:a+b+c,hint:'קודם עשרות, אחר כך יחידות.'});S.text(230,225,String(a+b+c),{c:COL.t});
+   await pick({s:`נועה חוסכת לגלגיליות: ${W} ₪.<br>כמה חסכה בשבוע 4? מה עושים קודם?`,opts:[{t:'מחברים את 3 השבועות שיודעים',ok:1,why:'ואז רואים כמה חסר לשלם.'},{t:`מחברים הכול עם ${W}`,why:`${W} הוא השלם. הוא כבר הכול ביחד.`}]});await num({s:`${m(a+' + '+b + ' = ?')}`,ans:a+b,hint:'מתחילים בשני השבועות הראשונים.'});S.text(110,225,String(a+b),{c:COL.t});await num({s:`ועוד השבוע השלישי: ${m((a+b)+' + '+c + ' = ?')}`,ans:a+b+c,hint:'קודם עשרות, אחר כך אחדות.'});S.text(230,225,String(a+b+c),{c:COL.t});
    await num({s:`כמה חסר עד ${m(W)}?`,ans:d,hint:m(`${W} ${MINUS} ${a+b+c}`),exp:m(`${W} ${MINUS} ${a+b+c} = ${d}`)});fillQ(S,d)},
   async S=>{const k=pickOf([3,5]),lo=pickOf([20,25]),hi=pickOf([50,55]);await cards(S,k,lo,hi,0);const f=S.last;S.clear();await cards(S,k,lo,hi,f)}]},
 
@@ -345,8 +345,27 @@ const HOUSES=[
    await tap({s:'איזו זווית היא <b>הקטנה ביותר</b>?',els:els.map(e=>({...e,ok:e.deg==min,why:e.deg==min?'נכון! היא הכי צרה.':'יש זווית צרה יותר.'})),ansT:'זווית '+(els.findIndex(e=>e.deg==min)+1),exp:'היא הכי צרה.'});await sleep(200);await tap({s:'ואיזו זווית <b>קהה</b>?',els:els.map(e=>({...e,ok:e.deg>91,why:e.deg>91?'נכון! גדולה מפינה של דף.':Math.abs(e.deg-90)<1?'זו פינה של דף: ישרה.':'היא קטנה מפינה: חדה.'})),ansT:'זווית '+(els.findIndex(e=>e.deg>91)+1),exp:'רק היא גדולה מפינה של דף.'})},
   async S=>{const a=pickOf([30,35]),b=pickOf([60,70]);angle(S,20,200,0,a,{len:150,t:'1',c:COL.t});angle(S,220,200,0,b,{len:80,t:'2',c:COL.th});await pick({s:'הקווים של 1 ארוכים. איזו זווית <b>גדולה</b> יותר?',keep:1,cols:2,opts:[{t:'זווית 1',why:'הקווים ארוכים, אבל הפתיחה קטנה.'},{t:'זווית 2',ok:1,why:'הפתיחה שלה גדולה יותר.'}],exp:'מסתכלים על הפתיחה, לא על אורך הקווים.'})},
   async S=>{for(const kind of['ישרה','חדה','קהה']){S.clear();const o=dots(S),deg=q=>Math.round(Math.abs(Math.atan2(q.c,q.r))*180/Math.PI);const draw=q=>{S.l&&S.l.remove();S.l=S.line(180,120,q.x,q.y,{w:6,c:COL.th})};
-    await tap({s:`נוגעים בנקודה ובונים זווית <b>${kind}</b>.`,ansT:'הקו האדום',exp:angWhy({ישרה:90,חדה:45,קהה:135}[kind]),reveal:()=>draw(o.find(q=>deg(q)=={ישרה:90,חדה:45,קהה:135}[kind])),show:x=>draw(x.q),els:o.filter(q=>(q.c||q.r)&&!(q.c==0&&q.r==1)).map(q=>({e:q.g,q,ok:KIND(deg(q))==kind&&deg(q)<180,why:deg(q)==180?'זה קו ישר אחד.':KIND(deg(q))==kind?angWhy(deg(q)):`יצאה זווית ${KIND(deg(q))}.`}))}).then(r=>r.ok&&draw(r.q));await sleep(1000)}}]}
+    await tap({s:`נוגעים בנקודה ובונים זווית <b>${kind}</b>.`,ansT:'הקו האדום',exp:angWhy({ישרה:90,חדה:45,קהה:135}[kind]),reveal:()=>draw(o.find(q=>deg(q)=={ישרה:90,חדה:45,קהה:135}[kind])),show:x=>draw(x.q),els:o.filter(q=>(q.c||q.r)&&!(q.c==0&&q.r==1)).map(q=>({e:q.g,q,ok:KIND(deg(q))==kind&&deg(q)<180,why:deg(q)==180?'זה קו ישר אחד.':KIND(deg(q))==kind?angWhy(deg(q)):`יצאה זווית ${KIND(deg(q))}.`}))}).then(r=>r.ok&&draw(r.q));await sleep(1000)}}]},
+
+{id:'under',t:'אחדות מתחת לאחדות',hello:'כותבים כל ספרה מתחת לחברה שלה.',end:'אחדות מתחת לאחדות, עשרות מתחת לעשרות.',
+ cover:S=>{const H=new NumHouse(S,3,{rows:1});H.num(352,'a');H.num(46,'b');H.sign('+')},
+ demo:async(S,go)=>{const H=new NumHouse(S,3,{rows:1});H.num(352,'a');H.sign('+');await go(`${m('352 + 46')}. איפה כותבים ${m(46)}?`,2800);S.finger(H.cx(0)+4,146);await go('מתחילים מימין, באחדות.');H.digit(0,'b',6);await go(`<b style="color:${COL.u}">6 אחדות</b> מתחת לאחדות.`,3000);S.finger(H.cx(1)+4,146);H.digit(1,'b',4);await go(`<b style="color:${COL.t}">4 עשרות</b> מתחת לעשרות.`,3000);S.finger(H.cx(2)+4,146);await go('אין מאות? משאירים ריק.');S.nofinger();[8,9,3].forEach((d,q)=>H.digit(q,'r',d));await go(m('352 + 46 = 398'))},
+ q:[[3,2],[4,2],[4,3]].map(([ka,kb],i)=>async S=>{const r=k=>+Array.from({length:k},(_,j)=>R(1,j?4:4)).join(''),a=r(ka),b=r(kb),H=new NumHouse(S,ka,{rows:1});H.num(a,'a');H.sign('+');const hit=[];for(let q=0;q<ka;q++){const g=E('g',{},S.root);S.rect(H.cx(q)-H.w/2+6,106,H.w-12,32,{r:7,f:COL.gold+'55',c:COL.gold,p:g});E('rect',{x:H.cx(q)-H.w/2,y:58,width:H.w,height:200,fill:'transparent'},g);hit.push({e:g,q})}
+   const dd=dg(b).reverse();for(let q=0;q<kb;q++){await tap({s:`${m(fmt(a)+' + '+colr(b,q))}<br>לאיזה חדר נכנסת הספרה ${m(`<span style="color:${PL[q].c}">${dd[q]}</span>`)}?`,ansT:'חדר ה'+NM[q],exp:`${dd[q]} ${NM[q]}: מתחת ל${NM[q]}.`,els:hit.filter(x=>x.q>=q).map(x=>({...x,ok:x.q==q,why:x.q==q?`${NM[q]} מתחת ל${NM[q]}.`:q==0?'הספרה הימנית היא אחדות.':'סופרים מימין: אחדות, עשרות, מאות.'}))});H.digit(q,'b',dd[q]);hit[q].e.remove()}
+   hit.slice(kb).forEach(x=>x.e.remove());say('הכול עומד במקום!');fb('✓ עכשיו אפשר לחבר.','ok')})},
+
+{id:'comma',t:'מתי שמים פסיק?',hello:'סופרים 3 ספרות מימין. נשארה עוד ספרה? שמים פסיק.',end:'3 ספרות מימין, ואם נשארה עוד ספרה: פסיק.',
+ cover:S=>S.text(180,150,'4,732',{s:76}),
+ demo:async(S,go)=>{const d=[4,7,3,2],x=i=>75+i*70,g=d.map((n,i)=>S.text(x(i),130,String(n),{s:64,c:PL[3-i].c}));await go('כתבנו מספר גדול. איפה הפסיק?');for(const[i,t]of[[3,'אחת'],[2,'שתיים'],[1,'שלוש']]){S.finger(x(i)+4,150);S.text(x(i),64,String(4-i),{s:26,c:COL.mut});await go(`סופרים מימין: ${t}.`,1500)}S.finger(x(0)+40,158);S.text(x(0)+35,136,',',{s:70,c:COL.red});await go('נשארה עוד ספרה? עכשיו פסיק!',3000);S.nofinger();await go('קוראים: 4 אלפים, פסיק, 732.',3000);S.text(180,236,'732',{s:50});await go(`ב־${m(732)} יש רק 3 ספרות. אין פסיק.`,3400)},
+ q:[...[0,1].map(()=>async S=>{const n=distinct4(),d=dg(n),x=i=>75+i*70;d.forEach((c,i)=>S.text(x(i),140,String(c),{s:64}));const els=[0,1,2].map(i=>{const g=E('g',{},S.root),X=x(i)+35;S.rect(X-12,150,24,34,{r:7,f:COL.gold+'66',c:COL.gold,p:g});E('rect',{x:X-32,y:80,width:64,height:130,fill:'transparent'},g);return{e:g,i}});const cnt3=()=>S.h||(S.h=[3,2,1].map(i=>S.text(x(i),70,String(4-i),{s:26,c:COL.t})));
+    await tap({s:'נוגעים במקום של הפסיק.',ansT:m(n),exp:'סופרים 3 ספרות מימין.',show:cnt3,reveal:cnt3,els:els.map(z=>({...z,ok:z.i==0,why:z.i==0?`${m(n)} נכון!`:'סופרים 3 ספרות מימין.'}))});els.forEach(z=>z.e.remove());S.text(x(0)+35,146,',',{s:70,c:COL.red})}),
+  async S=>{const big=R(0,1),n=big?distinct4():R(123,987);S.text(180,140,String(n),{s:70});await pick({s:'צריך כאן פסיק?',keep:1,cols:2,opts:[{t:'כן',ok:!!big,why:big?`4 ספרות: ${m(n)}`:'יש רק 3 ספרות. אין פסיק.'},{t:'לא',ok:!big,why:big?'יש 4 ספרות. צריך פסיק.':'3 ספרות, בלי פסיק.'}]})}]}
 ];
+const NM=['אחדות','עשרות','מאות','אלפים'];
+/* מסלול קצר: 3 שאלות. השאר מחכות ב"עוד קצת" */
+const SHORT={place:[0,1,3],split:[0,1,3],jumps:[0,2,3],line:[0,1,3],add:[0,1,2],sub:[0,1,2],miss:[0,1,3],one:[1,2,3],div:[0,2,3],order:[0,1,3],story:[0,1],ang:[0,2,3]};
+const ORDER=['under','comma','place','split','jumps','line','add','sub','miss','one','div','order','story','ang'];
+const nextI=()=>{const id=ORDER.find(i=>!store[i])||ORDER[0];return HOUSES.findIndex(H=>H.id==id)};
 function fillQ(S,v){S.root.querySelectorAll('text').forEach(e=>{if(/^\?/.test(e.textContent))e.textContent=e.textContent.replace('?',v)})}
 function perms(a){return a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]))}
 function rows(S,r,c,y,col=COL.t){for(let i=0;i<r;i++)for(let j=0;j<c;j++)S.disc(180+(j-(c-1)/2)*30,y+i*30,col,11)}
@@ -358,6 +377,6 @@ async function cards(S,k,lo,hi,not){let n=1;const g=E('g',{},S.root);const draw=
   S.last=n;await right(`${m(k+' '+MUL+' '+n+' = '+k*n)}. מתאים!`)}
 
 $('#spk').onclick=speak;
-const go0=()=>{const h=parseInt(location.hash.slice(1),10);let i=h>=1&&h<=HOUSES.length?h-1:HOUSES.findIndex(H=>!store[H.id]);start(i<0?0:i)};
+const go0=()=>{const h=parseInt(location.hash.slice(1),10);start(h>=1&&h<=HOUSES.length?h-1:nextI())};
 addEventListener('hashchange',go0);go0();
 </script></body></html>

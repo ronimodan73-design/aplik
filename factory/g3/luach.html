@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<!--EXP--><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>לוח מונפש – מדליקים את הבית</title><meta name="theme-color" content="#22264a"><meta name="robots" content="noindex">
+<style>/*FONTS*/
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font-family:Rubik,Arial,sans-serif;background:#fffaf0;color:#22264a;height:100dvh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1.35fr) minmax(0,1fr);-webkit-user-select:none;user-select:none}
+header{grid-column:1/-1;background:#22264a;color:#fffaf0;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}h1{font-size:clamp(22px,3vw,40px);line-height:1.2}header div{display:flex;align-items:center;gap:8px;font-size:14px;flex:none}header img{height:30px;background:#fffaf0;border-radius:7px;padding:2px}
+#stage{width:100%;height:100%;padding:10px;grid-column:2;grid-row:2}
+#l{grid-column:1;grid-row:2;list-style:none;padding:18px 26px;overflow:auto;font-size:clamp(19px,2vw,29px);line-height:1.35;scrollbar-width:none}
+body{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+#l li{padding:5px 12px;border-radius:12px;opacity:.72;animation:i .5s}#l li.on{background:#fff0c9;opacity:1;font-weight:600}#l li.why{background:#e4f3e9;opacity:1;margin-top:8px}#l li.trap{background:#fbe5e3;color:#8c1d18;opacity:1;margin-top:8px;font-weight:600}@keyframes i{from{opacity:0}}
+.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap;font-weight:700}
+nav{grid-column:1/-1;display:flex;gap:10px;padding:8px 16px calc(12px + env(safe-area-inset-bottom))}button{font:600 20px Rubik,Arial;color:inherit;min-height:56px;flex:1;border:2px solid #ecd9a8;border-radius:16px;background:#fff;cursor:pointer}#play{background:#f3c96b;border-color:#f3c96b;flex:2;font-weight:700;font-size:23px}button:focus-visible{outline:4px solid #0b5fa5}
+.mv{transition:transform .7s ease-in-out}.fade{animation:i .5s}.draw{stroke-dasharray:1;animation:dr .8s both}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}svg text{font-family:Rubik,Arial}
+@media(orientation:portrait){body{grid-template:auto minmax(0,44fr) minmax(0,46fr) auto/minmax(0,1fr)}#stage{grid-column:1;grid-row:2}#l{grid-row:3;padding:4px 14px}header{padding:10px 14px}nav{gap:7px;padding-inline:12px}button{font-size:17px}#play{font-size:20px}#l li{padding:3px 10px}}
+</style></head><body><header><h1 id="ttl"></h1><div><span>ערכה: רוני מודן</span><img src="/*LOGO*/" alt="שחקים"></div></header>
+<svg id="stage" viewBox="0 0 360 290"></svg><ol id="l" aria-live="polite"></ol>
+<nav><button id="play">מתחילים</button><button id="slow">לאט</button><button id="next">הנושא הבא</button></nav>
+<script>
+/*ENGINE*/
+/*HOUSES*/
+/* לכל נושא: למה זה נכון, והמוקש */
+const X={place:[`כל חדר שווה פי ${m(10)} מהחדר שמימינו.`,`ב־${m(4352)} הספרה 5 לא שווה ${m(5)}. היא שווה ${m(50)}.`],
+split:['מאה אחת ו־10 עשרות הן אותה כמות.','מאה אחת היא 10 עשרות, לא עשרת אחת.'],
+jumps:['הקפיצה תמיד שווה, ולכן יודעים מה הבא.','קודם בודקים: המספרים גדלים או קטנים?'],
+line:['על הישר, מספר שנמצא מימין גדול יותר.','לא מספיק לבדוק קצה אחד. בודקים את שניהם.'],
+add:['בכל חדר יש מקום לספרה אחת. לכן 10 עוברות בתור 1.','לא שוכחים להוסיף את ה־1 שעבר.'],
+sub:['עשרת אחת ו־10 אחדות הן אותה כמות. המספר לא השתנה.','לא הופכים! באחדות מורידים 7 מ־2, ולא 2 מ־7.'],
+miss:['השלם בנוי משני חלקים. מורידים חלק אחד, ונשאר השני.',`לא מחברים ${m('30 + 50')}. זה יוצא יותר מהשלם.`],
+one:['כפול 1 הוא קבוצה אחת: המספר עצמו.','כפול 1 הוא לא ועוד 1.'],
+div:['כפל וחילוק הפוכים: מחלקים, ואז אוספים חזרה.',`${m('? : 3 = 4')} המספר החסר היה בהתחלה. הוא ${m(12)}, לא ${m(1)}.`],
+order:['כפל הוא קבוצות שלמות. קודם מחשבים כמה יש בהן.',`לא מתחילים ב־${m('20 − 3')}, גם אם הוא כתוב ראשון.`],
+story:['השלם הוא כל הכסף. מורידים מה שיש, ורואים מה חסר.',`לא מחברים ${m('50 + 20')}. ה־50 כבר כולל הכול.`],
+under:['מחברים רק חברים: אחדות עם אחדות, עשרות עם עשרות.',`לא מתחילים משמאל! הספרה 4 של ${m(46)} לא עומדת מתחת למאות.`],
+comma:['הפסיק מפריד את האלפים משאר המספר.','לא סופרים משמאל! סופרים תמיד מימין.'],
+ang:['זווית היא הפתיחה בין הקווים.','קווים ארוכים לא עושים זווית גדולה יותר.']};
+let run=0,paused=false;const L=$('#l'),P=$('#play'),B=1.35;let sp=1;slow=B;
+const line=(h,c)=>{L.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));const e=document.createElement('li');e.className=c||'on';e.innerHTML=h;L.append(e);L.scrollTop=1e5};
+async function hold(){const t=T;while(paused){await new Promise(r=>setTimeout(r,120));if(t!==T)throw'stop'}}
+async function play1(){const H=HOUSES[cur];T++;paused=false;run=1;S=new Stage();L.replaceChildren();P.textContent='עצירה';const k=T;
+  try{await H.demo(S,async(h,ms)=>{await hold();line(h);await sleep(ms||2600);await hold()});S.nofinger();line('<b>למה?</b> '+X[H.id][0],'why');await sleep(2600);await hold();line('<b>מוקש!</b> '+X[H.id][1],'trap');run=0;P.textContent='שוב'}catch(e){if(e!=='stop')throw e}}
+function open1(i){T++;run=0;paused=false;cur=(i+HOUSES.length)%HOUSES.length;S=new Stage();L.replaceChildren();$('#ttl').textContent=HOUSES[cur].t;HOUSES[cur].cover(S);line(HOUSES[cur].hello);P.textContent='מתחילים'}
+P.onclick=()=>{if(!run)return play1();paused=!paused;P.textContent=paused?'ממשיכים':'עצירה'};
+$('#slow').onclick=e=>{sp=sp>1?1:1.6;slow=B*sp;e.target.textContent=sp>1?'רגיל':'לאט'};
+$('#next').onclick=()=>open1(cur+1);
+const hh=()=>open1((parseInt(location.hash.slice(1),10)||13)-1);addEventListener('hashchange',hh);hh();
+</script></body></html>

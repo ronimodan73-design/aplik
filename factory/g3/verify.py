@@ -3,7 +3,7 @@
 import sys, asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[2]; SH=Path(sys.argv[1]); SH.mkdir(exist_ok=True); only=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(1,13); RUNS=int(sys.argv[3]) if len(sys.argv)>3 else 2
+ROOT=Path(__file__).resolve().parents[2]; SH=Path(sys.argv[1]); SH.mkdir(exist_ok=True); only=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(1,15); RUNS=int(sys.argv[3]) if len(sys.argv)>3 else 2
 OVER='''()=>{const o=[];const de=document.documentElement;if(de.scrollHeight>innerHeight+1||de.scrollWidth>innerWidth+1)o.push('page scroll');
 for(const s of ['#say','#ui','#fb']){const e=document.querySelector(s),r=e.getBoundingClientRect();if(e.scrollWidth>e.clientWidth+1)o.push(s+' wide');if(e.scrollHeight>e.clientHeight+2)o.push(s+' tall '+e.scrollHeight+'/'+e.clientHeight);if(r.bottom>innerHeight+1)o.push(s+' below')}
 const v=document.querySelector('#stage'),b=v.getBoundingClientRect();if(b.height<150)o.push('stage '+Math.round(b.height));const R=v.querySelector('g');
@@ -15,7 +15,7 @@ async def house(b,i,run,size):
     await p.add_init_script('window.__fast=1'); await p.goto(f'file://{ROOT}/share/g3/index.html#{i}'); await p.wait_for_timeout(150)
     async def shot(n):
         if run<2: await p.screenshot(path=SH/f'{i:02d}-{run}-{n}.png')
-    await shot('00'); n=0; idle=0; last=''; wrong=0
+    await shot('00'); again=False; n=0; idle=0; last=''; wrong=0
     for st in range(900):
         if err: break
         t=await p.evaluate('()=>{const t=window.__t;window.__t0=t;return t&&{...t}}'); say=await p.inner_text('#say')
@@ -23,7 +23,10 @@ async def house(b,i,run,size):
         ov=await p.evaluate(OVER); 
         for o in ov:
             if o not in seen: seen.add(o); print('OVER',i,size,o,'|',say.replace('\n',' ')); await shot('over%d'%len(seen))
-        if t['k']=='end': await shot('99'); break
+        if t['k']=='end':
+            await shot('99')
+            if run==0 and not again: again=True; await p.click('#re'); await p.wait_for_timeout(30); continue
+            break
         if (key==last or t['k']=='wait') and idle<400: idle+=1; await p.wait_for_timeout(15); continue
         if idle>=400: err.append('stuck: '+key); break
         idle=0; n+=1
