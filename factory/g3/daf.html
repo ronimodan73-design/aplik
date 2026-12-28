@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<!--EXP--><meta name="viewport" content="width=820"><title>מדליקים את הבית – דפים להדפסה</title><meta name="robots" content="noindex">
+<style>/*FONTS*/
+@page{size:A4;margin:0}*{box-sizing:border-box;margin:0}
+body{font-family:Rubik,Arial,sans-serif;color:#22264a;background:#e9e4d6;font-size:21px;line-height:1.45}
+.pg{width:210mm;height:297mm;background:#fff;margin:14px auto;padding:9mm 13mm 8mm;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.pg>header{display:flex;justify-content:space-between;align-items:center;font-size:18px;padding-bottom:2mm}.pg>header img{height:34px}
+section{flex:1;border:2.5px solid #22264a;border-radius:14px;padding:3mm 5mm;margin-bottom:3.5mm;display:flex;flex-direction:column}
+section>.b{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+h2{font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:10px}h2 svg{width:104px;height:56px}
+.ex{background:#f3f1ea;border-radius:10px;padding:1mm 4mm;font-size:19px}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:600}.big{font-size:27px}
+.l{display:inline-block;width:86px;border-bottom:2.5px solid #22264a;height:28px;vertical-align:bottom}.w{width:130px}
+.row{display:flex;justify-content:space-around;align-items:center;gap:14px}.sq{display:inline-block;width:46px;height:46px;border:3px solid #22264a;border-radius:9px;vertical-align:middle;margin:0 8px}
+footer{display:flex;justify-content:space-between;font-size:14px}
+svg text{font-family:Rubik,Arial;font-weight:700;fill:#22264a}
+#pr{display:block;margin:16px auto 0;width:min(92%,760px);min-height:84px;font:700 34px Rubik,Arial;border:0;border-radius:20px;background:#f3c96b;color:#22264a}
+@media print{body{background:#fff}.pg{margin:0}#pr{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><button id="pr" onclick="print()">להדפסה</button><div id="o"></div>
+<script>
+const M=x=>`<bdi class="m">${x}</bdi>`,L='<span class="l"></span>',LW='<span class="l w"></span>',O='<span class="sq"></span>';
+const win=n=>{let s='<path d="M4 24 L60 3 L116 24 Z" fill="none" stroke="#22264a" stroke-width="3"/><rect x="10" y="24" width="100" height="40" fill="none" stroke="#22264a" stroke-width="3"/>';for(let i=0;i<n;i++)s+=`<rect x="${10+(i+.5)*100/n-9}" y="33" width="18" height="20" fill="none" stroke="#22264a" stroke-width="2.5"/>`;return`<svg viewBox="0 0 120 68" aria-hidden="true">${s}</svg>`};
+const RM=['יחידות','עשרות','מאות','אלפים'];
+function house(k,a,b,op,dots){const W=k*84+24,w=84,X=p=>12+(k-1-p)*w,H=op?206:150;let s=`<path d="M${W/2} 3 L${W-2} 26 H2 Z" fill="none" stroke="#22264a" stroke-width="2.5"/>`;const D=n=>String(n).split('').reverse();
+ for(let p=0;p<k;p++){s+=`<rect x="${X(p)}" y="26" width="${w}" height="${H-30}" fill="none" stroke="#22264a" stroke-width="2"/><text x="${X(p)+w/2}" y="45" text-anchor="middle" font-size="16">${RM[p]}</text>`;const c=X(p)+w/2;
+  if(op){s+=`<rect x="${c-11}" y="52" width="22" height="22" rx="4" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="3 3"/>`;[a,b].forEach((n,i)=>D(n)[p]&&(s+=`<text x="${c}" y="${102+i*32}" text-anchor="middle" font-size="29">${D(n)[p]}</text>`))}
+  else{s+=`<text x="${c}" y="78" text-anchor="middle" font-size="30">${D(a)[p]}</text>`;for(let i=0;i<+D(a)[p];i++)s+=`<circle cx="${c+(i%4-1.5)*18}" cy="${95+Math.floor(i/4)*18}" r="7" fill="none" stroke="#22264a" stroke-width="2"/>`}}
+ if(op)s+=`<text x="22" y="134" font-size="28" text-anchor="middle">${op}</text><path d="M8 146 H${W-8}" stroke="#22264a" stroke-width="3.5"/>`;return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" direction="ltr">${s}</svg>`}
+const bar=(w,p)=>{let s=`<rect x="2" y="2" width="296" height="34" fill="none" stroke="#22264a" stroke-width="2.5"/><text x="150" y="27" text-anchor="middle" font-size="22">${w}</text>`,x=2,t=p.reduce((a,b)=>a+b[1],0);p.forEach(([n,v])=>{const q=296*v/t;s+=`<rect x="${x}" y="40" width="${q}" height="42" fill="none" stroke="#22264a" stroke-width="2.5"/><text x="${x+q/2}" y="68" text-anchor="middle" font-size="22">${n}</text>`;x+=q});return`<svg viewBox="0 0 300 84" width="300" height="84" direction="ltr">${s}</svg>`};
+const ang=(a,l=80,b=0)=>{const q=(d,r)=>{const t=d*Math.PI/180;return`${70+r*Math.cos(t)} ${88-r*Math.sin(t)}`};return`<svg viewBox="0 0 150 100" width="150" height="100"><path d="M${q(b,l*.8)} L70 88 L${q(b+a,l)}" fill="none" stroke="#22264a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="${a==90?'M86 88 V72 H70':`M${q(b,20)} A20 20 0 0 0 ${q(b+a,20)}`}" fill="none" stroke="#22264a" stroke-width="2.5"/></svg>`};
+const grid=t=>{let s='<rect x="2" y="2" width="126" height="126" fill="none" stroke="#22264a" stroke-width="2.5"/>';for(let i=0;i<9;i++)s+=`<circle cx="${25+i%3*40}" cy="${25+Math.floor(i/3)*40}" r="5" fill="#22264a"/>`;return`<div style="text-align:center"><svg viewBox="0 0 130 130" width="106" height="106">${s}<path d="M65 65 V25" stroke="#22264a" stroke-width="5"/><circle cx="65" cy="65" r="8" fill="#fff" stroke="#22264a" stroke-width="3"/></svg><br><b>${t}</b></div>`};
+const S=[
+['בית המספרים',3,`<div class="row"><div>${house(4,6284)}</div><div><p>כמה שווה הספרה ${M(8)}? ${L}</p><p style="margin-top:22px">מספר גדול ב־${M(300)}: ${L}</p></div></div><p class="big">${M('6,284 = 6,000 + '+L+' + 80 + 4')}</p>`],
+['פורטים, ונשאר אותו מספר',2,`<p class="ex">דוגמה: ${M(253)} הוא 2 מאות, 5 עשרות, 3 יחידות. פורטים מאה: מאה אחת, 15 עשרות, 3 יחידות.</p><p>${M(346)} הוא 3 מאות, 4 עשרות, 6 יחידות.</p><p>פורטים מאה: 2 מאות, ${L} עשרות, 6 יחידות.</p><p>פורטים עשרת: 3 מאות, ${L} עשרות, 16 יחידות.</p>`],
+['קפיצות שוות',3,`<p class="big">${M('16 , 24 , 32 , '+LW)}</p><p class="big">${M('2,350 , 2,450 , 2,550 , '+LW)}</p><p class="big">${M('5,082 , 5,081 , 5,080 , '+LW)}</p><p class="ex">קודם שואלים: כמה בכל קפיצה?</p>`],
+['איפה המספר גר?',2,`<svg viewBox="0 0 640 84" direction="ltr" style="width:100%;height:84px"><path d="M20 26 H610 M598 14 L614 26 L598 38" fill="none" stroke="#22264a" stroke-width="3.5"/><path d="M140 26 H480" stroke="#22264a" stroke-width="12"/><path d="M140 10 V42 M480 10 V42" stroke="#22264a" stroke-width="4"/><text x="140" y="72" text-anchor="middle" font-size="25">2,430</text><text x="480" y="72" text-anchor="middle" font-size="25">2,530</text></svg><p>מקיפים את המספר שגר בקטע העבה:</p><p class="row big">${M('2,380')}${M('2,497')}${M('2,610')}</p><p>עוד מספר משלכם מהקטע העבה: ${LW}</p>`],
+['חיבור: אורזים 10',2,`<div class="row">${house(3,356,427,'+')}${house(4,2641,1538,'+')}</div><p class="ex">10 בחדר אחד? כותבים 1 בריבוע הקטן של החדר הבא.</p>`],
+['חיסור: פורטים 10',2,`<div class="row">${house(3,574,238,'−')}${house(4,3458,1276,'−')}</div><p class="ex">אין מספיק? פורטים 1 מהחדר השכן.</p>`],
+['המספר שהתחבא',2,`<div class="row"><div><p class="big">${M('60 + '+L+' = 85')}</p>${bar(85,[[60,60],['?',25]])}</div><div><p class="big">${M('620 − '+L+' = 380')}</p>${bar(620,[[380,380],['?',240]])}</div></div><p class="ex">שלם פחות חלק אחד: זה החלק השני.</p>`],
+['כפול 1, ומי גדול יותר?',3,`<p>כותבים בריבוע: ${M('&lt;')} או ${M('&gt;')} או ${M('=')}</p><p class="big" style="text-align:center">${M('17 × 1'+O+'17 × 3')}</p><p class="big" style="text-align:center">${M('26 × 1 × 1'+O+'26 × 1')}</p><p class="big" style="text-align:center">${M('13 × 4'+O+'13 × 1 × 1')}</p>`],
+['חילוק: מחלקים שווה',3,`<p class="big">${M('24 : 4 = '+L)}</p><p class="big">${M(L+' : 10 = 7')}</p><p>איזה סיפור מתאים ל־${M('21 : 3')}? מסמנים ✓</p><p><span class="sq" style="width:28px;height:28px"></span>21 כדורים מתחלקים שווה בין 3 ילדים. כמה לכל ילד?</p><p><span class="sq" style="width:28px;height:28px"></span>יש 21 כדורים, וקיבלו עוד 3. כמה עכשיו?</p>`],
+['מי קודם?',2,`<p class="ex">קודם כפל וחילוק, משמאל לימין. אחר כך חיבור וחיסור.</p><p>מקיפים את הסימן שמחשבים קודם, ופותרים:</p><p class="big">${M('15 − 2 × 6 = '+LW)}</p><p class="big">${M('25 − 6 × 4 : 3 = '+LW)}</p>`],
+['סיפורים עם מספרים',2,`<div class="row"><div><p>דנה חוסכת לספר: 90 ₪.</p><p>בשבוע הראשון 35 ₪, בשני 25 ₪.</p><p>כמה בשבוע השלישי? ${L}</p></div>${bar('90 ₪',[[35,35],[25,25],['?',30]])}</div><p style="border-top:2px dashed #999;padding-top:6px">3 ילדים הביאו גולות. כל ילד הביא אותו מספר.</p><p>ביחד: יותר מ־20, פחות מ־40.</p><p>אפשרות: כל ילד ${L}, ביחד ${L}</p>`],
+['זוויות: בודקים עם פינה של דף',3,`<p>כותבים מתחת: חדה, ישרה או קהה.</p><div class="row">${[ang(40,85,0),ang(90,75),ang(130,80)].map(x=>`<div style="text-align:center">${x}<br>${LW}</div>`).join('')}</div><div class="row" style="justify-content:center;gap:60px;margin-top:10px"><p>מוסיפים קו<br>מהעיגול הלבן:</p>${grid('זווית ישרה')}${grid('זווית קהה')}</div>`]];
+let o='';for(let p=0;p<4;p++)o+=`<div class="pg"><header><span>שם: ${LW}</span><b>מדליקים את הבית</b><img src="/*LOGO*/" alt="שחקים"></header>${S.slice(p*3,p*3+3).map(([t,n,b],i)=>`<section><h2><span>${p*3+i+1}. ${t}</span>${win(n)}</h2><div class="b">${b}</div></section>`).join('')}<footer><span>פתרתם? צובעים חלון בבית.</span><span>ערכה: רוני מודן · עמוד ${p+1} מתוך 4</span></footer></div>`;
+document.getElementById('o').innerHTML=o;
+</script></body></html>

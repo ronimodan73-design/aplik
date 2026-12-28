@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<!--EXP--><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מדליקים את הבית</title><meta name="theme-color" content="#22264a"><meta name="robots" content="noindex">
+<style>/*FONTS*/
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:Rubik,Arial,sans-serif;background:#fffaf0;color:#22264a;display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:auto;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+header{background:#22264a;color:#fffaf0;display:flex;align-items:center;gap:10px;padding:6px 14px}
+header h1{font-size:19px;line-height:1.2;flex:1;font-weight:700}#house{width:112px;height:66px;flex:none}
+#spk{width:48px;height:48px;border-radius:14px;border:2px solid #f3c96b;background:none;color:#f3c96b;flex:none}#spk svg{width:26px;height:26px;display:block;margin:auto}
+.win{fill:#22264a;stroke:#6b72a3;stroke-width:1.5;transition:fill .6s}.win.on{fill:#ffd970;stroke:#fff1c2}.win.up{animation:lit .7s both}@keyframes lit{from{fill:#22264a}}
+#say{font-size:22px;font-weight:600;line-height:1.35;text-align:center;padding:10px 14px 4px;height:92px;display:grid;align-content:center}
+.m{unicode-bidi:isolate;direction:ltr;white-space:nowrap;font-weight:700}
+#stage{flex:1 1 0;min-height:150px;width:100%;display:block;padding:0 6px}
+#fb{height:56px;font-size:19px;line-height:1.3;text-align:center;padding:4px 14px;display:grid;align-content:center;font-weight:500}
+#say,#fb{flex:none}#fb.ok{color:#1e7a45;font-weight:700}#fb.no{color:#8c1d18}#fb.help{color:#0b5fa5}
+#ui{padding:6px 14px calc(12px + env(safe-area-inset-bottom));height:calc(206px + env(safe-area-inset-bottom));flex:none;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:4px solid #0b5fa5;outline-offset:2px}
+.big{width:100%;min-height:64px;border:0;border-radius:18px;background:#f3c96b;font-size:24px;font-weight:700}
+.sm{min-height:48px;border:2px solid #ecd9a8;border-radius:14px;background:#fff;font-size:18px;flex:1;padding:4px 10px}.sm.wide{flex:none}.two{display:flex;gap:8px}
+.pulse{animation:pl 1.6s ease-in-out 3}@keyframes pl{50%{transform:scale(1.03)}}
+.opts{display:grid;gap:8px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+.opts button{min-height:54px;border:3px solid #ecd9a8;border-radius:16px;background:#fff;font-size:20px;font-weight:600;line-height:1.25;padding:6px 10px}.opts .sig{font-size:34px}
+.opts button:disabled{opacity:.55}
+.good{border-color:#1e7a45!important;background:#e4f3e9!important}.bad{border-color:#b3261e!important;color:#b3261e;animation:sh .35s}@keyframes sh{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+.inp{text-align:center}#box{display:inline-block;min-width:130px;height:50px;line-height:44px;border:3px solid #22264a;border-radius:14px;background:#fff;font-size:30px;font-weight:700;padding:0 16px}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.keys button{height:54px;border:2px solid #ecd9a8;border-radius:13px;background:#fff;font-size:25px;font-weight:700}.keys .go{background:#f3c96b;border-color:#f3c96b}
+.tapnote{text-align:center;font-size:18px;color:#4a4f75;padding-bottom:30px}.tap{cursor:pointer}
+.step{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:600}.step button{width:84px;height:60px;border-radius:16px;border:3px solid #22264a;background:#fff;font-size:34px;font-weight:700}
+.mv{transition:transform .7s ease-in-out}.fade{animation:fd .5s}@keyframes fd{from{opacity:0}}.draw{stroke-dasharray:1;animation:dr .8s both}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+svg text{font-family:Rubik,Arial,sans-serif}svg g.bad{transform-box:fill-box}
+footer{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;color:#4a4f75;padding:3px 0 5px}footer img{height:22px}
+@media(max-height:640px){#say{font-size:20px;height:66px}.keys button{height:46px}#fb{height:46px;font-size:17px}.big{min-height:54px}.opts button{min-height:46px;font-size:18px}#ui{height:176px}}
+@media(prefers-reduced-motion:reduce){.pulse,.bad,.fade,.draw,.win.up{animation:none!important}}
+</style></head><body>
+<header><svg id="house" viewBox="0 0 120 72" role="img"></svg><h1 id="ttl"></h1><button id="spk" aria-label="להקריא לי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button></header>
+<div id="say" aria-live="polite"></div><svg id="stage" viewBox="0 0 360 290" preserveAspectRatio="xMidYMid meet"></svg><div id="fb" aria-live="polite"></div><div id="ui"></div>
+<footer><img src="/*LOGO*/" alt="שחקים"><span>ערכה: רוני מודן</span></footer>
+<script>
+/*ENGINE*/
+/*HOUSES*/
+$('#spk').onclick=speak;
+const go0=()=>{const h=parseInt(location.hash.slice(1),10);let i=h>=1&&h<=HOUSES.length?h-1:HOUSES.findIndex(H=>!store[H.id]);start(i<0?0:i)};
+addEventListener('hashchange',go0);go0();
+</script></body></html>

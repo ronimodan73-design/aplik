@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<!--EXP--><meta name="viewport" content="width=device-width,initial-scale=1"><title>מדליקים את הבית – למורה ולהורה</title><meta name="robots" content="noindex">
+<style>/*FONTS*/
+*{box-sizing:border-box;margin:0}body{font:18px/1.5 Rubik,Arial,sans-serif;background:#fffaf0;color:#22264a;max-width:640px;margin:auto;padding:0 16px 30px}
+header{background:#22264a;color:#fffaf0;margin:0 -16px 16px;padding:20px 16px}h1{font-size:28px;line-height:1.2}h2{font-size:22px;margin:26px 0 8px}
+a.k,button{display:block;width:100%;font:inherit;font-weight:600;color:inherit;text-decoration:none;background:#fff;border:2px solid #ecd9a8;border-radius:14px;padding:11px 14px;margin-top:8px;text-align:start}a.k small{display:block;font-weight:400;font-size:16px;color:#4a4f75}
+.main{background:#f3c96b!important;border-color:#f3c96b!important;text-align:center!important;font-size:21px!important;padding:15px!important}
+#msg{background:#fff;border:2px solid #ecd9a8;border-radius:14px;padding:12px;white-space:pre-line;overflow-wrap:anywhere}li{margin:4px 0}ol,ul{padding-inline-start:26px}.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}summary{font-size:20px;font-weight:600;padding:12px 0;cursor:pointer}footer{margin-top:26px;font-size:15px;display:flex;align-items:center;gap:10px}footer img{height:28px}
+</style></head><body><header><h1>מדליקים את הבית</h1><p>12 נושאים של כיתה ג׳, צעד אחד בכל מסך.</p></header>
+<a class="k main" href="index.html">הקישור של הילד</a><a class="k" href="daf.html">4 דפים להדפסה<small>אותם 12 נושאים, במספרים אחרים. על כל שאלה צובעים חלון.</small></a>
+<h2>איך עובדים</h2><ul><li>בית אחד ביום, 5 עד 10 דקות. אחריו הפסקה.</li><li>קודם ההסבר המונפש רץ לבד. אחר כך לוחצים "עכשיו אני".</li><li>קשה לקרוא? הרמקול למעלה מקריא.</li><li>אחרי טעות מופיע רמז. אם עדיין קשה מופיעה התשובה עם הסבר, ותרגיל דומה חוזר בסוף אם צריך.</li></ul>
+<h2>הודעה להורים</h2><p id="msg">שלום,
+הכנו תרגול קצר במתמטיקה, צעד אחד בכל מסך.
+פותחים את הקישור ולוחצים "מתחילים". בית אחד ביום מספיק.
+https://ronimodan73-design.github.io/aplik/share/g3/</p><button class="main" id="cp">לחצי כאן להעתקה</button>
+<h2>כניסה ישר לנושא</h2><div id="h"></div>
+<details><summary>תשובות לדפים המודפסים</summary><ol id="ans"></ol></details>
+<footer><img src="/*LOGO*/" alt="שחקים"><span>ערכה: רוני מודן</span></footer>
+<script>
+const m=x=>`<bdi class="m">${x}</bdi>`;
+const H=[['בית המספרים','ערך הספרה, מספר במילים, הוספת מאות'],['פורטים, ונשאר אותו מספר','מאות, עשרות ויחידות בכמה דרכים'],['קפיצות שוות','סדרות ולוח הכפל'],['איפה המספר גר?','ישר המספרים'],['חיבור: אורזים 10','חיבור עד הרבבה, עם המרה'],['חיסור: פורטים 10','חיסור עד הרבבה, עם פריטה'],['המספר שהתחבא','מספר חסר בחיבור ובחיסור'],['כפול 1, ומי גדול יותר?','השוואה: גדול, קטן, שווה'],['חילוק: מחלקים שווה','מחולק חסר, וסיפור לתרגיל'],['מי קודם?','סדר פעולות החשבון'],['סיפורים עם מספרים','כמה צעדים, וכמה אפשרויות'],['זוויות: בודקים עם פינה','חדה, ישרה, קהה, השוואה ובנייה']];
+document.getElementById('h').innerHTML=H.map(([t,d],i)=>`<a class="k" href="index.html#${i+1}">${i+1}. ${t}<small>${d}</small></a>`).join('');
+const A=[`${m(80)} · ${m(200)} · ${m('6,584')}`,`${m(14)} עשרות · ${m(3)} עשרות`,`${m(40)} · ${m('2,650')} · ${m('5,079')}`,`${m('2,497')} · כל מספר בין ${m('2,430')} ל־${m('2,530')}`,`${m('356 + 427 = 783')} · ${m('2,641 + 1,538 = 4,179')}`,`${m('574 − 238 = 336')} · ${m('3,458 − 1,276 = 2,182')}`,`${m(25)} · ${m(240)}`,`${m('17 × 1 &lt; 17 × 3')} · ${m('26 × 1 × 1 = 26 × 1')} · ${m('13 × 4 &gt; 13 × 1 × 1')}`,`${m(6)} · ${m(70)} · הסיפור הראשון`,`קודם כפל: ${m(3)} · קודם כפל, אחר כך חילוק: ${m(17)}`,`${m(30)} ₪ · כל ילד מ־${m(7)} עד ${m(13)} גולות, וביחד פי 3`,`מימין לשמאל: חדה, ישרה, קהה · בזווית הישרה הקו הולך לצד. בקהה הוא הולך באלכסון למטה.`];
+document.getElementById('ans').innerHTML=A.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('cp').onclick=async e=>{const t=document.getElementById('msg').textContent;try{await navigator.clipboard.writeText(t);e.target.textContent='הועתק'}catch(x){const r=document.createRange();r.selectNodeContents(document.getElementById('msg'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='הטקסט מסומן. לוחצים "העתקה"'}};
+</script></body></html>
