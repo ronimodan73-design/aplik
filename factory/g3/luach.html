@@ -12,7 +12,7 @@ body{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
 nav{grid-column:1/-1;display:flex;gap:10px;padding:8px 16px calc(12px + env(safe-area-inset-bottom))}button{font:600 20px Rubik,Arial;color:inherit;min-height:56px;flex:1;border:2px solid #ecd9a8;border-radius:16px;background:#fff;cursor:pointer}#play{background:#f3c96b;border-color:#f3c96b;flex:2;font-weight:700;font-size:23px}button:focus-visible{outline:4px solid #0b5fa5}
 .mv{transition:transform .7s ease-in-out}.fade{animation:i .5s}.draw{stroke-dasharray:1;animation:dr .8s both}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}svg text{font-family:Rubik,Arial}
 @media(orientation:portrait){body{grid-template:auto minmax(0,44fr) minmax(0,46fr) auto/minmax(0,1fr)}#stage{grid-column:1;grid-row:2}#l{grid-row:3;padding:4px 14px}header{padding:10px 14px}nav{gap:7px;padding-inline:12px}button{font-size:17px}#play{font-size:20px}#l li{padding:3px 10px}}
-</style></head><body><header><h1 id="ttl"></h1><div><span>ערכה: רוני מודן</span><img src="/*LOGO*/" alt="שחקים"></div></header>
+</style></head><body><header><h1 id="ttl"></h1><div><span>ערכה: רוני מודן</span></div></header>
 <svg id="stage" viewBox="0 0 360 290"></svg><ol id="l" aria-live="polite"></ol>
 <nav><button id="play">מתחילים</button><button id="slow">לאט</button><button id="next">הנושא הבא</button></nav>
 <script>
