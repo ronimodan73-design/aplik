@@ -15,7 +15,7 @@ body{background:var(--paper);color:var(--ink);font:500 19px/1.4 Rubik,Arial,sans
 button{font:600 21px/1.1 Rubik,Arial,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ln);border-radius:18px;min-height:56px;padding:0 18px;cursor:pointer;box-shadow:0 4px 0 var(--ln)}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ln)}
 button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-.go{background:var(--gold);border-color:var(--gold);box-shadow:0 5px 0 var(--gold2);width:100%;min-height:64px;font-size:25px}
+.go{flex:none;background:var(--gold);border-color:var(--gold);box-shadow:0 5px 0 var(--gold2);width:100%;min-height:64px;font-size:25px}
 .go:active{box-shadow:0 1px 0 var(--gold2)}.go:disabled{opacity:.45}
 .scr{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
 bdi,.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block}
@@ -62,6 +62,8 @@ bdi,.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-bloc
 .jump{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .55s forwards}@keyframes dr{to{stroke-dashoffset:0}}.pop{opacity:0;animation:po .3s forwards}@keyframes po{to{opacity:1}}
 @media(min-height:700px){.fb h3{font-size:28px}.fb p{font-size:21px}.fb{gap:12px}.st{gap:14px}.st button{min-height:88px;font-size:21px}}
 #eq.no .e{color:var(--bad)}
+@media(max-height:680px){.fan{min-height:130px}.fan img{width:min(36vw,128px)}#home h1{font-size:42px}#home p{font-size:19px;margin-bottom:10px}#home .cr0{margin-top:12px}}
+.sub{display:flex;align-items:center;justify-content:center;gap:12px;direction:ltr;font-size:34px;font-weight:600}.sub div{border:3px solid var(--ln);border-radius:16px;padding:6px 14px;min-width:100px}.sub small{display:block;font-size:15px;font-weight:500;color:var(--ink);direction:rtl}.sub.y div{border-color:var(--ok)}.sub.y{color:var(--ok)}.sub.x div{border-color:var(--bad)}.sub.x{color:var(--bad)}.put{font-size:24px;font-weight:600}
 /* סיום */
 #end{align-items:center;text-align:center;gap:10px}#end h2{font-size:31px;font-weight:700;line-height:1.2}
 .duo{display:flex;gap:26px;align-items:flex-end}.duo div{font-size:18px}.duo b{display:block;font-size:50px;font-weight:700;line-height:1.1}
@@ -75,7 +77,7 @@ bdi,.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-bloc
 <h1>ארבע<br>על <span>אחד</span></h1>
 <div class="fan"><img src="nevo.webp" alt="נבו"><span class="m" style="top:6%;left:2%">−20 + 8</span><span class="m" style="top:14%;right:2%">3 · (−4)</span><span class="m" style="bottom:4%;left:50%;transform:translateX(-50%);background:var(--gold);font-size:27px">−12</span></div>
 <p id="inv">מספר אחד. ארבע משימות. מי ינצח, נבו או אתם?</p>
-<button class="go" id="start">מתחילים</button><div class="cr0">ערכה: רוני מודן · מתמטיקה · שחקים</div></section>
+<button class="go" id="start">מתחילים</button><button id="duo" style="width:100%;margin-top:14px;flex:none">להזמין חבר למשחק</button><div class="cr0">ערכה: רוני מודן · מתמטיקה · שחקים</div></section>
 <div id="hud" hidden><span class="p">אני <b id="me">0</b></span><div id="bar"><i></i></div><span id="clk" class="m"></span><span class="p"><b id="nv">0</b><img src="nevo.webp" alt="נבו"></span></div>
 <section id="spin" class="scr" hidden><h2 id="rt"></h2><div id="drum"></div><button class="go" id="sp">סובבו</button></section>
 <section id="play" class="scr" hidden><div id="tgt"></div><div id="who"></div><div id="eq"></div><div id="pan" aria-live="polite"></div></section>
@@ -83,16 +85,16 @@ bdi,.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-bloc
 </div><script>
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const n=x=>x<0?'−'+-x:''+x,pn=x=>x<0?'('+n(x)+')':n(x),M=s=>`<bdi>${s}</bdi>`,G=h=>h.replace(/([ולבמ]־)(<bdi>.*?<\/bdi>[.,?]?)/g,'<span class="nb">$1$2</span>'),wait=ms=>new Promise(r=>setTimeout(r,ms));
-const WH=[-12,8,-20,15,-6,18,-9,4,-16,10,-8,12,-15,6,-18,9,-4,16,-10,20],ROUNDS=3;
+let NAME='ארבע על אחד',KEY='arba',WH=[-12,8,-20,15,-6,18,-9,4,-16,10,-8,12,-15,6,-18,9,-4,16,-10,20],ROUNDS=3;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let S={},force=null,beat=null,tick;
+let S={},force=null,beat=null,pal=false,tick;
 
 /* ---------- מתמטיקה טהורה (נבדקת ב־test.js) ---------- */
 function setup(N){ // משימות הסיבוב
   const k=N<0?R(2,6):N+R(1,5);
   return [{t:'add',N},{t:'mul',N},{t:'more',N,k:N<0?k:-k,ans:N<0?N+k:N-k},{t:'story',N,...story(N)}];
 }
-const val=(t,a,b)=>t==='add'?a+b:a*b;
+function val(t,a,b){return t==='add'?a+b:a*b}
 function smart(t,a,b){return t==='add'?a*b<0:(a<0&&b<0)||(Math.abs(a)!==1&&Math.abs(b)!==1)}
 function nevo(q,err){const N=q.N,A=Math.abs(N);
   if(q.t==='add'){const x=R(1,A-1),y=A-x;
@@ -142,7 +144,7 @@ function diag(t,a,b,N){const v=val(t,a,b);
     if(v===-N)return `הגודל נכון, הסימן לא.<br>${a<0&&b<0?'שני מינוסים נותנים תוצאה חיובית.':a>0&&b>0?'בלי מינוס התוצאה חיובית. צריך מינוס אחד.':'מינוס אחד נותן תוצאה שלילית.'}`;
     return `יצא ${M(n(v))}. צריך ${M(n(N))}.<br>אילו שני מספרים נותנים בכפל ${M(Math.abs(N))}?`}
   const d=N-v,s=Math.abs(d);return `הגעתם ל־${M(n(v))}.<br>${s===1?'חסר צעד אחד':'חסרים '+M(s)+' צעדים'} ${d>0?'ימינה':'שמאלה'}.`}
-const EQ=(t,a,b,N)=>M(`<span class="ca">${n(a)}</span> ${t==='add'?'+':'·'} <span class="cb">${pn(b)}</span> = ${n(N)}`);
+function EQ(t,a,b,N){return M(`<span class="ca">${n(a)}</span> ${t==='add'?'+':'·'} <span class="cb">${pn(b)}</span> = ${n(N)}`)}
 /*END-MATH*/
 
 /* ---------- מסכים ---------- */
@@ -152,20 +154,21 @@ function begin(clock){S={me:0,nv:0,done:0,r:0,used:[],ways:[],t0:Date.now(),cloc
   if(clock)tick=setInterval(()=>{const s=Math.floor((Date.now()-S.t0)/1000);$('clk').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500);
   round()}
 let pos=0,vel=0,stopAt=null,raf;
-function paint(){const c=Math.round(pos);let h='';for(let i=c-3;i<=c+3;i++){const d=i-pos;h+=`<div class="i${Math.abs(d)<.5?' on':''}" style="transform:perspective(600px) translateY(${d*104*Math.cos(Math.min(1,Math.abs(d)*.24))}px) rotateX(${-d*24}deg) scale(${1-Math.min(.35,Math.abs(d)*.09)});z-index:${9-Math.round(Math.abs(d))}">${n(WH[((i%20)+20)%20])}</div>`}$('drum').innerHTML=h}
+function paint(){const c=Math.round(pos);let h='';for(let i=c-3;i<=c+3;i++){const d=i-pos;h+=`<div class="i${Math.abs(d)<.5?' on':''}" style="transform:perspective(600px) translateY(${d*104*Math.cos(Math.min(1,Math.abs(d)*.24))}px) rotateX(${-d*24}deg) scale(${1-Math.min(.35,Math.abs(d)*.09)});z-index:${9-Math.round(Math.abs(d))}">${n(WH[((i%WH.length)+WH.length)%WH.length])}</div>`}$('drum').innerHTML=h}
 function round(){show('spin');hud();$('rt').textContent=S.r?`סיבוב ${S.r+1} מתוך ${ROUNDS}`:'על איזה מספר תעצרו?';paint();
   const b=$('sp');b.disabled=false;b.textContent='סובבו';b.onclick=()=>{b.textContent='עצרו!';let last=performance.now();stopAt=null;
     const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;
       if(stopAt===null)pos+=dt*5.5;else{const d=stopAt-pos;if(d<.01){pos=stopAt;paint();return landed()}pos+=Math.min(d,Math.max(.25,Math.min(5.5,d*2.4))*dt)}
       paint();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
     b.onclick=()=>{b.disabled=true;let i=Math.ceil(pos)+(calm?1:3);const ok=v=>force?v===force[S.r]:!S.used.includes(v)&&!S.used.includes(-v)&&(S.r<2||S.used.some(u=>u<0)||v<0);
-      while(!ok(WH[i%20]))i++;stopAt=i}}}
-async function landed(){const N=WH[pos%20];pos%=20;S.used.push(N);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+      while(!ok(WH[i%WH.length]))i++;stopAt=i}}}
+async function landed(){const N=WH[pos%WH.length];pos%=WH.length;S.used.push(N);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
   await wait(900);S.N=N;S.qs=setup(N);S.i=0;do S.err=[0,0,0].map(()=>Math.random()<.5);while(S.err.every(x=>x)||!S.err.some(x=>x));ask()}
 function head(){$('tgt').innerHTML=`<span>המספר שלכם</span><b class="m">${n(S.N)}</b>`}
 function title(q){return q.t==='add'?`חיבור שהתוצאה שלו ${M(n(q.N))}`:q.t==='mul'?`כפל שהתוצאה שלו ${M(n(q.N))}`:q.t==='more'?`איזה מספר ${q.k>0?'גדול':'קטן'} מ־${M(n(q.N))} ב־${M(Math.abs(q.k))}?`:`איזה סיפור נגמר ב־${M(n(q.N))}?`}
-function cells(q,v,ro){$('eq').classList.remove('no');const c=(k,cl)=>ro?`<span class="cell ${cl}">${k==='b'?pn(v[k]):n(v[k])}</span>`:`<button class="cell ${cl}" data-k="${k}" aria-label="${k==='a'?'המספר הראשון':'המספר השני'}"></button>`;
+function cells(q,v,ro){$('eq').classList.remove('no');const c=(k,cl)=>ro?`<span class="cell ${cl}">${par(q,k)?pn(v[k]):n(v[k])}</span>`:`<button class="cell ${cl}" data-k="${k}" aria-label="${k==='a'?'המספר הראשון':'המספר השני'}"></button>`;
   return q.t==='more'?c('a','ca'):`${c('a','ca')}${q.t==='add'?'+':'·'}${c('b','cb')}<span class="e">=</span> ${n(q.N)}`}
+function par(q,k){return k==='b'}
 function neq(on){const e=$('eq').querySelector('.e');if(e){e.textContent=on?'≠':'=';$('eq').classList.toggle('no',on)}}
 function ask(){show('play');hud();head();const q=S.qs[S.i];S.miss=S.miss&&S.missQ===q?S.miss:0;S.missQ=q;
   $('who').innerHTML=`<span>${G(title(q))}</span>`;
@@ -173,7 +176,7 @@ function ask(){show('play');hud();head();const q=S.qs[S.i];S.miss=S.miss&&S.miss
   $('eq').innerHTML=cells(q,{},0);
   $('pan').innerHTML=`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-d="-" aria-label="מינוס">−</button><button data-d="0">0</button><button data-d="x" aria-label="מחיקה">⌫</button></div><div class="two"><button class="go" id="ok" disabled>בדיקה</button><button class="s" id="ex">דוגמה</button></div>`;
   const V={a:'',b:''},two=q.t!=='more';let cur='a';
-  const good=s=>/^-?\d+$/.test(s),up=()=>{document.querySelectorAll('#eq .cell').forEach(c=>{const k=c.dataset.k;const x=V[k].replace('-','−');c.textContent=k==='b'&&x[0]==='−'?'('+x+')':x;c.classList.toggle('sel',k===cur)});$('ok').disabled=!(good(V.a)&&(!two||good(V.b)))};
+  const good=s=>/^-?\d+$/.test(s),up=()=>{document.querySelectorAll('#eq .cell').forEach(c=>{const k=c.dataset.k;const x=V[k].replace('-','−');c.textContent=par(q,k)&&x[0]==='−'?'('+x+')':x;c.classList.toggle('sel',k===cur)});$('ok').disabled=!(good(V.a)&&(!two||good(V.b)))};
   $('eq').onclick=e=>{const c=e.target.closest('.cell');if(c&&c.dataset.k){cur=c.dataset.k;up()}};
   const key=d=>{let s=V[cur];if(d==='x'){if(!s&&cur==='b')cur='a';else s=s.slice(0,-1)}else if(d==='-')s=s[0]==='-'?s.slice(1):'-'+s;else if(s.replace('-','').length<3)s=(s==='0'?'':s==='-0'?'-':s)+d;if(d!=='x'||s!==V[cur])V[cur]=d==='x'&&!V[cur]?V[cur]:s;up()};
   $('pan').querySelector('.pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.d)};
@@ -193,35 +196,42 @@ function win(q,h,p,g){S.done++;hud();panel('g',h,p,g,[[q.t==='story'?(S.r<ROUNDS
 function lose(q,h,p,g){S.miss++;neq(true);panel('r',h,p,g,S.miss>1?[['ניסיון נוסף',ask],['הראו לי',()=>reveal(q)]]:[['ניסיון נוסף',ask]])}
 function reveal(q){if(q.t==='more'){$('eq').innerHTML=cells(q,{a:q.ans},1);return win(q,'כך מגיעים',`${q.k>0?'גדול יותר: הולכים ימינה.':'קטן יותר: הולכים שמאלה.'}`,line([[q.k,BL]],q.ans,q.N))}
   let v=nevo(q,false);$('eq').innerHTML=cells(q,v,1);win(q,'הנה דרך אחת',why(q.t,v.a,v.b),draw(q.t,v.a,v.b,q.N))}
+function nevoWhy(q,v,ok){return q.t==='more'?(ok?'':`התשובה היא ${M(n(q.ans))}. `)+(q.k>0?'גדול יותר: הולכים ימינה.':'קטן יותר: הולכים שמאלה.'):(ok?'':`יצא ${M(n(val(q.t,v.a,v.b)))}, לא ${M(n(q.N))}.<br>`)+why(q.t,v.a,v.b)}
 function turn(q){const v=nevo(q,S.err[S.i]),ok=nevoRight(q,v);
   $('who').innerHTML=`<img src="nevo.webp" alt="נבו"><span>${q.t==='more'?`נבו: "${q.k>0?'גדול':'קטן'} מ־${M(n(q.N))} ב־${M(Math.abs(q.k))}? קל!"`:pick(['נבו: "זאת התשובה שלי."','נבו: "אני בטוח בזה."','נבו: "הנה הדרך שלי."'])}</span>`;
   $('eq').innerHTML=cells(q,v,1);
   $('pan').innerHTML=`<div class="fb" style="border:0;background:none"><h3>נבו צודק?</h3><p>בודקים אותו לפני שמחליטים.</p></div><div class="two vote"><button id="y">צודק</button><button id="x">מתנגדים!</button></div>`;
   const j=yes=>{const hit=yes===ok;if(hit)S.me+=5;if(ok||!hit)S.nv+=15;S.done++;hud();
     if(!ok)neq(true);
-    const r=q.t==='more'?v.a:val(q.t,v.a,v.b),g=q.t==='more'?line([[q.k,BL]],q.ans,q.N):draw(q.t,v.a,v.b,q.N);
-    const p=(ok?'':q.t==='more'?`התשובה היא ${M(n(q.ans))}. `:`יצא ${M(n(r))}, לא ${M(n(q.N))}.<br>`)+(q.t==='more'?(q.k>0?'גדול יותר: הולכים ימינה.':'קטן יותר: הולכים שמאלה.'):why(q.t,v.a,v.b));
+    const g=q.t==='more'?line([[q.k,BL]],q.ans,q.N):draw(q.t,v.a,v.b,q.N);
+    const p=nevoWhy(q,v,ok);
     panel(hit?'g':'r',hit?(ok?'נכון, נבו צדק. ':'תפסתם אותו! ')+M('+5'):ok?'הפעם נבו צדק':'נבו טעה, וזה עבר לו',p,g,[['להמשך',()=>{S.i++;ask()}]])};
   $('y').onclick=()=>j(true);$('x').onclick=()=>j(false)}
+function storyText(q,o){return say(q.c,o.a,o.b)}
+function storyShow(q,o){const p=`מתחילים ב־${M(n(o.a))} והולכים ${b0(o.b)}.`;return {eq:M(`<span class="ca">${n(o.a)}</span> ${o.b>0?'+':'−'} <span class="cb">${Math.abs(o.b)}</span> = ${n(o.a+o.b)}`),g:line([[o.a,OR],[o.b,BL]],q.N),p,bad:`הסיפור הזה נגמר ב־${M(n(o.a+o.b))}`}}
 function askStory(q){$('eq').innerHTML='';$('eq').style.display='none';
-  $('pan').innerHTML=`<div class="st">${q.opts.map((o,i)=>`<button data-i="${i}">${G(say(q.c,o.a,o.b))}</button>`).join('')}</div>`;$('pan').style.justifyContent='center';
+  $('pan').innerHTML=`<div class="st">${q.opts.map((o,i)=>`<button data-i="${i}">${G(storyText(q,o))}</button>`).join('')}</div>`;$('pan').style.justifyContent='center';
   const bad=q.bad||(q.bad=[]);bad.forEach(i=>$('pan').querySelectorAll('.st button')[i].classList.add('no'));
   const done=()=>{$('eq').style.display='';$('pan').style.justifyContent=''};
   $('pan').querySelector('.st').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,o=q.opts[i];if(bad.includes(i))return;done();
-    $('eq').innerHTML=M(`<span class="ca">${n(o.a)}</span> ${o.b>0?'+':'−'} <span class="cb">${Math.abs(o.b)}</span> = ${n(o.a+o.b)}`);
-    const g=line([[o.a,OR],[o.b,BL]],q.N);
-    if(o.ok){S.me+=10;win(q,`זה הסיפור! ${M('+10')}`,`מתחילים ב־${M(n(o.a))} והולכים ${b0(o.b)}.`,g)}
-    else{bad.push(i);lose(q,`הסיפור הזה נגמר ב־${M(n(o.a+o.b))}`,`מתחילים ב־${M(n(o.a))} והולכים ${b0(o.b)}.`,g);const x=$('b1');if(x)x.remove()}}}
+    const w=storyShow(q,o);$('eq').innerHTML=w.eq;
+    if(o.ok){S.me+=10;win(q,`זה הסיפור! ${M('+10')}`,w.p,w.g)}
+    else{bad.push(i);lose(q,w.bad,w.p,w.g);const x=$('b1');if(x)x.remove()}}}
 const b0=b=>`${M(Math.abs(b))} ${b>0?'ימינה':'שמאלה'}`;
 function next(){S.r++;S.r<ROUNDS?round():finish()}
-function finish(){show('end');clearInterval(tick);const s=Math.floor((Date.now()-S.t0)/1000),w=S.me>S.nv;let best=0;try{best=+localStorage.arba||0;if(S.me>best)localStorage.arba=S.me}catch(e){}
+function finish(){show('end');clearInterval(tick);const s=Math.floor((Date.now()-S.t0)/1000),w=S.me>S.nv;let best=0;try{best=+localStorage[KEY]||0;if(S.me>best)localStorage[KEY]=S.me}catch(e){}
   const msg=beat?(S.me>beat?'ניצחתם גם את החבר!':S.me===beat?'תיקו עם החבר!':`לחבר יש ${M(beat)}. עוד ניסיון?`):w?(S.me>best&&best?'ניצחון, וגם שיא חדש!':'ניצחתם את נבו!'):S.me===S.nv?'תיקו עם נבו!':'הפעם נבו ניצח. משחק חוזר?';
   $('end').innerHTML=`<h2>${msg}</h2><div class="duo"><div><b class="cg">${S.me}</b>אני</div><div><b>${S.nv}</b>נבו</div></div>${S.clock?`<div>זמן: <bdi>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</bdi></div>`:''}
   <div class="ways"><h3>הדרכים שמצאתם</h3>${S.ways.join('')||'במשחק הבא תמצאו דרכים משלכם.'}</div>
-  <button class="go" id="fr">להזמין חבר לאותם מספרים</button><div class="two" style="width:100%"><button id="ag">משחק חדש</button><button id="ck">עם שעון</button></div><div class="cr0">ערכה: רוני מודן · מתמטיקה · שחקים</div>`;
-  $('ag').onclick=()=>{force=beat=null;begin(false)};$('ck').onclick=()=>{force=beat=null;begin(true)};
-  $('fr').onclick=async()=>{const url=location.href.split('#')[0]+'#n='+S.used.join(',')+'&s='+S.me,text=`הגעתי ל־${S.me} נקודות ב"ארבע על אחד". אותם מספרים, תנצחו אותי?`;
-    try{if(navigator.share)return await navigator.share({text,url});await navigator.clipboard.writeText(text+'\n'+url);$('fr').textContent='הקישור הועתק'}catch(e){if(e.name!=='AbortError')prompt('מעתיקים את הקישור:',url)}}}
-(function(){const m=/n=(-?\d+),(-?\d+),(-?\d+)&s=(\d{1,3})$/.exec(location.hash);if(m){const a=[+m[1],+m[2],+m[3]];if(a.every(v=>WH.includes(v))){force=a;beat=+m[4];$('inv').innerHTML=`חבר הגיע ל־${M(beat)} נקודות. אותם מספרים, תנצחו אותו?`}}})();
+  <button class="go" id="fr">${pal?'לשלוח לחבר את התוצאה':'להזמין חבר לאותם מספרים'}</button><div class="two" style="width:100%"><button id="ag">משחק חדש</button><button id="ck">עם שעון</button></div><div class="cr0">ערכה: רוני מודן · מתמטיקה · שחקים</div>`;
+  $('ag').onclick=()=>{force=beat=null;pal=false;begin(false)};$('ck').onclick=()=>{force=beat=null;pal=false;begin(true)};
+  $('fr').onclick=async()=>{if(await send(`הגעתי ל־${S.me} נקודות ב"${NAME}". אותם מספרים, תנצחו אותי?`,'#n='+S.used.join(',')+'&s='+S.me)==='copy')$('fr').textContent='הקישור הועתק'}}
+async function send(text,hash){const url=location.href.split(/[?#]/)[0]+hash; // מחזיר share / copy / '' (ביטול)
+  try{if(navigator.share){await navigator.share({text,url});return 'share'}await navigator.clipboard.writeText(text+'\n'+url);return 'copy'}catch(e){if(e.name==='AbortError')return '';prompt('מעתיקים את הקישור:',url);return 'copy'}}
+function three(){let a;do a=shuf(WH).slice(0,3);while(new Set(a.map(Math.abs)).size<3||!a.some(v=>v<0));return a}
+$('duo').onclick=async()=>{const a=pal&&!beat&&force||three(),k=await send(`בואו לשחק מולי ב"${NAME}". לשנינו אותם מספרים. מי יגיע ליותר נקודות?`,'#n='+a.join(','));
+  if(k){force=a;beat=null;pal=true;$('inv').textContent=(k==='copy'?'הקישור הועתק. מדביקים לחבר בוואטסאפ. ':'')+'לשניכם אותם מספרים. אפשר להתחיל!'}};
+/*TOPIC*/
+(function(){const m=/n=(-?\d+),(-?\d+),(-?\d+)(?:&s=(\d{1,3}))?$/.exec(location.hash);if(m){const a=[+m[1],+m[2],+m[3]];if(a.every(v=>WH.includes(v))){force=a;pal=true;$('duo').hidden=true;if(!m[4])$('inv').textContent='חבר הזמין אתכם. לשניכם אותם מספרים. מי יגיע ליותר נקודות?';else{beat=+m[4];$('inv').innerHTML=`חבר הגיע ל־${M(beat)} נקודות. אותם מספרים, תנצחו אותו?`}}}})();
 $('start').onclick=()=>begin(false);
 </script></body></html>
