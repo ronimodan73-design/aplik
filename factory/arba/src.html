@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<script id="roni-expire">(function(){var E="2027-03-30";try{var p=E.split("-"),T=Date.UTC(+p[0],p[1]-1,+p[2],21,59,59);try{if(location.hash.indexOf("rm-own-7319")>=0)localStorage.setItem("roniOwner","1");if(localStorage.getItem("roniOwner"))return;}catch(e){}if(!(Date.now()>T))return;document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font-family:Assistant,Arial,sans-serif;direction:rtl;text-align:center;padding:12vh 6vw;background:#0b0c10;color:#f4e4c1;min-height:100vh;box-sizing:border-box"><div style="font-size:64px">⏳</div><h1 style="font-size:34px">תוקף החומר הסתיים</h1><p style="font-size:20px;opacity:.8">ערכה: רוני מודן · כל הזכויות שמורות</p></div>';document.body.style.margin="0";});}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#22264a">
+<title>ארבע על אחד · משחק מספרים מול נבו</title>
+<style>
+/*FONTS*/
+:root{--ink:#22264a;--paper:#fffaf0;--gold:#ffc233;--gold2:#c98a00;--a:#c2410c;--b:#0b5fa5;--ok:#1e7a45;--bad:#c62828;--ln:#e6d9b8}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:500 19px/1.4 Rubik,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#app{height:100vh;height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;position:relative}
+button{font:600 21px/1.1 Rubik,Arial,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ln);border-radius:18px;min-height:56px;padding:0 18px;cursor:pointer;box-shadow:0 4px 0 var(--ln)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ln)}
+button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.go{background:var(--gold);border-color:var(--gold);box-shadow:0 5px 0 var(--gold2);width:100%;min-height:64px;font-size:25px}
+.go:active{box-shadow:0 1px 0 var(--gold2)}.go:disabled{opacity:.45}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
+bdi,.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block}
+.nb{white-space:nowrap}.ca{color:var(--a)}.cb{color:var(--b)}.cg{color:var(--ok)}.cr{color:var(--bad)}
+/* שער */
+#home{background:var(--ink);color:#fff;align-items:center;text-align:center}
+#home .top{width:100%;display:flex;justify-content:flex-start}#home .top img{height:44px;background:#fff;border-radius:12px;padding:5px 9px}
+#home h1{font-size:clamp(46px,14vw,64px);line-height:1.1;font-weight:700;margin-top:6px}
+#home h1 span{color:var(--gold)}
+.fan{position:relative;flex:1;width:100%;min-height:210px;max-height:350px;display:grid;place-items:center;margin:6px 0}
+.fan img{width:min(46vw,190px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--gold);z-index:1}
+.fan .m{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:9px 13px;font-size:19px;font-weight:600;z-index:2}
+#home p,.fb p{text-wrap:balance}#home p{font-size:21px;margin-bottom:14px}#home .cr0{font-size:14px;color:#cfd3ee;margin-top:14px}
+/* ראש */
+#hud{background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;height:58px;flex:none}
+#hud .p{display:flex;align-items:center;gap:7px;font-size:17px;white-space:nowrap}#hud .p b{font-size:23px;font-weight:700;min-width:1.2em;text-align:center}
+#hud img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+#bar{flex:1;height:9px;border-radius:9px;background:#454b7c;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .5s}
+#clk{font-size:15px}
+/* גלגל */
+#spin{align-items:center}#spin h2{font-size:26px;font-weight:600;text-align:center}
+#drum{position:relative;flex:1;width:100%;max-width:330px;min-height:230px;margin:10px 0 18px;border-radius:30px;overflow:hidden;background:var(--ink)}
+#drum .i{position:absolute;left:14px;right:14px;top:50%;height:104px;margin-top:-52px;border-radius:20px;background:#3a4070;color:#fff;display:grid;place-items:center;font-size:62px;font-weight:700;direction:ltr;will-change:transform}
+#drum .i.on{background:var(--gold);color:var(--ink)}
+/* משחק */
+#play{padding-top:8px}
+#tgt{text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px}
+#tgt b{font-size:46px;font-weight:700;line-height:1.1;color:var(--ok)}
+#who{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;font-size:23px;font-weight:600;text-align:center;line-height:1.25}
+#who img{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--ink)}
+#eq{direction:ltr;display:flex;align-items:center;justify-content:center;gap:7px;font-size:31px;font-weight:600;min-height:80px}
+.cell{width:94px;height:66px;border:3px solid var(--ln);border-radius:16px;background:#fff;font-size:30px;display:grid;place-items:center;padding:0;box-shadow:none;min-height:0}
+.cell.ca{border-color:var(--a);color:var(--a)}.cell.cb{border-color:var(--b);color:var(--b)}
+.cell.sel{background:#fff1c9}.cell.sel:empty::after{content:"";width:3px;height:32px;background:currentColor;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+#pan{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.pad{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;max-height:270px}.pad button{min-height:46px;font-size:25px;padding:0;height:100%}
+.two{display:flex;gap:10px}.two>*{flex:1}.two .s{flex:0 0 96px;min-height:64px;font-size:19px;padding:0 6px}
+.fb{flex:1;min-height:0;overflow:auto;background:#fff;border:2px solid var(--ln);border-radius:20px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.fb h3{font-size:24px;font-weight:600}.fb p{font-size:19px}.fb svg{width:100%;display:block;flex:none}
+.fb.g{border-color:var(--ok)}.fb.r{border-color:var(--bad)}
+.st{display:flex;flex-direction:column;gap:9px}.st button{min-height:74px;font-size:19px;font-weight:500;line-height:1.35;text-align:start;padding:8px 16px}
+.st button.no{border-color:var(--bad);opacity:.55}
+.vote button{min-height:76px;font-size:24px}
+.jump{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .55s forwards}@keyframes dr{to{stroke-dashoffset:0}}.pop{opacity:0;animation:po .3s forwards}@keyframes po{to{opacity:1}}
+@media(min-height:700px){.fb h3{font-size:28px}.fb p{font-size:21px}.fb{gap:12px}.st{gap:14px}.st button{min-height:88px;font-size:21px}}
+#eq.no .e{color:var(--bad)}
+/* סיום */
+#end{align-items:center;text-align:center;gap:10px}#end h2{font-size:31px;font-weight:700;line-height:1.2}
+.duo{display:flex;gap:26px;align-items:flex-end}.duo div{font-size:18px}.duo b{display:block;font-size:50px;font-weight:700;line-height:1.1}
+.ways{width:100%;flex:1;min-height:0;overflow:auto;background:#fff;border:2px solid var(--ln);border-radius:20px;padding:12px}
+.ways h3{font-size:19px;font-weight:600;margin-bottom:6px}.ways bdi{margin:4px;padding:6px 12px;border-radius:12px;background:#fbf1da;font-size:19px}
+.cr0{font-size:14px}
+@media(max-height:620px){#who{min-height:48px;font-size:20px}#who img{width:46px;height:46px}#eq{min-height:66px}.cell{height:56px}.st button{min-height:62px;font-size:18px}.go{min-height:56px}.pad button{min-height:40px}#tgt b{font-size:38px}.fb{padding:8px}.fb h3{font-size:21px}.fb p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.jump,.pop{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body><div id="app">
+<section id="home" class="scr"><div class="top"><img src="logo.png" alt="שחקים"></div>
+<h1>ארבע<br>על <span>אחד</span></h1>
+<div class="fan"><img src="nevo.webp" alt="נבו"><span class="m" style="top:6%;left:2%">−20 + 8</span><span class="m" style="top:14%;right:2%">3 · (−4)</span><span class="m" style="bottom:4%;left:50%;transform:translateX(-50%);background:var(--gold);font-size:27px">−12</span></div>
+<p id="inv">מספר אחד. ארבע משימות. מי ינצח, נבו או אתם?</p>
+<button class="go" id="start">מתחילים</button><div class="cr0">ערכה: רוני מודן · מתמטיקה · שחקים</div></section>
+<div id="hud" hidden><span class="p">אני <b id="me">0</b></span><div id="bar"><i></i></div><span id="clk" class="m"></span><span class="p"><b id="nv">0</b><img src="nevo.webp" alt="נבו"></span></div>
+<section id="spin" class="scr" hidden><h2 id="rt"></h2><div id="drum"></div><button class="go" id="sp">סובבו</button></section>
+<section id="play" class="scr" hidden><div id="tgt"></div><div id="who"></div><div id="eq"></div><div id="pan" aria-live="polite"></div></section>
+<section id="end" class="scr" hidden></section>
+</div><script>
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const n=x=>x<0?'−'+-x:''+x,pn=x=>x<0?'('+n(x)+')':n(x),M=s=>`<bdi>${s}</bdi>`,G=h=>h.replace(/([ולבמ]־)(<bdi>.*?<\/bdi>[.,?]?)/g,'<span class="nb">$1$2</span>'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const WH=[-12,8,-20,15,-6,18,-9,4,-16,10,-8,12,-15,6,-18,9,-4,16,-10,20],ROUNDS=3;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S={},force=null,beat=null,tick;
+
+/* ---------- מתמטיקה טהורה (נבדקת ב־test.js) ---------- */
+function setup(N){ // משימות הסיבוב
+  const k=N<0?R(2,6):N+R(1,5);
+  return [{t:'add',N},{t:'mul',N},{t:'more',N,k:N<0?k:-k,ans:N<0?N+k:N-k},{t:'story',N,...story(N)}];
+}
+const val=(t,a,b)=>t==='add'?a+b:a*b;
+function smart(t,a,b){return t==='add'?a*b<0:(a<0&&b<0)||(Math.abs(a)!==1&&Math.abs(b)!==1)}
+function nevo(q,err){const N=q.N,A=Math.abs(N);
+  if(q.t==='add'){const x=R(1,A-1),y=A-x;
+    if(err)return N<0?(2*x===A?{a:-(x+1),b:y-1||1}:{a:-x,b:y}):{a:-x,b:-y};
+    return pick([{a:N<0?-x:x,b:N<0?-y:y},{a:N<0?-(A+x):A+x,b:N<0?x:-x}])}
+  if(q.t==='mul'){const d=pick([...Array(A-1).keys()].map(i=>i+2).filter(i=>A%i===0&&i<A)),e=A/d;
+    if(err)return N<0?{a:-d,b:-e}:{a:-d,b:e};
+    return N<0?pick([{a:-d,b:e},{a:d,b:-e}]):pick([{a:-d,b:-e},{a:d,b:e}])}
+  return {a:err?(N<0?N-q.k:-q.ans):q.ans}}
+function nevoRight(q,v){return q.t==='more'?v.a===q.ans:val(q.t,v.a,v.b)===q.N}
+function story(N){let a,b;do{a=R(-9,12);b=N-a}while(Math.abs(a)<2||Math.abs(b)<2||a===b||Math.abs(b)>24);
+  const c=pick(['temp','bank','game']);
+  return {c,opts:shuf([{a,b,ok:1},{a,b:-b},{a:-a,b}])}}
+function say(c,a,b){const B=M(Math.abs(b)+(c==='temp'?'°':''))+(c==='bank'?' ₪':''),up=b>0;
+  if(c==='temp')return `בבוקר היו ${M(n(a)+'°')}.<br>אחר כך ${up?'התחמם':'התקרר'} ב־${B}.`;
+  if(c==='bank')return `בחשבון היו ${M(n(a))} ₪.<br>אחר כך ${up?'נכנסו':'יצאו'} ${B}.`;
+  return `במשחק היו לי ${M(n(a))} נקודות.<br>אחר כך ${up?'קיבלתי':'הפסדתי'} ${B} נקודות.`}
+
+/* ---------- ציר המספרים ---------- */
+function line(js,N,from=0){ // js: רשימת קפיצות [כמה,צבע]; N=null: בלי יעד; from: נקודת התחלה
+  const st=from,goal=N;if(N===null)N=from;let p=from,pts=[from];js.forEach(j=>pts.push(p+=j[0]));
+  const lo=Math.min(0,N,...pts),hi=Math.max(0,N,...pts),W=340,x=v=>26+(v-lo)/(hi-lo||1)*(W-52),y=66,D=calm?0:Math.min(.45,2.4/js.length);
+  let s=`<svg viewBox="0 0 ${W} 116" direction="ltr" role="img" aria-label="ציר המספרים"><path d="M8 ${y}H332" stroke="#22264a" stroke-width="3"/>`;
+  if(hi-lo<=42)for(let v=lo;v<=hi;v++)s+=`<path d="M${x(v)} ${y-4}v8" stroke="#22264a" stroke-width="1.3"/>`;
+  js.forEach((j,i)=>{const a=x(pts[i]),b=x(pts[i+1]),h=j[2]?56:Math.min(46,12+Math.abs(b-a)*.5);
+    const up=b>a?1:-1;s+=`<path class="jump" pathLength="1" style="animation-delay:${i*D}s" d="M${a} ${y-3}Q${(a+b)/2} ${y-3-h*1.7} ${b} ${y-3}" fill="none" stroke="${j[1]}" stroke-width="4"/><path class="pop" style="animation-delay:${i*D+.4}s" d="M${b} ${y-2}l${-up*9} -7l${up*2} 0z" fill="${j[1]}" stroke="${j[1]}" stroke-width="2"/>`});
+  const T=(v,c,o)=>`<text x="${x(v)}" y="${y+25}" text-anchor="middle" font-family="Rubik,Arial" font-size="19" font-weight="600" fill="${c}" ${o||''}>${n(v)}</text>`,far=(u,v)=>Math.abs(x(u)-x(v))>38,E=p;
+  if(goal!==null)s+=`<circle cx="${x(N)}" cy="${y}" r="7" fill="#1e7a45"/>`+T(N,'#1e7a45');
+  if(st&&st!==goal){s+=`<circle cx="${x(st)}" cy="${y}" r="7" fill="#c2410c"/>`;if(goal===null||far(st,N))s+=T(st,'#c2410c');else s+=T(st,'#c2410c').replace(`y="${y+25}"`,`y="${y+45}"`)}
+  if(E!==N){s+=`<circle class="pop" style="animation-delay:${js.length*D}s" cx="${x(E)}" cy="${y}" r="7" fill="#c62828"/>`;if(far(E,N))s+=T(E,'#c62828',`class="pop" style="animation-delay:${js.length*D}s"`)}
+  if(far(0,N)&&(!st||far(0,st))&&(E===N||far(0,E)))s+=T(0,'#22264a');
+  return s+'</svg>'}
+const OR='#c2410c',BL='#0b5fa5',RD='#c62828';
+function draw(t,a,b,N){
+  if(t==='add')return line([[a,OR],[b,BL]].filter(j=>j[0]),N);
+  if(!a||!b)return '';
+  let g=a,s=b,c=BL;if(a<0&&b>0){g=b;s=a;c=OR}          // קופצים מספר חיובי של פעמים
+  if(Math.abs(g)>20)return '';
+  const js=Array(Math.abs(g)).fill([s,c]);if(g<0)js.push([-2*Math.abs(g)*s,RD,1]);return line(js,N)}
+function why(t,a,b){ // למה זו התוצאה
+  if(t==='add')return a*b<0?`סימנים שונים: ${M(n(a))} ו־${M(n(b))} מושכים לכיוונים הפוכים.`:a*b>0?`אותו סימן: הולכים פעמיים לאותו כיוון.`:`${M('0')} לא משנה את התוצאה.`;
+  if(!a||!b)return `${M('0')} כפול כל מספר הוא ${M('0')}.`;
+  if(a<0&&b<0)return Math.abs(a)>20?'שני מינוסים: התוצאה חיובית.':`${Math.abs(a)===1?'קפיצה אחת':M(-a)+' קפיצות'} של ${M(n(b))}, ואז הנגדי.<br>שני מינוסים: התוצאה חיובית.`;
+  const g=a<0?b:a,s=a<0?a:b;return `${g===1?'קפיצה אחת':M(g)+' קפיצות'} של ${M(n(s))}.${s<0?'<br>מינוס אחד: התוצאה שלילית.':''}`}
+function diag(t,a,b,N){const v=val(t,a,b);
+  if(t==='mul'){if(!a||!b)return why(t,a,b);
+    if(v===-N)return `הגודל נכון, הסימן לא.<br>${a<0&&b<0?'שני מינוסים נותנים תוצאה חיובית.':a>0&&b>0?'בלי מינוס התוצאה חיובית. צריך מינוס אחד.':'מינוס אחד נותן תוצאה שלילית.'}`;
+    return `יצא ${M(n(v))}. צריך ${M(n(N))}.<br>אילו שני מספרים נותנים בכפל ${M(Math.abs(N))}?`}
+  const d=N-v,s=Math.abs(d);return `הגעתם ל־${M(n(v))}.<br>${s===1?'חסר צעד אחד':'חסרים '+M(s)+' צעדים'} ${d>0?'ימינה':'שמאלה'}.`}
+const EQ=(t,a,b,N)=>M(`<span class="ca">${n(a)}</span> ${t==='add'?'+':'·'} <span class="cb">${pn(b)}</span> = ${n(N)}`);
+/*END-MATH*/
+
+/* ---------- מסכים ---------- */
+function show(id){['home','spin','play','end'].forEach(x=>$(x).hidden=x!==id);$('hud').hidden=id==='home'||id==='end'}
+function hud(){$('me').textContent=S.me;$('nv').textContent=S.nv;$('bar').firstChild.style.width=100*S.done/(ROUNDS*7)+'%'}
+function begin(clock){S={me:0,nv:0,done:0,r:0,used:[],ways:[],t0:Date.now(),clock};clearInterval(tick);$('clk').textContent='';
+  if(clock)tick=setInterval(()=>{const s=Math.floor((Date.now()-S.t0)/1000);$('clk').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500);
+  round()}
+let pos=0,vel=0,stopAt=null,raf;
+function paint(){const c=Math.round(pos);let h='';for(let i=c-3;i<=c+3;i++){const d=i-pos;h+=`<div class="i${Math.abs(d)<.5?' on':''}" style="transform:perspective(600px) translateY(${d*104*Math.cos(Math.min(1,Math.abs(d)*.24))}px) rotateX(${-d*24}deg) scale(${1-Math.min(.35,Math.abs(d)*.09)});z-index:${9-Math.round(Math.abs(d))}">${n(WH[((i%20)+20)%20])}</div>`}$('drum').innerHTML=h}
+function round(){show('spin');hud();$('rt').textContent=S.r?`סיבוב ${S.r+1} מתוך ${ROUNDS}`:'על איזה מספר תעצרו?';paint();
+  const b=$('sp');b.disabled=false;b.textContent='סובבו';b.onclick=()=>{b.textContent='עצרו!';let last=performance.now();stopAt=null;
+    const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;
+      if(stopAt===null)pos+=dt*5.5;else{const d=stopAt-pos;if(d<.01){pos=stopAt;paint();return landed()}pos+=Math.min(d,Math.max(.25,Math.min(5.5,d*2.4))*dt)}
+      paint();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+    b.onclick=()=>{b.disabled=true;let i=Math.ceil(pos)+(calm?1:3);const ok=v=>force?v===force[S.r]:!S.used.includes(v)&&!S.used.includes(-v)&&(S.r<2||S.used.some(u=>u<0)||v<0);
+      while(!ok(WH[i%20]))i++;stopAt=i}}}
+async function landed(){const N=WH[pos%20];pos%=20;S.used.push(N);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+  await wait(900);S.N=N;S.qs=setup(N);S.i=0;do S.err=[0,0,0].map(()=>Math.random()<.5);while(S.err.every(x=>x)||!S.err.some(x=>x));ask()}
+function head(){$('tgt').innerHTML=`<span>המספר שלכם</span><b class="m">${n(S.N)}</b>`}
+function title(q){return q.t==='add'?`חיבור שהתוצאה שלו ${M(n(q.N))}`:q.t==='mul'?`כפל שהתוצאה שלו ${M(n(q.N))}`:q.t==='more'?`איזה מספר ${q.k>0?'גדול':'קטן'} מ־${M(n(q.N))} ב־${M(Math.abs(q.k))}?`:`איזה סיפור נגמר ב־${M(n(q.N))}?`}
+function cells(q,v,ro){$('eq').classList.remove('no');const c=(k,cl)=>ro?`<span class="cell ${cl}">${k==='b'?pn(v[k]):n(v[k])}</span>`:`<button class="cell ${cl}" data-k="${k}" aria-label="${k==='a'?'המספר הראשון':'המספר השני'}"></button>`;
+  return q.t==='more'?c('a','ca'):`${c('a','ca')}${q.t==='add'?'+':'·'}${c('b','cb')}<span class="e">=</span> ${n(q.N)}`}
+function neq(on){const e=$('eq').querySelector('.e');if(e){e.textContent=on?'≠':'=';$('eq').classList.toggle('no',on)}}
+function ask(){show('play');hud();head();const q=S.qs[S.i];S.miss=S.miss&&S.missQ===q?S.miss:0;S.missQ=q;
+  $('who').innerHTML=`<span>${G(title(q))}</span>`;
+  if(q.t==='story')return askStory(q);
+  $('eq').innerHTML=cells(q,{},0);
+  $('pan').innerHTML=`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-d="-" aria-label="מינוס">−</button><button data-d="0">0</button><button data-d="x" aria-label="מחיקה">⌫</button></div><div class="two"><button class="go" id="ok" disabled>בדיקה</button><button class="s" id="ex">דוגמה</button></div>`;
+  const V={a:'',b:''},two=q.t!=='more';let cur='a';
+  const good=s=>/^-?\d+$/.test(s),up=()=>{document.querySelectorAll('#eq .cell').forEach(c=>{const k=c.dataset.k;const x=V[k].replace('-','−');c.textContent=k==='b'&&x[0]==='−'?'('+x+')':x;c.classList.toggle('sel',k===cur)});$('ok').disabled=!(good(V.a)&&(!two||good(V.b)))};
+  $('eq').onclick=e=>{const c=e.target.closest('.cell');if(c&&c.dataset.k){cur=c.dataset.k;up()}};
+  const key=d=>{let s=V[cur];if(d==='x'){if(!s&&cur==='b')cur='a';else s=s.slice(0,-1)}else if(d==='-')s=s[0]==='-'?s.slice(1):'-'+s;else if(s.replace('-','').length<3)s=(s==='0'?'':s==='-0'?'-':s)+d;if(d!=='x'||s!==V[cur])V[cur]=d==='x'&&!V[cur]?V[cur]:s;up()};
+  $('pan').querySelector('.pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.d)};
+  $('ok').onclick=()=>check(q,+V.a,+V.b);$('ex').onclick=()=>example(q);up()}
+function panel(cls,h,p,svg,btns){$('pan').innerHTML=`<div class="fb ${cls}"><h3>${G(h)}</h3>${svg||''}<p>${G(p)}</p></div><div class="two">${btns.map((b,i)=>`<button class="${i?'s':'go'}" id="b${i}">${b[0]}</button>`).join('')}</div>`;btns.forEach((b,i)=>$('b'+i).onclick=b[1]);$('eq').onclick=null}
+function example(q){const s=q.N<0?-1:1;
+  let h,p,g;if(q.t==='add'){h=EQ('add',10*s,4*s,14*s);p=why('add',10*s,4*s);g=draw('add',10*s,4*s,14*s)}
+  else if(q.t==='mul'){h=EQ('mul',2,7*s,14*s);p=why('mul',2,7*s);g=draw('mul',2,7*s,14*s)}
+  else{const a=14*s,k=s<0?3:-16;h=`${k>0?'גדול':'קטן'} מ־${M(n(a))} ב־${M(Math.abs(k))}`;p=`הולכים ${M(Math.abs(k))} צעדים ${k>0?'ימינה':'שמאלה'}. מגיעים ל־${M(n(a+k))}.`;g=line([[k,BL]],a+k,a)}
+  $('eq').innerHTML=`<span class="m" style="font-size:22px">דוגמה למספר אחר</span>`;panel('',h,p,g,[['הבנתי',ask]])}
+function check(q,a,b){
+  if(q.t==='more'){if(a===q.ans){S.me+=10;return win(q,`בול! ${M('+10')}`,`${q.k>0?'גדול יותר: הולכים ימינה.':'קטן יותר: הולכים שמאלה.'}`,line([[q.k,BL]],q.ans,q.N))}
+    return lose(q,`${M(n(a))} עוד לא מתאים.`,q.k>0?`גדול יותר נמצא מימין. מ־${M(n(q.N))} הולכים ${M(q.k)} צעדים ימינה.`:`קטן יותר נמצא משמאל. מ־${M(n(q.N))} הולכים ${M(-q.k)} צעדים שמאלה.`,line([[a-q.N,RD]],null,q.N))}
+  if(val(q.t,a,b)===q.N){const sm=smart(q.t,a,b),pt=sm?15:10;S.me+=pt;S.ways.push(EQ(q.t,a,b,q.N));return win(q,sm?`דרך מיוחדת! ${M('+15')}`:`נכון! ${M('+10')}`,why(q.t,a,b),draw(q.t,a,b,q.N))}
+  lose(q,q.t==='add'?EQ('add',a,b,a+b):EQ('mul',a,b,a*b),diag(q.t,a,b,q.N),draw(q.t,a,b,q.N))}
+function win(q,h,p,g){S.done++;hud();panel('g',h,p,g,[[q.t==='story'?(S.r<ROUNDS-1?'למספר הבא':'לתוצאה'):'התור של נבו',()=>q.t==='story'?next():turn(q)]])}
+function lose(q,h,p,g){S.miss++;neq(true);panel('r',h,p,g,S.miss>1?[['ניסיון נוסף',ask],['הראו לי',()=>reveal(q)]]:[['ניסיון נוסף',ask]])}
+function reveal(q){if(q.t==='more'){$('eq').innerHTML=cells(q,{a:q.ans},1);return win(q,'כך מגיעים',`${q.k>0?'גדול יותר: הולכים ימינה.':'קטן יותר: הולכים שמאלה.'}`,line([[q.k,BL]],q.ans,q.N))}
+  let v=nevo(q,false);$('eq').innerHTML=cells(q,v,1);win(q,'הנה דרך אחת',why(q.t,v.a,v.b),draw(q.t,v.a,v.b,q.N))}
+function turn(q){const v=nevo(q,S.err[S.i]),ok=nevoRight(q,v);
+  $('who').innerHTML=`<img src="nevo.webp" alt="נבו"><span>${q.t==='more'?`נבו: "${q.k>0?'גדול':'קטן'} מ־${M(n(q.N))} ב־${M(Math.abs(q.k))}? קל!"`:pick(['נבו: "זאת התשובה שלי."','נבו: "אני בטוח בזה."','נבו: "הנה הדרך שלי."'])}</span>`;
+  $('eq').innerHTML=cells(q,v,1);
+  $('pan').innerHTML=`<div class="fb" style="border:0;background:none"><h3>נבו צודק?</h3><p>בודקים אותו לפני שמחליטים.</p></div><div class="two vote"><button id="y">צודק</button><button id="x">מתנגדים!</button></div>`;
+  const j=yes=>{const hit=yes===ok;if(hit)S.me+=5;if(ok||!hit)S.nv+=15;S.done++;hud();
+    if(!ok)neq(true);
+    const r=q.t==='more'?v.a:val(q.t,v.a,v.b),g=q.t==='more'?line([[q.k,BL]],q.ans,q.N):draw(q.t,v.a,v.b,q.N);
+    const p=(ok?'':q.t==='more'?`התשובה היא ${M(n(q.ans))}. `:`יצא ${M(n(r))}, לא ${M(n(q.N))}.<br>`)+(q.t==='more'?(q.k>0?'גדול יותר: הולכים ימינה.':'קטן יותר: הולכים שמאלה.'):why(q.t,v.a,v.b));
+    panel(hit?'g':'r',hit?(ok?'נכון, נבו צדק. ':'תפסתם אותו! ')+M('+5'):ok?'הפעם נבו צדק':'נבו טעה, וזה עבר לו',p,g,[['להמשך',()=>{S.i++;ask()}]])};
+  $('y').onclick=()=>j(true);$('x').onclick=()=>j(false)}
+function askStory(q){$('eq').innerHTML='';$('eq').style.display='none';
+  $('pan').innerHTML=`<div class="st">${q.opts.map((o,i)=>`<button data-i="${i}">${G(say(q.c,o.a,o.b))}</button>`).join('')}</div>`;$('pan').style.justifyContent='center';
+  const bad=q.bad||(q.bad=[]);bad.forEach(i=>$('pan').querySelectorAll('.st button')[i].classList.add('no'));
+  const done=()=>{$('eq').style.display='';$('pan').style.justifyContent=''};
+  $('pan').querySelector('.st').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,o=q.opts[i];if(bad.includes(i))return;done();
+    $('eq').innerHTML=M(`<span class="ca">${n(o.a)}</span> ${o.b>0?'+':'−'} <span class="cb">${Math.abs(o.b)}</span> = ${n(o.a+o.b)}`);
+    const g=line([[o.a,OR],[o.b,BL]],q.N);
+    if(o.ok){S.me+=10;win(q,`זה הסיפור! ${M('+10')}`,`מתחילים ב־${M(n(o.a))} והולכים ${b0(o.b)}.`,g)}
+    else{bad.push(i);lose(q,`הסיפור הזה נגמר ב־${M(n(o.a+o.b))}`,`מתחילים ב־${M(n(o.a))} והולכים ${b0(o.b)}.`,g);const x=$('b1');if(x)x.remove()}}}
+const b0=b=>`${M(Math.abs(b))} ${b>0?'ימינה':'שמאלה'}`;
+function next(){S.r++;S.r<ROUNDS?round():finish()}
+function finish(){show('end');clearInterval(tick);const s=Math.floor((Date.now()-S.t0)/1000),w=S.me>S.nv;let best=0;try{best=+localStorage.arba||0;if(S.me>best)localStorage.arba=S.me}catch(e){}
+  const msg=beat?(S.me>beat?'ניצחתם גם את החבר!':S.me===beat?'תיקו עם החבר!':`לחבר יש ${M(beat)}. עוד ניסיון?`):w?(S.me>best&&best?'ניצחון, וגם שיא חדש!':'ניצחתם את נבו!'):S.me===S.nv?'תיקו עם נבו!':'הפעם נבו ניצח. משחק חוזר?';
+  $('end').innerHTML=`<h2>${msg}</h2><div class="duo"><div><b class="cg">${S.me}</b>אני</div><div><b>${S.nv}</b>נבו</div></div>${S.clock?`<div>זמן: <bdi>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</bdi></div>`:''}
+  <div class="ways"><h3>הדרכים שמצאתם</h3>${S.ways.join('')||'במשחק הבא תמצאו דרכים משלכם.'}</div>
+  <button class="go" id="fr">להזמין חבר לאותם מספרים</button><div class="two" style="width:100%"><button id="ag">משחק חדש</button><button id="ck">עם שעון</button></div><div class="cr0">ערכה: רוני מודן · מתמטיקה · שחקים</div>`;
+  $('ag').onclick=()=>{force=beat=null;begin(false)};$('ck').onclick=()=>{force=beat=null;begin(true)};
+  $('fr').onclick=async()=>{const url=location.href.split('#')[0]+'#n='+S.used.join(',')+'&s='+S.me,text=`הגעתי ל־${S.me} נקודות ב"ארבע על אחד". אותם מספרים, תנצחו אותי?`;
+    try{if(navigator.share)return await navigator.share({text,url});await navigator.clipboard.writeText(text+'\n'+url);$('fr').textContent='הקישור הועתק'}catch(e){if(e.name!=='AbortError')prompt('מעתיקים את הקישור:',url)}}}
+(function(){const m=/n=(-?\d+),(-?\d+),(-?\d+)&s=(\d{1,3})$/.exec(location.hash);if(m){const a=[+m[1],+m[2],+m[3]];if(a.every(v=>WH.includes(v))){force=a;beat=+m[4];$('inv').innerHTML=`חבר הגיע ל־${M(beat)} נקודות. אותם מספרים, תנצחו אותו?`}}})();
+$('start').onclick=()=>begin(false);
+</script></body></html>
