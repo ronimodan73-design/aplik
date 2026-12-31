@@ -1,0 +1,52 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>כיתה י׳ · 5 יח״ל · גאומטריה, חקירה ומשיק</title>
+<!--EXP--><style>/*FONTS*/
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{background:#12241f;color:#f3f1e6;font:400 17px/1.45 Assist,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#a{max-width:480px;min-height:100%;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:right}button:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700;white-space:nowrap;color:#fff}sup,sub{font-size:.68em;line-height:0}
+.top{display:flex;align-items:center;gap:10px;min-height:44px}.top img{height:30px;background:#fff;border-radius:8px;padding:3px 6px}.top .t{flex:1;font-weight:800;font-size:18px}.bk{width:44px;height:44px;font-size:24px;text-align:center}
+h1{font:600 31px/1.25 Hand;margin:22px 0 6px}.lead{color:#b9cbc1;margin-bottom:18px}
+.go{display:block;width:100%;background:#ffd76a;color:#1b1a10;font-weight:800;font-size:20px;text-align:center;padding:15px;border-radius:14px}
+.row{display:flex;gap:14px;align-items:center;width:100%;padding:15px 4px;border-bottom:1px solid #2f4a41;min-height:76px}.row i{font:normal 30px/1 serif;width:44px;text-align:center;color:#ffd76a}.row b{display:block;font-size:19px}.row span{color:#b9cbc1;font-size:15px}.row em{font-style:normal;margin-right:auto;color:#8fe0b4;font-weight:800;white-space:nowrap}
+.cr{margin-top:auto;padding-top:16px;text-align:center;color:#8ba498;font-size:13px}
+svg{width:100%;display:block;overflow:visible}svg text{fill:#f3f1e6;font:800 15px Assist,Arial;direction:ltr}svg text.sm{font-size:13px}
+.ln{fill:none;stroke:#e9e6d8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ax{fill:none;stroke:#7d968b;stroke-width:1.4}.axh{fill:#7d968b}.dot{fill:#ffd76a}.dot.k2{fill:#7fd0ff}.dot.k3{fill:#ff9d8a}
+.k1{stroke:#ffd76a}.k2{stroke:#7fd0ff}.k3{stroke:#ff9d8a}svg text.k1{fill:#ffd76a;stroke:none}svg text.k2{fill:#7fd0ff;stroke:none}svg text.k3{fill:#ff9d8a;stroke:none}circle{stroke:none!important}
+.on{stroke-width:4.6}.ar.c1{fill:#ffd76a44}.ar.c2{fill:#7fd0ff55}.ar.c3{fill:#ff9d8a44}
+.q{font-size:16px;margin:4px 0 8px;color:#dfe8e2}.fig{margin:0 0 6px}.bar{display:flex;gap:5px;margin:4px 0 12px}.bar i{flex:1;height:5px;border-radius:3px;background:#2f4a41}.bar i.d{background:#ffd76a}
+.do{font:600 22px/1.35 Hand}.fo{direction:ltr;text-align:center;font:800 21px/1.4 Assist;color:#ffd76a;background:#0c1a16;border-radius:12px;padding:10px 6px;margin:8px 0}.wy{font-size:16.5px}.wy::before{content:'למה? ';color:#8fe0b4;font-weight:800}
+.nav{display:flex;gap:10px;margin-top:auto;padding-top:12px}.nav .go{flex:1}.gh{border:2px solid #4c6d61;border-radius:14px;padding:0 18px;font-weight:800;min-height:56px}
+.qq{font-size:20px;line-height:1.5;margin:10px 0 12px}.qs{max-width:290px;margin:0 auto 10px}.op{display:block;width:100%;border:2px solid #3b5a4f;border-radius:14px;padding:12px 16px;margin-bottom:9px;font-size:19px;min-height:54px}.op.ok{border-color:#5fd495;background:#173c2b}.op.no{border-color:#ff9d8a;background:#3b2420}.op:disabled{cursor:default}
+.fb{padding:4px 2px 0}.fb b.h{font:600 21px Hand;display:block;margin-bottom:3px}.fb .mis{color:#ffb9aa;margin-bottom:6px}
+.fo .m{color:inherit}.vc{display:none}.v .bk,.v .nav{display:none}.v .vc{display:block}
+@media(max-height:700px){.fig svg{max-height:215px}}
+</style></head><body><div id="a"></div><script>/*CONTENT*/
+const $=document.getElementById('a'),K=['g','f','t'];let st={};try{st=JSON.parse(localStorage.y10||'{}')}catch(e){}
+const save=()=>{try{localStorage.y10=JSON.stringify(st)}catch(e){}},logo='/*LOGO*/';
+const top_=(t,b)=>`<div class="top">${b?'<button class="bk" aria-label="חזרה" onclick="home()">→</button>':''}<div class="t">${t}</div><img src="${logo}" alt="שחקים"></div>`;
+const nb=h=>h.replace(/([\u05d0-\u05ea"(]*־)?(<b class="m">.*?<\/b>)([.,?:]*)/g,'<span style="white-space:nowrap">$1$2$3</span>');
+let timer;function set(h){h=nb(h);clearTimeout(timer);$.innerHTML=h;scrollTo(0,0)}
+function next(){for(const k of K){if(!st[k+'e'])return['e',k];if((st[k]||0)<8)return['p',k]}return['x','x']}
+function home(){const [a,k]=next(),tx=a=='e'?`לצפות בהסבר: ${L[k].name}`:a=='p'?`לתרגל: ${L[k].name}`:'מבחן קצר: 12 שאלות';
+ set(top_('כיתה י׳ · 5 יחידות')+`<h1>רואים למה.<br>ואז פותרים לבד.</h1><p class="lead">שלושה נושאים. בכל נושא הסבר קצר על הלוח ותרגול עם מספרים חדשים בכל פעם.</p><button class="go" onclick="${a=='e'?`ex('${k}')`:`pr('${k}')`}">${tx}</button><div style="height:14px"></div>`+
+ K.map(k=>`<button class="row" onclick="ex('${k}')"><i>${L[k].icon}</i><div><b>${L[k].name}</b><span>${L[k].sub}</span></div>${st[k]?`<em>${st[k]}/10</em>`:''}</button>`).join('')+`<button class="row" onclick="pr('x')"><i>✓</i><div><b>מבחן קצר</b><span>12 שאלות מכל הנושאים</span></div>${st.x?`<em>${st.x}/12</em>`:''}</button><div class="cr">ערכה: רוני מודן · שחקים</div>`)}
+/* הסבר: frame(k,שלב,p) מצייר מצב מדויק, גם לסרטון */
+function frame(k,s,p){const l=L[k];if($.dataset.f!=k+s){$.dataset.f=k+s;const x=l.steps[s-1];
+ set(top_(l.name,1)+`<div class="bar">${l.steps.map((_,i)=>`<i class="${i<s?'d':''}"></i>`).join('')}</div><div class="q">${l.q}</div><div class="fig">${l.fig}</div>`+(x?`<div class="do">${x.d}</div><div class="fo"${/[א-ת]/.test(x.f)?' style="direction:rtl"':""}>${x.f}</div><div class="wy">${x.w}</div>`:'')+
+ `<div class="nav">${s?`<button class="gh" onclick="play('${k}',${s-1})">חזרה</button>`:''}<button class="go" onclick="${s<l.steps.length?`play('${k}',${s+1})`:`done('${k}')`}">${s==0?'להתחיל':s<l.steps.length?'הבא':'עכשיו אני'}</button></div><div class="cr vc">ערכה: רוני מודן · שחקים</div>`)}
+ $.querySelectorAll('.fig [data-s]').forEach(e=>{const n=+e.dataset.s,on=n<=s&&!(e.dataset.e&&s>+e.dataset.e);e.style.display=on?'':'none';
+  if(e.classList.contains('ln')){e.style.strokeDasharray=n==s&&s?'1 1':'none';e.style.strokeDashoffset=n==s&&s?1-p:0;e.classList.toggle('on',!!s&&(e.dataset.h||'').split(',').includes(''+s))}else e.style.opacity=n==s&&s?p:1;
+  if(e.classList.contains('dim4')&&s>=4)e.style.opacity=.3})}
+function play(k,s){$.dataset.f='';const t0=performance.now();(function g(){const p=Math.min(1,(performance.now()-t0)/900);if($.dataset.f&&$.dataset.f!=k+s)return;frame(k,s,p*(2-p));if(p<1)requestAnimationFrame(g)})()}
+function ex(k){play(k,0)}function done(k){st[k+'e']=1;save();pr(k)}
+/* תרגול */
+let P;function mk(k,i){const g=Q[k][i%Q[k].length];for(let t=0;t<40;t++){const q=g(),o=[[q[1],1,'']].concat(q[3].map(x=>[x[0],0,x[1]])),u=new Set(o.map(x=>String(x[0]).trim()));if(u.size==4)return{k,t:q[0],s:q[2],fig:q[4]||'',o:o.sort(()=>Math.random()-.5)}}return mk(k,i+1)}
+function pr(k){$.dataset.f='';const n=k=='x'?12:10,l=[];const of=R(0,7);for(let i=0;i<n;i++)l.push(k=='x'?mk(K[i%3],of+(i/3|0)*2+i%2):mk(k,i));P={k,l,i:0,r:0};ask()}
+function ask(){const q=P.l[P.i],n=P.l.length;set(top_(P.k=='x'?'מבחן קצר':L[P.k].name,1)+`<div class="bar">${P.l.map((_,i)=>`<i class="${i<=P.i?'d':''}"></i>`).join('')}</div><div class="qq">${q.t}</div>${q.fig}<div id="os">${q.o.map((o,i)=>`<button class="op" onclick="ans(${i})">${typeof o[0]=='number'||/^[−\d.: ]+$/.test(o[0])?M(m(o[0])):o[0]}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div>`)}
+function ans(i){const q=P.l[P.i],o=q.o[i],b=[...document.querySelectorAll('.op')];b.forEach((e,j)=>{e.disabled=true;if(q.o[j][1])e.classList.add('ok');else if(j!=i)e.style.display='none'});
+ if(o[1])P.r++;else{b[i].classList.add('no')}
+ document.getElementById('fb').innerHTML=nb((o[1]?'<b class="h">נכון!</b>':`<b class="h">כמעט. הנה מה שחסר:</b><div class="mis">${o[2]}</div>`)+`<div>${q.s}</div><div style="height:12px"></div><button class="go" onclick="nx()">${P.i+1<P.l.length?'לשאלה הבאה':'לתוצאה'}</button>`);document.querySelector('#fb .go').scrollIntoView({block:'end',behavior:'smooth'})}
+function nx(){P.i++;if(P.i<P.l.length)return ask();const n=P.l.length;st[P.k]=Math.max(st[P.k]||0,P.r);save();
+ set(top_('סיימת',1)+`<h1>${P.r} מתוך ${n}</h1><p class="lead">${P.r>=n*.8?'מצוין. השיטה אצלך.':'בכל סיבוב המספרים חדשים. שווה לראות שוב את ההסבר ולנסות עוד פעם.'}</p>`+(P.r>=n*.8||P.k=='x'?`<button class="go" onclick="home()">להמשיך</button>`:`<button class="go" onclick="ex('${P.k}')">לראות שוב את ההסבר</button>`)+`<div style="height:10px"></div><button class="gh" style="width:100%;text-align:center" onclick="pr('${P.k}')">סיבוב נוסף</button><div class="cr">ערכה: רוני מודן · שחקים</div>`)}
+if(location.search.includes('v=')){document.body.className='v'}else home();
+</script></body></html>
