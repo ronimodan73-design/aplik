@@ -12,3 +12,4 @@ im=Image.open(R/'effects/logo.png').convert('RGBA');im.thumbnail((260,120));o=io
 out=R/'share/y10/index.html'
 t=(H/'template.html').read_text().replace('/*FONTS*/',ff).replace('/*CONTENT*/',(H/'content.js').read_text()).replace('/*LOGO*/','data:image/png;base64,'+base64.b64encode(o.getvalue()).decode())
 t=t.replace('<!--EXP-->',tag_for(out));out.write_text(t);print(len(t)//1024,'KB')
+lu=R/'share/y10/luach.html';lu.write_text(t.replace('<html ','<html data-luach="1" ',1).replace('<title>','<title>לוח מונפש · ',1))  # לוח להקרנה

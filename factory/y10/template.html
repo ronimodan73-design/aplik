@@ -18,7 +18,12 @@ svg{width:100%;display:block;overflow:visible}svg text{fill:#f3f1e6;font:800 15p
 .nav{display:flex;gap:10px;margin-top:auto;padding-top:12px}.nav .go{flex:1}.gh{border:2px solid #4c6d61;border-radius:14px;padding:0 18px;font-weight:800;min-height:56px}
 .qq{font-size:20px;line-height:1.5;margin:10px 0 12px}.qs{max-width:290px;margin:0 auto 10px}.op{display:block;width:100%;border:2px solid #3b5a4f;border-radius:14px;padding:12px 16px;margin-bottom:9px;font-size:19px;min-height:54px}.op.ok{border-color:#5fd495;background:#173c2b}.op.no{border-color:#ff9d8a;background:#3b2420}.op:disabled{cursor:default}
 .fb{padding:4px 2px 0}.fb b.h{font:600 21px Hand;display:block;margin-bottom:3px}.fb .mis{color:#ffb9aa;margin-bottom:6px}
-.fo .m{color:inherit}.vc{display:none}.v .bk,.v .nav{display:none}.v .vc{display:block}
+.fo .m{color:inherit}.vc{display:none}
+.lv{color:#ffd76a;font-weight:800;font-size:15px}.st{display:flex;gap:12px;align-items:center;font-size:17px}.st u{flex:none;width:28px;height:28px;border:2px solid #4c6d61;border-radius:50%;text-align:center;text-decoration:none;font-weight:800;line-height:24px}.st .m,summary .m,details .m{white-space:normal}
+details{border-bottom:1px solid #2f4a41;padding:10px 0}summary{cursor:pointer;font-size:19px;list-style:none}summary em{font-style:normal;color:#ffd76a}details p{color:#8fe0b4;padding-top:6px;font-size:18px}
+@media(min-width:900px){.bd #a{max-width:none;padding:20px 44px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:44px;height:100vh}.bd .top,.bd .bar,.bd h1,.bd .pk,.bd .cr{grid-column:1/-1}.bd .fig{grid-column:2;grid-row:3;align-self:center}.bd .side{grid-column:1;grid-row:3;display:flex;flex-direction:column}.bd .fig svg{max-height:74vh}
+.bd .top .t{font-size:30px}.bd .top img{height:48px}.bd .q{font-size:25px}.bd .do{font-size:38px;margin-top:10px}.bd .fo{font-size:36px;padding:16px}.bd .wy{font-size:27px}.bd h1{font-size:46px}.bd .row b{font-size:32px}.bd .row span{font-size:22px}.bd summary{font-size:26px}.bd details p{font-size:25px}.bd .go,.bd .gh{font-size:24px}}
+.v .bk,.v .nav{display:none}.v .vc{display:block}
 @media(max-height:700px){.fig svg{max-height:215px}}
 </style></head><body><div id="a"></div><script>/*CONTENT*/
 const $=document.getElementById('a'),K=['g','f','t'];let st={};try{st=JSON.parse(localStorage.y10||'{}')}catch(e){}
@@ -41,12 +46,27 @@ function play(k,s){$.dataset.f='';const t0=performance.now();(function g(){const
 function ex(k){play(k,0)}function done(k){st[k+'e']=1;save();pr(k)}
 /* תרגול */
 let P;function mk(k,i){const g=Q[k][i%Q[k].length];for(let t=0;t<40;t++){const q=g(),o=[[q[1],1,'']].concat(q[3].map(x=>[x[0],0,x[1]])),u=new Set(o.map(x=>String(x[0]).trim()));if(u.size==4)return{k,t:q[0],s:q[2],fig:q[4]||'',o:o.sort(()=>Math.random()-.5)}}return mk(k,i+1)}
-function pr(k){$.dataset.f='';const n=k=='x'?12:10,l=[];const of=R(0,7);for(let i=0;i<n;i++)l.push(k=='x'?mk(K[i%3],of+(i/3|0)*2+i%2):mk(k,i));P={k,l,i:0,r:0};ask()}
-function ask(){const q=P.l[P.i],n=P.l.length;set(top_(P.k=='x'?'מבחן קצר':L[P.k].name,1)+`<div class="bar">${P.l.map((_,i)=>`<i class="${i<=P.i?'d':''}"></i>`).join('')}</div><div class="qq">${q.t}</div>${q.fig}<div id="os">${q.o.map((o,i)=>`<button class="op" onclick="ans(${i})">${typeof o[0]=='number'||/^[−\d.: ]+$/.test(o[0])?M(m(o[0])):o[0]}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div>`)}
+const pf=k=>{const x=pick(PF[k]);return{k,v:4,t:x.t,s:x.s,p:x.p,z:x.p.map((_,i)=>i).sort(()=>Math.random()-.5)}},op=k=>{const g=pick(OP[k]),q=g();return{k,v:4,t:q[0],s:q[2],fig:q[4]||'',o:[[q[1],1,'']].concat(q[3].map(x=>[x[0],0,x[1]])).sort(()=>Math.random()-.5)}};
+const at=(k,i)=>{i%=Q[k].length;return Object.assign(mk(k,i),{v:LV[k][i]})};
+/* סיבוב: מהקל לקשה, ובסוף שאלה פתוחה והוכחה */
+function pr(k){$.dataset.f='';const ls=k=='x'?K:[k],w=k=='x'?[1,1]:[2,3,3],l=[];for(const q of ls){const by=v=>LV[q].map((x,i)=>x==v?i:-1).filter(i=>i>=0).sort(()=>Math.random()-.5);
+ const g=(v,n)=>{const a=by(v);for(let i=0;i<n;i++)l.push(at(q,a[i%a.length]))};if(k=='x'){g(2,1);g(3,1);l.push(op(q),pf(q))}else{g(1,1);g(2,3);g(3,4);l.push(op(q),pf(q))}}
+ l.sort((a,b)=>a.v-b.v);P={k,l,i:0,r:0};ask()}
+function tap(j){const q=P.l[P.i],e=document.getElementById('p'+j),d=q.p[j][1].filter(x=>!q.d.includes(x)),h=document.getElementById('fb');if(d.length){q.x=1;e.classList.add('no');setTimeout(()=>e.classList.remove('no'),700);h.innerHTML='<div class="mis">עוד מוקדם לצעד הזה. חסר לפניו משהו שהוא נשען עליו.</div>';return}
+ q.d.push(j);e.classList.add('ok');e.disabled=true;e.querySelector('u').textContent=q.d.length;h.innerHTML='';if(q.d.length==q.p.length){if(!q.x)P.r++;h.innerHTML=nb(`<b class="h">${q.x?'ההוכחה מסודרת.':'מצוין, בלי אף טעות!'}</b><div>${q.s}</div><div style="height:12px"></div><button class="go" onclick="nx()">${P.i+1<P.l.length?'לשאלה הבאה':'לתוצאה'}</button>`);h.querySelector('.go').scrollIntoView({block:'end',behavior:'smooth'})}}
+function ask(){const q=P.l[P.i],n=P.l.length;set(top_(P.k=='x'?'מבחן קצר':L[P.k].name,1)+`<div class="bar">${P.l.map((_,i)=>`<i class="${i<=P.i?'d':''}"></i>`).join('')}</div><div class="lv">${'★'.repeat(q.v)} ${LN[q.v]}</div><div class="qq">${q.t}</div>`+(q.p?(q.d=[],`<p class="q">לוחצים על הצעדים לפי הסדר. כל צעד נשען על מה שלפניו.</p>${q.z.map(j=>`<button class="op st" id="p${j}" onclick="tap(${j})"><u></u><span>${q.p[j][0]}</span></button>`).join('')}<div class="fb" id="fb" aria-live="polite"></div>`):`${q.fig}<div id="os">${q.o.map((o,i)=>`<button class="op" onclick="ans(${i})">${typeof o[0]=='number'||/^[−\d.: ]+$/.test(o[0])?M(m(o[0])):o[0]}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div>`))}
 function ans(i){const q=P.l[P.i],o=q.o[i],b=[...document.querySelectorAll('.op')];b.forEach((e,j)=>{e.disabled=true;if(q.o[j][1])e.classList.add('ok');else if(j!=i)e.style.display='none'});
  if(o[1])P.r++;else{b[i].classList.add('no')}
  document.getElementById('fb').innerHTML=nb((o[1]?'<b class="h">נכון!</b>':`<b class="h">כמעט. הנה מה שחסר:</b><div class="mis">${o[2]}</div>`)+`<div>${q.s}</div><div style="height:12px"></div><button class="go" onclick="nx()">${P.i+1<P.l.length?'לשאלה הבאה':'לתוצאה'}</button>`);document.querySelector('#fb .go').scrollIntoView({block:'end',behavior:'smooth'})}
 function nx(){P.i++;if(P.i<P.l.length)return ask();const n=P.l.length;st[P.k]=Math.max(st[P.k]||0,P.r);save();
  set(top_('סיימת',1)+`<h1>${P.r} מתוך ${n}</h1><p class="lead">${P.r>=n*.8?'מצוין. השיטה אצלך.':'בכל סיבוב המספרים חדשים. שווה לראות שוב את ההסבר ולנסות עוד פעם.'}</p>`+(P.r>=n*.8||P.k=='x'?`<button class="go" onclick="home()">להמשיך</button>`:`<button class="go" onclick="ex('${P.k}')">לראות שוב את ההסבר</button>`)+`<div style="height:10px"></div><button class="gh" style="width:100%;text-align:center" onclick="pr('${P.k}')">סיבוב נוסף</button><div class="cr">ערכה: רוני מודן · שחקים</div>`)}
-if(location.search.includes('v=')){document.body.className='v'}else home();
+/* לוח להקרנה: ?luach */
+function board(k,s){const l=L[k],n=l.steps.length;if(s<=n){frame(k,s,0);const w=document.createElement('div');w.className='side';const f=$.querySelector('.fig');[...$.children].forEach(e=>{if(e!=f&&!e.matches('.top,.bar'))w.append(e)});$.append(w);
+  w.querySelector('.nav').innerHTML=(s?`<button class="gh" onclick="board('${k}',${s-1})">חזרה</button>`:'')+`<button class="go" onclick="board('${k}',${s+1})">${s==n?'שאלות לכיתה':s?'הבא':'להתחיל'}</button>`;
+  const t0=performance.now(),id=k+s;(function g(){if($.dataset.f!=id)return;const p=Math.min(1,(performance.now()-t0)/900);frame(k,s,p*(2-p));if(p<1)requestAnimationFrame(g)})()}
+ else{$.dataset.f='q'+k;set(top_(l.name+' · שאלות לכיתה',1)+`<div class="fig">${l.fig}</div><div class="side">${BQ[k].map((q,i)=>`<details><summary><em>${'★'.repeat(i+1)}</em> ${q[0]}</summary><p>${q[1]}</p></details>`).join('')}<div class="nav"><button class="gh" onclick="board('${k}',${n})">חזרה</button><button class="go" onclick="home()">לנושא אחר</button></div></div>`);$.querySelectorAll('.fig [data-e]').forEach(e=>e.style.display='none')}
+ BS=[k,s]}
+let BS;if(location.search.includes('v=')){document.body.className='v'}
+else if(document.documentElement.dataset.luach){document.body.className='bd';home=()=>{BS=0;$.dataset.f='';set(top_('הלוח של כיתה י׳')+`<h1>מה מסבירים היום?</h1><div class="pk">${K.map(k=>`<button class="row" onclick="board('${k}',0)"><i>${L[k].icon}</i><div><b>${L[k].name}</b><span>${L[k].sub}</span></div></button>`).join('')}</div><div class="cr">ערכה: רוני מודן · שחקים</div>`)};
+ addEventListener('keydown',e=>{if(!BS)return;const [k,s]=BS;if(e.key=='ArrowLeft'||e.key=='PageDown')s<=L[k].steps.length&&board(k,s+1);if((e.key=='ArrowRight'||e.key=='PageUp')&&s)board(k,s-1)});home()}else home();
 </script></body></html>
