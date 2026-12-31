@@ -148,4 +148,12 @@ logo.onload=()=>S.step==5&&posters();
 try{["a","b","m"].forEach(l=>{const x=DEMO?"demo-"+l+".jpg":localStorage.getItem(KEY+"-img"+l);if(x){const m=new Image;m.onload=()=>{imgs[l]=m;v4();if(S.step==5)deck()};m.src=x}})}catch(e){}
 if(DEMO)go(5);else{S.step=0;nav();$("nav").style.display=S.max?"":"none"}
 const _go=go;go=n=>{$("nav").style.display="";_go(n)};
+/* שליחה למורה: מכל מסך, גם באמצע. הטקסט נפתח בוואטסאפ או מועתק. שום דבר לא נשלח לבד. */
+const wtxt=()=>{const g=i=>(S.t[i]||"").trim(),n=names(),L=[["קבוצה",g("names")],["איפה ומתי",g("where")],["מי נפגש",g("an")||g("bn")?n[0]+" ו"+n[1]:""],["סוג המפגש",S.seam<0?"":T[S.seam][0]],["ההוכחה",g("fact")],["גם",g("also")],["העדות של "+n[0],g("wa")],["העדות של "+n[1],g("wb")],["הבינה טעתה ותיקנו",g("fix")],["הסמל",g("idea")],["שם המצגת",g("title")],["תמונת המפגש",g("e1")],["איך רואים את סוג המפגש",g("e2")],["איפה העדים לא מסכימים",g("e3")],["הבינה ואנחנו",g("e4")],["כשפוגשים מישהו שונה מאיתנו",g("law")]];return "התפר, העבודה שלנו\n\n"+L.filter(x=>x[1]).map(x=>"*"+x[0]+":* "+x[1]).join("\n\n")};
+{const f=document.createElement("div");f.id="snd";f.style.cssText="margin:30px auto 40px;padding:16px;max-width:900px;text-align:center;border-top:2px solid #aab5b0";f.innerHTML='<p><b>סיימתם, או שנגמר הזמן?</b></p><button class="big" id="sw" style="margin:8px">שליחה למורה בוואטסאפ</button><button class="sec" id="sc" style="margin:8px">העתקת העבודה</button><p id="sm" aria-live="polite" style="font-weight:700"></p>';document.querySelector("main").append(f);
+const nm=()=>{if((S.t.names||"").trim().length>1)return true;const v=(prompt("שמות פרטיים וכיתה:")||"").trim().slice(0,70);if(!v)return false;S.t.names=v;if($("names"))$("names").value=v;save();return true};
+$("sw").onclick=()=>{if(!nm())return;open("https://wa.me/?text="+encodeURIComponent(wtxt()),"_blank");$("sm").textContent="בוחרים את המורה רוני ולוחצים שליחה. את התמונות שולחים בנפרד."};
+$("sc").onclick=async()=>{if(!nm())return;let ok=0;try{await navigator.clipboard.writeText(wtxt());ok=1}catch(e){const t=document.createElement("textarea");t.value=wtxt();document.body.append(t);t.select();try{ok=document.execCommand("copy")}catch(e){}t.remove()}$("sm").textContent=ok?"הועתק ✓ מדביקים בהודעה או במייל למורה.":"לא הועתק. מצלמים את המסך ושולחים."};
+const vis=n=>f.hidden=!n;vis(S.step);const g2=go;go=n=>{g2(n);vis(n)}}
+
 </script></body></html>
